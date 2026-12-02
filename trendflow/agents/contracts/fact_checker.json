@@ -1,0 +1,237 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "facts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verification_status": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "source_claim",
+                "disputed",
+                "inference",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "statement",
+            "source_id",
+            "quote",
+            "verification_status"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retrieved_at": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "brief",
+      "facts",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "fact-check-report.json": {
+            "type": "object",
+            "properties": {
+              "claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "claim_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "verified",
+                        "source_claim",
+                        "contradicted",
+                        "disputed",
+                        "unknown"
+                      ]
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "corrected_statement": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "claim_id",
+                    "verdict",
+                    "source_ids",
+                    "quote",
+                    "reason",
+                    "corrected_statement"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "overall": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "revise",
+                  "blocked"
+                ]
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "claims",
+              "overall",
+              "limitations"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "fact-check-report.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "news": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "event_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "observed_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "source_id",
+            "url",
+            "event_id",
+            "observed_at",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "brief",
+      "news"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "hotspot-candidates.json": {
+            "type": "object",
+            "properties": {
+              "observed_at": {
+                "type": "string",
+                "minLength": 1
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "event_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "observed_signals": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "editorial_reason": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "uncertainties": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "event_id",
+                    "title",
+                    "source_ids",
+                    "observed_signals",
+                    "editorial_reason",
+                    "uncertainties"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "abstention_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "observed_at",
+              "candidates",
+              "abstention_reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "hotspot-candidates.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

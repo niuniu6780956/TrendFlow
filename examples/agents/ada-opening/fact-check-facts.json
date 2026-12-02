@@ -1,0 +1,23 @@
+[
+  {
+    "id": "F1",
+    "statement": "计算机历史博物馆资料标示 Ada Lovelace 的生卒年为1815年至1852年。",
+    "source_id": "E1",
+    "quote": "(1815-1852)",
+    "verification_status": "source_claim"
+  },
+  {
+    "id": "F2",
+    "statement": "IET生平资料记述 Ada 在1843年翻译了一篇论文。",
+    "source_id": "E2",
+    "quote": "Ada translated a paper",
+    "verification_status": "source_claim"
+  },
+  {
+    "id": "F3",
+    "statement": "Ada Lovelace出生于1915年。",
+    "source_id": "E1",
+    "quote": "(1815-1852)",
+    "verification_status": "unknown"
+  }
+]

@@ -1,0 +1,255 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "facts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "quote": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verification_status": {
+              "type": "string",
+              "enum": [
+                "verified",
+                "source_claim",
+                "disputed",
+                "inference",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "statement",
+            "source_id",
+            "quote",
+            "verification_status"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retrieved_at": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "body"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "brief",
+      "facts",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "hook-options.json": {
+            "type": "object",
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mechanism": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "opening": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "theme_by_seconds": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 3
+                    },
+                    "duration_seconds": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "evaluation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "fact_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "mechanism",
+                    "opening",
+                    "theme_by_seconds",
+                    "duration_seconds",
+                    "evaluation",
+                    "fact_ids"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 3
+              }
+            },
+            "required": [
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          "hook-plan.json": {
+            "type": "object",
+            "properties": {
+              "selected_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "opening": {
+                "type": "string",
+                "minLength": 1
+              },
+              "duration_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "visual_entry": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "selected_id",
+              "reason",
+              "opening",
+              "duration_seconds",
+              "visual_entry"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "hook-options.json",
+          "hook-plan.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

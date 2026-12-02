@@ -1,0 +1,306 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "story": {
+        "type": "object",
+        "properties": {
+          "main_question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "start": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "purpose": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "purpose",
+                "evidence_ids"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "main_question",
+          "beats"
+        ],
+        "additionalProperties": false
+      },
+      "music_analysis": {
+        "type": "object",
+        "properties": {
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bpm": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "beats": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 1
+                },
+                "energy": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 1
+                },
+                "sections": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "license": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "bpm",
+                "beats",
+                "energy",
+                "sections",
+                "license"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "tracks"
+        ],
+        "additionalProperties": false
+      },
+      "audio": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mime": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "minLength": 1
+            },
+            "bytes": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "name",
+            "mime",
+            "sha256",
+            "bytes"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "brief",
+      "story",
+      "music_analysis",
+      "audio"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "music-direction.json": {
+            "type": "object",
+            "properties": {
+              "emotional_arc": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "audio_observations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "mix_constraints": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "emotional_arc",
+              "audio_observations",
+              "mix_constraints"
+            ],
+            "additionalProperties": false
+          },
+          "music-selection.json": {
+            "type": "object",
+            "properties": {
+              "track_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "in_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "out_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "beat_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "license_basis": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "track_id",
+              "in_seconds",
+              "out_seconds",
+              "beat_basis",
+              "license_basis",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "music-direction.json",
+          "music-selection.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

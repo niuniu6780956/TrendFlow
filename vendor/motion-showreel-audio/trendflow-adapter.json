@@ -1,0 +1,56 @@
+{
+  "installed_skill": "C:\\Users\\华为\\.codex\\skills\\motion-showreel",
+  "upstream": "https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel",
+  "retained_native_files": [
+    {
+      "path": "references/sound.md",
+      "sha256": "e057a7228cfbc0ddf7294776cec20c80c36176e5572a666c024ad6a9f6cd4647",
+      "same_as_installed": true
+    },
+    {
+      "path": "references/narration.md",
+      "sha256": "537cc0149cc07da9fd75a0c21e6bc7a81f4cb0c01ce7e53b1f4250c14d934e57",
+      "same_as_installed": true
+    },
+    {
+      "path": "references/craft.md",
+      "sha256": "48946141d68881eff89870ba4643bfeccd4f1f90c07d495d64f520c6315cd8aa",
+      "same_as_installed": true
+    },
+    {
+      "path": "scripts/audio.mjs",
+      "sha256": "28288b54ba6facb9ed1a41b151ed9f0d1b1daab4445ee1efdd18bd2d57a8a41c",
+      "same_as_installed": true
+    },
+    {
+      "path": "scripts/narration.mjs",
+      "sha256": "afb1c565c334a8f980a3ef1a7f2b3690df6b47fa99e4ec507a331e14fe23e256",
+      "same_as_installed": true
+    },
+    {
+      "path": "scripts/lib/synth.mjs",
+      "sha256": "1da0f25dbff3e538e42685238be26f59f8229599656a79ef1181fe0677d1f534",
+      "same_as_installed": true
+    },
+    {
+      "path": "assets/starter/score.mjs",
+      "sha256": "f16900ad54a99e981cc38f61375f119ea6c193707ad1d37e5c78f7e2c4eebbef",
+      "same_as_installed": true
+    },
+    {
+      "path": "assets/starter/score.tone.js",
+      "sha256": "572e87427894ae97bf556c196bf0b88ddf17cab6d6d8e42484e10353d023cc06",
+      "same_as_installed": true
+    },
+    {
+      "path": "assets/starter/timeline.js",
+      "sha256": "33cc41c0ae9d2db2572febee7c01d1b2031dc8e58b1d39f90d3de5e00bc0ea5b",
+      "same_as_installed": true
+    }
+  ],
+  "compatibility_changes": [
+    "Previously snapshotted adapter; see compatibility diff"
+  ],
+  "paid_calls": 0,
+  "no_installed_skill_overwrite": true
+}

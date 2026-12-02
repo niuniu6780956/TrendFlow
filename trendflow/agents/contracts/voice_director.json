@@ -1,0 +1,338 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "script": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "text",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "brief",
+      "script"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "voice-direction.json": {
+            "type": "object",
+            "properties": {
+              "delivery_style": {
+                "type": "string",
+                "minLength": 1
+              },
+              "pronunciation_notes": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "no_synthesis_performed": {
+                "const": true
+              }
+            },
+            "required": [
+              "delivery_style",
+              "pronunciation_notes",
+              "no_synthesis_performed"
+            ],
+            "additionalProperties": false
+          },
+          "prosody.json": {
+            "type": "object",
+            "properties": {
+              "segments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "opening_suspense",
+                          "question",
+                          "contrast",
+                          "example",
+                          "technical_explanation",
+                          "emphasis",
+                          "progression",
+                          "summary"
+                        ]
+                      },
+                      "minItems": 1
+                    },
+                    "intent": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "emphasis": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "emphasis_strategy": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "pronunciation": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "B": {
+                      "type": "object",
+                      "properties": {
+                        "speed": {
+                          "type": "number",
+                          "minimum": 0.9,
+                          "maximum": 1.1
+                        },
+                        "pitch": {
+                          "type": "integer",
+                          "minimum": -2,
+                          "maximum": 2
+                        },
+                        "volume": {
+                          "type": "number",
+                          "minimum": 0.95,
+                          "maximum": 1.05
+                        },
+                        "emotion": {
+                          "enum": [
+                            null,
+                            "calm",
+                            "surprised"
+                          ]
+                        },
+                        "pauses": {
+                          "type": "array",
+                          "minItems": 0,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "offset": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "seconds": {
+                                "type": "number",
+                                "minimum": 0.08,
+                                "maximum": 0.3
+                              }
+                            },
+                            "required": [
+                              "offset",
+                              "seconds"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pause_after_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 350
+                        }
+                      },
+                      "required": [
+                        "speed",
+                        "pitch",
+                        "volume",
+                        "emotion",
+                        "pauses",
+                        "pause_after_ms"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "C": {
+                      "type": "object",
+                      "properties": {
+                        "speed": {
+                          "type": "number",
+                          "minimum": 0.9,
+                          "maximum": 1.1
+                        },
+                        "pitch": {
+                          "type": "integer",
+                          "minimum": -2,
+                          "maximum": 2
+                        },
+                        "volume": {
+                          "type": "number",
+                          "minimum": 0.95,
+                          "maximum": 1.05
+                        },
+                        "emotion": {
+                          "enum": [
+                            null,
+                            "calm",
+                            "surprised"
+                          ]
+                        },
+                        "pauses": {
+                          "type": "array",
+                          "minItems": 0,
+                          "maxItems": 2,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "offset": {
+                                "type": "integer",
+                                "minimum": 1
+                              },
+                              "seconds": {
+                                "type": "number",
+                                "minimum": 0.08,
+                                "maximum": 0.3
+                              }
+                            },
+                            "required": [
+                              "offset",
+                              "seconds"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "pause_after_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 350
+                        }
+                      },
+                      "required": [
+                        "speed",
+                        "pitch",
+                        "volume",
+                        "emotion",
+                        "pauses",
+                        "pause_after_ms"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "text",
+                    "roles",
+                    "intent",
+                    "emphasis",
+                    "emphasis_strategy",
+                    "pronunciation",
+                    "B",
+                    "C"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "segments"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "voice-direction.json",
+          "prosody.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

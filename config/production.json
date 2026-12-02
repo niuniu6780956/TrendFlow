@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6.1-sol",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "minimum_duration": 45,
+  "maximum_duration": 60,
+  "model_timeout_seconds": 300,
+  "animation_timeout_seconds": 1800,
+  "max_auto_revisions": 2,
+  "voice_character_budget": 360,
+  "voice_billable_character_budget": 700,
+  "voice_request_budget": 4,
+  "max_source_fetches": 4,
+  "min_available_memory_mib": 1536,
+  "min_free_disk_mib": 768,
+  "single_production_task": true,
+  "network": "trusted public collection only; Codex sandbox remains offline"
+}

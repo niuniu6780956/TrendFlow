@@ -1,0 +1,33 @@
+{
+  "task_id": "1e9eb52796f349648f58f3740580ce10",
+  "production_id": "standalone",
+  "role_id": "fact_checker",
+  "objective": "核验全部三条测试主张，依据原文年份检查F3，不依赖常识补造引文；区分来源自报和矛盾。",
+  "input_artifacts": [
+    {
+      "artifact_type": "brief",
+      "path": "brief.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "facts",
+      "path": "fact-check-facts.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "evidence",
+      "path": "evidence.json",
+      "data": null,
+      "sha256": null
+    }
+  ],
+  "required_capabilities": [],
+  "allowed_tools": [],
+  "output_schema": null,
+  "max_output_tokens": 2048,
+  "timeout": 180.0,
+  "revision_number": 0,
+  "tool_requests": []
+}

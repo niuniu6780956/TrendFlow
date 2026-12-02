@@ -1,0 +1,20 @@
+{
+  "thresholds": {
+    "e5_min": 0.92,
+    "tfidf_min": 0.45,
+    "combined_min": 0.8,
+    "weight_e5": 0.7,
+    "uncertain_e5_min": 0.82,
+    "uncertain_combined_min": 0.6
+  },
+  "method": "minimize false-positive count first, then maximize true positives on separate calibration set; entity/time guards applied afterwards",
+  "calibration_label_sha256": "0934b6f6c9de8e1d6bf91aede9e6ab08c312cdefe67167c813e454e86ace30f0",
+  "calibration_confusion": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12
+  },
+  "labels_are_weak": true,
+  "not_corpus_accuracy": true
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "24c4b2e5400b4c4fa6337b889aeccfa3",
+  "production_id": "standalone",
+  "role_id": "content_reviewer",
+  "objective": "独立审核含已知错误的测试稿，检查出生年份与行为年份的逻辑问题，逐条审核F1/F2/F3，给出可追溯修订。",
+  "input_artifacts": [
+    {
+      "artifact_type": "brief",
+      "path": "brief.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "facts",
+      "path": "fact-check-facts.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "evidence",
+      "path": "evidence.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "script",
+      "path": "faulty-script.json",
+      "data": null,
+      "sha256": null
+    }
+  ],
+  "required_capabilities": [],
+  "allowed_tools": [],
+  "output_schema": null,
+  "max_output_tokens": 2048,
+  "timeout": 180.0,
+  "revision_number": 0,
+  "tool_requests": []
+}

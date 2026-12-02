@@ -1,0 +1,32 @@
+{
+  "references": [
+    {
+      "path": "references/user-reference-01.png",
+      "sha256": "2309d1129c5f99f62ea6c2fde9a7c711500d3021b938e032efecea5f1027ec19",
+      "origin": "Actual image attached by user for this task",
+      "purpose": "Visual reference only; raster not used as final scene background",
+      "reference_rights": "User-provided reference; no claim of a third-party commercial stock license"
+    },
+    {
+      "path": "references/user-reference-02.png",
+      "sha256": "3bcc65921b9e84e4584af9f1d7b6d909e7582c36bd644de16dea03b4492d9168",
+      "origin": "Actual image attached by user for this task",
+      "purpose": "Visual reference only; raster not used as final scene background",
+      "reference_rights": "User-provided reference; no claim of a third-party commercial stock license"
+    },
+    {
+      "path": "references/user-reference-03.png",
+      "sha256": "594a0d31328ecc18a68271aeccacf9969666a6e51754362f6aa64e046fd8d4ec",
+      "origin": "Actual image attached by user for this task",
+      "purpose": "Visual reference only; raster not used as final scene background",
+      "reference_rights": "User-provided reference; no claim of a third-party commercial stock license"
+    },
+    {
+      "path": "references/user-reference-04.png",
+      "sha256": "7086e9fd135291e063a334b6af2ef2fdc732c89dfffffcb36b27592e6d3660e0",
+      "origin": "Actual image attached by user for this task",
+      "purpose": "Visual reference only; raster not used as final scene background",
+      "reference_rights": "User-provided reference; no claim of a third-party commercial stock license"
+    }
+  ]
+}

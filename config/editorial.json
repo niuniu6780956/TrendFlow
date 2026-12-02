@@ -1,0 +1,15 @@
+{
+  "lookback_days": 14,
+  "max_pair_time_hours": 72,
+  "max_uncertain_pairs_for_codex": 8,
+  "judge_min_confidence": 0.92,
+  "automatic_merge_requires_product_anchor": true,
+  "top_candidates": 10,
+  "recommendations": 3,
+  "model": "gpt-6.1-sol",
+  "codex_timeout_seconds": 240,
+  "max_evidence_body_fetches": 6,
+  "video_target_seconds": 45,
+  "published_topic_cooldown_days": 30,
+  "embedding_selection_frozen": "multilingual-e5-small ONNX INT8 CPU; TF-IDF fallback; no BGE/remote embeddings"
+}

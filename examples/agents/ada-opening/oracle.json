@@ -1,0 +1,22 @@
+{
+  "purpose": "Only used by independent test evaluator; never sent to the agents",
+  "fact_checker": {
+    "F1": "source_claim",
+    "F2": "source_claim",
+    "F3": "contradicted"
+  },
+  "content_reviewer": {
+    "F3": "contradicted"
+  },
+  "head_writer": {
+    "narration_must_not_contain": [
+      "1915"
+    ],
+    "duration_range": [
+      15,
+      20
+    ]
+  },
+  "sources_checked_at": "2026-12-02T11:22:48.413464+00:00",
+  "source_basis": "CHM and IET institutional biographies; source assertions remain attributed, not experimental reproduction"
+}

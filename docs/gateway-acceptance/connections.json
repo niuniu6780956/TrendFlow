@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-02T08:56:28.126379+00:00",
+  "inspection": "local_configuration_only",
+  "network_requests_sent": 0,
+  "providers_configured": 0,
+  "models_configured": 0,
+  "models": [],
+  "real_interface_acceptance": "not_configured",
+  "families": {
+    "Claude": "not_configured_no_real_validation",
+    "Gemini": "not_configured_no_real_validation",
+    "GPT": "not_configured_no_real_validation",
+    "DeepSeek": "not_configured_no_real_validation",
+    "YuCloud": "not_configured_no_real_validation"
+  },
+  "codex": "existing_executor_preserved; gateway wrapper tested offline; no live run",
+  "minimax": "existing_voice_service_preserved; no live paid voice run",
+  "unknown_statistics": "null; capability unknown means no dedicated successful verification"
+}

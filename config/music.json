@@ -1,0 +1,19 @@
+{
+  "default_mode": "library",
+  "audition_preference": "V0.5.1 ABC rejected by user",
+  "professional_bgm_required": true,
+  "default_synthesis_role": "sfx_only",
+  "allow_original_bgm_fallback": false,
+  "default_target_platform": "douyin",
+  "target_platforms": ["douyin", "bilibili", "xiaohongshu"],
+  "original_engine": "native",
+  "library_root": "media-library",
+  "licensed_material_required": true,
+  "auto_external_downloads": false,
+  "allow_paid_music_api": false,
+  "fallback_policy": "explicit_error_when_requested_library_missing",
+  "voice_timing_authority": "measured_provider_timestamps",
+  "composition_policy": "Codex chooses content-specific tempo, groove, harmony, instrumentation and arc; no fixed score template",
+  "max_music_duration_seconds": 120,
+  "renderer": "existing_motion_showreel_tools"
+}

@@ -1,0 +1,30 @@
+{
+  "main_question": "这位人物与1843年的译稿如何引出后续研究？",
+  "beats": [
+    {
+      "start": 0,
+      "end": 3,
+      "purpose": "明确人物与译稿主题",
+      "evidence_ids": [
+        "F2"
+      ]
+    },
+    {
+      "start": 3,
+      "end": 15,
+      "purpose": "用已给来源的年份和行为建立人物线索，不补造动机",
+      "evidence_ids": [
+        "F1",
+        "F2"
+      ]
+    },
+    {
+      "start": 15,
+      "end": 20,
+      "purpose": "提出后续需要资料回答的问题，不先给未经证实的结论",
+      "evidence_ids": [
+        "F2"
+      ]
+    }
+  ]
+}

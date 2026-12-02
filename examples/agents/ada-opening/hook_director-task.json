@@ -1,0 +1,33 @@
+{
+  "task_id": "6cedeb7121e74453bb5865f05e9053e5",
+  "production_id": "standalone",
+  "role_id": "hook_director",
+  "objective": "独立提出至少三个实质不同的15至20秒开场方案，前3秒明确Ada与译稿主题；不得补造资料中没有的历史细节。",
+  "input_artifacts": [
+    {
+      "artifact_type": "brief",
+      "path": "brief.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "facts",
+      "path": "facts.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "evidence",
+      "path": "evidence.json",
+      "data": null,
+      "sha256": null
+    }
+  ],
+  "required_capabilities": [],
+  "allowed_tools": [],
+  "output_schema": null,
+  "max_output_tokens": 1536,
+  "timeout": 180.0,
+  "revision_number": 0,
+  "tool_requests": []
+}

@@ -1,0 +1,161 @@
+{
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audience": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 600
+          },
+          "genre": {
+            "type": "string",
+            "enum": [
+              "documentary",
+              "news",
+              "explainer"
+            ]
+          },
+          "preferences": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "topic",
+          "audience",
+          "duration_seconds",
+          "genre"
+        ],
+        "additionalProperties": false
+      },
+      "script": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "text",
+          "fact_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "brief",
+      "script"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "deliverables": {
+        "type": "object",
+        "properties": {
+          "audience-review.json": {
+            "type": "object",
+            "properties": {
+              "theme_understood": {
+                "type": "string",
+                "minLength": 1
+              },
+              "theme_by_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "expectation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "comprehension_obstacles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "suggestions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "pass",
+                  "revise",
+                  "blocked"
+                ]
+              },
+              "no_retention_claim": {
+                "const": true
+              }
+            },
+            "required": [
+              "theme_understood",
+              "theme_by_seconds",
+              "expectation",
+              "comprehension_obstacles",
+              "suggestions",
+              "verdict",
+              "no_retention_claim"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "audience-review.json"
+        ],
+        "additionalProperties": false
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 0
+      }
+    },
+    "required": [
+      "summary",
+      "deliverables",
+      "warnings"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "task_id": "63a905ea94c946208e4fe108bc644522",
+  "production_id": "standalone",
+  "role_id": "storyboard_director",
+  "objective": "根据固定测试文案设计覆盖0至20秒的结构化分镜；不得扩写史实或捏造历史画面，时间标明为策划估算。",
+  "input_artifacts": [
+    {
+      "artifact_type": "brief",
+      "path": "brief.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "facts",
+      "path": "facts.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "script",
+      "path": "script.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "art_direction",
+      "path": "art-direction.json",
+      "data": null,
+      "sha256": null
+    }
+  ],
+  "required_capabilities": [],
+  "allowed_tools": [],
+  "output_schema": null,
+  "max_output_tokens": 1536,
+  "timeout": 180.0,
+  "revision_number": 0,
+  "tool_requests": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "REPLACE_WITH_ACTUAL_TITLE",
+  "author": "REPLACE_WITH_ACTUAL_AUTHOR",
+  "kind": "music",
+  "origin": "external",
+  "source_url": "https://example.com/replace-with-original-track-page",
+  "license_name": "REPLACE_WITH_LICENSE_FROM_DOWNLOAD_DATE",
+  "license_url": "https://example.com/replace-with-actual-license",
+  "commercial_conditions": "REPLACE_WITH_ACTUAL_COMMERCIAL_TERMS_AND_RESTRICTIONS",
+  "commercial_use_allowed": false,
+  "adaptation_allowed": false,
+  "attribution_required": true,
+  "attribution": "REPLACE_WITH_REQUIRED_CREDIT",
+  "rights_evidence": "REPLACE_WITH_REAL_LOCAL_LICENSE_RECEIPT_DESCRIPTION",
+  "bpm": null,
+  "genres": [],
+  "moods": [],
+  "energy_curve": [],
+  "beats": [],
+  "climaxes": [],
+  "analysis_basis": "not_analyzed"
+}

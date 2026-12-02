@@ -1,0 +1,45 @@
+{
+  "task_id": "83e18daf1ee6478790698f0431756691",
+  "production_id": "standalone",
+  "role_id": "head_writer",
+  "objective": "创作15至20秒人物纪录片开场稿；只用F1/F2，不把待研究问题写成既有结论，预计时长不是实测配音。",
+  "input_artifacts": [
+    {
+      "artifact_type": "brief",
+      "path": "brief.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "facts",
+      "path": "facts.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "evidence",
+      "path": "evidence.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "story",
+      "path": "story.json",
+      "data": null,
+      "sha256": null
+    },
+    {
+      "artifact_type": "hook",
+      "path": "hook.json",
+      "data": null,
+      "sha256": null
+    }
+  ],
+  "required_capabilities": [],
+  "allowed_tools": [],
+  "output_schema": null,
+  "max_output_tokens": 1024,
+  "timeout": 180.0,
+  "revision_number": 0,
+  "tool_requests": []
+}

@@ -1,0 +1,20 @@
+{
+  "style": "Bold Editorial Motion",
+  "version": "0.5.4",
+  "reference_canvas": [1920, 1080],
+  "headline_px": [110, 180],
+  "keyword_px": [72, 120],
+  "subtitle_px": [44, 60],
+  "preferred_weight": [700, 900],
+  "palette": {"charcoal":"#191B1C","cream":"#EFEDE4","orange":"#FF6840","yellow":"#D6A329"},
+  "palette_is_content_adaptable": true,
+  "preserve_semantic_colors": true,
+  "delete_redundancy_before_shrinking_text": true,
+  "persistent_header_footer": false,
+  "decorative_english": false,
+  "web_buttons": false,
+  "preserve_attribution_and_qualifications": true,
+  "reference_images_required": 4,
+  "pre_export_key_compositions_minimum": 4,
+  "aesthetic_acceptance": "independent image review plus user final viewing; no automatic aesthetic certainty"
+}

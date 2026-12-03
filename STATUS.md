@@ -2,7 +2,23 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
-## 最新：Sonnet单次换渠道复测仍503（基线b6c2a80）
+## 最新：用户明确指定Sonnet 4.6后单次请求仍503
+
+- 用户在5.5请求结束后明确要求直接请求4.6，本轮新增且仅执行4.6一次，不是自动重试。现有兼容别名deepseek_reviewer指向claude-sonnet-4-6 / relay_d067fbed / Anthropic。
+- 内存中的独立合成审核夹具临时选择这条路由；真实出站参数收据确认model=claude-sonnet-4-6、max_tokens=4096，正式claude_sonnet_55及两岗绑定未变。
+- 约1.344秒返回HTTP503 / upstream_no_available_accounts，无审核JSON及供应商回报执行模型ID，用量和金额unknown；无正式生产报告，未自动重试。
+- 之前5.5一次与此次明确授权4.6一次分别留证；[4.6验收](docs/collaboration/c1/sonnet46-explicit-test/acceptance.md)含参数和哈希，不能混称请求的仍是5.5。
+- 两次都未修改生产任务或配置，生产尝试仍8，媒体/备用/上游重跑均0；旧失败保留，无业务代码或新增回归，已停止，不进入D。
+
+## 历史：Sonnet再次单次复测仍503（基线55bf218）
+
+- 用户再次表示配置完成并明确授权请求，本轮只请求claude_sonnet_55一次：claude-sonnet-5-5 / relay_d067fbed / Anthropic，max_tokens=4096，读取60秒、隔离任务120秒。
+- 约1.297秒返回HTTP503 / upstream_no_available_accounts，未取得审核JSON，供应商未回报实际执行模型ID；Token和费用unknown，不记零，无正式生产报告。
+- 专用别名非密钥指纹仍与前次相同；不能由此判断密钥分组或后台号池是否修改。[本次脱敏验收](docs/collaboration/c1/sonnet-channel-retest-2/acceptance.md)保留单次证据、请求ID及配置检查。
+- 离线比对发现用户改的是兼容别名deepseek_reviewer（现为claude-sonnet-4-6）；两岗实际使用的claude_sonnet_55仍是claude-sonnet-5-5。刚才请求为5.5，未擅自切到4.6或再次请求，用户已改的兼容别名原样保留。
+- 本轮其他模型/媒体/备用/自动重试0；生产尝试仍8，配置、网关观察、原生产状态及旧收据/工作区哈希不变。无业务代码修改或新增回归；失败后停止，不进入D。
+
+## 历史：Sonnet单次换渠道复测仍503（基线b6c2a80）
 
 - 用户表示渠道已改并授权再请求Sonnet，本轮仅claude_sonnet_55真实请求1次；仍为claude-sonnet-5-5 / relay_d067fbed / Anthropic，max_tokens=4096、读取60秒、独立任务120秒。
 - 约4.422秒返回HTTP503 / upstream_no_available_accounts，未报告实际执行模型ID，没有取得审核JSON，原Schema及证据验收未进入；未登记正式审核报告。
@@ -51,7 +67,7 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为master `b6c2a80`，用户授权Sonnet隔离复测1次，仍503，无审核JSON；没有重试或变更模型配置。
+最新一轮基线为master `55bf218`；先按原专用别名请求5.5一次，随后用户明确指定4.6，再仅请求4.6一次，均503，无审核JSON。没有自动重试或永久变更模型配置。
 上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 

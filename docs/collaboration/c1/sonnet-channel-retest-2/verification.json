@@ -1,0 +1,121 @@
+{
+  "baseline": "55bf218cf3551aa9ee5ab475c5820df7220816b8",
+  "date": "2026-12-03 Asia/Shanghai",
+  "alias": "claude_sonnet_55",
+  "requested_model_id": "claude-sonnet-5-5",
+  "reported_model_id": null,
+  "provider": "relay_d067fbed",
+  "protocol": "anthropic",
+  "http_status": 503,
+  "finish_reason": null,
+  "calls_started": 1,
+  "runtime_status": "unavailable",
+  "validation": {
+    "passed": false
+  },
+  "usage": {
+    "cost": null
+  },
+  "billing_status": "unknown",
+  "elapsed_seconds": 1.297,
+  "error": {
+    "code": "MODEL_UNAVAILABLE",
+    "category": "upstream_no_available_accounts",
+    "http_status": 503,
+    "request_id": "4eeb5732-59b2-4d5e-a0ca-733a64d490ee",
+    "retry_suggestion": "Explicit bounded retry after inspection",
+    "summary": "upstream_no_available_accounts"
+  },
+  "output_text": "",
+  "request_parameters": {
+    "task_id": "7a6a5b71cbf241508373b503edac3460",
+    "protocol": "anthropic",
+    "parameters": {
+      "model": "claude-sonnet-5-5",
+      "max_tokens": 4096
+    },
+    "requested_output_tokens": 4096,
+    "read_timeout": null,
+    "task_timeout": 120,
+    "checked_before_submission": true
+  },
+  "output_artifacts": [],
+  "previous_fingerprint": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c",
+  "current_fingerprint": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c",
+  "nonsecret_configuration_changed_since_last_test": false,
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "media_uploads": 0,
+  "other_models": 0,
+  "production_task_calls": 0,
+  "raw_response_retained_local": true,
+  "raw_response_uploaded": false,
+  "evidence_hashes": {
+    "attempt.json": "3bd3ee7919aca263bb1af4bc4671f5ebed3a66f3d4b82592024d9a1d33a3330d",
+    "events.jsonl": "4b530c5f26ec5d7fcbf864792a89abd42acc1f30a0f75100b72934ddc52a764e",
+    "provider-response.json": "c4155e5ca397570859b076afe102920fada0a4f59f8879f78a9037e015b0327b",
+    "request-parameters.json": "6d37c6672a4fb15e76409fd5dfd692a4f7408ad40d0badb6246536861a1d833b",
+    "result.json": "399f08e20cc8652ebe7a3f2e735155c84c4b5b33236eeb5ae361dd838a4d9eb2"
+  },
+  "model_identity": "not_reported",
+  "fixture_expectation_passed": null,
+  "status": "not_passed",
+  "production_unchanged": true,
+  "configuration_unchanged": true,
+  "production_attempts": 8,
+  "configuration_hashes": {
+    "config/models.yaml": "3751a336e7dd473e4d78d372cfc55454028d18b46372e58772c5a320bc1c2e65",
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/gateway-state.json": "044176d3117cc97a9886d08a23f9902b612c174c87e85b52e78cf6a92d083ae9",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879"
+  },
+  "production_evidence_sha256_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_evidence_sha256_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "alias_configuration_check": [
+    {
+      "alias": "gemini_writer",
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "nonsecret_fingerprint_changed_since_full_revalidation": false
+    },
+    {
+      "alias": "gemini_media",
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "nonsecret_fingerprint_changed_since_full_revalidation": false
+    },
+    {
+      "alias": "claude_director",
+      "model_id": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic",
+      "nonsecret_fingerprint_changed_since_full_revalidation": false
+    },
+    {
+      "alias": "deepseek_reviewer",
+      "model_id": "claude-sonnet-4-6",
+      "provider": "relay_d067fbed",
+      "protocol": "anthropic",
+      "nonsecret_fingerprint_changed_since_full_revalidation": true
+    },
+    {
+      "alias": "gpt_planner",
+      "model_id": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat",
+      "nonsecret_fingerprint_changed_since_full_revalidation": false
+    },
+    {
+      "alias": "claude_sonnet_55",
+      "model_id": "claude-sonnet-5-5",
+      "provider": "relay_d067fbed",
+      "protocol": "anthropic",
+      "nonsecret_fingerprint_changed_since_full_revalidation": false
+    }
+  ],
+  "channel_change_evidence": "Dedicated alias fingerprint unchanged; credential or server-side account-pool changes cannot be inferred."
+}

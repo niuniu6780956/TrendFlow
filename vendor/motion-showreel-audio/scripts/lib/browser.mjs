@@ -59,12 +59,15 @@ export function serve(root, mounts = {}) {
   root = path.resolve(root);
   return new Promise(resolve => {
     const server = http.createServer((req, res) => {
-      let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+      let p;
+      try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
+      catch { res.writeHead(400); res.end('bad path'); return; }
       if (p.endsWith('/')) p += 'index.html';
       let base = root, rel = p;
       for (const [prefix, dir] of Object.entries(mounts)) if (p.startsWith(prefix)) { base = path.resolve(dir); rel = '/' + p.slice(prefix.length); break; }
       const file = path.resolve(base, '.' + rel);
-      if (!file.startsWith(base) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end('not found'); return; }
+      const within = p => p === base || p.startsWith(base + path.sep);
+      if (!within(file) || !fs.existsSync(file) || fs.statSync(file).isDirectory() || !within(fs.realpathSync(file))) { res.writeHead(404); res.end('not found'); return; }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' });
       fs.createReadStream(file).pipe(res);
     });
@@ -99,7 +102,9 @@ export async function openPage(browser, { port, rel, w, h, dpr = 1, query = '', 
     }
   });
   const qs = new URLSearchParams(query); qs.set('w', w); qs.set('h', h); qs.set('render', '1');
-  await page.goto(`http://127.0.0.1:${port}/${rel}?${qs}`);
+  const relativeURL = rel.split(/[\\/]/).map(encodeURIComponent).join('/');
+  const navigation = await page.goto(`http://127.0.0.1:${port}/${relativeURL}?${qs}`, { timeout: 30000 });
+  if (!navigation?.ok()) die(`Required page did not load: HTTP ${navigation?.status() ?? 'unknown'}`);
   const t0 = Date.now();
   const hint = setTimeout(() => console.error('… still waiting for window.READY = true (20 s). ' + (recent.length ? 'Recent errors:\n  ' + recent.join('\n  ') : 'No errors yet; does the page ever set READY?')), 20000);
   try {

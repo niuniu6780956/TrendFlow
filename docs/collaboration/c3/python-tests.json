@@ -1,0 +1,15 @@
+{
+  "command": "TRENDFLOW_TEST_RENDER=1 .venv/Scripts/python.exe -m pytest -q --junitxml=reports/c3/python-final.xml",
+  "total": 551,
+  "passed": 551,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 244.47,
+  "real_chrome_ffmpeg_render_test_passed": true,
+  "real_render_test_seconds": 7.852,
+  "failures": [],
+  "skips": [],
+  "log_sha256": "8d9d2de75e5ac0d117a9eb9efc280bf3229bf92aeb0841438c39bc2729aaad15",
+  "junit_sha256": "ce2ed5a74ca31db16465d5dbda88582efc939483b24fe902e09dbee176b087e8",
+  "model_calls_in_pytest": 0
+}

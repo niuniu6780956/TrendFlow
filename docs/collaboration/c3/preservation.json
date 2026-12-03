@@ -1,0 +1,30 @@
+{
+  "initial_master": "c73849e8723dba4858736aec0b27d5a3886211b8",
+  "production_sha256_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_sha256_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_attempts_before": 8,
+  "production_attempts_after": 8,
+  "config_sha256_before": {
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/models.yaml": "8590c5331a53e2a1244beacf764fd0060ff37905d36501fa75142144402a08da",
+    "config/gateway-state.json": "044176d3117cc97a9886d08a23f9902b612c174c87e85b52e78cf6a92d083ae9",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879",
+    "minimax-settings.json": "c418fa8ad215291646788724475fe5d9964bd5506e7039a42914159abe902e68",
+    "voice-settings.json": "fc796f3afcfcecd929adcc21b077b982cd671b23245c1976c4fadbbd56adaa33"
+  },
+  "config_sha256_after": {
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/models.yaml": "8590c5331a53e2a1244beacf764fd0060ff37905d36501fa75142144402a08da",
+    "config/gateway-state.json": "044176d3117cc97a9886d08a23f9902b612c174c87e85b52e78cf6a92d083ae9",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879",
+    "minimax-settings.json": "c418fa8ad215291646788724475fe5d9964bd5506e7039a42914159abe902e68",
+    "voice-settings.json": "fc796f3afcfcecd929adcc21b077b982cd671b23245c1976c4fadbbd56adaa33"
+  },
+  "bindings_original_tasks_frozen_manuscripts_formal_storyboard_receipts_preserved": true,
+  "content_review_called": false,
+  "D_started": false
+}

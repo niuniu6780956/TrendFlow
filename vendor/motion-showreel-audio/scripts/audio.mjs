@@ -152,7 +152,10 @@ async function check() {
   const { I, LRA, TP } = measureLoudness(file);
   // the pictures are the only way to "listen": an image that was not written is an error, not a path to print
   const picture = (argv, png) => {
-    fs.rmSync(png, { force: true });                       // a stale image from an earlier run must not pass for this one
+    // A stale file cannot pass as a new image; a directory/locked path must
+    // produce the same explicit failure without deleting user directories.
+    try { fs.rmSync(png, { force: true }); }
+    catch (e) { die(`could not write ${png}: ${e.code || e.message}`); }
     const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', file, ...argv, png], { encoding: 'utf8' });
     if (r.status !== 0 || !fs.existsSync(png) || fs.statSync(png).size === 0) die(`could not write ${png}${r.stderr ? ': ' + r.stderr.trim().split('\n').pop() : ''}`);
   };

@@ -12,12 +12,13 @@ import { loadChromium, launch, serve, die } from './browser.mjs';
 const SCRIPTS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const SAMPLES_DIR = process.env.SHOWREEL_SAMPLES || path.join(SCRIPTS_DIR, 'samples');
 
-function findTone(projectDir) {
+export function findTone(projectDir, { required = true } = {}) {
   for (const base of [process.env.TRENDFLOW_TONE_ROOT, SCRIPTS_DIR, projectDir, process.cwd()].filter(Boolean)) {
     const f = path.join(base, 'node_modules', 'tone', 'build', 'Tone.js');
     if (fs.existsSync(f)) return f;
   }
-  die('Tone.js is not installed. Run: sh <skill>/scripts/setup.sh   (or: cd <skill>/scripts && npm install)');
+  if (required) die('Tone.js is not installed. Run: sh <skill>/scripts/setup.sh   (or: cd <skill>/scripts && npm install)');
+  return null;
 }
 
 const RUNNER = `<!doctype html><meta charset="utf-8"><script src="/__msr/tone/Tone.js"></script>

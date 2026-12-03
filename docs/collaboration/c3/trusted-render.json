@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "size": true,
+    "fps": true,
+    "duration": true,
+    "frames": true,
+    "audio": true,
+    "no_sustained_black": true,
+    "production_files": true
+  },
+  "actual_duration": 2.0,
+  "passed": true,
+  "subjective_review": "See qa/review_log.md; metadata does not establish visual quality.",
+  "spec": {
+    "width": 640,
+    "height": 360,
+    "fps": 15,
+    "duration": 2
+  },
+  "origin": "trusted host integration fixture, not Codex output",
+  "artifacts": {
+    "final.mp4": "ab76da954c6f9a64d38c6ba0dddc454af00c508683fac5296c22a10d74481900",
+    "poster.png": "07e368a44cf96b765f5a1ae0267e1e182ce41429683a441bcebbde3d9c9243a5",
+    "service-validation.json": "64945c7e595ce349c62cb59b6513357ffb542711a8802fd5638713677d6a1d7d",
+    "spec.json": "4787fa6597fb9f2095706406c643dacd71bca8ffbd0ae94374991b727ef2d907"
+  }
+}

@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync, spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { args } from '../lib/browser.mjs';
+import { args, serve } from '../lib/browser.mjs';
+import { findTone } from '../lib/tone-render.mjs';
 import { seg, spring, springTo, tween, stagger, ease, camera3d, drawBoxes } from '../../assets/starter/motion.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -16,6 +17,21 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'msr-test-'));
 const node = (script, argv) => spawnSync(process.execPath, [path.join(S, script), ...argv], { encoding: 'utf8' });
 const frames = f => parseInt(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f]).toString(), 10);
 const leftovers = dir => fs.readdirSync(dir).filter(n => n.startsWith('.segs-') || n.endsWith('.lock'));
+
+test('static server handles encoded names and rejects missing, malformed and escaping paths', async t => {
+  const root = path.join(tmp, 'static-root'), outside = path.join(tmp, 'static-root-other');
+  fs.mkdirSync(root); fs.mkdirSync(outside);
+  fs.writeFileSync(path.join(root, 'scene space.html'), 'LOCAL_SCENE');
+  fs.writeFileSync(path.join(outside, 'private.txt'), 'OUTSIDE');
+  fs.symlinkSync(path.resolve(outside), path.join(root, 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
+  const { server, port } = await serve(root);
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const base = `http://127.0.0.1:${port}`;
+  assert.equal(await (await fetch(base + '/scene%20space.html')).text(), 'LOCAL_SCENE');
+  for (const url of ['/missing.html', '/%2e%2e%2fstatic-root-other/private.txt', '/escape/private.txt'])
+    assert.equal((await fetch(base + url)).status, 404);
+  assert.equal((await fetch(base + '/bad%E0%A4%A')).status, 400);
+});
 
 // ── argument parsing ──
 test('args: values containing "=" are kept whole', () => {
@@ -109,9 +125,10 @@ test('render: a second render to the same --out is refused while the first runs'
 });
 test('render: interruption cleans up temp segments and the lock', async () => {
   const out = path.join(tmp, 'int.mp4');
-  const p = spawn(process.execPath, [path.join(S, 'render.mjs'), PAGE, '--size', '640x360', '--fps', '240', '--duration', '1', '--subframes', '4', '--out', out], { stdio: 'ignore' });
+  const p = spawn(process.execPath, [path.join(S, 'render.mjs'), PAGE, '--size', '640x360', '--fps', '240', '--duration', '1', '--subframes', '4', '--out', out], { stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
   await new Promise(r => setTimeout(r, 4000));
-  p.kill('SIGINT');
+  if (process.platform === 'win32') p.send({ type: 'cancel-render' });
+  else p.kill('SIGINT');
   const code = await new Promise(r => p.on('close', r));
   assert.notEqual(code, 0);
   assert.ok(!fs.existsSync(out));
@@ -167,7 +184,7 @@ test('audio check: a missing file fails', () => {
   assert.equal(node('audio.mjs', ['check', path.join(tmp, 'nope.wav')]).status, 1);
 });
 
-test('audio build: a Tone.js score renders offline and is mastered', { skip: !fs.existsSync(path.join(S, 'node_modules', 'tone', 'build', 'Tone.js')) && 'tone not installed' }, () => {
+test('audio build: a Tone.js score renders offline and is mastered', { skip: !findTone(S, { required: false }) && 'tone not installed' }, () => {
   const dir = fs.mkdtempSync(path.join(tmp, 'tone-'));
   fs.writeFileSync(path.join(dir, 'score.tone.js'), `export const DUR = 3;\nexport default async (Tone, kit) => { const s = new Tone.PolySynth(Tone.Synth).toDestination(); const k = new Tone.MembraneSynth().toDestination(); for (let i = 0; i < 6; i++) k.triggerAttackRelease('C1', '8n', i * 0.5); s.triggerAttackRelease(['A3','C4','E4'], 2.5, 0); };\n`);
   const r = node('audio.mjs', ['build', path.join(dir, 'score.tone.js'), '--out', path.join(dir, 'm.wav')]);
@@ -297,9 +314,10 @@ test('audio check: images that cannot be written fail; bad --drops fail', () => 
   fs.writeFileSync(score, `export const DUR = 2;\nexport default S => { S.bus('m').add(S.pad(S.chord('A3', 'min7'), 1.8), 0); };\n`);
   const wav = path.join(tmp, 'img.wav');
   assert.equal(node('audio.mjs', ['build', score, '--out', wav]).status, 0);
-  const ro = path.join(tmp, 'readonly'); fs.mkdirSync(ro); fs.chmodSync(ro, 0o555);
+  // A directory at the output image path fails on Windows, POSIX, and privileged users;
+  // chmod(0555) alone is not a portable way to create an unwritable directory.
+  const ro = path.join(tmp, 'readonly'); fs.mkdirSync(ro); fs.mkdirSync(path.join(ro, 'x-wave.png'));
   const r = node('audio.mjs', ['check', wav, '--out', path.join(ro, 'x')]);
-  fs.chmodSync(ro, 0o755);
   assert.equal(r.status, 1, r.stdout);
   assert.match(r.stderr, /could not write/);
   assert.doesNotMatch(r.stdout, /images:/);
@@ -336,7 +354,7 @@ test('build.sh: a non-deterministic page is refused before anything is rendered'
   assert.match(r.stderr, /NOT deterministic/);
   assert.ok(!fs.existsSync(path.join(d, 'out', 'final.mp4')));
 });
-test('build.sh AUDIO=layer: the Tone layer really ends up in the mix', { skip: !fs.existsSync(path.join(S, 'node_modules', 'tone', 'build', 'Tone.js')) && 'tone not installed' }, async () => {
+test('build.sh AUDIO=layer: the Tone layer really ends up in the mix', { skip: !findTone(S, { required: false }) && 'tone not installed' }, async () => {
   const d = path.join(tmp, 'layer');
   assert.equal(spawnSync('sh', [SCAFFOLD, d, '--audio', 'layer']).status, 0);
   assert.match(fs.readFileSync(path.join(d, 'score.mjs'), 'utf8'), /tone\.wav/);
@@ -431,7 +449,7 @@ test('timeline: revealOn puts the reveal, not the start, on the hit', async () =
   assert.equal(revealOn(4, 0.5), 4);
 });
 
-test('audio build: a silent Tone.js score fails loudly', { skip: !fs.existsSync(path.join(S, 'node_modules', 'tone', 'build', 'Tone.js')) && 'tone not installed' }, () => {
+test('audio build: a silent Tone.js score fails loudly', { skip: !findTone(S, { required: false }) && 'tone not installed' }, () => {
   const dir = fs.mkdtempSync(path.join(tmp, 'tone-'));
   fs.writeFileSync(path.join(dir, 'score.tone.js'), `export const DUR = 1;\nexport default async (Tone) => { new Tone.Synth(); };\n`);
   assert.equal(node('audio.mjs', ['build', path.join(dir, 'score.tone.js'), '--out', path.join(dir, 'm.wav')]).status, 1);

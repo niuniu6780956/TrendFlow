@@ -40,6 +40,9 @@ const runCleanups = () => { while (cleanups.length) { try { cleanups.pop()(); } 
 const fail = msg => { console.error(msg); runCleanups(); process.exit(1); };
 process.on('exit', runCleanups);
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => fail(`interrupted (${sig}); partial output removed`));
+// Windows TerminateProcess cannot run signal cleanup. An owned IPC parent can
+// request the same cooperative cancellation without changing CLI permissions.
+process.on('message', message => { if (message?.type === 'cancel-render') fail('interrupted (IPC); partial output removed'); });
 process.on('unhandledRejection', e => fail(`render failed: ${String(e?.message || e).split('\n')[0]}`));
 
 const { pos, opt } = args(process.argv.slice(2));
@@ -318,9 +321,13 @@ async function video() {
   }
   cleanups.push(() => fs.rmSync(lock, { force: true }));
   const tmp = fs.mkdtempSync(path.join(path.dirname(out), '.segs-'));
-  cleanups.push(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  cleanups.push(() => fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 20, retryDelay: 50 }));
   const procs = new Set();
-  cleanups.push(() => { for (const p of procs) p.kill('SIGKILL'); });
+  cleanups.push(() => { for (const p of procs) {
+    if (process.platform === 'win32' && p.pid) {
+      try { execFileSync('taskkill', ['/PID', String(p.pid), '/T', '/F'], { stdio: 'ignore', timeout: 5000 }); } catch {}
+    } else p.kill('SIGKILL');
+  } });
   let aborted = null;
 
   const TOTAL = Math.round(dur * FPS), per = Math.ceil(TOTAL / WK), t0 = Date.now();

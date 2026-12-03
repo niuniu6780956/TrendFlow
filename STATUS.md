@@ -2,6 +2,21 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.3技术执行与多模态专项**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
 
+## 最新：C.3最终专项结果（局部完成，真实能力仍有阻塞）
+
+- Node/vendor已修复依赖解析/PATH、Windows长参数与junction、章节夹具404、静态URL/目录边界、ffmpeg清理、合作取消及图片错误处理；未删除原断言。
+  最终完整原11文件106通过、0失败、0跳过（358.437秒），三个Tone用例均实际执行；有90秒单测试/600秒套件上限和失败进程清理。
+- 最终Python完整pytest -q显式TRENDFLOW_TEST_RENDER=1，551通过、0失败、0跳过（244.47秒），含真实Chrome/Playwright/FFmpeg渲染和技术检测。
+  保存2秒640×360@15fps宿主集成夹具产物与验证哈希；它不是失败Codex任务的6秒动画，不冒充真实模型制作成功。中间计数和旧失败记录均保留，不累加。
+- Codex：补齐安全挂载父目录，原策略/登录/模型不变；获授权后真实线程和一个动画开发回合创建成功，但workspace routing discovery timed out，无源码和有效回传。
+  合成与QA两岗按依赖失败规则跳过，未真实验收；不认定Codex恢复。实际用量/费用unknown，无第二宿主回合。
+- Gemini：独立获授权后5项各一次，完整素材base64上传，无抽帧替代。严格端到端1通过4未通过；图片/完整视频可见内容正确但围栏JSON映射失败，音频502，联合答案漏颜色，时间戳/声效定位完整通过。
+  已报告媒体prompt7453/候选输出170/思考明细46/total7669，502与Codex用量未知，金额全部unknown。音乐导演及音画审核员audio门禁未解除，剪辑导演仅文本入口ready。
+- 全部绑定、供应商、原网关观察、岗位与生产/WSL/语音配置及原生产任务/产物/许可/事件/旧工作区哈希一致，生产尝试8→8。Sonnet排查暂停，内容审核未启动，原失败和冻结文稿/正式五镜保留。
+- [C.3总验收及剩余阻塞](docs/collaboration/c3/acceptance.md)、[Codex报告](docs/collaboration/c3/codex.md)、[Gemini矩阵](docs/collaboration/c3/gemini.md)、[Node修复分类](docs/collaboration/c3/node.md)、
+  [Python最终结果](docs/collaboration/c3/python-tests.json)、[Node最终结果](docs/collaboration/c3/node-tests.json)、[调用费用台账](docs/collaboration/c3/usage-cost.json)已记录。
+  本轮无其他模型、付费TTS、生产上游/内容审核调用，未进入D；推送后停止，剩余Codex/媒体真实再验须重新授权。
+
 ## 最新专项：C.3 Gemini五项真实媒体测试完成
 
 - 保持gemini_media / gemini-4-neon / relay_ee414b79 / Native及gemini_writer配置；PIL/SAPI/PCM/FFmpeg本地生成位置图、6秒口播/声效/静音音频、6秒H264+AAC视频并固定答案，完整inlineData字节/MIME/双流检查通过。
@@ -11,7 +26,7 @@
 - 5请求、5合成媒体上传；四个200响应已报告输入小计7453、候选输出170、思考明细46、total7669；502用量unknown、金额全部unknown，无重试或备用。
   音乐导演及音画审核员仍缺audio能力验证，剪辑导演仅文本入口ready。隔离Registry观察不改变生产门禁。
 - [Gemini专项矩阵/报告](docs/collaboration/c3/gemini.md)、[实际输出及用量](docs/collaboration/c3/gemini-verification.json)保存；原模型绑定/生产任务/旧产物收据未改。
-  Codex仍为真实回合路由超时、后两岗跳过；Node修复及启用真实渲染的Python完整回归继续进行，不进入D。
+  Codex仍为真实回合路由超时、后两岗跳过；最终Node/Python完整结果见上，不进入D。
 
 ## C.3 Codex专项第一项结果
 
@@ -22,7 +37,7 @@
   真实线程/回合已成功创建，但约241.890秒HOST_EXECUTION_FAILED；自有会话task_complete记录workspace routing discovery timed out。
 - 没有动画源文件或成功结果回传，不认定Codex恢复；合成岗和QA岗按失败停止计划跳过，无调用。SDK一回合内10条error元数据留存，内部路由重试/用量/费用unknown，宿主未重试或换执行器。
 - [Codex专项报告](docs/collaboration/c3/codex.md)、[执行证据](docs/collaboration/c3/codex-verification.json)与授权计划已记录。原生产尝试仍8。
-  Gemini5项合成媒体另获授权，正在独立测试；Node环境及兼容修复、完整Python/Node回归继续进行，未进入D。
+  Gemini5项合成媒体另获授权后已完成；最终Node/Python完整结果见上，未进入D。
 
 ## 最新：C.2内容审核迁移离线验收与阻塞预览（基线0591496）
 

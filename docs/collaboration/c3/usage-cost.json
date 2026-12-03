@@ -1,0 +1,41 @@
+{
+  "codex": {
+    "authorized_max_turns": 3,
+    "started_turns": 1,
+    "successful_turns": 0,
+    "skipped_prerequisite_roles": [
+      "composition_engineer",
+      "qa_engineer"
+    ],
+    "actual_inference_backend_activity": "unknown; workspace routing discovery timed out",
+    "tokens": "unknown",
+    "cost": "unknown",
+    "supervisor_automatic_retry": false
+  },
+  "media": {
+    "authorized_max_requests": 5,
+    "requests_started": 5,
+    "synthetic_upload_requests": 5,
+    "fixture_bytes_uploaded": 259293,
+    "models": [
+      "gemini-4-neon"
+    ],
+    "http200": 4,
+    "http502": 1,
+    "prompt_tokens_subtotal": 7453,
+    "candidate_tokens_subtotal": 170,
+    "thought_tokens_subtotal": 46,
+    "reported_total_tokens_subtotal": 7669,
+    "unknown_usage_requests": [
+      "audio"
+    ],
+    "cost": "unknown; provider totals not a complete bill",
+    "automatic_retries": 0
+  },
+  "other_models_called": 0,
+  "paid_tts_calls": 0,
+  "production_agent_calls": 0,
+  "content_reviewer_calls": 0,
+  "D_started": false,
+  "fee_note": "No billing API queried; failed and incomplete work can still be billed. Output token parameters/advisory caps are not money limits."
+}

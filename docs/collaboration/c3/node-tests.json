@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "tests": 106,
+    "suites": 0,
+    "pass": 106,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "files": 11,
+  "returncode": 0,
+  "timeout": false,
+  "seconds": 358.437,
+  "test_timeout_seconds": 90,
+  "suite_timeout_seconds": 600,
+  "runtime": "existing node/Playwright, Git sh, local ffmpeg+ffprobe; process env only",
+  "node_version": "v24.22.3",
+  "full_original_suite_files": 11,
+  "added_tests": 1,
+  "assertions_removed": 0,
+  "skip_rules_added": 0,
+  "original_tone_tests_executed": 3,
+  "log_sha256": "0583cf06c21c701b8077dfc255d081fb94ffab60ab9d568229a68ba47952f7c8",
+  "failed_tests": [],
+  "skipped_tests": [],
+  "model_calls": 0,
+  "known_windows_limit": "Forced external TerminateProcess cannot invoke JavaScript cleanup; controlled IPC cancellation tested instead; POSIX SIGINT tests retained."
+}

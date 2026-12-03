@@ -2,6 +2,12 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
+## 待接入：两个审核岗位改用 Claude Sonnet 5.5
+
+- 此准备分支仅重绑事实核验员 `fact_checker` 和内容审核员 `content_reviewer` 到独立别名 `claude_sonnet_55`；其他 22 个岗位、原审核契约和历史收据不变。
+- `claude_sonnet_55` 需在运行机器的本地网关绑定实际 `claude-sonnet-5-5` 模型及已验证可用的供应商/协议。此分支不含机器配置或凭据，也不修改共享 `claude_director`。
+- 已离线核对 24 个岗位，仅这两项的模型别名及家族有变；尚未核对 Windows 网关或运行真实 Claude 请求。先在本机验证两个别名解析和结构化输出，再应用到主分支。旧 DeepSeek 许可不可复用；不开启自动备用、重试或 D 阶段。
+
 ## 仓库同步约定
 
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`。

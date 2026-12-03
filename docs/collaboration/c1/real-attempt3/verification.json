@@ -1,0 +1,151 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "logical_task_id": "head_writer",
+  "attempt_id": "d52fbae445ed438eb21ceacc3c9ff7ae",
+  "attempt_number": 3,
+  "status": "completed",
+  "evidence_source": "real",
+  "actual_model": {
+    "actual_model_id": "gemini-4-neon",
+    "alias": "gemini_writer",
+    "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+    "prompt_hash": "75a192d3edeeed17d4f46fc6680a50bcc690f3e4b626d8ca53133c7dd881f608",
+    "protocol": "gemini",
+    "provider": "relay_ee414b79",
+    "role_hash": "20ff0d5f8979c79bebbe03e7aa9abf7297bd0d0a77e19f0aa4040a11cd953082"
+  },
+  "calls_started": 1,
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "downstream_calls": 0,
+  "gpt_hook_unchanged": true,
+  "old_receipts_unchanged": true,
+  "input_signature": "c9d45c7962acad6ae0a817bcebe06a8dd834bfd919d3390a1eb49db4ce055625",
+  "schema_passed": true,
+  "formal_validation": {
+    "schema_passed": true,
+    "semantic_checks_passed": true,
+    "scope": "contract and evidence consistency; professional quality needs independent acceptance"
+  },
+  "writer_diff": {
+    "passed": true,
+    "rule": "newline_join_segments_then_strip_equals_narration_strip"
+  },
+  "exact_untrimmed_equal": true,
+  "validated_artifacts": [
+    {
+      "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "artifact_type": "script.json",
+      "content_hash": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+      "created_at": "2026-12-03T01:45:33.958006+00:00",
+      "creator_role": "head_writer",
+      "creator_task_id": "head_writer",
+      "evidence_source": "real",
+      "file_path": "objects/39f058e1af684dc993da664c228b3684/25cc962ea69f4103ae3a08d15a1b47b1.json",
+      "frozen": false,
+      "parent_artifact_ids": [
+        "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "a5f4b718239b498e84ffeb216c64cb14",
+        "44a0604e7950499aa00dadd25ea94fea",
+        "532fa5ccc7d54b3fbbae5743b19dcf78",
+        "6df64086d02d482cb2588643ccc786e5"
+      ],
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "slot": "head_writer/script.json",
+      "validation_status": "validated",
+      "version": 1
+    },
+    {
+      "artifact_id": "b5dc87391de14dc8b9407df317dfaaff",
+      "artifact_type": "narration.md",
+      "content_hash": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913",
+      "created_at": "2026-12-03T01:45:33.975007+00:00",
+      "creator_role": "head_writer",
+      "creator_task_id": "head_writer",
+      "evidence_source": "real",
+      "file_path": "objects/39f058e1af684dc993da664c228b3684/b5dc87391de14dc8b9407df317dfaaff.md",
+      "frozen": false,
+      "parent_artifact_ids": [
+        "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "a5f4b718239b498e84ffeb216c64cb14",
+        "44a0604e7950499aa00dadd25ea94fea",
+        "532fa5ccc7d54b3fbbae5743b19dcf78",
+        "6df64086d02d482cb2588643ccc786e5"
+      ],
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "slot": "head_writer/narration.md",
+      "validation_status": "validated",
+      "version": 1
+    }
+  ],
+  "usage": {
+    "cache_creation_tokens": null,
+    "cached_tokens": null,
+    "cost": null,
+    "elapsed_seconds": 56.594000000011874,
+    "input_tokens": 2343,
+    "output_tokens": 810
+  },
+  "cost_status": "unknown",
+  "duration": 56.671999999991385,
+  "retained_files": {
+    "provider-response.json": "10d115540c787704294a1d13ccaf08c289db0c1b6ebde98b199eec66ea434d9c",
+    "original-response.json": "45f46ddca31db7cd095ac53d558bee1b5bbf1b4ace995fede5c883b56f2a463c",
+    "candidate-output.json": "6ed15d1fec112d5b589f28bc9de955d66f5e7d61cd3a88985db8d7b4534f1810",
+    "result.json": "a512d0377d65ff40f5f71873e24fe0a0842fc5d95e00412aa5b3096f1d1a66fa",
+    "attempt.json": "c2307795d4c63ebcc1922244898aaafe2453f7f40c742f6da1e680e963827a1f"
+  },
+  "validated_deliverables": {
+    "script.json": {
+      "title": "Ada Lovelace：从一份1843年的译稿进入人物故事",
+      "genre": "documentary",
+      "duration_seconds_estimate": 20,
+      "segments": [
+        {
+          "id": "S1",
+          "text": "1843年，Ada翻译了一篇论文。",
+          "fact_ids": [
+            "F2"
+          ],
+          "purpose": "明确人物与译稿主题（对应0—3秒）"
+        },
+        {
+          "id": "S2",
+          "text": "IET生平资料记述了这件事；计算机历史博物馆资料标示，Ada Lovelace生于1815年，卒于1852年。",
+          "fact_ids": [
+            "F1",
+            "F2"
+          ],
+          "purpose": "用已给来源的年份和行为建立人物线索，不补造动机（对应3—15秒）"
+        },
+        {
+          "id": "S3",
+          "text": "从这份译稿进入她的人物故事，她与译稿如何引出后续研究，还需要更多资料回答。",
+          "fact_ids": [
+            "F2"
+          ],
+          "purpose": "提出后续需要资料回答的问题，不先给未经证实的结论（对应15—20秒）"
+        }
+      ],
+      "limitations": [
+        "duration_seconds_estimate（20秒）仅按口播字数与常规纪录片语速估算，不等于实测配音时间。",
+        "F1与F2的验证状态均为source_claim，尚未经独立交叉核验，稿件已保留来源限定语。",
+        "输入材料未提供1843年所译论文的篇名、内容、翻译动机及后续研究细节，相关内容保持unknown，未作补造。"
+      ]
+    },
+    "narration.md": "1843年，Ada翻译了一篇论文。\nIET生平资料记述了这件事；计算机历史博物馆资料标示，Ada Lovelace生于1815年，卒于1852年。\n从这份译稿进入她的人物故事，她与译稿如何引出后续研究，还需要更多资料回答。"
+  },
+  "timing": "20 seconds is a text estimate, not measured speech",
+  "human_manuscript_acceptance": "not_claimed",
+  "C_teamwork_acceptance": "not_completed",
+  "next_gate": "manual manuscript freeze/downstream preview and separate authorization",
+  "local_cli_repair": "authorization_scope metadata rejected before any model request; narrowly corrected and tested; no additional model attempt",
+  "offline_regression": {
+    "passed": 91,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 68.02,
+    "scope": "writer C.1, AgentRuntime, collaboration; no new full-suite run",
+    "log": "logs/c1-real-authorization-tests.txt"
+  }
+}

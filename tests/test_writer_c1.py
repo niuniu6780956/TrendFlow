@@ -114,3 +114,21 @@ def test_raw_provider_response_survives_gateway_schema_failure(tmp_path):
     saved=json.loads((workspace/'agents'/task.task_id/'provider-response.json').read_text(encoding='utf-8'))
     assert json.loads(saved['body'])==raw and saved['validation_status']=='unvalidated_response'
     assert len(calls)==1 and result.status=='failed' and not result.artifacts
+
+
+def test_cli_can_import_reviewed_scope_metadata_but_rejects_credentials(team,tmp_path):
+    from trendflow.collaboration.cli import read,run as cli_run
+    from types import SimpleNamespace
+    store,r,pid,_,s=team;install(team,[task(team)])
+    from trendflow.gateway import Registry
+    r.gateway=Registry(r.path.parent)  # Match CLI's persisted configuration types.
+    value=[{'expected':s.preview(pid,'hook',single_task=True),'paid':True}]
+    path=tmp_path/'grant.json';path.write_text(json.dumps(value),encoding='utf-8')
+    assert read(path)==value
+    args=SimpleNamespace(data_dir=str(store.root),config_dir=str(r.path.parent),production_action='approve',
+        production_id=pid,preview_task=None,grant_file=str(path))
+    result=cli_run(args)
+    assert result[0]['preview']==value[0]['expected'] and not s.runtime.calls
+    for bad in ({'authorization':'Bearer fake'}, {'api_key':'fake'}, {'authorization_scope':'contains spaces'}):
+        path.write_text(json.dumps(bad),encoding='utf-8')
+        with pytest.raises(ValueError):read(path)

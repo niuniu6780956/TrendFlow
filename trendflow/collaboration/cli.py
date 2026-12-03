@@ -1,6 +1,7 @@
 """Production management CLI. Viewing, planning and doctor never send model requests."""
 import asyncio
 import json
+import re
 from pathlib import Path
 from ..config import ROOT
 from ..agents.registry import AgentRegistry
@@ -45,7 +46,21 @@ def add_parser(sub):
 
 
 def read(path):
-    value=json.loads(Path(path).read_text(encoding='utf-8'));nonsecret(value);return value
+    value=json.loads(Path(path).read_text(encoding='utf-8'))
+    def metadata_for_check(item):
+        if isinstance(item,list):return [metadata_for_check(x) for x in item]
+        if isinstance(item,dict):
+            result={}
+            for key,data in item.items():
+                if key=='authorization_scope':
+                    if not isinstance(data,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',data):
+                        raise ValueError('Invalid authorization scope identifier')
+                    # This is a bounded scope name, not an HTTP Authorization credential.
+                    nonsecret(data)
+                else:result[key]=metadata_for_check(data)
+            return result
+        return item
+    nonsecret(metadata_for_check(value));return value
 
 
 def run(args):

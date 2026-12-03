@@ -6,17 +6,17 @@ from agent_helpers import make_registry
 from trendflow.agents.fixtures import fixture
 
 EXPECTED={
- 'chief_director':'Claude','news_scout':'Gemini','topic_planner':'GPT','researcher':'Gemini','fact_checker':'DeepSeek',
+ 'chief_director':'Claude','news_scout':'Gemini','topic_planner':'GPT','researcher':'Gemini','fact_checker':'Claude',
  'story_planner':'Claude','hook_director':'GPT','head_writer':'Gemini','copy_editor':'Claude','art_director':'Claude',
  'storyboard_director':'GPT','motion_designer':'Claude','asset_researcher':'Gemini','music_director':'Gemini','voice_director':'Claude',
  'editing_director':'Gemini','sound_designer':'GPT','animation_engineer':'Codex','composition_engineer':'Codex','qa_engineer':'Codex',
- 'visual_reviewer':'Claude','audiovisual_reviewer':'Gemini','content_reviewer':'DeepSeek','audience_reviewer':'GPT'}
+ 'visual_reviewer':'Claude','audiovisual_reviewer':'Gemini','content_reviewer':'Claude','audience_reviewer':'GPT'}
 
 
 def test_exact_24_unique_roles_and_confirmed_default_assignments(tmp_path):
     r=make_registry(tmp_path)
     assert {k:v.model_family for k,v in r.roles.items()}==EXPECTED
-    assert Counter(v.model_family for v in r.roles.values())=={'Claude':7,'Gemini':7,'GPT':5,'DeepSeek':2,'Codex':3}
+    assert Counter(v.model_family for v in r.roles.values())=={'Claude':9,'Gemini':7,'GPT':5,'Codex':3}
     for role in r.roles.values():assert role.model_alias=='existing_codex' or role.model_alias in r.gateway.models
 
 

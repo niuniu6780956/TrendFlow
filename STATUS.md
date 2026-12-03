@@ -2,18 +2,35 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
+## 最新：两个审核岗位离线接入Sonnet 5.5，合入master
+
+- 用户已在Windows向导把deepseek_reviewer配置为claude-sonnet-5-5 / relay_d067fbed / Anthropic，并明确要求原DeepSeek岗位全部改用Sonnet。
+  复用用户这条完整配置，仅新增专用别名claude_sonnet_55；不还原用户已改成Sonnet的兼容别名deepseek_reviewer，不猜测其他模型或路由。
+- fact_checker、content_reviewer均为Claude家族并绑定claude_sonnet_55；本地离线availability均ready，实际Model ID为claude-sonnet-5-5。
+  供应商启用，Windows凭据存在，prompt_json=true，fallback为空。ready只表示本地可调度；没有Sonnet真实成功观察，真实结构化输出仍未测试。
+- 与原master 5b7483c逐字段比较24岗，仅两岗的model_alias/model_family改变，其余22岗完全相同。
+  两岗的Schema、预算、超时、权限、工具和提示词，以及原完整性/证据/引用校验实现均未变；新默认家族分布Claude9/Gemini7/GPT5/Codex3，无DeepSeek家族岗位。
+- claude_director仍为claude-opus-5-5 / relay_b155e108 / Anthropic，全部已有别名保持用户配置未变；供应商/认证未改。
+  历史网关观察、旧DeepSeek失败收据及原项目状态哈希未变；C仍累计8次历史真实请求，最新审核仍是DeepSeek第3次截断失败，不发布新审核报告。
+- 针对性离线测试42通过（23.09秒）；相关回归343通过、0失败、0跳过（131.87秒），有重叠不累加，未重跑全量或Node vendor测试。
+  新增Sonnet Anthropic MockTransport验证两岗交付及错误引文仍被拒绝；测试进程禁止外部socket，仅允许本机延迟测试。
+  测试fixture补专用别名和新家族计数，旧Chat超时/4096专项显式使用Chat fixture，原生产校验不变。
+- 本轮供应商请求/真实模型/付费测试/媒体/自动重试均0；没有任务预留或运行，不复用旧DeepSeek许可，不进入D。
+  [离线接入与验收](docs/collaboration/c1/sonnet55-routing/activation.md)、[绑定与不变性证据](docs/collaboration/c1/sonnet55-routing/activation.json)记录本机配置及回归。
+  旧[路由缺失记录](docs/collaboration/c1/sonnet55-routing/acceptance.md)和旧verification.json保留为历史，不代表当前仍未配置；本次通过离线门槛后以保留父提交的merge提交合入master。
+
 ## 仓库同步约定
 
-私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`。
+私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为 `71e4698`。重建的单次预览与仓库完全一致后，按用户新授权仅执行DeepSeek第3次内容审核。
-唯一请求约50.563秒返回HTTP 200，但finish_reason=length，截断门禁失败；未登记正式审核报告。上游产物未改，已停止，C未完成，未进入D。
+最新一轮接续准备分支 `0cf44c4`（用户初始基线f57a1f9），原master为 `5b7483c`。用户配置Sonnet路由后，离线绑定和回归通过；准备提交 `8cfd500` 随本次merge合入master，不强推、不改写历史。
+本轮没有真实模型调用或生产任务状态变更；旧DeepSeek截断失败仍保留，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 
 此文件按本地代码、验收报告、执行收据及测试日志整理。模拟通过、基础连接成功、真实岗位交付和人工验收分别记录。
 
-## 最新：DeepSeek第3次单次审核，截断后停止
+## 历史：DeepSeek第3次单次审核，截断后停止
 
 - 从71e4698干净工作区继续，执行前原项目总尝试7、审核2，状态与原证据哈希一致，没有重复尝试。
   离线重建完整preview.json并与仓库逐字段比对一致；第3次、原模型/中转/Chat、输出4096、读取180/任务240、输入版本及签名均匹配。

@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-03T11:59:29.747799+08:00",
+  "prepared_branch": "switch-deepseek-roles-to-sonnet-55",
+  "starting_branch_commit": "0cf44c4",
+  "original_user_branch_commit": "f57a1f9",
+  "master_before_merge": "5b7483c",
+  "outcome": "offline_local_route_ready_merged_master",
+  "model_calls": 0,
+  "provider_requests": 0,
+  "alias_added_locally": "claude_sonnet_55",
+  "actual_model_id": "claude-sonnet-5-5",
+  "provider": "relay_d067fbed",
+  "protocol": "anthropic",
+  "endpoint": "https://yucloud.zhixu-ai.cn/v1/messages",
+  "auth": "x-api-key; local Windows Credential Manager; value omitted",
+  "prompt_json": true,
+  "fallback": null,
+  "route_evidence": "User manually configured this explicit Sonnet 5.5 route under deepseek_reviewer; copied unchanged to dedicated alias. Offline ready only; no inference observation.",
+  "roles": {
+    "fact_checker": {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "relay_d067fbed",
+      "protocol": "anthropic",
+      "status": "ready",
+      "code": null,
+      "verified": {},
+      "warnings": [
+        "Current text capability has no successful dedicated observation"
+      ]
+    },
+    "content_reviewer": {
+      "model_id": "claude-sonnet-5-5",
+      "provider": "relay_d067fbed",
+      "protocol": "anthropic",
+      "status": "ready",
+      "code": null,
+      "verified": {},
+      "warnings": [
+        "Current text capability has no successful dedicated observation"
+      ]
+    }
+  },
+  "changed_fields": {
+    "fact_checker": [
+      "model_alias",
+      "model_family"
+    ],
+    "content_reviewer": [
+      "model_alias",
+      "model_family"
+    ]
+  },
+  "unchanged_other_role_ids": [
+    "animation_engineer",
+    "art_director",
+    "asset_researcher",
+    "audience_reviewer",
+    "audiovisual_reviewer",
+    "chief_director",
+    "composition_engineer",
+    "copy_editor",
+    "editing_director",
+    "head_writer",
+    "hook_director",
+    "motion_designer",
+    "music_director",
+    "news_scout",
+    "qa_engineer",
+    "researcher",
+    "sound_designer",
+    "story_planner",
+    "storyboard_director",
+    "topic_planner",
+    "visual_reviewer",
+    "voice_director"
+  ],
+  "unchanged_other_roles": 22,
+  "no_deepseek_family_roles_remain": true,
+  "schema_permissions_budgets_timeouts_prompts_unchanged": true,
+  "validation_blob_sha256": {
+    "trendflow/agents/validation.py": "bd01cac0e103748de706aa0a3f2c52a50fbd2136e966954573729e4065eb679e",
+    "trendflow/agents/permissions.py": "0acf6d70b82bb5b6fa8bc2b1c5526c37523c9c83ad7b269ff729ebc2299d2a57",
+    "trendflow/agents/runtime.py": "1e9e6a4ccedbe1a76f9cddf13938e85664887a3510dcec9d82e876b9ad019d2d",
+    "trendflow/gateway/adapters.py": "8189a31e9d0fd57ff475e37c3d5bfe35bdbda594b2c976daa80df20ac0b44f30",
+    "trendflow/agents/prompts/fact_checker.md": "b6d88380efe09cac650e33100ee0faaf817737d3c35e7f2f14ede1baa0bd8dfa",
+    "trendflow/agents/prompts/content_reviewer.md": "37536676128cfb393a25a554ffeaa714559c3107072c20d312b6e5965efd3095"
+  },
+  "existing_aliases_preserved": true,
+  "claude_director_unchanged": true,
+  "user_compatibility_alias": {
+    "alias": "deepseek_reviewer",
+    "model_id": "claude-sonnet-5-5",
+    "provider": "relay_d067fbed",
+    "unchanged_from_user_configuration": true
+  },
+  "providers_and_credentials_unmodified": true,
+  "historical_gateway_state_unchanged": true,
+  "production_evidence_unchanged": true,
+  "total_production_attempts": 8,
+  "last_review_attempt": {
+    "id": "2d68ca3b515f46d89e3c860476b1eb0b",
+    "status": "failed",
+    "error": "incomplete_response"
+  },
+  "real_sonnet_structured_output": "not_tested",
+  "prior_deepseek_grants_reused": false,
+  "media_uploads": 0,
+  "D_started": false,
+  "offline_tests": {
+    "targeted": {
+      "passed": 42,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 23.09
+    },
+    "related_regression": {
+      "passed": 343,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 131.87
+    },
+    "overlapping_counts": true,
+    "external_socket_connections_denied": true,
+    "real_model_calls": 0,
+    "full_suite_rerun": false,
+    "node_vendor_rerun": false
+  },
+  "merge": {
+    "target": "master",
+    "prepared_branch_commit": "8cfd50007b3d8412867f580a9136bccb8d2c1aba",
+    "base_master_commit": "5b7483c94611c440decd02f05eaed41cd5cf823f",
+    "method": "no-ff merge; original parents retained; status recorded in merge commit"
+  }
+}

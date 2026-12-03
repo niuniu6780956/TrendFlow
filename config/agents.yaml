@@ -999,8 +999,8 @@
       "role_id": "fact_checker",
       "display_name": "事实核验员",
       "department": "新闻研究",
-      "model_alias": "deepseek_reviewer",
-      "model_family": "DeepSeek",
+      "model_alias": "claude_sonnet_55",
+      "model_family": "Claude",
       "prompt_path": "trendflow/agents/prompts/fact_checker.md",
       "responsibilities": [
         "逐条核验日期、数字、关系及因果归因，保留事实状态差异。",
@@ -6232,8 +6232,8 @@
       "role_id": "content_reviewer",
       "display_name": "内容审核员",
       "department": "独立审核",
-      "model_alias": "deepseek_reviewer",
-      "model_family": "DeepSeek",
+      "model_alias": "claude_sonnet_55",
+      "model_family": "Claude",
       "prompt_path": "trendflow/agents/prompts/content_reviewer.md",
       "responsibilities": [
         "独立核对解说、字幕与证据映射，定位误导表述和逻辑问题。",

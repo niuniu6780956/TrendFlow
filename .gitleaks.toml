@@ -1,0 +1,15 @@
+title = "TrendFlow public repository"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "trendflow-static-auth-header"
+description = "Literal authorization header in a serialized provider configuration"
+regex = '''(?i)["'](?:authorization|x-api-key|x-goog-api-key)["']\s*:\s*["'](?:Bearer )?([A-Za-z0-9._/+\-=]{20,})["']'''
+secretGroup = 1
+
+[[rules]]
+id = "trendflow-relay-key"
+description = "Long relay token stored as a literal"
+regex = '''\b(sk-[A-Za-z0-9_-]{26,})\b'''
+secretGroup = 1

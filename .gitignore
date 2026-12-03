@@ -74,3 +74,11 @@ trendflow-v02/
 *.7z
 *.tar
 *.gz
+
+# Local network diagnostics and credential exports
+*.etl
+*.pcap
+*.pcapng
+*.local.json
+*.local.txt
+*.har

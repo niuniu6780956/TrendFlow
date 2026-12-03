@@ -18,7 +18,7 @@ def main():
     library=AssetLibrary();results=[]
     try:
         for variant,filename,title,author,item_id,page_name,url,genres,moods in pairs:
-            file=Path('C:/Users/华为/Downloads')/filename
+            file=(Path.home()/'Downloads')/filename
             if not file.is_file():raise FileNotFoundError(file)
             page=source/(page_name+'.html');soup=BeautifulSoup(page.read_text(encoding='utf-8'),'html.parser');card=None
             for heading in soup.select('h2.item-grid-card__title'):
@@ -29,7 +29,7 @@ def main():
             info=json.loads(probe.stdout);length=float(info['format']['duration']);listed=card.select_one('[data-test-id=duration]').get_text(' ',strip=True);minutes,seconds=map(int,listed.split(':'))
             if abs(length-(minutes*60+seconds))>3:raise ValueError('Downloaded duration disagrees with publisher listing; verify identity before use')
             proof={'evidence_type':'Public publisher license snapshot + matching item listing + actual user-supplied manually downloaded file; not a personalized certificate',
-                'observed_at':now(),'user_supplied_directory':'C:/Users/华为/Downloads','manual_acquisition_basis':'User answered the manual-download request with the local Downloads path; these exact two matching files are present',
+                'observed_at':now(),'user_supplied_directory':file.parent.name,'manual_acquisition_basis':'User answered the manual-download request with the local Downloads path; these exact two matching files are present',
                 'title':title,'author':author,'publisher':'Mixkit','publisher_item_id':item_id,'source_url':url,'local_filename':filename,'sha256':sha(file),'duration_seconds':length,
                 'license_url':'https://mixkit.co/license/modal/musicFree/','license_snapshot_sha256':sha(license_path),'terms_url':'https://mixkit.co/terms/','terms_sha256':sha(terms),
                 'item_listing_sha256':sha(page),'license_observed_status':read(source/'mixkit-license.json'),'commercial_use':'Publisher Stock Music Free License allows commercial/noncommercial web and social-media video uses',

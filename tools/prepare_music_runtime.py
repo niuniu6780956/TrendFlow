@@ -27,7 +27,7 @@ def main():
             try:os.link(source,dest)
             except OSError:shutil.copy2(source,dest)
     files=['references/sound.md','references/narration.md','references/craft.md','scripts/audio.mjs','scripts/narration.mjs','scripts/lib/synth.mjs','assets/starter/score.mjs','assets/starter/score.tone.js','assets/starter/timeline.js']
-    save(target/'trendflow-adapter.json',{'installed_skill':str(skill),'upstream':'https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel','retained_native_files':[{ 'path':p,'sha256':hashlib.sha256((target/p).read_bytes()).hexdigest(),'same_as_installed':(target/p).read_bytes()==(skill/p).read_bytes()} for p in files],
+    save(target/'trendflow-adapter.json',{'installed_skill':skill.name,'upstream':'https://github.com/ConardLi/garden-skills/tree/main/skills/motion-showreel','retained_native_files':[{ 'path':p,'sha256':hashlib.sha256((target/p).read_bytes()).hexdigest(),'same_as_installed':(target/p).read_bytes()==(skill/p).read_bytes()} for p in files],
         'compatibility_changes':patches or ['Previously snapshotted adapter; see compatibility diff'],'paid_calls':0,'no_installed_skill_overwrite':True})
     print(json.dumps({'vendor':str(target),'bin':str(binary),'patches':patches},ensure_ascii=False))
 if __name__=='__main__':main()

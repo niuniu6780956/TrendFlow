@@ -1,0 +1,15 @@
+{
+  "baseline": "0591496",
+  "production_evidence_sha256_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_evidence_sha256_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "unchanged_roles": 24,
+  "fact_checker_unchanged": true,
+  "claude_director_unchanged": true,
+  "original_validation_sources_unchanged": true,
+  "configuration_migration_applied": false,
+  "migration_blocked": true,
+  "new_grants": 0,
+  "real_model_calls": 0,
+  "production_attempts": 8,
+  "D_started": false
+}

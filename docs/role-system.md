@@ -29,13 +29,17 @@ contracts 文件是初始版本的导出快照。`tools/build_agent_catalog.py` 
 
 ## 默认分配与交付物
 
+2026-12-03当前静态绑定如下。C.2拟将content_reviewer拆分为独立claude_content_reviewer，
+但目标Sonnet 5.5路由最近503、未取得合格JSON，目前阻塞，未改变两岗或其他22岗。
+完整当前Model ID/协议及阻塞证据见[当前模型岗位矩阵](collaboration/c2/model-role-matrix.md)。
+
 | 角色 ID | 岗位 | 默认家族 / 本地别名 | 主要交付物 |
 |---|---|---|---|
 | chief_director | 总导演 | Claude / claude_director | director-brief.json |
 | news_scout | 热点侦察员 | Gemini / gemini_writer | hotspot-candidates.json |
 | topic_planner | 选题策划师 | GPT / gpt_planner | topic-proposal.json |
 | researcher | 深度研究员 | Gemini / gemini_writer | research-report.json、evidence.json |
-| fact_checker | 事实核验员 | DeepSeek / deepseek_reviewer | fact-check-report.json |
+| fact_checker | 事实核验员 | Claude / claude_sonnet_55 | fact-check-report.json |
 | story_planner | 故事策划师 | Claude / claude_director | story-structure.json |
 | hook_director | 开场导演 | GPT / gpt_planner | hook-options.json、hook-plan.json |
 | head_writer | 主编剧 | Gemini / gemini_writer | script.json、narration.md |
@@ -53,10 +57,10 @@ contracts 文件是初始版本的导出快照。`tools/build_agent_catalog.py` 
 | qa_engineer | 技术测试工程师 | Codex / existing_codex | 检测证据、technical-review.json |
 | visual_reviewer | 视觉审核员 | Claude / claude_director | visual-review.json |
 | audiovisual_reviewer | 音画审核员 | Gemini / gemini_media | audiovisual-review.json |
-| content_reviewer | 内容审核员 | DeepSeek / deepseek_reviewer | content-review.json |
+| content_reviewer | 内容审核员 | Claude / claude_sonnet_55（独立拆分待路由解除阻塞） | content-review.json |
 | audience_reviewer | 观众体验审核员 | GPT / gpt_planner | audience-review.json |
 
-默认计数：Claude 7、Gemini 7、GPT 5、DeepSeek 2、Codex 3。MiniMax 保持独立配音服务。
+当前计数：Claude 9、Gemini 7、GPT 5、Codex 3。MiniMax 保持独立配音服务。
 模型别名解析自当前 `config/models.yaml`，没有把品牌名称当作 API Model ID。
 `existing_codex` 是现有执行器的运行时绑定，不创建虚假的 HTTP 模型配置或 Codex Model ID。
 当前实际绑定、状态及真实测试结果见 `reports/role-system/report.md`。

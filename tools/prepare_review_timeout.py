@@ -16,6 +16,9 @@ from tools.prepare_writer_retry import state_evidence,PID
 
 
 def main():
+    role=AgentRegistry().get('content_reviewer')
+    if role.model_family!='DeepSeek':
+        raise SystemExit('DeepSeek content_reviewer retry preview retired. Use tools.prepare_claude_review; new route and authorization required.')
     out=ROOT/'reports/collaboration/review-timeout';out.mkdir(parents=True,exist_ok=True)
     store=CollaborationStore(ROOT/'data/collaboration');r=AgentRegistry();runtime=AgentRuntime(r);s=Scheduler(store,runtime)
     try:

@@ -1,0 +1,232 @@
+{
+  "stage": "V0.5.5-C.2 preparation",
+  "preview_only": true,
+  "authorization_granted": false,
+  "execution_ready": false,
+  "blockers": [
+    "CONTENT_REVIEW_ALIAS_SHARED_WITH_FACT_CHECKER",
+    "CURRENT_TARGET_ROUTE_LAST_REAL_RESULT_503_NO_ACCOUNTS",
+    "TARGET_ROUTE_JSON_NOT_REAL_VERIFIED"
+  ],
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "task_id": "content_reviewer",
+  "next_attempt_if_authorized": 4,
+  "current_alias": "claude_sonnet_55",
+  "proposed_independent_alias": "claude_content_reviewer",
+  "independent_alias_configured": false,
+  "target_model_id": "claude-sonnet-5-5",
+  "actual_current_model_id": "claude-sonnet-5-5",
+  "provider": "relay_d067fbed",
+  "protocol": "anthropic",
+  "current_binding_candidate_not_grant": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "content_reviewer",
+    "attempt_number": 4,
+    "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "task_hash": "8a7685737fb5e775199d891cc5995f4976f49d787d245a43d685310b23f31eb8",
+    "model": {
+      "alias": "claude_sonnet_55",
+      "provider": "relay_d067fbed",
+      "actual_model_id": "claude-sonnet-5-5",
+      "protocol": "anthropic",
+      "fingerprint": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c",
+      "role_hash": "b795183761ad383809a0c17a3d7c7c12258e501a24ccf19a0638768d2d58f9eb",
+      "prompt_hash": "2b874cf5af6b8ae4097c99685b7cb7e714138492854ed3756d47e59c0303a377"
+    },
+    "max_calls": 1,
+    "output_budget": 2048,
+    "timeout": 120.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "32bc23203690c2643dd8d1344d61ad51653fe0ece21369ad376462a516dc8144"
+  },
+  "request_candidate": {
+    "method": "POST",
+    "endpoint": "https://yucloud.zhixu-ai.cn/v1/messages",
+    "model": "claude-sonnet-5-5",
+    "max_tokens": 2048,
+    "json_mode": "explicit prompt JSON, local original Schema and evidence validation",
+    "native_response_format": false,
+    "schema_sha256": "c559ca4e1067286354c4da423d6450f4588d80157ba3be1999dfd845045de992",
+    "message_sha256": "c3db74c0889a410f1041f2a9fdbc096afc5175e3e9401616d7c20949f6c28e74"
+  },
+  "transport_seconds": {
+    "connect": 60.0,
+    "read": 60.0,
+    "write": 60.0,
+    "pool": 60.0,
+    "outer_task": 120.0
+  },
+  "parameter_basis": "Candidate uses existing task 2048 output and 120s deadline, current provider 60s. No inherited DeepSeek one-shot 4096/180/240. Final budgets require route confirmation and new preview.",
+  "inputs": [
+    {
+      "id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "type": "brief",
+      "version": 1,
+      "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354"
+    },
+    {
+      "id": "a5f4b718239b498e84ffeb216c64cb14",
+      "type": "facts",
+      "version": 1,
+      "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd"
+    },
+    {
+      "id": "44a0604e7950499aa00dadd25ea94fea",
+      "type": "evidence",
+      "version": 1,
+      "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439"
+    },
+    {
+      "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "type": "script.json",
+      "version": 1,
+      "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+    },
+    {
+      "id": "b5dc87391de14dc8b9407df317dfaaff",
+      "type": "narration.md",
+      "version": 1,
+      "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+    },
+    {
+      "id": "cbf489013b5c4051be21acb2e7cae3bd",
+      "type": "storyboard.json",
+      "version": 1,
+      "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5"
+    }
+  ],
+  "frozen_artifacts": [
+    {
+      "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "type": "script.json",
+      "version": 1,
+      "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+      "frozen": true
+    },
+    {
+      "id": "b5dc87391de14dc8b9407df317dfaaff",
+      "type": "narration.md",
+      "version": 1,
+      "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913",
+      "frozen": true
+    },
+    {
+      "id": "cbf489013b5c4051be21acb2e7cae3bd",
+      "type": "storyboard.json",
+      "version": 1,
+      "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5",
+      "frozen": false
+    }
+  ],
+  "deepseek_attempts": [
+    {
+      "id": "faf8631abf8c4b519285abc1d33a7e97",
+      "number": 1,
+      "status": "failed",
+      "error": {
+        "category": "incomplete_response",
+        "code": "MODEL_REQUEST_FAILED",
+        "finish_reason": "length",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "incomplete_response"
+      },
+      "usage": {
+        "cache_creation_tokens": null,
+        "cached_tokens": 6144,
+        "cost": null,
+        "input_tokens": 9295,
+        "output_tokens": 2048
+      },
+      "files": {
+        "attempt.json": "53874e647c961ed65b2eb834d93b812909ba1ddb790879e8b9392b8ff475f9b5",
+        "events.jsonl": "1d5c5ebadd8d1dd061681b454a47b1cb7c84b4cf2214d4f00148dbcc0b2552da",
+        "provider-response.json": "739d46a50038ef3fd4e3ef08f226fa752c08909998cb55d6a5ec846c9be4c68f",
+        "result.json": "85f2e23a9b5466e7776a8bdb2a577634f5ea2bfb86fe1902704137710c17fcaf"
+      }
+    },
+    {
+      "id": "3d848f12690b409db6cc08fa1b664133",
+      "number": 2,
+      "status": "blocked_model",
+      "error": {
+        "category": "network_timeout",
+        "code": "MODEL_UNAVAILABLE",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Explicit bounded retry after inspection",
+        "summary": "network_timeout"
+      },
+      "usage": {
+        "cost": null
+      },
+      "files": {
+        "attempt.json": "1b8522f3d7a7c5d4c34f5dc363b7dcb5f2469de2651797c924d02ab8575a93d5",
+        "events.jsonl": "3ea0da6a57b1a5fe51ad39b167afa309ab34cdf55cbade28502d648c6c641bbb",
+        "request-parameters.json": "833a75c9b465a2e4e3c09ab845b7f5775b69465088e591d9156027e7bad94cd1",
+        "result.json": "00d4f5c97c30ada43ec7daa2cf7ad103bbfc7897f0825f7e34c13903b928add8"
+      }
+    },
+    {
+      "id": "2d68ca3b515f46d89e3c860476b1eb0b",
+      "number": 3,
+      "status": "failed",
+      "error": {
+        "category": "incomplete_response",
+        "code": "MODEL_REQUEST_FAILED",
+        "finish_reason": "length",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "incomplete_response"
+      },
+      "usage": {
+        "cache_creation_tokens": null,
+        "cached_tokens": 8960,
+        "cost": null,
+        "input_tokens": 9143,
+        "output_tokens": 4096
+      },
+      "files": {
+        "attempt.json": "75d91218cc93a5af8b5f3300b9e8d5d29a7a83b448f73bf078c0e19d9f47231b",
+        "events.jsonl": "6e736878befe12a7ae3e0d3ae3317155cf69b44b5aaf4fa7f147af8b5648a272",
+        "provider-response.json": "f6875f77f4b1c6b0fbc3a7778450eb32ddbe500ac9df7b0b1806c50acda6c36e",
+        "request-parameters.json": "5ae9f9c311bec33a0f5b2dc7e4284ab6e8cd8cd152a6139dc0239dd87d7c35b6",
+        "result.json": "7e91a87967bc7eeaaa2e4d8bff8e52af67bfd5db6ddb3b35e7d6586de535af6d"
+      }
+    }
+  ],
+  "old_grants_valid_for_claude": false,
+  "old_model_binding_differs": true,
+  "production_state_unchanged": true,
+  "production_evidence_sha256": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "max_calls": 1,
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "upstream_calls": 0,
+  "fallbacks": 0,
+  "model_calls_this_round": 0,
+  "estimated_input_tokens": "unknown",
+  "estimated_cost": "unknown",
+  "fees_risk": "Failures may be billed; request output parameter is not a billing cap.",
+  "safe_command": ".venv\\Scripts\\python.exe -m tools.prepare_claude_review",
+  "execution_command_reference_only": ".venv\\Scripts\\python.exe -m trendflow production run 39f058e1af684dc993da664c228b3684 --task content_reviewer --once",
+  "execution_command_blocked": true,
+  "grant_file_generated": false,
+  "required_before_execution": [
+    "Confirm exact target route availability without substituting dot-ID or other models",
+    "Configure dedicated review alias without changing fact_checker or other roles",
+    "Regenerate complete preview with final route, limits and input hashes",
+    "Obtain new explicit one-attempt authorization, then explicit retry-task and exact grant; do not use old drafts"
+  ],
+  "stop_on": [
+    "timeout",
+    "truncation",
+    "JSON or Schema failure",
+    "evidence or contract failure"
+  ],
+  "publish_only": "Complete response passing all original validators; keep candidate/receipts on failure; no fallback or retry; C acceptance remains pending; no D"
+}

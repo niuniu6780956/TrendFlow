@@ -1,0 +1,11 @@
+{
+  "passed": 226,
+  "failed": 0,
+  "skipped": 0,
+  "seconds": 121.78,
+  "evidence_source": "mock/loopback offline regression",
+  "external_network_forbidden": true,
+  "full_suite_rerun": false,
+  "node_vendor_rerun": false,
+  "log_sha256": "a5e720d3f8cb0409098945cb83e6210938dbbfe90469911661091e663ec5193c"
+}

@@ -1,6 +1,22 @@
 # TrendFlow 当前状态
 
-更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
+更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.2迁移准备（路由阻塞）**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
+
+## 最新：C.2内容审核迁移离线验收与阻塞预览（基线0591496）
+
+- content_reviewer已静态为Claude / claude_sonnet_55，但仍与fact_checker共享；本轮需拆分的独立别名拟为claude_content_reviewer，尚未配置/应用。
+  目标claude-sonnet-5-5的现有relay_d067fbed路由最近真实503、无合格JSON；兼容别名中的claude-sonnet-5.5是不同实际ID且最近520，不能擅自等价替换。
+- 因无法离线证实目标路由已恢复，按“无可用路由就报告阻塞”停止配置迁移；不复制失败路由冒充成功。
+  fact_checker、其他22岗、claude_director和全部本机配置未改。离线ready不代表真实成功，独立绑定及最终可执行授权仍未完成。
+- 停止content_reviewer的全部DeepSeek重试计划：旧prepare_review_timeout入口在Claude岗位下直接退出，历史草稿/命令标为退役证据，不再生成或导入许可；旧三次失败收据及历史授权原样保留。
+  当前角色/模型/输入指纹不同，旧DeepSeek授权不能用于Claude；本轮未retry-task、未authorize、未新增尝试。
+- 原Gemini两份冻结稿均版本1/原SHA256；正式GPT五镜产物仍版本1/原SHA256。分镜实际frozen=false，如实保留，不补造冻结状态。
+  原生产任务/许可/事件/产物/旧工作区哈希在准备前后一致，生产尝试仍8，无正式内容审核报告。
+- Anthropic序列化/提示词JSON映射、JSON解析、Schema、事实证据、禁止升级、单次与失败停止、旧许可失效及无上游调度相关离线回归226通过、0失败、0跳过（121.78秒）。
+  全程MockTransport/本机延迟服务，测试进程禁止外部socket。原生产校验未改；未重跑全量/Node，旧534通过1跳过及Node13通过32失败等历史记录保留，不与本轮累加。
+- [迁移验收报告](docs/collaboration/c2/acceptance.md)、[当前24岗矩阵](docs/collaboration/c2/model-role-matrix.md)、[阻塞授权预览](docs/collaboration/c2/preview.blocked.json)记录当前alias/目标ID/协议/输入哈希/费用unknown/未来入口。
+  预览execution_ready=false，不生成grant；2048输出/读取60秒/外层120秒仅为原任务和当前接口的候选，未盲目继承DeepSeek4096/180/240，最终参数需路由确认后刷新再授权。
+- 本轮外部模型请求/媒体/备用/自动重试/上游执行0，未进入D。推送后停止；下一步先确认精确目标路由、建立审核独立别名并重生成预览，再等用户新的一次授权。
 
 ## 最新：新Sonnet 5.5路由单次请求返回520（基线d0e7b5e）
 
@@ -75,7 +91,7 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为master `d0e7b5e`；用户将兼容别名改为新渠道的claude-sonnet-5.5后，本轮仅请求一次返回520 HTML错误，无审核JSON；没有自动重试或永久变更模型/岗位配置。
+最新一轮基线为master `0591496`。C.2仅做离线迁移准备，目标路由未证实可用，独立绑定未应用；已有503/520历史如实保留，阻塞预览不构成调用授权。
 上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 

@@ -37,6 +37,8 @@ class ArtifactStore:
 
     def register(self,pid,source,kind,*,slot,creator_role='user',creator_task_id=None,
                  parents=(),schema=None,validated=False,evidence_source='real'):
+        if evidence_source=='mock' and self.store.body(pid)['production_mode']!='mock':
+            raise ValueError('Mock artifacts cannot enter a real production store')
         source=Path(source).resolve()
         if not source.is_file() or source.stat().st_size>20_000_000:raise ValueError('Actual bounded file required')
         data=source.read_bytes()

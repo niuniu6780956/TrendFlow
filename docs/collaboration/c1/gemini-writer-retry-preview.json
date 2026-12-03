@@ -1,0 +1,123 @@
+{
+  "authorization_granted": false,
+  "preview_only": true,
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "task_id": "head_writer",
+  "scope": "原已确认20秒开场的解说稿",
+  "expected": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "head_writer",
+    "attempt_number": 3,
+    "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "task_hash": "4dff3b17645ac9d6c2426ed700102d4b447f6a2cdc1ddc18a7fba658609c2aa3",
+    "model": {
+      "alias": "gemini_writer",
+      "provider": "relay_ee414b79",
+      "actual_model_id": "gemini-4-neon",
+      "protocol": "gemini",
+      "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+      "role_hash": "20ff0d5f8979c79bebbe03e7aa9abf7297bd0d0a77e19f0aa4040a11cd953082",
+      "prompt_hash": "75a192d3edeeed17d4f46fc6680a50bcc690f3e4b626d8ca53133c7dd881f608"
+    },
+    "max_calls": 1,
+    "output_budget": 1024,
+    "timeout": 120.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "c9d45c7962acad6ae0a817bcebe06a8dd834bfd919d3390a1eb49db4ce055625"
+  },
+  "inputs": [
+    {
+      "input_type": "brief",
+      "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "version": 1,
+      "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+      "creator_role": "user",
+      "selection": [],
+      "fields": []
+    },
+    {
+      "input_type": "facts",
+      "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+      "version": 1,
+      "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+      "creator_role": "user",
+      "selection": [],
+      "fields": []
+    },
+    {
+      "input_type": "evidence",
+      "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+      "version": 1,
+      "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+      "creator_role": "user",
+      "selection": [],
+      "fields": []
+    },
+    {
+      "input_type": "story",
+      "artifact_id": "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "version": 1,
+      "sha256": "c4b9699b2125afdf2d137474de791210ad543260f781b87427fe6f8ad4e2bba6",
+      "creator_role": "user",
+      "selection": [],
+      "fields": []
+    },
+    {
+      "input_type": "hook",
+      "artifact_id": "6df64086d02d482cb2588643ccc786e5",
+      "version": 1,
+      "sha256": "e3211d7ff33ed828901ce3058ed99722f9cae241c71dbed95e3a712a4cf40ffb",
+      "creator_role": "hook_director",
+      "selection": [],
+      "fields": [
+        "opening",
+        "duration_seconds"
+      ]
+    }
+  ],
+  "next_attempt": {
+    "number": 3,
+    "attempt_id": "UUID allocated atomically by host at reservation; not reserved by preview"
+  },
+  "limits": {
+    "requests": 1,
+    "automatic_retries": 0,
+    "fallbacks": 0,
+    "media_uploads": 0,
+    "GPT": 0,
+    "DeepSeek": 0,
+    "Claude": 0,
+    "MiniMax": 0,
+    "new_Codex": 0,
+    "downstream_execution": false
+  },
+  "provider_timeout": 110.0,
+  "task_timeout": 120.0,
+  "max_output_tokens": 1024,
+  "estimated_input_tokens": "unknown",
+  "local_context_utf8_byte_bound": 7034,
+  "estimated_output_tokens": {
+    "minimum": 0,
+    "requested_maximum": 1024
+  },
+  "pricing_source": "unknown; no external pricing lookup",
+  "expected_cost": "unknown",
+  "previous_failure_cost": "unknown",
+  "risk": "Request may be billed even after timeout/validation failure; max_tokens is not an absolute billing cap.",
+  "requires_user_authorization": "New explicit one-task/one-attempt permission bound to this preview. Existing downstream grants are not consumed.",
+  "future_commands_only": [
+    ".venv\\Scripts\\python.exe -m trendflow production retry-task 39f058e1af684dc993da664c228b3684 head_writer --reason \"用户新授权：仅主编剧单次真实重试\"",
+    ".venv\\Scripts\\python.exe -m trendflow production approve 39f058e1af684dc993da664c228b3684 --grant-file reports/collaboration/gemini-writer-single-grant.draft.json",
+    ".venv\\Scripts\\python.exe -m trendflow production run 39f058e1af684dc993da664c228b3684 --task head_writer --once"
+  ],
+  "gates": [
+    "Gate 1 offline verification",
+    "Gate 2 new explicit authorization",
+    "Gate 3 genuine writer validation",
+    "Gate 4 downstream preview",
+    "Gate 5 separate downstream authorization",
+    "Gate 6 C teamwork acceptance; D still requires confirmation"
+  ]
+}

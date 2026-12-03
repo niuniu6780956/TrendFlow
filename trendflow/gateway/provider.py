@@ -98,6 +98,9 @@ class HTTPModelProvider:
         try:
             async with self._client() as client:
                 response = await client.post(self.url(), headers=headers, params=query, json=body)
+                from .observations import response_observer
+                observer=response_observer.get()
+                if observer:observer(response.status_code,response.content)
                 if response.status_code >= 300: raise http_error(response)
                 result = parse(self.protocol, response.json(), self.provider.custom)
                 if schema:

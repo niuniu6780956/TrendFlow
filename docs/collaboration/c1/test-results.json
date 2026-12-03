@@ -1,0 +1,33 @@
+{
+  "final_full": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "509",
+      "time": "141.188",
+      "timestamp": "2026-12-03T09:34:36.135984+08:00",
+      "hostname": "LAPTOP-I57ER3GB"
+    }
+  ],
+  "targeted_runs": [
+    {
+      "passed": 120,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 78.28
+    },
+    {
+      "passed": 112,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 22.0
+    }
+  ],
+  "counts_not_added": true,
+  "external_model_calls": 0,
+  "paid_retries": 0,
+  "media_uploads": 0,
+  "real_state_unchanged": true
+}

@@ -5,7 +5,7 @@ from pathlib import Path
 from uuid import uuid4
 import jsonschema
 import psutil
-from ..agents.base import AgentTask
+from ..agents.base import AgentTask,AgentBlocked
 from ..agents.permissions import MEDIA_TYPES
 from ..resource_gate import HeavyWorkGate,ResourceBusy
 from .artifacts import ArtifactStore,file_hash
@@ -35,18 +35,22 @@ class Scheduler:
         model['prompt_hash']=file_hash(self.registry.root/role.prompt_path)
         return model
 
-    def preview(self,pid,tid):
+    def preview(self,pid,tid,*,single_task=False,next_retry=False):
         row=self.store.task(pid,tid);body=self.store.body(pid);spec=row['spec']
-        return {'production_id':pid,'task_id':tid,'attempt_number':row['next_attempt'],
+        value={'production_id':pid,'task_id':tid,'attempt_number':row['next_attempt'],
             'plan_hash':body['plan_hash'],'task_hash':digest(spec),'model':self.binding(spec),
             'max_calls':1,'output_budget':spec['output_budget'],'timeout':spec['timeout'],
             'authorization_scope':spec['authorization_scope'],'evidence_source':self.runtime.source}
+        if next_retry:value['attempt_number']=max([a['number'] for a in self.store.attempts(pid,tid)],default=0)+1
+        if single_task:
+            value.update(execution_scope='single_task',inputs_signature=self.inputs_signature(pid,tid)[0])
+        return value
 
     def authorize(self,pid,tid,expected,*,paid=False,codex=False,media_ids=(),network=False,retry_transient=False,reference_hashes=()):
         with self.store.transaction():
             row=self.store.task(pid,tid)
             if row['status'] in TERMINAL|{'running'}:raise ValueError('Task requires explicit retry operation or is terminal')
-            preview=self.preview(pid,tid)
+            preview=self.preview(pid,tid,single_task=expected.get('execution_scope')=='single_task')
             if expected!=preview:raise ValueError('Authorization must match current reviewed preview exactly')
             role=self.registry.get(row['spec']['role_id'])
             if role.model_family=='Codex' and not codex:raise ValueError('Codex authorization required')
@@ -167,10 +171,10 @@ class Scheduler:
             (pid,row['spec']['task_id'],row['next_attempt'])).fetchone()
         if not raw:return None
         value=json.loads(raw[0])
-        if value['preview']!=self.preview(pid,row['spec']['task_id']):return None
+        if value['preview']!=self.preview(pid,row['spec']['task_id'],single_task=value['preview'].get('execution_scope')=='single_task'):return None
         return value
 
-    def _ready(self,pid,row):
+    def _ready(self,pid,row,*,single_task=False):
         tid=row['spec']['task_id'];spec=ProductionTask.model_validate(row['spec'])
         deps=[self.store.task(pid,d) for d in spec.dependencies]
         if any(d['status']!='completed' for d in deps):
@@ -187,6 +191,8 @@ class Scheduler:
         grant=self._grant(pid,row)
         if not grant:
             self._block(pid,row,'awaiting_authorization','EXACT_TASK_ATTEMPT_GRANT_REQUIRED');return None
+        if (grant['preview'].get('execution_scope')=='single_task')!=single_task:
+            self._block(pid,row,'awaiting_authorization','EXECUTION_SCOPE_MISMATCH');return None
         state=self.runtime.availability(role,spec.required_capabilities,retry_transient=grant['retry_transient'])
         if state['status']!='ready':
             kind='blocked_capability' if state['status']=='capability_missing' else 'awaiting_authorization' if state['status']=='awaiting_authorization' else 'blocked_model'
@@ -272,6 +278,8 @@ class Scheduler:
                 allow_network=grant['network'],allow_codex=grant['codex'],retry_unavailable=grant['retry_transient'])
             value=result.model_dump()
             if result.evidence_source!=self.runtime.source:raise ValueError('Evidence source mismatch')
+            if grant['preview'].get('execution_scope')=='single_task' and (result.usage.get('output_tokens') or 0)>spec.output_budget:
+                raise AgentBlocked('failed','ONE_SHOT_USAGE_EXCEEDS_REQUEST_LIMIT')
             artifact_ids=[]
             if result.status=='completed':
                 if not result.validation_result.get('passed'):raise ValueError('Unvalidated runtime result')
@@ -301,6 +309,9 @@ class Scheduler:
             else:
                 status={'unavailable':'blocked_model','unconfigured':'blocked_model','disabled':'blocked_model',
                         'capability_missing':'blocked_capability','awaiting_authorization':'awaiting_authorization'}.get(result.status,result.status)
+        except AgentBlocked as exc:
+            value={'status':'failed','error':{'code':exc.code},'usage':value.get('usage',{'cost':None}) if value else {'cost':None},'evidence_source':self.runtime.source}
+            status='failed';artifact_ids=[]
         except asyncio.CancelledError:
             value={'status':'cancelled','error':{'code':'SCHEDULER_CANCELLED','usage_may_have_been_consumed':True},'usage':{'cost':None},'evidence_source':self.runtime.source}
             status='interrupted';artifact_ids=[]
@@ -385,10 +396,30 @@ class Scheduler:
             self.store.put(pid,body)
 
     async def run(self,pid):
+        self.check_mode(pid)
         from .workflow import execute_graph
         with self.store.runner_lease(pid):
             body=self.store.body(pid)
             if body['status'] in ('paused','cancelled','completed'):return self.store.snapshot(pid)
             with self.store.transaction():body['status']='active';self.store.put(pid,body)
             await execute_graph(self,pid)
+            return self.store.snapshot(pid)
+
+    def check_mode(self,pid):
+        if (self.store.body(pid)['production_mode']=='mock')!=(self.runtime.source=='mock'):
+            raise ValueError('Mock and real production execution cannot be mixed')
+
+    async def run_once(self,pid,tid):
+        """One logical task, one durable reservation, no graph or downstream dispatch."""
+        self.check_mode(pid)
+        with self.store.runner_lease(pid):
+            body=self.store.body(pid);row=self.store.task(pid,tid)
+            if body['status'] in ('paused','cancelled','completed') or row['status'] in TERMINAL|{'running'}:
+                return self.store.snapshot(pid)
+            if any(a['number']==row['next_attempt'] for a in self.store.attempts(pid,tid)):
+                return self.store.snapshot(pid)
+            prepared=self._ready(pid,row,single_task=True)
+            if prepared:
+                attempt=self._reserve(pid,prepared)
+                if attempt:await self._execute(pid,prepared,attempt)
             return self.store.snapshot(pid)

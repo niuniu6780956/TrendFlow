@@ -27,6 +27,7 @@ def add_parser(sub):
         q=actions.add_parser(name);q.add_argument('production_id')
         if name in ('run','resume'):
             q.add_argument('--mock',action='store_true');q.add_argument('--limits',help='Non-sensitive concurrency JSON file')
+        if name=='run':q.add_argument('--task');q.add_argument('--once',action='store_true')
         if name=='plan':
             g=q.add_mutually_exclusive_group();g.add_argument('--file');g.add_argument('--seeds');g.add_argument('--ada-seeds');g.add_argument('--director-artifact')
             q.add_argument('--specified-topic',action='store_true')
@@ -34,6 +35,7 @@ def add_parser(sub):
         if name=='events':q.add_argument('--after',type=int,default=0);q.add_argument('--role');q.add_argument('--limit',type=int,default=1000)
         if name=='artifacts':q.add_argument('--register');q.add_argument('--type');q.add_argument('--slot')
         if name=='approve':
+            q.add_argument('--single-task',action='store_true');q.add_argument('--next-retry',action='store_true')
             q.add_argument('--preview-task');q.add_argument('--grant-file');q.add_argument('--gate',choices=['plan','research','script','production','final'])
             q.add_argument('--task',default='*');q.add_argument('--signature')
         if name in ('retry-task','skip-task'):q.add_argument('task_id');q.add_argument('--reason',required=True)
@@ -97,7 +99,7 @@ def run(args):
                 if args.gate:
                     signature=store.body(pid)['plan_hash'] if args.gate=='plan' else scheduler.inputs_signature(pid,args.preview_task)[0]
                 result={'signature':signature}
-                if args.preview_task!='*':result['expected']=scheduler.preview(pid,args.preview_task)
+                if args.preview_task!='*':result['expected']=scheduler.preview(pid,args.preview_task,single_task=args.single_task,next_retry=args.next_retry)
                 return result
             if args.grant_file:
                 entries=read(args.grant_file)
@@ -127,10 +129,11 @@ def run(args):
             else:store.set_status(pid,'cancelled')
             return store.snapshot(pid)
         if action in ('run','resume'):
+            if action=='run' and (bool(args.task)!=args.once):raise ValueError('--task and --once must be used together')
             if args.mock!=mock:raise ValueError('Mock flag must match production mode')
             if args.limits:scheduler.limits=Concurrency.model_validate(read(args.limits))
             if action=='resume':store.set_status(pid,'active');scheduler.recheck(pid)
-            return asyncio.run(scheduler.run(pid))
+            return asyncio.run(scheduler.run_once(pid,args.task) if action=='run' and args.once else scheduler.run(pid))
         raise ValueError('Unknown production action')
     finally:store.close()
 

@@ -1,0 +1,48 @@
+{
+  "historical_attempt_id": "6a8f629fafa041f49ea4c26250785c95",
+  "task_id": "head_writer",
+  "runtime_task_id": "6a8f629fafa041f49ea4c26250785c95",
+  "role_id": "head_writer",
+  "actual_model_id": "gemini-4-neon",
+  "provider_and_protocol": {
+    "actual_model_id": "gemini-4-neon",
+    "alias": "gemini_writer",
+    "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+    "prompt_hash": "0725d97f7b9685550b9b4a4609f8dc529401a3a325a130ddccf8dd091c6e2688",
+    "protocol": "gemini",
+    "provider": "relay_ee414b79",
+    "role_hash": "20ff0d5f8979c79bebbe03e7aa9abf7297bd0d0a77e19f0aa4040a11cd953082"
+  },
+  "request_parameters": {
+    "max_tokens": 1024,
+    "task_timeout": 120.0
+  },
+  "usage": {
+    "cache_creation_tokens": null,
+    "cached_tokens": null,
+    "cost": null,
+    "elapsed_seconds": 74.61000000000058,
+    "input_tokens": 2162,
+    "output_tokens": 1958
+  },
+  "billing_status": "unknown",
+  "error": {
+    "code": "NARRATION_SCRIPT_MISMATCH"
+  },
+  "candidate_exists": false,
+  "original_response_exists": false,
+  "receipt_sha256": "baee0c9521b3e2d4a5876c52105ec6712cfa8e9f59e0da714d2ee4cdca9c817f",
+  "result_sha256": "659d164c0f73a141e5fb38d13e36a28b0313033a5414486fa9005c671f3f4383",
+  "response_completeness": "Schema passed according to historical error path; full contents unavailable",
+  "reproduced": false,
+  "difference": {
+    "segment_id": null,
+    "json_text": null,
+    "markdown_text": null,
+    "first_difference_index": null,
+    "characters": null,
+    "punctuation_space_newline_changes": "unknown",
+    "paragraph_order_changed": "unknown"
+  },
+  "evidence_gap": "No historical raw/candidate payload retained; cannot reproduce exact mismatch or invent text."
+}

@@ -207,19 +207,36 @@ class AgentRuntime:
                         content=[text,*built['media']]
                     request=Request(messages=[{'role':'user','content':content}],system=system,schema=role.output_schema,
                                     max_tokens=task.max_output_tokens,allow_paid=allow_paid,allow_media=allow_media)
-                    response=await self.router.generate(role.model_alias,request)
+                    from ..gateway.observations import response_observer
+                    def retain_provider_response(status,body):
+                        item={'task_id':task.task_id,'evidence_source':self.source,'validation_status':'unvalidated_response',
+                              'http_status':status,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)}
+                        try:text=body.decode('utf-8')
+                        except UnicodeDecodeError:text=None
+                        if text is None:item['omitted']='non_utf8_response'
+                        elif self.sanitize(text)!=text:item['omitted']='sensitive_response_rejected'
+                        elif len(body)>1000000:item['omitted']='response_exceeds_local_retention_limit'
+                        else:item['body']=text
+                        atomic_json(folder/'provider-response.json',item)
+                    observation=response_observer.set(retain_provider_response)
+                    try:response=await self.router.generate(role.model_alias,request)
+                    finally:response_observer.reset(observation)
             result.usage=self.sanitize(response.usage)
+            raw=response.model_dump()
+            raw_bytes=json.dumps(raw,ensure_ascii=False).encode('utf-8')
+            retained={'task_id':task.task_id,'evidence_source':self.source,'validation_status':'unvalidated_response',
+                      'sha256':hashlib.sha256(raw_bytes).hexdigest(),'bytes':len(raw_bytes)}
+            if self.sanitize(raw)!=raw:retained['omitted']='sensitive_response_rejected'
+            elif len(raw_bytes)>1000000:retained['omitted']='response_exceeds_local_retention_limit'
+            else:retained['response']=raw
+            atomic_json(folder/'original-response.json',retained)
             reported=response.usage.get('output_tokens')
             if isinstance(reported,(int,float)) and reported>task.max_output_tokens:
                 result.warnings.append('UPSTREAM_REPORTED_OUTPUT_EXCEEDS_REQUEST_LIMIT: requested '+str(task.max_output_tokens)+', reported '+str(reported))
             if response.tools:raise AgentBlocked('failed','MODEL_TOOL_CALL_NOT_EXECUTED')
             output=response.structured if response.structured is not None else parse_object(response.text)
             if self.sanitize(output)!=output:raise AgentBlocked('failed','SENSITIVE_MODEL_OUTPUT_REJECTED')
-            try:
-                jsonschema.validate(output,role.output_schema)
-                if task.output_schema:jsonschema.validate(output,task.output_schema)
-            except jsonschema.ValidationError:raise AgentBlocked('failed','OUTPUT_SCHEMA_INVALID') from None
-            # Keep a bounded, sanitized schema-valid candidate for semantic-failure diagnosis.
+            # Keep safe candidates before Schema as well as semantic validation.
             # It is never a validated artifact or an automatic downstream handoff.
             serialized=json.dumps(output,ensure_ascii=False).encode('utf-8')
             candidate={'task_id':task.task_id,'evidence_source':self.source,'validation_status':'unvalidated_candidate',
@@ -227,6 +244,10 @@ class AgentRuntime:
             if len(serialized)<=128000:candidate['output']=output
             else:candidate['content_omitted']='candidate_exceeds_local_diagnostic_size_limit'
             atomic_json(folder/'candidate-output.json',candidate)
+            try:
+                jsonschema.validate(output,role.output_schema)
+                if task.output_schema:jsonschema.validate(output,task.output_schema)
+            except jsonschema.ValidationError:raise AgentBlocked('failed','OUTPUT_SCHEMA_INVALID') from None
             validation=validate_semantics(role,output,built['inputs'])
             attachments=[]
             if role.model_family=='Codex':

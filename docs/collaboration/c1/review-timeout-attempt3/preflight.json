@@ -1,0 +1,34 @@
+{
+  "baseline": "71e4698",
+  "exact_preview_match": true,
+  "production_evidence_unchanged": true,
+  "prior_total_attempts": 7,
+  "prior_review_attempts": 2,
+  "expected": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "content_reviewer",
+    "attempt_number": 3,
+    "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "task_hash": "8a7685737fb5e775199d891cc5995f4976f49d787d245a43d685310b23f31eb8",
+    "model": {
+      "alias": "deepseek_reviewer",
+      "provider": "relay_5cac7f40",
+      "actual_model_id": "deepseek-v4.1-flash",
+      "protocol": "chat",
+      "fingerprint": "3af9e84a5ccbe08522f736e86b5657afda1500aad7f5bc5977645adc9bd05a8c",
+      "role_hash": "d65c754fd98ee10823c3fe1df9b4c73e45dad6eeb877d808e19f849d8cf1caa8",
+      "prompt_hash": "2b874cf5af6b8ae4097c99685b7cb7e714138492854ed3756d47e59c0303a377"
+    },
+    "max_calls": 1,
+    "output_budget": 4096,
+    "timeout": 240.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "32bc23203690c2643dd8d1344d61ad51653fe0ece21369ad376462a516dc8144",
+    "attempt_output_budget": 4096,
+    "attempt_read_timeout": 180.0,
+    "attempt_timeout": 240.0
+  },
+  "preview_sha256": "a3173bc15df9abc0adbd6ae3a6335366a758392b3c16f056e7db4fdb3b8e9ad4"
+}

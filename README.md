@@ -10,6 +10,10 @@ TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗�
 
 ## 先看实际效果
 
+[![AutoFA 历史知识解说视频的 3–7 秒无声画面](docs/demo/autofa-visual.gif)](docs/demo/README.md)
+
+**AutoFA 知识解说（V0.5）**　从 47.1 秒原片截取的 4 秒画面。下方金色圆样片单独验证渲染管线。
+
 [![本地渲染样片，金色圆向右移动](docs/demo/render-preview.gif)](docs/demo/README.md)
 
 [播放或下载带声原片](docs/demo/trusted-render.mp4) · [跟随真实交接与路由演示](docs/demo/README.md)

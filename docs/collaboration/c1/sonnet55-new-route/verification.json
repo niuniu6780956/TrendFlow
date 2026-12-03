@@ -1,0 +1,73 @@
+{
+  "baseline": "d0e7b5e1da5808a3b6a7c387ad44ec96a23247e7",
+  "date": "2026-12-03 Asia/Shanghai",
+  "alias_used": "deepseek_reviewer",
+  "model_id_requested": "claude-sonnet-5.5",
+  "reported_model_id": null,
+  "provider": "relay_b155e108",
+  "protocol": "anthropic",
+  "fixture": "isolated synthetic Alpha review, content_reviewer in-memory alias override only",
+  "runtime_status": "failed",
+  "elapsed_seconds": 10.953000000008615,
+  "calls_started": 1,
+  "error": {
+    "code": "MODEL_REQUEST_FAILED",
+    "category": "http_error",
+    "http_status": 520,
+    "request_id": null,
+    "retry_suggestion": "Inspect configuration or provider response",
+    "summary": "http_error"
+  },
+  "usage": {
+    "cost": null
+  },
+  "billing_status": "unknown",
+  "response": {
+    "http_status": 520,
+    "format": "HTML error page, not model JSON",
+    "title": "teamsoclo.site | 520: Web server is returning an unknown error",
+    "bytes": 7364,
+    "sha256": "76e6f9798d5ccd06682bc3a7b643c2c63d1f6758fc8887e674c5126a938fabf9"
+  },
+  "validation": {
+    "response_completeness": "not accepted; HTTP520",
+    "schema": "not_reached",
+    "semantics": "not_reached",
+    "formal_report": false
+  },
+  "request_parameters": {
+    "task_id": "e4559c2e51a943438371d0592cf7282a",
+    "protocol": "anthropic",
+    "parameters": {
+      "model": "claude-sonnet-5.5",
+      "max_tokens": 4096
+    },
+    "requested_output_tokens": 4096,
+    "read_timeout": null,
+    "task_timeout": 120,
+    "checked_before_submission": true
+  },
+  "raw_response_retained_local": true,
+  "raw_body_uploaded": false,
+  "evidence_hashes": {
+    "attempt.json": "00730b8b2c9bdfb2d53c86e6d4a160f023aedba981cd7c822510b09893c45cbc",
+    "events.jsonl": "83a77012c9430b0ea813e265956da2ee6a4ba1864a2691dbd25311ba264ec408",
+    "provider-response.json": "8452b6e64ec87eac5d62b682be9f25ab600ce55db82d4a8c2d996cde9bd34fc1",
+    "request-parameters.json": "ab6faae2b933ffb408d08ed1cf0aa71c443f67d070ed960822184d67c4900b20",
+    "result.json": "968601db198dc765a11ba6c732e3b48c6a4bc3ec0efb1c8c6e020690c30e9df4"
+  },
+  "preservation": {
+    "models_providers_equal_pre_call_isolated_snapshot": true,
+    "original_gateway_state_unchanged": true,
+    "roles_and_production_settings_unchanged": true,
+    "production_evidence_sha256": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+    "production_attempts": 8
+  },
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "media_uploads": 0,
+  "other_models_called": 0,
+  "production_tasks_called": 0,
+  "D_started": false,
+  "report_generation_note": "Post-call helper expected JSON but response was HTML. Recovered report offline from retained response and runtime receipts; no second request."
+}

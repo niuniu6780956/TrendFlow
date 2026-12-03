@@ -2,7 +2,15 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
-## 最新：用户明确指定Sonnet 4.6后单次请求仍503
+## 最新：新Sonnet 5.5路由单次请求返回520（基线d0e7b5e）
+
+- 用户新配兼容别名deepseek_reviewer为claude-sonnet-5.5（带小数点）/ relay_b155e108 / Anthropic；本轮按新配置原样请求一次，没有调用仍指向原渠道的claude_sonnet_55。
+- 参数收据确认model=claude-sonnet-5.5、max_tokens=4096。约10.953秒返回HTTP520 / http_error，正文为HTML“Web server is returning an unknown error”，无审核JSON、未报告执行模型ID，Schema及证据校验未进入，无正式报告。
+- Token及费用unknown。原始响应/参数/失败收据保留，报告整理的HTML解析问题已离线恢复，无第二次请求；[本次验收](docs/collaboration/c1/sonnet55-new-route/acceptance.md)记录参数和哈希。
+- 本轮只对内存中的独立合成夹具选择新路由，正式两岗、专用别名、claude_director、配置及原生产证据均未改，生产尝试仍8。
+  自动重试/其他模型/备用/媒体/生产任务调用0；旧503记录保留，无业务代码或新增回归，已停止，不进入D。
+
+## 历史：用户明确指定Sonnet 4.6后单次请求仍503
 
 - 用户在5.5请求结束后明确要求直接请求4.6，本轮新增且仅执行4.6一次，不是自动重试。现有兼容别名deepseek_reviewer指向claude-sonnet-4-6 / relay_d067fbed / Anthropic。
 - 内存中的独立合成审核夹具临时选择这条路由；真实出站参数收据确认model=claude-sonnet-4-6、max_tokens=4096，正式claude_sonnet_55及两岗绑定未变。
@@ -67,7 +75,7 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为master `55bf218`；先按原专用别名请求5.5一次，随后用户明确指定4.6，再仅请求4.6一次，均503，无审核JSON。没有自动重试或永久变更模型配置。
+最新一轮基线为master `d0e7b5e`；用户将兼容别名改为新渠道的claude-sonnet-5.5后，本轮仅请求一次返回520 HTML错误，无审核JSON；没有自动重试或永久变更模型/岗位配置。
 上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 

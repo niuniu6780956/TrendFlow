@@ -46,7 +46,9 @@ class CodexAppServerExecutor:
         if self.settings.execution_environment=='wsl':
             from .wsl_runtime import sdk_args
             extra['launch_args_override']=sdk_args(self.settings,self.workspace)
-        cfg=CodexConfig(codex_bin=self.settings.binary(),cwd=str(self.workspace),
+        # With launch_args_override the SDK starts wsl.exe directly. Resolving
+        # an unrelated Windows CLI here can prevent a valid Linux launch.
+        cfg=CodexConfig(codex_bin=None if extra else self.settings.binary(),cwd=str(self.workspace),
                         config_overrides=self.settings.config_overrides(self.workspace),env=sdk_env(),
                         client_name='trendflow',client_title='TrendFlow',client_version='0.5.0',**extra)
         self.codex=AsyncCodex(cfg)

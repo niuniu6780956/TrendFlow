@@ -1,0 +1,40 @@
+# C.5 Codex 执行器分层验收
+
+基线 `fe55639`。本轮只做本地初始化、日志核对和无认证 HTTPS HEAD 对照，新增模型回合为 0。当前阻塞在 WSL 控制进程到服务端的网络路径。真实文本、文件、源码、MP4 和三岗交接仍待验收。
+
+| 链路 | 本机证据 |
+| --- | --- |
+| Windows CLI | PATH 命中用户目录下 `AppData/Local/OpenAI/Codex/bin/05cc0fd428644ef6/codex.exe`，版本 0.171.0-alpha.13.2，官方登录状态为 ChatGPT，配置模型 gpt-6.1-sol / openai。当前进程没有 HOME、CODEX_HOME 或代理环境变量。Codex 使用用户主目录下的 .codex，Windows 系统已配置代理。 |
+| WSL CLI | Ubuntu-24.04 的 trendflow 用户，HOME 为 /home/trendflow，配置目录为其下的 .codex。PATH 未命中 codex，项目实际用绝对路径 /opt/trendflow/codex/codex，版本 0.169.1，ChatGPT 登录有效。Linux 配置文件未指定模型，项目创建线程时显式指定 gpt-6.1-sol。代理环境变量为空。 |
+| WSL 独立 App Server | 在同一个映射后的隔离目录直接启动 Linux 二进制，以 stdio 发送 initialize。8.875 秒收到 Linux 平台响应，关闭 stdin 后退出码 0。 |
+| TrendFlow 封装 | Windows Python SDK openai-codex 0.169.1 与 Linux CLI 版本一致。相同工作目录，经 wsl.exe --distribution / --user / --cd 和原安全覆盖参数启动。2.437 秒完成 initialize，随后正常关闭，未新建线程。两次历史会话均已收到 thread 和 turn ID。 |
+
+WSL 可用内存采样约 5.3 GiB，诊断前采样运行中的 Linux codex 进程为 0。这些数据不足以还原历史峰值。原始会话保留本地。
+
+### 故障证据
+
+从 WSL 本地日志库以 C.3 和 C.4 **各自的线程与进程 ID** 限定查询。两次均有 `codex_core::responses_retry` 的流中断与 `workspace routing discovery timed out`。C.4 最终记录的是外层中断，C.3 最终返回路由超时。没有观察到成功的文件操作。线程及回合由本地服务创建，启动成功仍可能在请求模型时遇到网络阻塞。[官方 App Server 协议](https://developers.openai.com/codex/app-server/)
+
+对同一 `https://chatgpt.com/backend-api/codex/responses` 进行无凭据 HEAD 对照，不发送提示词、Cookie 或媒体。Windows 采用系统代理时 0.98 秒收到 HTTP 405，直连超时；WSL 默认路径 DNS 返回地址，但 curl 在 6 秒内未收到 HTTP 响应（退出 28）。WSL 网络模式为 NAT。Windows 代理只监听 127.0.0.1:7890，WSL 自身同一地址拒绝连接，使用 NAT 宿主地址测试该端口也超时。新的文本探针在相同 WSL 启动环境复核得到退出 28，未预留回合。
+
+这些对照证实了当前 WSL 与 Windows 代理的可达性差异，并把历史失败定位到开始文件操作前的模型流路由阶段。官方内部路由发现使用的具体地址、历史故障是否完全由这一个网络因素造成、真实模型能否在路径恢复后正常执行，仍为 unknown。
+
+### 本轮代码修复
+
+- SDK 本地源码 `openai_codex/client.py` 在提供 `launch_args_override` 时直接运行该参数。封装此前仍提前解析无关的 Windows codex.exe。现在 WSL 启动只依赖已配置的 Linux 二进制，Windows 原生模式继续使用其原查找逻辑。此前环境能找到 Windows CLI，这项缺陷不是两笔既有超时的证据。
+- 技术岗位事件现可保留 SDK 流错误类别及可用的 willRetry 布尔值。原先只有 method，调查人员需要再查会话库。持久化元数据不包含原始错误正文。
+- 新增专项文本入口。默认只检查 WSL 控制进程的 HTTPS 可达性。无 HTTP 响应就在创建线程之前停止；一次性预留、原沙箱和超时中断用于获准后的唯一回合。未改变生产请求、权限、认证或网络。相关离线测试 9 项通过。
+
+### L1 授权预览
+
+前置条件为 WSL 经用户认可的出口能收到目标 HTTPS 响应。目前不满足。下一步是确定该专用 WSL 控制进程可使用的现有出口，并先以无凭据 HEAD 验证。仅有 Windows 回环代理时，涉及宿主或 WSL 网络设置的变更需另行确认影响范围。暂不迁移执行器。
+
+| 范围 | 固定值 |
+| --- | --- |
+| 路由 | 现有 WSL2、官方 App Server、ChatGPT 登录、gpt-6.1-sol |
+| 输入 | `Do not use tools or read or write files. Reply exactly C5_TEXT_OK.` |
+| 上限 | 最多 1 个线程、1 个回合，90 秒，包括握手。SDK 未提供硬输出上限，仅需一个标记。实际 Token 和费用未知。 |
+| 判定 | turn/completed 成功、回复精确匹配，无工具事件。超时中断，保留收据，停止。 |
+| 命令 | 默认预检 `.venv\Scripts\python.exe -m tools.c5_codex_text`。仅在获得 L1 授权后可追加 `--authorize-one-text-turn`。 |
+
+L1 通过后才能预览 L2 在新目录创建、读取并修改文件，核对两次内容及最终哈希。L3 由 Codex 交付可执行 HTML/CSS/JS，记录源码来源和哈希。L4 用该源码通过真实 Chrome/Playwright 和 FFmpeg 渲染 6 秒视频，核对时长、尺寸、帧率、完整解码和文件哈希。L5 按三个岗位各自真实入口核对输入输出哈希和交接记录。每级单独授权；本轮没有产生这些交付物。

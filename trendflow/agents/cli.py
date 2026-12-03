@@ -44,7 +44,14 @@ async def existing_codex_factory(workspace,event,role):
     stage_existing_skill(settings,workspace,role)
     def safe_event(payload):
         # Forward only stable metadata, never entire prompt/source/RPC payloads.
-        event('codex_metadata',{'session_id':payload.get('session_id'),'active_turn_id':payload.get('active_turn_id'),'method':payload.get('method')})
+        metadata={'session_id':payload.get('session_id'),'active_turn_id':payload.get('active_turn_id'),'method':payload.get('method')}
+        if payload.get('method')=='error':
+            from ..diagnostics import classify
+            params=payload.get('params') or {}
+            metadata['error_category']=classify((params.get('error') or {}).get('message',''))
+            if isinstance(params.get('willRetry'),bool):
+                metadata['will_retry']=params['willRetry']
+        event('codex_metadata',metadata)
     async with CodexAppServerExecutor(settings,workspace,safe_event).connect() as executor:
         await executor.start()  # a fresh context for this independent technical role
         watch=asyncio.create_task(RenderBridge(workspace).watch()) if 'render_existing_scene' in role.allowed_tools else None

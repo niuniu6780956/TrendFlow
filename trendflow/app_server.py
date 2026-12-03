@@ -8,12 +8,14 @@ from .mcp_client import clean_env
 from .diagnostics import classify
 import os
 
-def sdk_env():
+def sdk_env(*, wsl=False):
     # SDK env merges into os.environ rather than replacing it. Explicitly clear
     # credential-bearing entries so provider keys cannot leak into Codex tools.
     env=clean_env()
     for key in os.environ:
         if any(part in key.upper() for part in ('KEY','TOKEN','SECRET','PASSWORD')):
+            env[key]=''
+        if wsl and key.upper() in {'HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY'}:
             env[key]=''
     return env
 
@@ -49,7 +51,7 @@ class CodexAppServerExecutor:
         # With launch_args_override the SDK starts wsl.exe directly. Resolving
         # an unrelated Windows CLI here can prevent a valid Linux launch.
         cfg=CodexConfig(codex_bin=None if extra else self.settings.binary(),cwd=str(self.workspace),
-                        config_overrides=self.settings.config_overrides(self.workspace),env=sdk_env(),
+                        config_overrides=self.settings.config_overrides(self.workspace),env=sdk_env(wsl=bool(extra)),
                         client_name='trendflow',client_title='TrendFlow',client_version='0.5.0',**extra)
         self.codex=AsyncCodex(cfg)
         try:

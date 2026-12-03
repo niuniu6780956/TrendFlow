@@ -151,6 +151,7 @@ class Settings:
             # Windows MCP entries have no Linux transport and must not be copied.
             result['mcp_servers']={}
             result['plugins']={}
+            result['shell_environment_policy']['exclude'].append('*PROXY*')
             result['shell_environment_policy']['set']={'PATH':'/opt/trendflow/node/bin:/usr/local/bin:/usr/bin:/bin',
                 'TMPDIR':cwd+'/.tmp','XDG_CACHE_HOME':cwd+'/.cache','XDG_CONFIG_HOME':cwd+'/.config'}
         return result

@@ -26,7 +26,7 @@ def check_transport(settings, workspace):
            "--disable", "--head", "--silent", "--output", "/dev/null", "--write-out", "%{http_code}",
            "--max-time", "6", ORIGIN]
     try:
-        proc = subprocess.run(cmd, capture_output=True, timeout=20, env={**os.environ, **sdk_env()})
+        proc = subprocess.run(cmd, capture_output=True, timeout=20, env={**os.environ, **sdk_env(wsl=True)})
     except subprocess.TimeoutExpired:
         return {"http_status": None, "reachable": False, "launch_timeout": True}
     status = int(proc.stdout) if proc.stdout.strip().isdigit() else 0

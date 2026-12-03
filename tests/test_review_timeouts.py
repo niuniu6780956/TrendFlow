@@ -104,6 +104,8 @@ def test_phase_diagnostics_retain_only_type_names(cls,phase):
 
 def test_single_review_timeout_override_reaches_httpx_without_changing_defaults(tmp_path):
     r=make_registry(tmp_path);role=r.get('content_reviewer');_,inputs,output=fixture(role)
+    # Keep the historical Chat transport regression explicit after the Sonnet role migration.
+    r.gateway.models[role.model_alias].protocol='chat';r.gateway.models[role.model_alias].prompt_json=False
     r.gateway.models[role.model_alias].chat_token_field='max_tokens'
     observed=[]
     def handler(request):

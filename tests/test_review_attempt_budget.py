@@ -12,6 +12,8 @@ from trendflow.gateway import AgentRouter
 
 def test_4096_is_one_attempt_only_and_reaches_serialized_request(tmp_path):
     r=make_registry(tmp_path);role=r.get('content_reviewer');_,inputs,output=fixture(role)
+    # This regression exercises the Chat wire contract independently of production role routing.
+    r.gateway.models[role.model_alias].protocol='chat';r.gateway.models[role.model_alias].prompt_json=False
     r.gateway.models[role.model_alias].chat_token_field='max_tokens'
     calls=[]
     def handler(request):

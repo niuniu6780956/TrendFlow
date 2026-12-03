@@ -35,7 +35,7 @@ class Scheduler:
         model['prompt_hash']=file_hash(self.registry.root/role.prompt_path)
         return model
 
-    def preview(self,pid,tid,*,single_task=False,next_retry=False):
+    def preview(self,pid,tid,*,single_task=False,next_retry=False,attempt_output_budget=None):
         row=self.store.task(pid,tid);body=self.store.body(pid);spec=row['spec']
         value={'production_id':pid,'task_id':tid,'attempt_number':row['next_attempt'],
             'plan_hash':body['plan_hash'],'task_hash':digest(spec),'model':self.binding(spec),
@@ -44,13 +44,18 @@ class Scheduler:
         if next_retry:value['attempt_number']=max([a['number'] for a in self.store.attempts(pid,tid)],default=0)+1
         if single_task:
             value.update(execution_scope='single_task',inputs_signature=self.inputs_signature(pid,tid)[0])
+        if attempt_output_budget is not None:
+            role=self.registry.get(spec['role_id'])
+            if not single_task or type(attempt_output_budget) is not int or not 1<=attempt_output_budget<=role.output_budget:
+                raise ValueError('Single-attempt output budget must fit the existing role limit')
+            value.update(attempt_output_budget=attempt_output_budget,output_budget=attempt_output_budget)
         return value
 
     def authorize(self,pid,tid,expected,*,paid=False,codex=False,media_ids=(),network=False,retry_transient=False,reference_hashes=()):
         with self.store.transaction():
             row=self.store.task(pid,tid)
             if row['status'] in TERMINAL|{'running'}:raise ValueError('Task requires explicit retry operation or is terminal')
-            preview=self.preview(pid,tid,single_task=expected.get('execution_scope')=='single_task')
+            preview=self.preview(pid,tid,single_task=expected.get('execution_scope')=='single_task',attempt_output_budget=expected.get('attempt_output_budget'))
             if expected!=preview:raise ValueError('Authorization must match current reviewed preview exactly')
             role=self.registry.get(row['spec']['role_id'])
             if role.model_family=='Codex' and not codex:raise ValueError('Codex authorization required')
@@ -171,7 +176,7 @@ class Scheduler:
             (pid,row['spec']['task_id'],row['next_attempt'])).fetchone()
         if not raw:return None
         value=json.loads(raw[0])
-        if value['preview']!=self.preview(pid,row['spec']['task_id'],single_task=value['preview'].get('execution_scope')=='single_task'):return None
+        if value['preview']!=self.preview(pid,row['spec']['task_id'],single_task=value['preview'].get('execution_scope')=='single_task',attempt_output_budget=value['preview'].get('attempt_output_budget')):return None
         return value
 
     def _ready(self,pid,row,*,single_task=False):
@@ -193,6 +198,7 @@ class Scheduler:
             self._block(pid,row,'awaiting_authorization','EXACT_TASK_ATTEMPT_GRANT_REQUIRED');return None
         if (grant['preview'].get('execution_scope')=='single_task')!=single_task:
             self._block(pid,row,'awaiting_authorization','EXECUTION_SCOPE_MISMATCH');return None
+        spec=spec.model_copy(update={'output_budget':grant['preview']['output_budget']})
         state=self.runtime.availability(role,spec.required_capabilities,retry_transient=grant['retry_transient'])
         if state['status']!='ready':
             kind='blocked_capability' if state['status']=='capability_missing' else 'awaiting_authorization' if state['status']=='awaiting_authorization' else 'blocked_model'

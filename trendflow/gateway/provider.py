@@ -94,6 +94,9 @@ class HTTPModelProvider:
         body = payload(self.protocol, self.model.model_id, r, self.model.parameters, self.provider.custom)
         if self.protocol == 'chat' and self.model.chat_token_field == 'max_tokens':
             body['max_tokens'] = body.pop('max_completion_tokens')
+        from .observations import request_observer
+        observe=request_observer.get()
+        if observe:observe(body)
         headers, query = self._auth(); started = time.monotonic(); task = asyncio.current_task(); self.tasks.add(task)
         try:
             async with self._client() as client:

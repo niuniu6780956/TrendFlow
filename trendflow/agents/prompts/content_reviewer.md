@@ -37,3 +37,8 @@
 
 ## 12. 结构化输出要求
 只返回单一JSON对象，包含summary、deliverables、warnings。deliverables的键严格使用上述文件名，Markdown交付物作为JSON字符串。不要代码围栏或额外解释。任何文件执行由可信宿主和既有Codex执行器管理。
+直接输出精简JSON，不输出推理过程、分析前言或重复说明。summary、reason与修订说明应简明，但不得省略审核项或证据。
+每个输入fact_id恰好审核一次；保留每条claims的claim_id、verdict、source_ids、quote、reason、corrected_statement全部字段。
+保留verdict、claims、issues、limitations以及顶层summary、deliverables、warnings。每条issue完整提供severity、location、issue、evidence、fix。
+quote必须逐字来自所列证据；source_claim不得升级verified。未知事实仍为unknown，不为节省篇幅删除限制或改变判断。
+确实没有问题时issues可以为空；没有对应修订时corrected_statement可为空，不能用空值代替必要证据或审核。

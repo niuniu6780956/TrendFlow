@@ -207,7 +207,14 @@ class AgentRuntime:
                         content=[text,*built['media']]
                     request=Request(messages=[{'role':'user','content':content}],system=system,schema=role.output_schema,
                                     max_tokens=task.max_output_tokens,allow_paid=allow_paid,allow_media=allow_media)
-                    from ..gateway.observations import response_observer
+                    from ..gateway.observations import response_observer,request_observer
+                    def retain_request_parameters(body):
+                        parameters={key:body[key] for key in ('model','max_tokens','max_completion_tokens','max_output_tokens') if key in body}
+                        if protocol=='chat':
+                            limits=[parameters[k] for k in ('max_tokens','max_completion_tokens') if k in parameters]
+                            if limits!=[task.max_output_tokens]:raise AgentBlocked('failed','REQUEST_OUTPUT_PARAMETER_MISMATCH')
+                        atomic_json(folder/'request-parameters.json',{'task_id':task.task_id,'protocol':protocol,
+                            'parameters':parameters,'requested_output_tokens':task.max_output_tokens,'checked_before_submission':True})
                     def retain_provider_response(status,body):
                         item={'task_id':task.task_id,'evidence_source':self.source,'validation_status':'unvalidated_response',
                               'http_status':status,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)}
@@ -219,8 +226,11 @@ class AgentRuntime:
                         else:item['body']=text
                         atomic_json(folder/'provider-response.json',item)
                     observation=response_observer.set(retain_provider_response)
+                    request_observation=request_observer.set(retain_request_parameters)
                     try:response=await self.router.generate(role.model_alias,request)
-                    finally:response_observer.reset(observation)
+                    finally:
+                        response_observer.reset(observation)
+                        request_observer.reset(request_observation)
             result.usage=self.sanitize(response.usage)
             raw=response.model_dump()
             raw_bytes=json.dumps(raw,ensure_ascii=False).encode('utf-8')

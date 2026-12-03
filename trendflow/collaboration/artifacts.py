@@ -2,6 +2,7 @@
 import hashlib
 import json
 import mimetypes
+from contextlib import nullcontext
 from pathlib import Path
 from uuid import uuid4
 import jsonschema
@@ -49,7 +50,8 @@ class ArtifactStore:
         target=safe_path(self.store.root,relative,exists=False);target.parent.mkdir(parents=True,exist_ok=True)
         with target.open('xb') as f:f.write(data)
         content_hash=hashlib.sha256(data).hexdigest()
-        with self.store.transaction():
+        # A host recovery may own an outer transaction spanning all registrations.
+        with (nullcontext() if self.store.db.in_transaction else self.store.transaction()):
             self.store.body(pid)
             for parent in parents:self.verify(pid,parent)
             row=self.store.db.execute('SELECT MAX(version) FROM artifacts WHERE pid=? AND slot=?',(pid,slot)).fetchone()

@@ -278,7 +278,9 @@ class Scheduler:
                 allow_network=grant['network'],allow_codex=grant['codex'],retry_unavailable=grant['retry_transient'])
             value=result.model_dump()
             if result.evidence_source!=self.runtime.source:raise ValueError('Evidence source mismatch')
-            if grant['preview'].get('execution_scope')=='single_task' and (result.usage.get('output_tokens') or 0)>spec.output_budget:
+            if (grant['preview'].get('execution_scope')=='single_task'
+                and self.store.body(pid).get('single_task_usage_policy')!='record_only'
+                and (result.usage.get('output_tokens') or 0)>spec.output_budget):
                 raise AgentBlocked('failed','ONE_SHOT_USAGE_EXCEEDS_REQUEST_LIMIT')
             artifact_ids=[]
             if result.status=='completed':

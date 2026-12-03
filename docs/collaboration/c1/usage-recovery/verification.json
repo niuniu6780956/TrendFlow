@@ -1,0 +1,261 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "baseline": "0bff3ae",
+  "project_usage_policy": "record_only for graph and single-task entry; other projects unchanged",
+  "storyboard_recovery": {
+    "source_attempt_id": "7b9e26bc716a423bb35959a6c0db0ae2",
+    "reason": "用户授权离线复用已生成5镜候选；按原内容校验与原证据哈希复核后恢复正式登记，不调用GPT，保留原失败记录。",
+    "at": "2026-12-03T02:23:39.882273+00:00",
+    "evidence_hashes": {
+      "provider-response.json": "ef1c63d0ff9e53e156c90f9f1d6146d9337af1a79b5e408cb314d43fe85b4c0d",
+      "original-response.json": "eb07d98bc93e98b0911e9a42a304e5048886c886f37cb0b5ca415c30b712b754",
+      "candidate-output.json": "e87f2c7687d7ccefffe76c1f8ad285500aae4520399f6ec78ca3c7b1d7b77095",
+      "validated-output.json": "d3e151a4f5659cbb69c31965597bd93013f5c63b2ec4ded95774d6f4c497068d",
+      "result.json": "47b8c532200c2fac907f4a53c14a3d9e33eabc166f0a05a85b151bfdc2b5ecbe",
+      "attempt.json": "5c47d2bbf8705a9a6a51b384c17b10f21b137e915e34545fe6b16719ccc426a3"
+    },
+    "new_model_calls": 0,
+    "original_failure_preserved": true,
+    "validation": {
+      "schema_passed": true,
+      "semantic_checks_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance"
+    }
+  },
+  "formal_storyboard": [
+    {
+      "artifact_id": "cbf489013b5c4051be21acb2e7cae3bd",
+      "artifact_type": "storyboard.json",
+      "content_hash": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5",
+      "created_at": "2026-12-03T02:23:39.881271+00:00",
+      "creator_role": "storyboard_director",
+      "creator_task_id": "storyboard_director",
+      "evidence_source": "real",
+      "file_path": "objects/39f058e1af684dc993da664c228b3684/cbf489013b5c4051be21acb2e7cae3bd.json",
+      "frozen": false,
+      "parent_artifact_ids": [
+        "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "a5f4b718239b498e84ffeb216c64cb14",
+        "ea9422a4346c4149a0409e037445d1b7",
+        "25cc962ea69f4103ae3a08d15a1b47b1"
+      ],
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "slot": "storyboard_director/storyboard.json",
+      "validation_status": "validated",
+      "version": 1
+    }
+  ],
+  "review_preview": {
+    "preview_only": true,
+    "new_authorization_granted": false,
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "content_reviewer",
+    "role_id": "content_reviewer",
+    "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+    "manuscript_scope": "C阶段交接测试稿，不是成片最终稿",
+    "model": {
+      "alias": "deepseek_reviewer",
+      "provider": "relay_5cac7f40",
+      "actual_model_id": "deepseek-v4.1-flash",
+      "protocol": "chat",
+      "fingerprint": "3af9e84a5ccbe08522f736e86b5657afda1500aad7f5bc5977645adc9bd05a8c",
+      "role_hash": "d65c754fd98ee10823c3fe1df9b4c73e45dad6eeb877d808e19f849d8cf1caa8",
+      "prompt_hash": "b66c870262c4d72df36797f43927c402aa4ba4f2b27241fb967923cacbecccd5"
+    },
+    "inputs": [
+      {
+        "input_type": "brief",
+        "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "artifact_type": "brief",
+        "version": 1,
+        "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+        "frozen": true,
+        "creator_task": null,
+        "projection": {
+          "select": [],
+          "fields": [],
+          "adapter": "identity"
+        },
+        "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+      },
+      {
+        "input_type": "facts",
+        "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+        "artifact_type": "facts",
+        "version": 1,
+        "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "frozen": true,
+        "creator_task": null,
+        "projection": {
+          "select": [],
+          "fields": [],
+          "adapter": "identity"
+        },
+        "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+      },
+      {
+        "input_type": "evidence",
+        "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+        "artifact_type": "evidence",
+        "version": 1,
+        "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "frozen": true,
+        "creator_task": null,
+        "projection": {
+          "select": [],
+          "fields": [],
+          "adapter": "identity"
+        },
+        "projected_value_sha256": "de56624598f65b24ec3154c74a7e7c6f6c6c69329325b8afa48e64a8586e605e"
+      },
+      {
+        "input_type": "script",
+        "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+        "artifact_type": "script.json",
+        "version": 1,
+        "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+        "frozen": true,
+        "creator_task": "head_writer",
+        "projection": {
+          "select": [],
+          "fields": [],
+          "adapter": "script_text"
+        },
+        "projected_value_sha256": "9e52f67d4660f0459af39fa4f7ca73dca73d05c80900456019630d1649678295"
+      }
+    ],
+    "input_schema_passed": true,
+    "dependencies": [
+      {
+        "task_id": "head_writer",
+        "status": "completed",
+        "artifact_versions": [
+          {
+            "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+            "version": 1,
+            "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+          },
+          {
+            "id": "b5dc87391de14dc8b9407df317dfaaff",
+            "version": 1,
+            "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+          }
+        ]
+      },
+      {
+        "task_id": "storyboard_director",
+        "status": "completed",
+        "artifact_versions": [
+          {
+            "id": "cbf489013b5c4051be21acb2e7cae3bd",
+            "version": 1,
+            "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5"
+          }
+        ]
+      }
+    ],
+    "pending_dependencies": [],
+    "gates": [],
+    "authorization_snapshot_resolvable": true,
+    "single_task_authorization_preview": {
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "task_id": "content_reviewer",
+      "attempt_number": 1,
+      "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+      "task_hash": "8a7685737fb5e775199d891cc5995f4976f49d787d245a43d685310b23f31eb8",
+      "model": {
+        "alias": "deepseek_reviewer",
+        "provider": "relay_5cac7f40",
+        "actual_model_id": "deepseek-v4.1-flash",
+        "protocol": "chat",
+        "fingerprint": "3af9e84a5ccbe08522f736e86b5657afda1500aad7f5bc5977645adc9bd05a8c",
+        "role_hash": "d65c754fd98ee10823c3fe1df9b4c73e45dad6eeb877d808e19f849d8cf1caa8",
+        "prompt_hash": "b66c870262c4d72df36797f43927c402aa4ba4f2b27241fb967923cacbecccd5"
+      },
+      "max_calls": 1,
+      "output_budget": 2048,
+      "timeout": 120.0,
+      "authorization_scope": "default",
+      "evidence_source": "real",
+      "execution_scope": "single_task",
+      "inputs_signature": "32bc23203690c2643dd8d1344d61ad51653fe0ece21369ad376462a516dc8144"
+    },
+    "why_recheck_required": null,
+    "max_calls": 1,
+    "automatic_retries": 0,
+    "automatic_model_or_provider_switch": false,
+    "media_uploads": 0,
+    "max_output_tokens": 2048,
+    "task_timeout_seconds": 120.0,
+    "provider_timeout_seconds": 60.0,
+    "estimated_input_tokens": "unknown",
+    "estimated_output_tokens": {
+      "minimum": 0,
+      "requested_maximum": 2048
+    },
+    "price_basis": "unknown; no external price lookup",
+    "estimated_cost": "unknown",
+    "billing_note": "Output parameters are not absolute billing caps; timeout or validation failure may still be billed.",
+    "downstream_automatic_execution": false,
+    "future_permission": "Separate explicit permission required before each scoped execution.",
+    "current_attempts": 0
+  },
+  "review_attempt_id": "faf8631abf8c4b519285abc1d33a7e97",
+  "review_status": "failed",
+  "review_error": {
+    "category": "incomplete_response",
+    "code": "MODEL_REQUEST_FAILED",
+    "finish_reason": "length",
+    "http_status": null,
+    "request_id": null,
+    "retry_suggestion": "Inspect configuration or provider response",
+    "summary": "incomplete_response"
+  },
+  "review_usage": {
+    "cache_creation_tokens": null,
+    "cached_tokens": 6144,
+    "cost": null,
+    "input_tokens": 9295,
+    "output_tokens": 2048
+  },
+  "review_duration_seconds": 39.985000000015134,
+  "cost_status": "unknown",
+  "new_calls": {
+    "GPT": 0,
+    "Gemini": 0,
+    "DeepSeek": 1,
+    "Claude": 0,
+    "MiniMax": 0,
+    "new_Codex": 0
+  },
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "approved_frozen_manuscript_unchanged": true,
+  "old_failures_and_receipts_unchanged": true,
+  "review_original_local_evidence": {
+    "attempt.json": "53874e647c961ed65b2eb834d93b812909ba1ddb790879e8b9392b8ff475f9b5",
+    "events.jsonl": "1d5c5ebadd8d1dd061681b454a47b1cb7c84b4cf2214d4f00148dbcc0b2552da",
+    "provider-response.json": "739d46a50038ef3fd4e3ef08f226fa752c08909998cb55d6a5ec846c9be4c68f",
+    "result.json": "85f2e23a9b5466e7776a8bdb2a577634f5ea2bfb86fe1902704137710c17fcaf"
+  },
+  "passed_products": [
+    "head_writer/script.json version 1",
+    "head_writer/narration.md version 1",
+    "storyboard_director/storyboard.json recovered version 1"
+  ],
+  "not_passed": [
+    "content_reviewer: incomplete_response / length"
+  ],
+  "whole_C_acceptance": "not_completed",
+  "D_started": false,
+  "stopped": true,
+  "offline_tests": {
+    "targeted_passed": 27,
+    "regression_passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "regression_seconds": 132.26,
+    "not_added_together": true,
+    "full_suite_rerun": false
+  }
+}

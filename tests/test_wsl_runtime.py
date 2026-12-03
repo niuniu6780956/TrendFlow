@@ -4,7 +4,7 @@ from trendflow.config import Settings
 from trendflow.wsl_runtime import linux_path,sdk_args
 
 def test_windows_paths_map_to_task_mount_without_shell():
-    assert linux_path('C:\\Users\\华为\\video task')=='/mnt/c/Users/华为/video task'
+    assert linux_path('C:\\Users\\示例用户\\video task')=='/mnt/c/Users/示例用户/video task'
     assert linux_path('/opt/trendflow')=='/opt/trendflow'
 
 def test_wsl_policy_retains_deny_and_protected_metadata(tmp_path):

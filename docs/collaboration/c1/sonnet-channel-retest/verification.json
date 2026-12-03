@@ -1,0 +1,79 @@
+{
+  "baseline": "b6c2a808544b89b40e4dae427d0f7b3a7c8671a1",
+  "alias": "claude_sonnet_55",
+  "requested_model_id": "claude-sonnet-5-5",
+  "reported_model_id": null,
+  "provider": "relay_d067fbed",
+  "protocol": "anthropic",
+  "http_status": 503,
+  "finish_reason": null,
+  "calls_started": 1,
+  "runtime_status": "unavailable",
+  "validation": {
+    "passed": false
+  },
+  "usage": {
+    "cost": null
+  },
+  "cost_status": "unknown",
+  "elapsed_seconds": 4.422,
+  "error": {
+    "code": "MODEL_UNAVAILABLE",
+    "category": "upstream_no_available_accounts",
+    "http_status": 503,
+    "request_id": "15cd9f96-6628-4454-b279-736539c00d10",
+    "retry_suggestion": "Explicit bounded retry after inspection",
+    "summary": "upstream_no_available_accounts"
+  },
+  "output_text": "",
+  "output_artifacts": [],
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "media_uploads": 0,
+  "other_models": 0,
+  "production_task_calls": 0,
+  "configuration_changed_since_previous_test": false,
+  "previous_fingerprint": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c",
+  "current_fingerprint": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c",
+  "request_parameters": {
+    "task_id": "0e384e4792e042d5b4d5751fc00b0f96",
+    "protocol": "anthropic",
+    "parameters": {
+      "model": "claude-sonnet-5-5",
+      "max_tokens": 4096
+    },
+    "requested_output_tokens": 4096,
+    "read_timeout": null,
+    "task_timeout": 120,
+    "checked_before_submission": true
+  },
+  "evidence_hashes": {
+    "attempt.json": "c6e183b3cef59a7000bc66254d806bd0364ea8718c13b49741fe2a1b6dec6d31",
+    "events.jsonl": "c3911fda80f027e793427771aac3c4eea3153dbd9a2759f2ec98db3175bd78c8",
+    "provider-response.json": "39b2cc86b9db8484db2bcb0508b763c7081e85101b8c305f81498d79470ba351",
+    "request-parameters.json": "8a6391e321d20a2af22b06af579ed628dd0b0c9ad3069c2ef7279ffbe351ac26",
+    "result.json": "da7d3374b779e59cf86f524d4703bb568edf614262fa3fb7ecf81b59d02aac54"
+  },
+  "model_identity": "not_reported",
+  "fixture_expectation_passed": false,
+  "status": "not_passed",
+  "production_attempts": 8,
+  "production_unchanged": true,
+  "configuration_unchanged": true,
+  "production_evidence_sha256_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_evidence_sha256_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "configuration_hashes": {
+    "config/models.yaml": "883d049180857af466b9bb2817322ee83c194237b277dce227a5df9b2604f60e",
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/gateway-state.json": "044176d3117cc97a9886d08a23f9902b612c174c87e85b52e78cf6a92d083ae9",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879"
+  },
+  "channel_change_evidence": "Non-secret model/provider fingerprint is unchanged. Credential or server-side account-pool changes cannot be established from this fingerprint.",
+  "date": "2026-12-03 Asia/Shanghai",
+  "fixture_expectation_status": "not_reached; no model JSON obtained",
+  "real_schema_validation_status": "not_reached; upstream HTTP 503",
+  "raw_response_retained_local": true,
+  "raw_response_uploaded": false
+}

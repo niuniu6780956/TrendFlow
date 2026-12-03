@@ -2,7 +2,15 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
-## 最新：master全量与六套隔离复验（基线8674cdb）
+## 最新：Sonnet单次换渠道复测仍503（基线b6c2a80）
+
+- 用户表示渠道已改并授权再请求Sonnet，本轮仅claude_sonnet_55真实请求1次；仍为claude-sonnet-5-5 / relay_d067fbed / Anthropic，max_tokens=4096、读取60秒、独立任务120秒。
+- 约4.422秒返回HTTP503 / upstream_no_available_accounts，未报告实际执行模型ID，没有取得审核JSON，原Schema及证据验收未进入；未登记正式审核报告。
+- 与上一轮相比非密钥模型/供应商指纹未变；指纹不含密钥，不能判断是否改过密钥分组或服务端号池，不将“已换渠道”写成已证实的配置变化。
+- 输入/输出Token及费用unknown；原始响应、请求参数、失败收据留本地，脱敏哈希和请求ID见[本次验收](docs/collaboration/c1/sonnet-channel-retest/acceptance.md)。
+- 原生产状态、旧尝试/许可/事件/产物与工作区哈希不变，生产尝试仍8；配置与网关观察未改。其余模型/自动重试/备用/媒体均0，无业务代码修改或新增回归，失败后停止，未进入D。
+
+## 历史：master全量与六套隔离复验（基线8674cdb）
 
 - 24岗离线加载通过24、失败0、跳过0；本地availability为20 ready、4 capability_missing，后者为art_director、music_director、visual_reviewer、audiovisual_reviewer的媒体能力验证缺口。加载不等于全部真实能力通过。
 - 全量Python pytest -q：534通过、0失败、1跳过，共535项，394.234秒。
@@ -43,8 +51,8 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为master `8674cdb`，保持所有绑定不变，完成24岗加载、Python全量、原Node/vendor及六套隔离复验。
-本轮有5次真实网关请求，4项文本通过、Sonnet503；现有Codex临时夹具启动受阻，未开始模型回合。生产任务状态未变，C未完成，未进入D。
+最新一轮基线为master `b6c2a80`，用户授权Sonnet隔离复测1次，仍503，无审核JSON；没有重试或变更模型配置。
+上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 
 此文件按本地代码、验收报告、执行收据及测试日志整理。模拟通过、基础连接成功、真实岗位交付和人工验收分别记录。

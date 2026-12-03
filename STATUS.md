@@ -1,6 +1,17 @@
 # TrendFlow 当前状态
 
-更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.2迁移准备（路由阻塞）**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
+更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.3技术执行与多模态专项**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
+
+## 最新：C.3 Codex专项第一项结果（Node/Gemini继续独立进行）
+
+- 从c73849e继续，暂停Sonnet排查，保留全部绑定、内容审核阻塞和历史失败；不执行原生产任务。
+- 发现上次最小夹具缺少沙箱只读挂载的narration等父目录，补齐合法技术目录并拒绝逃逸链接。原Settings.policy、认证、网络、文件权限与模型未改。
+  原技术技能暂存入口统一准备目录，6项技术/WSL离线测试通过（2.96秒），原策略前后一致。
+- 获得用户单独授权后，最多三岗各一回合、600秒/4096建议输出Token，固定6秒640×360@15fps；实际仅动画开发岗一次。
+  真实线程/回合已成功创建，但约241.890秒HOST_EXECUTION_FAILED；自有会话task_complete记录workspace routing discovery timed out。
+- 没有动画源文件或成功结果回传，不认定Codex恢复；合成岗和QA岗按失败停止计划跳过，无调用。SDK一回合内10条error元数据留存，内部路由重试/用量/费用unknown，宿主未重试或换执行器。
+- [Codex专项报告](docs/collaboration/c3/codex.md)、[执行证据](docs/collaboration/c3/codex-verification.json)与授权计划已记录。原生产尝试仍8。
+  Gemini5项合成媒体另获授权，正在独立测试；Node环境及兼容修复、完整Python/Node回归继续进行，未进入D。
 
 ## 最新：C.2内容审核迁移离线验收与阻塞预览（基线0591496）
 
@@ -91,7 +102,7 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为master `0591496`。C.2仅做离线迁移准备，目标路由未证实可用，独立绑定未应用；已有503/520历史如实保留，阻塞预览不构成调用授权。
+本阶段初始基线为master `c73849e`。C.3技术执行/多模态/Node专项独立开展，Sonnet迁移继续阻塞且暂停排查；原503/520及三次DeepSeek失败保留。
 上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 

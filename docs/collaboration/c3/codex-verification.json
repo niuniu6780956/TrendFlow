@@ -1,0 +1,66 @@
+{
+  "baseline": "c73849e",
+  "real_turns_started": 1,
+  "configured_model": "gpt-6.1-sol",
+  "provider_reported_model": "not available",
+  "thread_created": true,
+  "turn_started": true,
+  "turn_completed_successfully": false,
+  "actual_session_error": "workspace routing discovery timed out",
+  "source": "own WSL session task_complete event; no credential files accessed",
+  "results": [
+    {
+      "role": "animation_engineer",
+      "status": "failed",
+      "duration": 241.88999999998487,
+      "usage": {
+        "cost": null
+      },
+      "error": {
+        "code": "HOST_EXECUTION_FAILED"
+      },
+      "calls_started": 1,
+      "model": "gpt-6.1-sol",
+      "executor": "existing App Server/WSL2",
+      "validation": {
+        "passed": false
+      },
+      "artifact_hashes": [],
+      "billing_status": "unknown"
+    },
+    {
+      "role": "composition_engineer",
+      "status": "skipped_prerequisite",
+      "model_turns": 0,
+      "billing_status": "unknown"
+    },
+    {
+      "role": "qa_engineer",
+      "status": "skipped_prerequisite",
+      "model_turns": 0,
+      "billing_status": "unknown"
+    }
+  ],
+  "files": {
+    "aeb9f84feceb4a6babf9bf8e26117bc5/attempt.json": "8a6f33ee58a2682a9b56abbecec3968fdf907e743e2be6387dd8b36426c4aec9",
+    "aeb9f84feceb4a6babf9bf8e26117bc5/events.jsonl": "ad4dbe7f1e77e4a838724997e12f7083aa4f0e2813a649c04d7ba04200bb6bde",
+    "aeb9f84feceb4a6babf9bf8e26117bc5/result.json": "9237b115085654c277bb95b150304ec30cd318de335e9569b29ec85ba04ded9f"
+  },
+  "workspace_mount_issue": "previous missing narration parent fixed; same sandbox policy; actual thread/turn now created",
+  "generated_animation_source": false,
+  "actual_model_render": false,
+  "composition_and_qa_real_entry": "not_run; skipped prerequisite under authorization",
+  "auth": "existing official ChatGPT WSL login unchanged",
+  "wsl_kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "codex_version": "0.169.1",
+  "sandbox_network_enabled": false,
+  "local_tests": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 2.96
+  },
+  "automatic_host_retry": false,
+  "sdk_metadata_errors": 10,
+  "sdk_internal_routing_retry_details": "unknown; one executor turn, no supervisor retry",
+  "cost": "unknown"
+}

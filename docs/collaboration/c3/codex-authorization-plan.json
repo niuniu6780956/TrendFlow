@@ -1,0 +1,79 @@
+{
+  "authorization_granted": false,
+  "plan_only": true,
+  "calls": [
+    {
+      "role": "animation_engineer",
+      "alias": "existing_codex",
+      "model": "gpt-6.1-sol",
+      "executor": "existing App Server / WSL2",
+      "max_turns": 1,
+      "requested_output_tokens": 4096,
+      "output_limit": "advisory only; SDK has no max_tokens enforcement",
+      "task_deadline_seconds": 600,
+      "task_sha256": "7e63025a98aa26c0b7d14bf1526f25c53f22a53b8265a5c6485d342579fb96f2"
+    },
+    {
+      "role": "composition_engineer",
+      "alias": "existing_codex",
+      "model": "gpt-6.1-sol",
+      "executor": "existing App Server / WSL2",
+      "max_turns": 1,
+      "requested_output_tokens": 4096,
+      "output_limit": "advisory only; SDK has no max_tokens enforcement",
+      "task_deadline_seconds": 600,
+      "task_sha256": "ff1dbfb6372e13e4b9a5a432a814f22a24a130d0bb15be1f884c9cee452dce12"
+    },
+    {
+      "role": "qa_engineer",
+      "alias": "existing_codex",
+      "model": "gpt-6.1-sol",
+      "executor": "existing App Server / WSL2",
+      "max_turns": 1,
+      "requested_output_tokens": 4096,
+      "output_limit": "advisory only; SDK has no max_tokens enforcement",
+      "task_deadline_seconds": 600,
+      "task_sha256": "d59d99a017da6c2d634c7df75e4a1a07313edcbbb1ca31f3eec2ea14930ae5b1"
+    }
+  ],
+  "max_model_turns": 3,
+  "requested_output_tokens_total": 12288,
+  "fees": "unknown; ChatGPT Codex official login; actual token accounting only, no fixed billing cap",
+  "no_retries": true,
+  "fallbacks": false,
+  "media_uploads": 0,
+  "production_tasks": 0,
+  "extra_network_or_filesystem_permissions": false,
+  "execution_order": [
+    "animation_engineer",
+    "composition_engineer",
+    "qa_engineer"
+  ],
+  "failure_policy": "One attempt each; failed prerequisite skips dependent real tasks. No regeneration/retry. Preserve all receipts.",
+  "scene": {
+    "topic": "C3 sandbox acceptance: moving yellow circle and blue square on warm light background",
+    "duration_seconds": 6,
+    "width": 640,
+    "height": 360,
+    "fps": 15,
+    "narration": "none",
+    "music": "none",
+    "sound": "local quiet synthetic tone only, no paid TTS",
+    "model_generated_assets": "HTML/Canvas source only",
+    "timeline": [
+      "0-2s yellow circle moves left to center",
+      "2-4s blue square enters right",
+      "4-6s shapes exchange positions continuously"
+    ],
+    "quality_scope": "technical test; no original production content or creative final acceptance"
+  },
+  "success_criteria": [
+    "real thread and single completed turn",
+    "source files exist, not model claims only",
+    "real Chrome/Playwright/FFmpeg render",
+    "6s 640x360 15fps media full decode and frames checked",
+    "QA files and host verification retained"
+  ],
+  "note": "Renderer/local technical checks are authorized by user C3. No media upload or other API. This plan is not execution authorization.",
+  "user_authorization": "explicit authorization received for up to three turns; only animation turn used; dependents skipped"
+}

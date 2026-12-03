@@ -4,8 +4,27 @@ import shutil
 from .base import AgentBlocked
 
 
+def prepare_technical_workspace(workspace):
+    """Materialize legitimate parents of existing read-only sandbox mounts.
+
+    No policy edits, placeholder media, or invented validation receipts. Production
+    scaffolds already have these paths; isolated executor fixtures may not.
+    """
+    root=Path(workspace).resolve()
+    for name in ('src','assets','audio','narration','storyboard','requirements','tools','skill',
+                 'reference','research','logs','qa','out','out/render-history','out/versions',
+                 '.render-results','.tmp','.cache','.config'):
+        target=root/name
+        for part in (target,*target.parents):
+            if part==root:break
+            if part.is_symlink() or not part.resolve().is_relative_to(root):
+                raise AgentBlocked('failed','TECHNICAL_WORKSPACE_PATH_DENIED')
+        target.mkdir(parents=True,exist_ok=True)
+    return root
+
+
 def stage_existing_skill(settings,workspace,role):
-    workspace=Path(workspace).resolve()
+    workspace=prepare_technical_workspace(workspace)
     try:source=settings.skill_path().resolve()
     except Exception:raise AgentBlocked('capability_missing','EXISTING_MOTION_SKILL_REQUIRED') from None
     destination=workspace/'skill/motion-showreel'

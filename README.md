@@ -8,6 +8,10 @@ TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗�
 
 ## 先看实际效果
 
+[![本地渲染样片，金色圆向右移动](docs/demo/render-preview.gif)](docs/demo/README.md)
+
+[播放或下载带声原片](docs/demo/trusted-render.mp4) · [跟随真实交接与路由演示](docs/demo/README.md)
+
 | 可以查看的结果 | 它验证了什么 |
 | --- | --- |
 | [Ada 五镜交接记录](docs/collaboration/c1/usage-recovery/acceptance.md) | Gemini 双稿冻结后，GPT 分镜按引用与 0–20 秒时间轴校验，登记正式版本。原失败收据和恢复原因可追溯 |

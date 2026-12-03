@@ -1,0 +1,32 @@
+{
+  "source": "storyboard.json",
+  "version": 1,
+  "source_sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5",
+  "shots": [
+    {
+      "id": "ada-01",
+      "start": 0,
+      "end": 3.5
+    },
+    {
+      "id": "ada-02",
+      "start": 3.5,
+      "end": 7.5
+    },
+    {
+      "id": "ada-03",
+      "start": 7.5,
+      "end": 11.5
+    },
+    {
+      "id": "ada-04",
+      "start": 11.5,
+      "end": 15.5
+    },
+    {
+      "id": "ada-05",
+      "start": 15.5,
+      "end": 20
+    }
+  ]
+}

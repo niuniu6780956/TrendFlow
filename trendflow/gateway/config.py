@@ -70,6 +70,18 @@ class Registry:
         path = self.root / 'gateway-state.json'
         return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
+    def tested_capabilities(self, alias, protocol, state):
+        """Merge reviewed media evidence for this exact binding with live observations."""
+        path = self.root / 'reviewed-video-capabilities.json'
+        tested = dict(state.get('tested', {}))
+        if path.is_file():
+            reviewed = json.loads(path.read_text(encoding='utf-8'))
+            entry = reviewed.get(self.fingerprint(alias, protocol), {})
+            for capability in ('video', 'audio_video_joint', 'video_timestamps'):
+                if entry.get(capability):
+                    tested.setdefault(capability, True)
+        return tested
+
     def record(self, key, value):
         state = self.state(); state[key] = value
         atomic_json(self.root / 'gateway-state.json', state)

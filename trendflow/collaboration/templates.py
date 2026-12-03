@@ -40,7 +40,7 @@ def standard_plan(registry,pid,seeds,*,specified_topic=False,mock=False):
     add('storyboard_director','design',[script,facts,art],gates=['script'])
     add('motion_designer','design',[shots,art])
     add('asset_researcher','design',[shots,seed('assets')])
-    add('music_director','design',[story,seed('music_analysis'),seed('audio')],['copy_editor'])
+    add('music_director','design',[story,seed('music_analysis'),seed('video')],['copy_editor'])
     add('voice_director','design',[script],gates=['script'])
     add('editing_director','design',[shots,seed('speech_timeline'),seed('music_analysis'),assets],
         ['music_director','voice_director'],['production'])

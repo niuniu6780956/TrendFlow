@@ -213,10 +213,11 @@ class HTTPModelProvider:
 
     def capabilities(self):
         state = self.registry.state().get(self.registry.fingerprint(self.model.alias, self.protocol), {})
+        tested = self.registry.tested_capabilities(self.model.alias, self.protocol, state)
         return {'alias': self.model.alias, 'model_id': self.model.model_id, 'provider': self.provider.id,
                 'protocol': self.protocol, 'endpoint': safe_url(self.url()),
                 'adapter_support': sorted(SUPPORT[self.protocol]), 'declared': self.model.declared,
-                'tested': {c: state.get('tested', {}).get(c, 'unknown') for c in CAPABILITIES},
+                'tested': {c: tested.get(c, 'unknown') for c in CAPABILITIES},
                 'last_connection': state or {'status': 'unconfigured' if (self.model.auth or self.provider.auth).mode != 'none' and not self.vault.get(self.model.credential_ref or self.provider.id) else 'untested'}}
 
     async def health_check(self, *, allow_paid=False):

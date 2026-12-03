@@ -18,7 +18,7 @@ from .permissions import check_permissions, safe_path, MEDIA_TYPES
 from .validation import parse_object, validate_semantics
 from .tools import HostTools
 
-MEDIA_CAPS = {'images','audio','video','video_timestamps'}
+MEDIA_CAPS = {'images','audio','video','audio_video_joint','video_timestamps'}
 UNAVAILABLE = {'upstream_failure','upstream_no_available_accounts','authentication','access_restricted',
                'network_timeout','network_error','dns_error','tls_error','quota_exhausted','rate_or_quota',
                'endpoint_or_model_missing','model_resource_missing'}
@@ -68,7 +68,7 @@ class AgentRuntime:
             try: key = self.router.provider(model.alias).vault.get(model.credential_ref or model.provider)
             except Exception:return dict(base,status='unconfigured',code='CREDENTIAL_UNAVAILABLE',verified={})
             if (model.auth or p.auth).mode!='none' and not key:return dict(base,status='unconfigured',code='CREDENTIAL_UNAVAILABLE',verified={})
-        verified=state.get('tested',{})
+        verified=self.gateway.tested_capabilities(model.alias,protocol,state)
         category=(state.get('error') or {}).get('category')
         explicit_retry=retry_transient and category in RETRYABLE_HEALTH
         if category in UNAVAILABLE and not explicit_retry:

@@ -30,7 +30,7 @@ def media(tmp_path_factory):
     return root
 
 
-@pytest.mark.parametrize('role_id,kind,name',[('art_director',None,None),('visual_reviewer','image','image.png'),('music_director','audio','audio.wav'),('audiovisual_reviewer','video','with-audio.mp4')])
+@pytest.mark.parametrize('role_id,kind,name',[('art_director',None,None),('visual_reviewer','image','image.png'),('music_director','video','with-audio.mp4'),('audiovisual_reviewer','video','with-audio.mp4')])
 def test_real_attachments_in_explicit_mock_role_execution(tmp_path,media,role_id,kind,name):
     r=make_registry(tmp_path);role=r.get(role_id);task,_,out=fixture(role);workspace=tmp_path/'job';workspace.mkdir()
     if kind:
@@ -45,8 +45,9 @@ def test_real_attachments_in_explicit_mock_role_execution(tmp_path,media,role_id
     assert result.evidence_source=='mock' # actual attachment bytes do not imply real model acceptance
 
 
-def test_video_without_audio_blocks_before_model_call(tmp_path,media):
-    r=make_registry(tmp_path);role=r.get('audiovisual_reviewer');task,_,out=fixture(role)
+@pytest.mark.parametrize('role_id',['music_director','audiovisual_reviewer'])
+def test_video_without_audio_blocks_before_model_call(tmp_path,media,role_id):
+    r=make_registry(tmp_path);role=r.get(role_id);task,_,out=fixture(role)
     workspace=tmp_path/'job';workspace.mkdir();shutil.copyfile(media/'no-audio.mp4',workspace/'clip.mp4')
     task.input_artifacts.append(ArtifactInput(artifact_type='video',path='clip.mp4'))
     runtime,p=mock_runtime(r,role,out);result=run(runtime.run(task,workspace,allow_paid=True,allow_media=True))

@@ -121,9 +121,9 @@ ROLES = [
   '不编造作者、许可证、下载记录或文件哈希，不把平台可播放当成使用许可。',
   {'asset-manifest.json':obj({'assets':INPUTS['assets']}),
    'asset-license-report.json':obj({'decisions':arr(obj({'asset_id':S,'status':choice('allowed','requires_attribution','unknown','rejected'),'attribution_location':S,'license_evidence':S,'reason':S}))})}),
- ('music_director','音乐导演','声音剪辑','Gemini','gemini_media',['brief','story','music_analysis','audio'],
+ ('music_director','音乐导演','声音剪辑','Gemini','gemini_media',['brief','story','music_analysis','video'],
   '基于实际音乐、叙事情绪及授权条件选择专业配乐。',
-  ['结合实际音频与已测BPM、节拍、能量及段落，分别描述听感和测量值。','依据叙事转折选择整曲中的具体区间，记录入点出点和情绪用途。','核对授权、旁白掩蔽、既往重复使用及转场策略。'],
+  ['听看带音轨的完整候选视频，结合已测BPM、节拍、能量及段落，分别描述听感和测量值。','依据叙事转折选择整曲中的具体区间，记录入点出点和情绪用途。','核对授权、旁白掩蔽、既往重复使用及转场策略。'],
   '不按文件名伪造听感，不默认低质程序音乐；未真实听到时不得给出完整听审。',
   {'music-direction.json':obj({'emotional_arc':arr(S),'audio_observations':arr(S),'mix_constraints':arr(S)}),
    'music-selection.json':obj({'track_id':S,'in_seconds':N,'out_seconds':N,'beat_basis':S,'license_basis':S,'reason':S})}),
@@ -237,8 +237,7 @@ def build(force=False):
         if family == 'Codex': tools = ['workspace_read','workspace_write','approved_checks'] + (['render_existing_scene'] if role_id == 'composition_engineer' else [])
         caps = ['text']
         if role_id in ('art_director','visual_reviewer'): caps += ['images']
-        if role_id == 'music_director': caps += ['audio']
-        if role_id == 'audiovisual_reviewer': caps += ['audio','video']
+        if role_id in ('music_director','audiovisual_reviewer'): caps += ['video','audio_video_joint','video_timestamps']
         contract = {'input_schema':input_schema,'output_schema':output}
         (folder / 'contracts' / (role_id + '.json')).write_text(json.dumps(contract,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         rows.append(dict(role_id=role_id,display_name=name,department=department,model_alias=alias,model_family=family,

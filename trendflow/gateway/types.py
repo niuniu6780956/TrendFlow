@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ProtocolName = Literal['chat', 'responses', 'anthropic', 'gemini', 'custom']
 CAPABILITIES = ('text', 'stream', 'system', 'multi_turn', 'json', 'json_schema',
-                'tools', 'images', 'audio', 'video', 'video_timestamps', 'files',
+                'tools', 'images', 'audio', 'video', 'audio_video_joint', 'video_timestamps', 'files',
                 'reasoning', 'file_size_limit', 'audio_duration_limit', 'video_duration_limit')
 
 

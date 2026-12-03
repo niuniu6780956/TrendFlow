@@ -19,6 +19,16 @@ WSL 可用内存采样约 5.3 GiB，诊断前采样运行中的 Linux codex 进�
 
 这些对照证实了当前 WSL 与 Windows 代理的可达性差异，并把历史失败定位到开始文件操作前的模型流路由阶段。官方内部路由发现使用的具体地址、历史故障是否完全由这一个网络因素造成、真实模型能否在路径恢复后正常执行，仍为 unknown。
 
+### Windows 10 专项网络对照
+
+本机 Windows 10 build 19045，WSL 3.0.5.0，用户目录没有 .wslconfig。微软文档将镜像网络与自动代理列为 Windows 11 功能。[WSL 网络说明](https://learn.microsoft.com/en-us/windows/wsl/networking)
+
+用户另行授权一次无凭据 HEAD。临时监听绑定 **vEthernet (WSL) 的具体地址**，限制当前 Ubuntu 源 IP、一次性标记及 chatgpt.com:443 目标，计划经 Windows 现有回环代理转发。WSL curl 在 8 秒后退出 28，监听器未收到符合条件的 CONNECT，未连接上游，HTTP 状态未知。退出时已核对监听器关闭。零模型回合、零防火墙和认证变更，原 WSL2 沙箱策略继续生效。当前进程没有管理员权限。
+
+下一步需要在具备网络诊断权限的 Windows 会话中确认 WSL 虚拟网卡流量在哪一层被丢弃，或接入已批准且 WSL 可达的出口。有明确拦截证据后，才能确定是否需要仅限该接口、源地址及端口的规则。此次失败不能归因为某一条防火墙规则，也不足以支持迁移官方执行器。
+
+对探针执行时间窗口的只读复核显示，当前进程查询 Security 日志返回 LogInfoUnavailable，三个防火墙配置文件的 LogBlocked 均为关闭。现有日志未能提供匹配该次请求的丢包或规则证据。
+
 ### 本轮代码修复
 
 - SDK 本地源码 `openai_codex/client.py` 在提供 `launch_args_override` 时直接运行该参数。封装此前仍提前解析无关的 Windows codex.exe。现在 WSL 启动只依赖已配置的 Linux 二进制，Windows 原生模式继续使用其原查找逻辑。此前环境能找到 Windows CLI，这项缺陷不是两笔既有超时的证据。

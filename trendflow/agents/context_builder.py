@@ -67,7 +67,7 @@ class ContextBuilder:
                 records.append({'artifact_type':kind,'path':artifact.path,'sha256':digest})
                 if kind in MEDIA_TYPES:
                     inspection=inspect_media(path,kind)
-                    if role.role_id=='audiovisual_reviewer' and not inspection.get('has_audio'):
+                    if kind=='video' and role.role_id in ('music_director','audiovisual_reviewer') and not inspection.get('has_audio'):
                         raise AgentBlocked('capability_missing','VIDEO_HAS_NO_AUDIO_TRACK')
                     block = media_block(protocol,kind,path); media.append(block)
                     data.setdefault(kind,[]).append({'name':path.name,'mime':mimetypes.guess_type(path.name)[0],

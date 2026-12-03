@@ -156,7 +156,7 @@
         ],
         "additionalProperties": false
       },
-      "audio": {
+      "video": {
         "type": "array",
         "items": {
           "type": "object",
@@ -193,7 +193,7 @@
       "brief",
       "story",
       "music_analysis",
-      "audio"
+      "video"
     ],
     "additionalProperties": false
   },

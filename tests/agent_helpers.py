@@ -21,7 +21,7 @@ def make_registry(tmp_path):
         gw.models[alias]=ModelConfig(alias=alias,model_id='explicit-offline-model',provider='fixture',protocol=protocol,prompt_json=protocol=='anthropic')
     gw.save()
     for m in gw.models.values():
-        gw.record(gw.fingerprint(m.alias,m.protocol),{'status':'mock_ready','tested':{x:True for x in ('text','images','audio','video','video_timestamps')}})
+        gw.record(gw.fingerprint(m.alias,m.protocol),{'status':'mock_ready','tested':{x:True for x in ('text','images','audio','video','audio_video_joint','video_timestamps')}})
     return AgentRegistry(root/'agents.yaml',gateway=gw)
 
 

@@ -3533,13 +3533,15 @@
       "responsibilities": [
         "基于实际音乐、叙事情绪及授权条件选择专业配乐。",
         "不按文件名伪造听感，不默认低质程序音乐；未真实听到时不得给出完整听审。",
-        "结合实际音频与已测BPM、节拍、能量及段落，分别描述听感和测量值。",
+        "听看带音轨的完整候选视频，结合已测BPM、节拍、能量及段落，分别描述听感和测量值。",
         "依据叙事转折选择整曲中的具体区间，记录入点出点和情绪用途。",
         "核对授权、旁白掩蔽、既往重复使用及转场策略。"
       ],
       "required_capabilities": [
         "text",
-        "audio"
+        "video",
+        "audio_video_joint",
+        "video_timestamps"
       ],
       "allowed_tools": [
         "music_lookup"
@@ -3548,7 +3550,7 @@
         "brief",
         "story",
         "music_analysis",
-        "audio"
+        "video"
       ],
       "input_schema": {
         "type": "object",
@@ -3707,7 +3709,7 @@
             ],
             "additionalProperties": false
           },
-          "audio": {
+          "video": {
             "type": "array",
             "items": {
               "type": "object",
@@ -3744,7 +3746,7 @@
           "brief",
           "story",
           "music_analysis",
-          "audio"
+          "video"
         ],
         "additionalProperties": false
       },
@@ -6035,8 +6037,9 @@
       ],
       "required_capabilities": [
         "text",
-        "audio",
-        "video"
+        "video",
+        "audio_video_joint",
+        "video_timestamps"
       ],
       "allowed_tools": [],
       "allowed_artifact_types": [

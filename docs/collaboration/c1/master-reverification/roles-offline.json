@@ -1,0 +1,410 @@
+{
+  "loaded": 24,
+  "failed": 0,
+  "skipped": 0,
+  "rows": [
+    {
+      "role_id": "chief_director",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "news_scout",
+      "family": "Gemini",
+      "alias": "gemini_writer",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "topic_planner",
+      "family": "GPT",
+      "alias": "gpt_planner",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "researcher",
+      "family": "Gemini",
+      "alias": "gemini_writer",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "fact_checker",
+      "family": "Claude",
+      "alias": "claude_sonnet_55",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-sonnet-5-5",
+        "provider": "relay_d067fbed",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {},
+        "warnings": [
+          "Current text capability has no successful dedicated observation"
+        ]
+      }
+    },
+    {
+      "role_id": "story_planner",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "hook_director",
+      "family": "GPT",
+      "alias": "gpt_planner",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "head_writer",
+      "family": "Gemini",
+      "alias": "gemini_writer",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "copy_editor",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "art_director",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "capability_missing",
+        "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+        "capability": "images",
+        "verified": {
+          "text": true
+        }
+      }
+    },
+    {
+      "role_id": "storyboard_director",
+      "family": "GPT",
+      "alias": "gpt_planner",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "motion_designer",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "asset_researcher",
+      "family": "Gemini",
+      "alias": "gemini_writer",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "music_director",
+      "family": "Gemini",
+      "alias": "gemini_media",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "capability_missing",
+        "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+        "capability": "audio",
+        "verified": {}
+      }
+    },
+    {
+      "role_id": "voice_director",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "editing_director",
+      "family": "Gemini",
+      "alias": "gemini_writer",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "sound_designer",
+      "family": "GPT",
+      "alias": "gpt_planner",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      }
+    },
+    {
+      "role_id": "animation_engineer",
+      "family": "Codex",
+      "alias": "existing_codex",
+      "load": "passed",
+      "local_availability": {
+        "status": "ready",
+        "code": null,
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      }
+    },
+    {
+      "role_id": "composition_engineer",
+      "family": "Codex",
+      "alias": "existing_codex",
+      "load": "passed",
+      "local_availability": {
+        "status": "ready",
+        "code": null,
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      }
+    },
+    {
+      "role_id": "qa_engineer",
+      "family": "Codex",
+      "alias": "existing_codex",
+      "load": "passed",
+      "local_availability": {
+        "status": "ready",
+        "code": null,
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      }
+    },
+    {
+      "role_id": "visual_reviewer",
+      "family": "Claude",
+      "alias": "claude_director",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "capability_missing",
+        "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+        "capability": "images",
+        "verified": {
+          "text": true
+        }
+      }
+    },
+    {
+      "role_id": "audiovisual_reviewer",
+      "family": "Gemini",
+      "alias": "gemini_media",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "capability_missing",
+        "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+        "capability": "video",
+        "verified": {}
+      }
+    },
+    {
+      "role_id": "content_reviewer",
+      "family": "Claude",
+      "alias": "claude_sonnet_55",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "claude-sonnet-5-5",
+        "provider": "relay_d067fbed",
+        "protocol": "anthropic",
+        "status": "ready",
+        "code": null,
+        "verified": {},
+        "warnings": [
+          "Current text capability has no successful dedicated observation"
+        ]
+      }
+    },
+    {
+      "role_id": "audience_reviewer",
+      "family": "GPT",
+      "alias": "gpt_planner",
+      "load": "passed",
+      "local_availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      }
+    }
+  ],
+  "external_requests": 0
+}

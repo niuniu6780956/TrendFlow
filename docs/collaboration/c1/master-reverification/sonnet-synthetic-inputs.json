@@ -1,0 +1,41 @@
+{
+  "fixture_note": "Synthetic Alpha data only; real provider response required; no production artifacts used.",
+  "inputs": {
+    "brief": {
+      "topic": "测试机构 Alpha 的资料核验（虚构契约夹具）",
+      "audience": "普通中文观众",
+      "duration_seconds": 20,
+      "genre": "documentary"
+    },
+    "script": {
+      "text": "这是明确标注的离线测试解说，不能作为真实人物或商业模型验收。",
+      "fact_ids": [
+        "F1"
+      ]
+    },
+    "facts": [
+      {
+        "id": "F1",
+        "statement": "Alpha founded in 2001.",
+        "source_id": "E1",
+        "quote": "Alpha was founded in 2001.",
+        "verification_status": "source_claim"
+      },
+      {
+        "id": "F2",
+        "statement": "Alpha founded in 2004.",
+        "source_id": "E1",
+        "quote": "Alpha was founded in 2001.",
+        "verification_status": "unknown"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "url": "https://example.invalid/offline-fixture",
+        "body": "Alpha was founded in 2001. It released a library in 2010.",
+        "retrieved_at": "2026-12-02T00:00:00Z"
+      }
+    ]
+  }
+}

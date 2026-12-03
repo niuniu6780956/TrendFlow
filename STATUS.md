@@ -2,7 +2,26 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
-## 最新：两个审核岗位离线接入Sonnet 5.5，合入master
+## 最新：master全量与六套隔离复验（基线8674cdb）
+
+- 24岗离线加载通过24、失败0、跳过0；本地availability为20 ready、4 capability_missing，后者为art_director、music_director、visual_reviewer、audiovisual_reviewer的媒体能力验证缺口。加载不等于全部真实能力通过。
+- 全量Python pytest -q：534通过、0失败、1跳过，共535项，394.234秒。
+  跳过test_real_render，原因未设置TRENDFLOW_TEST_RENDER=1；不记通过。Node/vendor原套件11文件：13通过、32失败、0跳过，8.641秒，Node v24.22.3。
+  当前Node测试进程Playwright/可执行依赖解析不足，另有ENAMETOOLONG、ENOENT和断言错误；历史EPERM/404等记录保留，未隐去失败或修改vendor。
+- 真实网关各1次：claude_director（claude-opus-5-5 / Anthropic）、gpt_planner（gpt-5.6-sol / Chat）、gemini_writer和gemini_media（gemini-4-neon / Gemini）均完整返回预期文本5，供应商回报ID匹配。
+  gemini_media仅为**文本通过，音视频未验证**，媒体上传0；不扩展为JSON、多轮或所有专业能力通过。
+- claude_sonnet_55用claude-sonnet-5-5 / 原Anthropic路由真实审核独立合成Alpha JSON夹具1次，约3.016秒返回503 upstream_no_available_accounts。
+  无审核JSON、用量unknown，未登记正式审核报告；失败后继续其他独立项，未重试、换模型或切备用，也未重跑原生产审核。
+- existing_codex沿用原gpt-6.1-sol / 官方App Server / WSL2，登录检查通过；执行器1次，模型turn 0次。
+  本次最小临时夹具缺少现有沙箱规则需要的narration路径，bwrap挂载失败，线程未创建，无验收文件；记为夹具/环境阻塞，未修补后再试，不推断原生产工作区必然故障。
+- 本轮网关API请求5次，已报告输入小计5774、输出12 Token；Sonnet503用量未知，Codex未开始模型回合，实际金额全部unknown。
+  请求预算不是账单上限。自动重试/备用/上游重跑/媒体/TTS均0。
+- 六套绑定、兼容别名、供应商/凭据、原校验和生产配置未改；测试观察写隔离Registry。
+  原项目任务、产物、许可、事件、所有旧收据/工作区哈希一致，生产尝试8→8；旧DeepSeek截断失败仍保留，C协作验收未完成。
+- [完整脱敏验收](docs/collaboration/c1/master-reverification/acceptance.md)、[逐套输出及用量](docs/collaboration/c1/master-reverification/model-acceptance.json)、
+  [Python计数](docs/collaboration/c1/master-reverification/python-tests.json)、[Node失败明细](docs/collaboration/c1/master-reverification/node-tests.json)已记录；本轮仅文档更新，推送后停止，不进入D。
+
+## 历史：两个审核岗位离线接入Sonnet 5.5，合入master
 
 - 用户已在Windows向导把deepseek_reviewer配置为claude-sonnet-5-5 / relay_d067fbed / Anthropic，并明确要求原DeepSeek岗位全部改用Sonnet。
   复用用户这条完整配置，仅新增专用别名claude_sonnet_55；不还原用户已改成Sonnet的兼容别名deepseek_reviewer，不猜测其他模型或路由。
@@ -24,8 +43,8 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮接续准备分支 `0cf44c4`（用户初始基线f57a1f9），原master为 `5b7483c`。用户配置Sonnet路由后，离线绑定和回归通过；准备提交 `8cfd500` 随本次merge合入master，不强推、不改写历史。
-本轮没有真实模型调用或生产任务状态变更；旧DeepSeek截断失败仍保留，C未完成，未进入D。
+最新一轮基线为master `8674cdb`，保持所有绑定不变，完成24岗加载、Python全量、原Node/vendor及六套隔离复验。
+本轮有5次真实网关请求，4项文本通过、Sonnet503；现有Codex临时夹具启动受阻，未开始模型回合。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 
 此文件按本地代码、验收报告、执行收据及测试日志整理。模拟通过、基础连接成功、真实岗位交付和人工验收分别记录。

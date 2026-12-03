@@ -1,0 +1,66 @@
+{
+  "baseline": "8674cdb38d72c63b9cbbb642da505b2c0b9080e6",
+  "all_gateway_bindings_unchanged": true,
+  "provider_configuration_unchanged": true,
+  "settings_and_agents_hashes_unchanged": true,
+  "production_evidence_hash_unchanged": true,
+  "production_attempts_before": 8,
+  "production_attempts_after": 8,
+  "configuration_files_checked": [
+    "config/providers.yaml",
+    "config/models.yaml",
+    "config/agents.yaml",
+    "runtime-settings.json",
+    "voice-settings.json",
+    "minimax-settings.json",
+    "config/production.json"
+  ],
+  "external_test_observations": "isolated-gateway only; production model/provider files not written",
+  "D_started": false,
+  "media_uploads": 0,
+  "binding_fingerprints_before": {
+    "gemini_writer": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+    "gemini_media": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+    "claude_director": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+    "deepseek_reviewer": "c8e6bfce977b9d54d0f0bd95ab5549ac17ba225536a6e9c120ccd9cfac940798",
+    "gpt_planner": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+    "claude_sonnet_55": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c"
+  },
+  "binding_fingerprints_after": {
+    "gemini_writer": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+    "gemini_media": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+    "claude_director": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+    "deepseek_reviewer": "c8e6bfce977b9d54d0f0bd95ab5549ac17ba225536a6e9c120ccd9cfac940798",
+    "gpt_planner": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+    "claude_sonnet_55": "1747a5400440175c50c7e07f57066d1ee240e17ed5ff7855ce59f146c34a0d8c"
+  },
+  "configuration_sha256_before": {
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/models.yaml": "4ae4f87e367de8be0e5eedad2d43416db8645be2e1daf5f3fbafeb6d18ac5f30",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879",
+    "voice-settings.json": "fc796f3afcfcecd929adcc21b077b982cd671b23245c1976c4fadbbd56adaa33",
+    "minimax-settings.json": "c418fa8ad215291646788724475fe5d9964bd5506e7039a42914159abe902e68",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9"
+  },
+  "configuration_sha256_after": {
+    "config/providers.yaml": "390f36db47184aac96fa22432926132852f77a3a5272c132de7bec7af10b32e2",
+    "config/models.yaml": "4ae4f87e367de8be0e5eedad2d43416db8645be2e1daf5f3fbafeb6d18ac5f30",
+    "config/agents.yaml": "5eaf7a8c5fa521f07d43e89c26ba8861a8d43d1cc50d7258e6b39bd3c464c275",
+    "runtime-settings.json": "55346eff90a7951e54777232cd7d56925dc86a4e3330a8619afe31e734f0d879",
+    "voice-settings.json": "fc796f3afcfcecd929adcc21b077b982cd671b23245c1976c4fadbbd56adaa33",
+    "minimax-settings.json": "c418fa8ad215291646788724475fe5d9964bd5506e7039a42914159abe902e68",
+    "config/production.json": "648205fa1f072ce8d5220185e3e9e012a6794a70320659ada013e93bac993bb9"
+  },
+  "production_evidence_sha256_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_evidence_sha256_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "codex_effective_settings": {
+    "executor": "app-server",
+    "model": "gpt-6.1-sol",
+    "timeout": 1800,
+    "execution_environment": "wsl",
+    "allow_cli_fallback": false,
+    "wsl_distribution": "Ubuntu-24.04",
+    "wsl_user": "trendflow"
+  }
+}

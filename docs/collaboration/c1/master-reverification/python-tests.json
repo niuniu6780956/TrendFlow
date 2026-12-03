@@ -1,0 +1,17 @@
+{
+  "total": 535,
+  "passed": 534,
+  "failed": 0,
+  "skipped": 1,
+  "failures": [],
+  "skips": [
+    {
+      "file": "tests.test_render_integration",
+      "test": "test_real_render",
+      "reason": "Set TRENDFLOW_TEST_RENDER=1 for real Chrome/ffmpeg render"
+    }
+  ],
+  "command": "python -m pytest -q --junitxml=reports/reverification-8674cdb/pytest.xml",
+  "returncode": 0,
+  "seconds": 394.234
+}

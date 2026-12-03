@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03T13:08:26.725150+08:00",
+  "baseline": "8674cdb38d72c63b9cbbb642da505b2c0b9080e6",
+  "role_loading": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 0,
+    "local_availability": {
+      "ready": 20,
+      "capability_missing": 4
+    }
+  },
+  "python": {
+    "total": 535,
+    "passed": 534,
+    "failed": 0,
+    "skipped": 1,
+    "failures": [],
+    "skips": [
+      {
+        "file": "tests.test_render_integration",
+        "test": "test_real_render",
+        "reason": "Set TRENDFLOW_TEST_RENDER=1 for real Chrome/ffmpeg render"
+      }
+    ],
+    "command": "python -m pytest -q --junitxml=reports/reverification-8674cdb/pytest.xml",
+    "returncode": 0,
+    "seconds": 394.234
+  },
+  "node": {
+    "tests": 45,
+    "suites": 0,
+    "pass": 13,
+    "fail": 32,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "gateway_api_attempts": 5,
+  "gateway_outputs_passed": 4,
+  "codex_executor_invocations": 1,
+  "codex_model_turns_started": 0,
+  "real_model_retries": 0,
+  "media_uploads": 0,
+  "fallbacks": 0,
+  "known_gateway_input_tokens_subtotal": 5774,
+  "known_gateway_output_tokens_subtotal": 12,
+  "unknown_usage": [
+    "claude_sonnet_55"
+  ],
+  "cost": "unknown for all; no billing API queried",
+  "production_attempts_unchanged": 8,
+  "D_started": false
+}

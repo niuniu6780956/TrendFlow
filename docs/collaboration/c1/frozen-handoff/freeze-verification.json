@@ -1,0 +1,58 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "source_commit": "7c267ba",
+  "purpose": "C阶段交接测试稿，不是成片最终稿",
+  "approval_gate": "script",
+  "approval_task": "storyboard_director",
+  "approval_signature": "59e86b61e0a9fd4cf4674e39163d5c31b37244966c4ff8b259103fd5aeaf826b",
+  "artifacts": [
+    {
+      "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "artifact_type": "script.json",
+      "content_hash": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+      "created_at": "2026-12-03T01:45:33.958006+00:00",
+      "creator_role": "head_writer",
+      "creator_task_id": "head_writer",
+      "evidence_source": "real",
+      "file_path": "objects/39f058e1af684dc993da664c228b3684/25cc962ea69f4103ae3a08d15a1b47b1.json",
+      "frozen": true,
+      "parent_artifact_ids": [
+        "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "a5f4b718239b498e84ffeb216c64cb14",
+        "44a0604e7950499aa00dadd25ea94fea",
+        "532fa5ccc7d54b3fbbae5743b19dcf78",
+        "6df64086d02d482cb2588643ccc786e5"
+      ],
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "slot": "head_writer/script.json",
+      "validation_status": "validated",
+      "version": 1
+    },
+    {
+      "artifact_id": "b5dc87391de14dc8b9407df317dfaaff",
+      "artifact_type": "narration.md",
+      "content_hash": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913",
+      "created_at": "2026-12-03T01:45:33.975007+00:00",
+      "creator_role": "head_writer",
+      "creator_task_id": "head_writer",
+      "evidence_source": "real",
+      "file_path": "objects/39f058e1af684dc993da664c228b3684/b5dc87391de14dc8b9407df317dfaaff.md",
+      "frozen": true,
+      "parent_artifact_ids": [
+        "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "a5f4b718239b498e84ffeb216c64cb14",
+        "44a0604e7950499aa00dadd25ea94fea",
+        "532fa5ccc7d54b3fbbae5743b19dcf78",
+        "6df64086d02d482cb2588643ccc786e5"
+      ],
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "slot": "head_writer/narration.md",
+      "validation_status": "validated",
+      "version": 1
+    }
+  ],
+  "model_calls": 0,
+  "media_uploads": 0,
+  "tasks_and_attempts_unchanged": true,
+  "grants_unchanged": true
+}

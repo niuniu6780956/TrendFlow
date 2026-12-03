@@ -1,0 +1,296 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "source_commit": "7c267ba",
+  "preview_only": true,
+  "manuscript_approval_scope": "C阶段交接测试稿，非成片最终稿",
+  "proposals": [
+    {
+      "preview_only": true,
+      "new_authorization_granted": false,
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "task_id": "storyboard_director",
+      "role_id": "storyboard_director",
+      "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+      "manuscript_scope": "C阶段交接测试稿，不是成片最终稿",
+      "model": {
+        "alias": "gpt_planner",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+        "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a",
+        "prompt_hash": "d890890964bf520c4ad2788647bd87218cfc062f012948979be0173a76f9d698"
+      },
+      "inputs": [
+        {
+          "input_type": "brief",
+          "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+          "artifact_type": "brief",
+          "version": 1,
+          "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+        },
+        {
+          "input_type": "facts",
+          "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+          "artifact_type": "facts",
+          "version": 1,
+          "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+        },
+        {
+          "input_type": "art_direction",
+          "artifact_id": "ea9422a4346c4149a0409e037445d1b7",
+          "artifact_type": "art_direction",
+          "version": 1,
+          "sha256": "6277f948fd06ab5e1c2de52f407fb53b6328b343f51e15c5090c7e8d309a3c2f",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "720db36e55ba3f464c64dd48f44acbf3798158ccc84674639e7c0d58362c03c2"
+        },
+        {
+          "input_type": "script",
+          "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+          "artifact_type": "script.json",
+          "version": 1,
+          "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+          "frozen": true,
+          "creator_task": "head_writer",
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "script_text"
+          },
+          "projected_value_sha256": "9e52f67d4660f0459af39fa4f7ca73dca73d05c80900456019630d1649678295"
+        }
+      ],
+      "input_schema_passed": true,
+      "dependencies": [
+        {
+          "task_id": "head_writer",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+              "version": 1,
+              "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+            },
+            {
+              "id": "b5dc87391de14dc8b9407df317dfaaff",
+              "version": 1,
+              "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+            }
+          ]
+        }
+      ],
+      "pending_dependencies": [],
+      "gates": [
+        {
+          "gate": "script",
+          "approved": true
+        }
+      ],
+      "authorization_snapshot_resolvable": true,
+      "single_task_authorization_preview": {
+        "production_id": "39f058e1af684dc993da664c228b3684",
+        "task_id": "storyboard_director",
+        "attempt_number": 1,
+        "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+        "task_hash": "b2b2caeb69f63808eb432177dee6ccdc94777df18f7b1f2f5dd12f3992aa6239",
+        "model": {
+          "alias": "gpt_planner",
+          "provider": "relay_08f53a09",
+          "actual_model_id": "gpt-5.6-sol",
+          "protocol": "chat",
+          "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+          "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a",
+          "prompt_hash": "d890890964bf520c4ad2788647bd87218cfc062f012948979be0173a76f9d698"
+        },
+        "max_calls": 1,
+        "output_budget": 1536,
+        "timeout": 120.0,
+        "authorization_scope": "default",
+        "evidence_source": "real",
+        "execution_scope": "single_task",
+        "inputs_signature": "59e86b61e0a9fd4cf4674e39163d5c31b37244966c4ff8b259103fd5aeaf826b"
+      },
+      "why_recheck_required": null,
+      "max_calls": 1,
+      "automatic_retries": 0,
+      "automatic_model_or_provider_switch": false,
+      "media_uploads": 0,
+      "max_output_tokens": 1536,
+      "task_timeout_seconds": 120.0,
+      "provider_timeout_seconds": 60.0,
+      "estimated_input_tokens": "unknown",
+      "estimated_output_tokens": {
+        "minimum": 0,
+        "requested_maximum": 1536
+      },
+      "price_basis": "unknown; no external price lookup",
+      "estimated_cost": "unknown",
+      "billing_note": "Output parameters are not absolute billing caps; timeout or validation failure may still be billed.",
+      "downstream_automatic_execution": false,
+      "future_permission": "Separate explicit permission required before each scoped execution.",
+      "current_attempts": 0
+    },
+    {
+      "preview_only": true,
+      "new_authorization_granted": false,
+      "production_id": "39f058e1af684dc993da664c228b3684",
+      "task_id": "content_reviewer",
+      "role_id": "content_reviewer",
+      "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+      "manuscript_scope": "C阶段交接测试稿，不是成片最终稿",
+      "model": {
+        "alias": "deepseek_reviewer",
+        "provider": "relay_5cac7f40",
+        "actual_model_id": "deepseek-v4.1-flash",
+        "protocol": "chat",
+        "fingerprint": "3af9e84a5ccbe08522f736e86b5657afda1500aad7f5bc5977645adc9bd05a8c",
+        "role_hash": "d65c754fd98ee10823c3fe1df9b4c73e45dad6eeb877d808e19f849d8cf1caa8",
+        "prompt_hash": "b66c870262c4d72df36797f43927c402aa4ba4f2b27241fb967923cacbecccd5"
+      },
+      "inputs": [
+        {
+          "input_type": "brief",
+          "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+          "artifact_type": "brief",
+          "version": 1,
+          "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+        },
+        {
+          "input_type": "facts",
+          "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+          "artifact_type": "facts",
+          "version": 1,
+          "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+        },
+        {
+          "input_type": "evidence",
+          "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+          "artifact_type": "evidence",
+          "version": 1,
+          "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "de56624598f65b24ec3154c74a7e7c6f6c6c69329325b8afa48e64a8586e605e"
+        },
+        {
+          "input_type": "script",
+          "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+          "artifact_type": "script.json",
+          "version": 1,
+          "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+          "frozen": true,
+          "creator_task": "head_writer",
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "script_text"
+          },
+          "projected_value_sha256": "9e52f67d4660f0459af39fa4f7ca73dca73d05c80900456019630d1649678295"
+        }
+      ],
+      "input_schema_passed": true,
+      "dependencies": [
+        {
+          "task_id": "head_writer",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+              "version": 1,
+              "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+            },
+            {
+              "id": "b5dc87391de14dc8b9407df317dfaaff",
+              "version": 1,
+              "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+            }
+          ]
+        },
+        {
+          "task_id": "storyboard_director",
+          "status": "blocked_input",
+          "artifact_versions": []
+        }
+      ],
+      "pending_dependencies": [
+        "storyboard_director"
+      ],
+      "gates": [],
+      "authorization_snapshot_resolvable": false,
+      "single_task_authorization_preview": null,
+      "why_recheck_required": "Dependency output versions do not exist yet; regenerate the single-task authorization preview after upstream completion. No placeholders are executable grants.",
+      "max_calls": 1,
+      "automatic_retries": 0,
+      "automatic_model_or_provider_switch": false,
+      "media_uploads": 0,
+      "max_output_tokens": 2048,
+      "task_timeout_seconds": 120.0,
+      "provider_timeout_seconds": 60.0,
+      "estimated_input_tokens": "unknown",
+      "estimated_output_tokens": {
+        "minimum": 0,
+        "requested_maximum": 2048
+      },
+      "price_basis": "unknown; no external price lookup",
+      "estimated_cost": "unknown",
+      "billing_note": "Output parameters are not absolute billing caps; timeout or validation failure may still be billed.",
+      "downstream_automatic_execution": false,
+      "future_permission": "Separate explicit permission required before each scoped execution.",
+      "current_attempts": 0
+    }
+  ],
+  "execution_order": [
+    "storyboard_director",
+    "content_reviewer"
+  ],
+  "dag_changed": false,
+  "model_calls_this_round": 0,
+  "paid_calls_this_round": 0,
+  "media_uploads_this_round": 0,
+  "new_execution_grants": 0,
+  "production_state_unchanged_by_preview": true
+}

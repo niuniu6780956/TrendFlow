@@ -1,0 +1,7 @@
+providers:
+  - id: example
+    alias: 示例供应商
+    base_url: https://gateway.example.invalid
+    protocol: chat
+    auth:
+      mode: bearer

@@ -1,0 +1,5 @@
+models:
+  - alias: demo_writer
+    model_id: replace-with-provider-model-id
+    provider: example
+    protocol: chat

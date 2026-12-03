@@ -55,9 +55,8 @@ flowchart TD
 在仓库根目录使用 Windows PowerShell 和 Python 3.11。安装依赖需要联网，以下测试使用临时注册表和本地夹具。
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e ".[gateway]" pytest
-.\.venv\Scripts\python.exe -m pytest -q tests/test_agent_registry.py tests/test_agent_contracts.py
+.\scripts\bootstrap.ps1
+.\scripts\check-offline.ps1
 ```
 
 需要配置自己的模型时，双击根目录的 **配置AI模型.bat**。添加供应商、选择协议，隐藏输入 Key 后把岗位别名绑定到服务商提供的完整模型 ID。模型目录与推理能力分别验证，真实请求前核对次数、费用与上传范围。[中文配置教程](docs/model-setup-v055a1.md)
@@ -81,5 +80,7 @@ py -3.11 -m venv .venv
 | C 多模型交接 | Ada 已有冻结文稿与正式五镜，内容审核尚无正式交付。Sonnet 渠道排查暂停 |
 | C.3–C.5 技术验收 | C.3 完整 Node 106 通过，含真实宿主渲染的 Python 551 通过；C.5 默认 Python 583 通过、1 项显式渲染跳过。各数字对应各自基线。[历史测试](docs/collaboration/c3/acceptance.md) |
 | 接下来 | 定位 WSL 到宿主的握手故障。出口验证后逐级验收 Codex 文本、文件、动画、渲染和三岗交接，真实调用单独授权。C 验收完成后再确认 D |
+
+[参与开发](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [许可与素材](docs/public/licensing.md)
 
 公开源码的许可范围待维护者确认。第三方工具和素材应分别核对来源及再分发权。

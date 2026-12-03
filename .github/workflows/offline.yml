@@ -1,0 +1,19 @@
+name: Offline role contracts
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install project and test dependencies
+        run: ./scripts/bootstrap.ps1 -Python (Get-Command python).Source
+      - name: Verify role contracts and example routes offline
+        run: ./scripts/check-offline.ps1

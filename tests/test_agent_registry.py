@@ -44,5 +44,5 @@ def test_assignment_changes_one_binding_and_cannot_grant_codex(tmp_path):
 
 def test_duplicate_role_id_rejected(tmp_path):
     from trendflow.agents import AgentRegistry
-    r=make_registry(tmp_path);value=json.loads(r.path.read_text());value['agents'].append(value['agents'][0]);r.path.write_text(json.dumps(value))
+    r=make_registry(tmp_path);value=json.loads(r.path.read_text(encoding='utf-8'));value['agents'].append(value['agents'][0]);r.path.write_text(json.dumps(value))
     with pytest.raises(ValueError,match='Duplicate'):AgentRegistry(r.path,gateway=r.gateway)

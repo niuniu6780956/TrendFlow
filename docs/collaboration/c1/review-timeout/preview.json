@@ -1,0 +1,142 @@
+{
+  "preview_only": true,
+  "authorization_granted": false,
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "task_id": "content_reviewer",
+  "expected": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "content_reviewer",
+    "attempt_number": 3,
+    "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "task_hash": "8a7685737fb5e775199d891cc5995f4976f49d787d245a43d685310b23f31eb8",
+    "model": {
+      "alias": "deepseek_reviewer",
+      "provider": "relay_5cac7f40",
+      "actual_model_id": "deepseek-v4.1-flash",
+      "protocol": "chat",
+      "fingerprint": "3af9e84a5ccbe08522f736e86b5657afda1500aad7f5bc5977645adc9bd05a8c",
+      "role_hash": "d65c754fd98ee10823c3fe1df9b4c73e45dad6eeb877d808e19f849d8cf1caa8",
+      "prompt_hash": "2b874cf5af6b8ae4097c99685b7cb7e714138492854ed3756d47e59c0303a377"
+    },
+    "max_calls": 1,
+    "output_budget": 4096,
+    "timeout": 240.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "32bc23203690c2643dd8d1344d61ad51653fe0ece21369ad376462a516dc8144",
+    "attempt_output_budget": 4096,
+    "attempt_read_timeout": 180.0,
+    "attempt_timeout": 240.0
+  },
+  "next_attempt": 3,
+  "attempt_id": "Allocated atomically only after future authorization and reservation",
+  "actual_outbound_parameters": {
+    "method": "POST",
+    "url": "https://yucloud.zhixu-ai.cn/v1/chat/completions",
+    "model": "deepseek-v4.1-flash",
+    "max_tokens": 4096,
+    "response_format": "json_schema",
+    "json_schema_name": "result",
+    "json_schema_strict": true,
+    "schema_sha256": "c559ca4e1067286354c4da423d6450f4588d80157ba3be1999dfd845045de992",
+    "other_wire_parameters": {},
+    "message_roles": [
+      "system",
+      "user"
+    ],
+    "messages_sha256": "2b06487be0d47b5aa7e99b18ba1cfc064bef4a9db5295117dc041e10278bebb5",
+    "message_utf8_bytes": 5366,
+    "stream": false
+  },
+  "transport_timeouts_seconds": {
+    "connect": 60.0,
+    "read": 180,
+    "write": 60.0,
+    "pool": 60.0
+  },
+  "outer_model_execution_deadline_seconds": 240,
+  "transport_settings_are_not_wire_JSON": true,
+  "unchanged_defaults": {
+    "provider_timeout": 60.0,
+    "task_timeout": 120.0,
+    "task_output_budget": 2048
+  },
+  "inputs": [
+    {
+      "id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "version": 1,
+      "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354"
+    },
+    {
+      "id": "a5f4b718239b498e84ffeb216c64cb14",
+      "version": 1,
+      "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd"
+    },
+    {
+      "id": "44a0604e7950499aa00dadd25ea94fea",
+      "version": 1,
+      "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439"
+    },
+    {
+      "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "version": 1,
+      "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+    }
+  ],
+  "bound_inputs_and_dependency_artifacts": [
+    {
+      "id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "type": "brief",
+      "version": 1,
+      "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354"
+    },
+    {
+      "id": "a5f4b718239b498e84ffeb216c64cb14",
+      "type": "facts",
+      "version": 1,
+      "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd"
+    },
+    {
+      "id": "44a0604e7950499aa00dadd25ea94fea",
+      "type": "evidence",
+      "version": 1,
+      "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439"
+    },
+    {
+      "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "type": "script.json",
+      "version": 1,
+      "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+    },
+    {
+      "id": "b5dc87391de14dc8b9407df317dfaaff",
+      "type": "narration.md",
+      "version": 1,
+      "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+    },
+    {
+      "id": "cbf489013b5c4051be21acb2e7cae3bd",
+      "type": "storyboard.json",
+      "version": 1,
+      "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5"
+    }
+  ],
+  "max_calls": 1,
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "upstream_calls": 0,
+  "fallbacks": 0,
+  "downstream_automatic_execution": false,
+  "estimated_cost": "unknown",
+  "price_basis": "unknown; no external query",
+  "previous_cost": "unknown",
+  "risk": "May be billed even on timeout, truncation or validation failure; 4096 is not an absolute billing cap. Relay hard limit unknown.",
+  "diagnostic_limit": "Historical read subtype cannot be proven. 180/240 is a tested client-side candidate, not a guarantee about the relay.",
+  "future_commands_only": [
+    ".venv\\Scripts\\python.exe -m tools.prepare_review_timeout",
+    ".venv\\Scripts\\python.exe -m trendflow production retry-task 39f058e1af684dc993da664c228b3684 content_reviewer --reason \"用户新授权：仅审核一次，读取180/外层240，4096输出参数\"",
+    ".venv\\Scripts\\python.exe -m trendflow production approve 39f058e1af684dc993da664c228b3684 --grant-file reports/collaboration/review-timeout/grant.draft.json",
+    ".venv\\Scripts\\python.exe -m trendflow production run 39f058e1af684dc993da664c228b3684 --task content_reviewer --once"
+  ]
+}

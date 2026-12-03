@@ -1,0 +1,40 @@
+{
+  "historical_attempt_id": "3d848f12690b409db6cc08fa1b664133",
+  "duration_seconds": 61.14000000001397,
+  "recorded_error": {
+    "category": "network_timeout",
+    "code": "MODEL_UNAVAILABLE",
+    "http_status": null,
+    "request_id": null,
+    "retry_suggestion": "Explicit bounded retry after inspection",
+    "summary": "network_timeout"
+  },
+  "historical_parameter_receipt": {
+    "task_id": "3d848f12690b409db6cc08fa1b664133",
+    "protocol": "chat",
+    "parameters": {
+      "model": "deepseek-v4.1-flash",
+      "max_tokens": 4096
+    },
+    "requested_output_tokens": 4096,
+    "checked_before_submission": true
+  },
+  "provider_timeout_configuration": 60.0,
+  "outer_timeout_configuration": 120.0,
+  "historical_exception_chain": "unknown; old network_error flattened TimeoutException without persisting subclass/chain",
+  "historical_timeout_phase": "unknown (read/connect/write/pool subtype not recorded)",
+  "read_timeout_mechanism": "confirmed configured 60s read limit; reproduced only with offline delayed loopback tests",
+  "outer_120_assessment": "Record is gateway network_timeout after ~61s, not runtime AGENT_TIMEOUT; does not support normal 120s outer expiration.",
+  "relay_hard_timeout": "unknown; no HTTP response/status or upstream trace was obtained",
+  "provider_response_available": false,
+  "cost": "unknown",
+  "usage": {
+    "cost": null
+  },
+  "evidence_hashes": {
+    "attempt.json": "1b8522f3d7a7c5d4c34f5dc363b7dcb5f2469de2651797c924d02ab8575a93d5",
+    "events.jsonl": "3ea0da6a57b1a5fe51ad39b167afa309ab34cdf55cbade28502d648c6c641bbb",
+    "request-parameters.json": "833a75c9b465a2e4e3c09ab845b7f5775b69465088e591d9156027e7bad94cd1",
+    "result.json": "00d4f5c97c30ada43ec7daa2cf7ad103bbfc7897f0825f7e34c13903b928add8"
+  }
+}

@@ -17,7 +17,12 @@ def network_error(exc):
     chain = []; current = exc
     while current and current not in chain:
         chain.append(current); current = current.__cause__ or current.__context__
-    if isinstance(exc, httpx.TimeoutException): return GatewayError('network_timeout', retry=True)
+    if isinstance(exc, httpx.TimeoutException):
+        error=GatewayError('network_timeout',retry=True)
+        phase=next((name for cls,name in ((httpx.ReadTimeout,'read'),(httpx.ConnectTimeout,'connect'),
+              (httpx.WriteTimeout,'write'),(httpx.PoolTimeout,'pool')) if isinstance(exc,cls)),'unknown')
+        error.diagnostic.update(timeout_phase=phase,exception_chain=[type(e).__name__ for e in chain])
+        return error
     if any(isinstance(e, ssl.SSLError) for e in chain): return GatewayError('tls_error')
     if any(isinstance(e, socket.gaierror) for e in chain): return GatewayError('dns_error', retry=True)
     return GatewayError('network_error', retry=True)
@@ -56,8 +61,9 @@ class HTTPModelProvider:
                 headers[name] = prefix + key
         return headers, query
 
-    def _client(self):
-        return httpx.AsyncClient(timeout=self.provider.timeout, follow_redirects=False,
+    def _client(self,*,read_timeout=None):
+        limit=self.provider.timeout if read_timeout is None else httpx.Timeout(self.provider.timeout,read=read_timeout)
+        return httpx.AsyncClient(timeout=limit, follow_redirects=False,
                                  transport=self.transport, trust_env=False)
 
     def _guard(self, request):
@@ -99,7 +105,7 @@ class HTTPModelProvider:
         if observe:observe(body)
         headers, query = self._auth(); started = time.monotonic(); task = asyncio.current_task(); self.tasks.add(task)
         try:
-            async with self._client() as client:
+            async with (self._client() if r.read_timeout is None else self._client(read_timeout=r.read_timeout)) as client:
                 response = await client.post(self.url(), headers=headers, params=query, json=body)
                 from .observations import response_observer
                 observer=response_observer.get()

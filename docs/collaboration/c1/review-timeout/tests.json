@@ -1,0 +1,21 @@
+{
+  "offline_only": true,
+  "external_model_calls": 0,
+  "related_regression": {
+    "passed": 196,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 80.68,
+    "command": "pytest tests/test_review_timeouts.py tests/test_review_attempt_budget.py tests/test_writer_c1.py tests/test_gateway.py tests/test_agent_runtime.py tests/test_collaboration.py -q"
+  },
+  "final_timeout_tests": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 7.52,
+    "command": "pytest tests/test_review_timeouts.py -q"
+  },
+  "counts_overlap": true,
+  "full_suite_rerun": false,
+  "node_vendor_rerun": false
+}

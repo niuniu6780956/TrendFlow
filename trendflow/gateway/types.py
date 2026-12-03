@@ -52,6 +52,7 @@ class ModelConfig(Strict):
 
 
 class Request(Strict):
+    read_timeout: float | None = Field(default=None,gt=0,le=600)
     messages: list[dict[str, Any]]
     system: str | list[dict[str, Any]] | None = None
     max_tokens: int = Field(default=256, ge=1, le=1000000)

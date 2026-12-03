@@ -24,6 +24,8 @@ def safe_path(root, relative, *, exists=True):
 
 
 def check_permissions(role, task):
+    if task.read_timeout is not None and task.read_timeout>=min(task.timeout,role.timeout):
+        raise AgentBlocked('failed','READ_TIMEOUT_MUST_FIT_TASK_DEADLINE')
     allowed = set(role.allowed_tools)
     if role.model_family != 'Codex' and allowed & CODEX_TOOLS:
         raise AgentBlocked('failed', 'ROLE_PRIVILEGE_ESCALATION')

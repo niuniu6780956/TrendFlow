@@ -38,6 +38,7 @@ def add_parser(sub):
         if name=='approve':
             q.add_argument('--single-task',action='store_true');q.add_argument('--next-retry',action='store_true')
             q.add_argument('--attempt-output-budget',type=int)
+            q.add_argument('--attempt-read-timeout',type=float);q.add_argument('--attempt-timeout',type=float)
             q.add_argument('--preview-task');q.add_argument('--grant-file');q.add_argument('--gate',choices=['plan','research','script','production','final'])
             q.add_argument('--task',default='*');q.add_argument('--signature')
         if name in ('retry-task','skip-task'):q.add_argument('task_id');q.add_argument('--reason',required=True)
@@ -115,7 +116,7 @@ def run(args):
                 if args.gate:
                     signature=store.body(pid)['plan_hash'] if args.gate=='plan' else scheduler.inputs_signature(pid,args.preview_task)[0]
                 result={'signature':signature}
-                if args.preview_task!='*':result['expected']=scheduler.preview(pid,args.preview_task,single_task=args.single_task,next_retry=args.next_retry,attempt_output_budget=args.attempt_output_budget)
+                if args.preview_task!='*':result['expected']=scheduler.preview(pid,args.preview_task,single_task=args.single_task,next_retry=args.next_retry,attempt_output_budget=args.attempt_output_budget,attempt_read_timeout=args.attempt_read_timeout,attempt_timeout=args.attempt_timeout)
                 return result
             if args.grant_file:
                 entries=read(args.grant_file)

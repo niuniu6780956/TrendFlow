@@ -178,6 +178,7 @@ class AgentRuntime:
             atomic_json(attempted,{'task_id':task.task_id,'role_id':role.role_id,'model_alias':role.model_alias,
                                   'evidence_source':self.source,'status':'in_progress','max_output_tokens':task.max_output_tokens,
                                   'automatic_retries':0,'inputs':built['records'],'calls_started':1,
+                                  'read_timeout':task.read_timeout,'task_timeout':min(task.timeout,role.timeout),
                                   'role_definition_sha256':hashlib.sha256(json.dumps(role.model_dump(),sort_keys=True).encode()).hexdigest(),
                                   'sanitized_context_sha256':hashlib.sha256((system+prompt).encode()).hexdigest()})
             calls_started=1;event('model_request_started',{'model_alias':role.model_alias,'max_output_tokens':task.max_output_tokens,'media_blocks':len(built['media'])})
@@ -206,7 +207,7 @@ class AgentRuntime:
                         text={'text':prompt} if protocol=='gemini' else {'type':'text','text':prompt}
                         content=[text,*built['media']]
                     request=Request(messages=[{'role':'user','content':content}],system=system,schema=role.output_schema,
-                                    max_tokens=task.max_output_tokens,allow_paid=allow_paid,allow_media=allow_media)
+                                    max_tokens=task.max_output_tokens,read_timeout=task.read_timeout,allow_paid=allow_paid,allow_media=allow_media)
                     from ..gateway.observations import response_observer,request_observer
                     def retain_request_parameters(body):
                         parameters={key:body[key] for key in ('model','max_tokens','max_completion_tokens','max_output_tokens') if key in body}
@@ -214,7 +215,8 @@ class AgentRuntime:
                             limits=[parameters[k] for k in ('max_tokens','max_completion_tokens') if k in parameters]
                             if limits!=[task.max_output_tokens]:raise AgentBlocked('failed','REQUEST_OUTPUT_PARAMETER_MISMATCH')
                         atomic_json(folder/'request-parameters.json',{'task_id':task.task_id,'protocol':protocol,
-                            'parameters':parameters,'requested_output_tokens':task.max_output_tokens,'checked_before_submission':True})
+                            'parameters':parameters,'requested_output_tokens':task.max_output_tokens,'read_timeout':task.read_timeout,
+                            'task_timeout':min(task.timeout,role.timeout),'checked_before_submission':True})
                     def retain_provider_response(status,body):
                         item={'task_id':task.task_id,'evidence_source':self.source,'validation_status':'unvalidated_response',
                               'http_status':status,'sha256':hashlib.sha256(body).hexdigest(),'bytes':len(body)}
@@ -315,7 +317,7 @@ class AgentRuntime:
             result.error={'code':'MODEL_UNAVAILABLE' if result.status=='unavailable' else 'MODEL_REQUEST_FAILED',**self.sanitize(exc.diagnostic)}
             result.usage=self.sanitize(exc.usage)
         except (TimeoutError,asyncio.TimeoutError):
-            result.status='failed';result.error={'code':'AGENT_TIMEOUT','usage_may_have_been_consumed':bool(calls_started)}
+            result.status='failed';result.error={'code':'AGENT_TIMEOUT','timeout_phase':'task_deadline','usage_may_have_been_consumed':bool(calls_started)}
         except asyncio.CancelledError:
             result.status='cancelled';result.error={'code':'AGENT_CANCELLED','usage_may_have_been_consumed':bool(calls_started)}
         except (ValueError,KeyError,TypeError,IndexError):

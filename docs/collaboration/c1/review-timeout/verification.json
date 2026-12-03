@@ -1,0 +1,8 @@
+{
+  "production_state_unchanged": true,
+  "model_calls": 0,
+  "authorization_granted": false,
+  "attempts_before": 7,
+  "attempts_after": 7,
+  "production_evidence_sha256": "e3795777aefd31cc0d6ec92ee3561ff465f0b607cc9c7e0959c64ccf57f0ffba"
+}

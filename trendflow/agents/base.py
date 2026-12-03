@@ -46,6 +46,7 @@ class ToolRequest(Strict):
 
 
 class AgentTask(Strict):
+    read_timeout: float | None = Field(default=None,gt=0,le=600)
     task_id: str = Field(default_factory=lambda: uuid4().hex, pattern=r'^[a-f0-9]{32}$')
     production_id: str = Field(default='standalone', pattern=r'^[A-Za-z0-9_-]{1,100}$')
     role_id: str

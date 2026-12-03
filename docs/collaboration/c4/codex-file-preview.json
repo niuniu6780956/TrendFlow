@@ -1,0 +1,32 @@
+{
+  "authorization_granted": false,
+  "model": "gpt-6.1-sol",
+  "executor": "existing App Server / official ChatGPT auth / WSL2",
+  "local_path_preflight_passed": true,
+  "max_new_threads": 1,
+  "max_model_turns": 1,
+  "task": "Create proof.json exactly {\"acceptance\":\"C4_FILE_ONLY\",\"sum\":5}; read it and return C4_FILE_ONLY_OK",
+  "workspace": "fresh isolated workspace, safe mount parents and existing read-only skill staged; outside original production",
+  "suggested_output_tokens": 1024,
+  "output_tokens_enforceable": false,
+  "outer_deadline_seconds": 90,
+  "handshake_timeout_seconds": 45,
+  "timeout_behavior": "interrupt and stop; no retry/fallback or automatic animation",
+  "fees": "unknown; request/advisory output limit is not billing cap",
+  "success": [
+    "real completed turn",
+    "actual proof.json read by host",
+    "exact JSON object and returned marker",
+    "receipt and usage retained"
+  ],
+  "later_steps_blocked_until_file_success": [
+    "separate 6-second animation preview/authorization",
+    "composition_engineer",
+    "qa_engineer"
+  ],
+  "real_requests_this_round": 0,
+  "media_uploads": 0,
+  "executable_command": ".venv\\Scripts\\python.exe -m tools.run_c4_codex_probe --authorization-file reports/c4/codex-file-authorization.NEW.json",
+  "authorization_file_status": "not generated; requires new explicit user authorization and exact preview SHA256; C3 permission not reused",
+  "execution_ready_after_new_authorization": true
+}

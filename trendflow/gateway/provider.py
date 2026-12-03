@@ -113,7 +113,11 @@ class HTTPModelProvider:
                 if response.status_code >= 300: raise http_error(response)
                 result = parse(self.protocol, response.json(), self.provider.custom)
                 if schema:
-                    result.structured = json.loads(result.text); jsonschema.validate(result.structured, schema)
+                    if self.protocol=='gemini':
+                        from .structured import gemini_json
+                        result.structured=gemini_json(result.text)
+                    else:result.structured=json.loads(result.text)
+                    jsonschema.validate(result.structured, schema)
                 result.usage['elapsed_seconds'] = time.monotonic() - started
                 verified = {'text': True}
                 if schema: verified['json' if self.model.prompt_json else 'json_schema'] = True

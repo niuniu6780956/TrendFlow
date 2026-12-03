@@ -1,0 +1,17 @@
+{
+  "events": [
+    {
+      "event": "one regression fixture copy returned ENOSPC",
+      "subsequent_C_free_bytes": 13785513984,
+      "copy_probe": "passed",
+      "root_cause": "unknown",
+      "cleanup_or_permissions_changed": false
+    },
+    {
+      "event": "one read-only WSL path command exceeded20s during final preparation",
+      "earlier_same_check": "passed",
+      "root_cause": "unknown",
+      "auth_model_or_sandbox_changed": false
+    }
+  ]
+}

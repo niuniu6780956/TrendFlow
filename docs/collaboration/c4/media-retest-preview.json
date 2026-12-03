@@ -1,0 +1,178 @@
+{
+  "authorization_granted": false,
+  "alias": "gemini_media",
+  "model_id": "gemini-4-neon",
+  "provider": "relay_ee414b79",
+  "protocol": "gemini",
+  "binding_fingerprint": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+  "max_calls": 2,
+  "output_parameter_total": 768,
+  "requests": [
+    {
+      "kind": "audio",
+      "max_calls": 1,
+      "output_parameter": 256,
+      "mime": "audio/wav",
+      "file": "events.wav",
+      "sha256": "d19d8c6ad3bbcc1fd1f1ed54b1b73f1d95ea7fe3e0a974112c435c4e5c6fe81e",
+      "bytes": 192044,
+      "prompt": "Listen to the whole 6s recording. Return all JSON fields: spoken_number (integer), high_beep_seconds, low_beeps_seconds (array), silence_start_seconds. Report the true beginning of final continuous silence, not just the final second. No markdown, no extra prose.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "spoken_number": {
+            "type": "integer"
+          },
+          "high_beep_seconds": {
+            "type": "number"
+          },
+          "low_beeps_seconds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "silence_start_seconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "spoken_number",
+          "high_beep_seconds",
+          "low_beeps_seconds",
+          "silence_start_seconds"
+        ]
+      },
+      "expected": {
+        "spoken_number": 7,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ],
+        "silence_start_seconds": 4.3
+      },
+      "timestamp_tolerance_seconds": 0.5,
+      "upload_mode": "inlineData base64, complete original file",
+      "serialized_payload_sha256": "4893731030fd3b2c23ccfb92410116297a2f00b418021e0eaad2603e986a32cc"
+    },
+    {
+      "kind": "audio_video_joint",
+      "max_calls": 1,
+      "output_parameter": 512,
+      "mime": "video/mp4",
+      "file": "events.mp4",
+      "sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "bytes": 21648,
+      "prompt": "Watch AND listen to this complete video. Return spoken_number and speech/single_beep/double_beep objects. Every object MUST separately contain color, shape, position (left/right/center). Use English lower-case color and shape names; do not omit color, do not return shape-only strings. No markdown or explanation.",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "spoken_number": {
+            "type": "integer"
+          },
+          "speech": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "shape": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "shape",
+              "position"
+            ]
+          },
+          "single_beep": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "shape": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "shape",
+              "position"
+            ]
+          },
+          "double_beep": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "shape": {
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "color",
+              "shape",
+              "position"
+            ]
+          }
+        },
+        "required": [
+          "spoken_number",
+          "speech",
+          "single_beep",
+          "double_beep"
+        ]
+      },
+      "expected": {
+        "spoken_number": 7,
+        "speech": {
+          "color": "red",
+          "shape": "circle",
+          "position": "left"
+        },
+        "single_beep": {
+          "color": "blue",
+          "shape": "square",
+          "position": "right"
+        },
+        "double_beep": {
+          "color": "green",
+          "shape": "triangle",
+          "position": "center"
+        }
+      },
+      "timestamp_tolerance_seconds": 0.5,
+      "upload_mode": "inlineData base64, complete original file",
+      "serialized_payload_sha256": "6de297c5a173c961071d8345f14a7798b9506d7decdf3f785070dfee007390bf"
+    }
+  ],
+  "read_timeout_seconds": 110.0,
+  "total_per_request_deadline_candidate_seconds": 90,
+  "fees": "unknown; media/input billed separately; failures may be charged",
+  "automatic_retries": 0,
+  "fallbacks": 0,
+  "production_capability_gate_update": false,
+  "optional_image_video_retest": "not included in these two calls; historical replay first. Separate authorization needed for any fresh strict end-to-end image/video request.",
+  "command": "prepare only; no execution command or grant until user authorizes exact two-request preview",
+  "uploads_this_round": 0
+}

@@ -1,0 +1,26 @@
+{
+  "previous_http_status": 502,
+  "previous_error": {
+    "error": {
+      "code": 502,
+      "message": "Upstream service temporarily unavailable",
+      "status": "INTERNAL"
+    }
+  },
+  "response_sha256": "2f9e8f715b269991cec0c66b708e496569ba54d8de1e86a55990c3e7197a8aa9",
+  "WAV": {
+    "seconds": 6,
+    "sample_rate": 16000,
+    "channels": 1,
+    "sample_bits": 16,
+    "mime": "audio/wav",
+    "sha256": "d19d8c6ad3bbcc1fd1f1ed54b1b73f1d95ea7fe3e0a974112c435c4e5c6fe81e"
+  },
+  "last_nonzero_seconds": 4.3,
+  "final_silence_expected_start": 4.3,
+  "request_format": "Gemini native inlineData mimeType/data; base64 decodes to complete WAV, request validation passes locally",
+  "502_root_cause": "unknown; upstream temporarily unavailable error, not evidence of invalid MIME or permanent audio non-support",
+  "previous_joint_result": "shape association correct, color omitted; prior prompt did not explicitly name color/position subfields",
+  "new_joint_mapping": "required nested color, shape, position fields; existing known-answer constraints retained and made explicit",
+  "real_requests_this_round": 0
+}

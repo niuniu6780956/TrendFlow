@@ -1,6 +1,21 @@
 # TrendFlow 当前状态
 
-更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.3技术执行与多模态专项**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
+更新时间：2026-12-03（Asia/Shanghai）。当前工作：**V0.5.5-C.4离线修复及最小重测预览**，已实现包版本仍 `0.5.5c1`。仍属于 C 阶段。
+
+## 最新：C.4离线修复与未授权预览（基线9cc8cee）
+
+- Codex原会话确认路由超时发生在线程/回合创建后；SDK/WSL cwd映射与现有策略离线检查通过，原cwd/narration/只读技能最终检查存在。
+  出现过一次20秒只读WSL命令超时，后续检查通过；本地配置、SDK与远程路由具体根因均unknown，不武断归因。仅补workspace_routing错误类别留存，不改认证/模型/网络/WSL策略。
+- 已准备最多一线程/一回合的最小文件探针：gpt-6.1-sol、proof.json固定内容、1024建议输出（SDK不硬限制）、外层90秒；新精确授权文件尚未生成。
+  先中断活动回合再取消等待，离线验证；文件真实通过前不启动6秒动画、合成或QA，不复用C.3许可。
+- Gemini新增协议限定的受控JSON围栏解包，拒绝额外正文、多块/多重JSON、截断、重复键及非有限数，解包后继续原Schema和事实/专业校验；原审核Schema/validation.py及其他协议行为不改。
+  C.3原图片和视频HTTP正文各离线回放一次，均通过新解析、原Schema和固定答案，原text/失败收据不变；不是新增真实验收，不改生产能力门禁。
+- 独立音频旧502为上游暂不可用，WAV6秒/16kHz/单声道/PCM16和audio/wav/完整base64检查通过，根因unknown；真实静音起点约4.3秒。
+  联合提示与Schema改为必填颜色/形状/位置对象。最小预览仅音频1次256、联合1次512，共2次/768输出参数、原模型路由不变；候选读取60/外层90秒，费用unknown，尚未授权或上传。
+- 相关回归最终209通过、0失败、0跳过（167.14秒）；最终探针/解析专项37通过（17.49秒），有重叠不累计。
+  首轮1项夹具复制ENOSPC失败记录保留，失败项和完整相关回归后续通过，具体环境原因unknown，无清理或权限放宽。C.3完整Node106/Python551保留为历史，本轮未重跑、未改vendor。
+- [C.4验收报告](docs/collaboration/c4/acceptance.md)、[Codex文件预览](docs/collaboration/c4/codex-file-preview.json)、[Gemini两项预览](docs/collaboration/c4/media-retest-preview.json)、[历史回放](docs/collaboration/c4/gemini-replay.json)已准备。
+  本轮新增模型调用/媒体上传/Codex线程0；生产尝试仍8，全部绑定、配置、冻结稿、五镜及历史收据哈希不变，Sonnet暂停排查、内容审核不启动。推送后停止，等新授权，不进入D。
 
 ## 最新：C.3最终专项结果（局部完成，真实能力仍有阻塞）
 
@@ -128,7 +143,7 @@
 私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`；本轮来源分支 `switch-deepseek-roles-to-sonnet-55` 保留。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-本阶段初始基线为master `c73849e`。C.3技术执行/多模态/Node专项独立开展，Sonnet迁移继续阻塞且暂停排查；原503/520及三次DeepSeek失败保留。
+本轮基线为master `9cc8cee`，在C.3已通过的工具链基础上仅做C.4离线诊断、受控解析修复与未授权预览；Sonnet迁移继续阻塞且暂停排查，原503/520及三次DeepSeek失败保留。
 上一轮四套文本通过、Node/vendor失败及Codex夹具阻塞记录保留。生产任务状态未变，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 

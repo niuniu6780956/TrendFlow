@@ -1,0 +1,36 @@
+{
+  "related_regression": {
+    "passed": 209,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 167.14,
+    "junit_sha256": "bdd5497ae254bb37f854ae1f0ea38ce71680eaa966185316b4485c03228bbef7"
+  },
+  "final_focused": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 17.49,
+    "log_sha256": "21192efdb8c1088f598135d6099ec4ab8930aa78a7cd6ddf9117981edc066ae9"
+  },
+  "overlap_do_not_sum": true,
+  "initial_regression": {
+    "passed": 208,
+    "failed": 1,
+    "cause": "ENOSPC during fixture copy; root cause unknown; kept original report"
+  },
+  "failed_item_recheck": {
+    "passed": 1,
+    "seconds": 4.81
+  },
+  "external_sockets_forbidden_in_related_regression": true,
+  "new_model_calls": 0,
+  "historical_http_replays": 2,
+  "python_full_not_rerun": true,
+  "node_full_not_rerun": true,
+  "prior_C3_full_baseline": {
+    "python_passed": 551,
+    "node_passed": 106,
+    "source": "9cc8cee C3 acceptance, not new C4 result"
+  }
+}

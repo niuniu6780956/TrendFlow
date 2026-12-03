@@ -322,8 +322,12 @@ class AgentRuntime:
             result.status='cancelled';result.error={'code':'AGENT_CANCELLED','usage_may_have_been_consumed':bool(calls_started)}
         except (ValueError,KeyError,TypeError,IndexError):
             result.status='failed';result.error={'code':'INVALID_ROLE_INPUT_OR_MODEL_RESPONSE'}
-        except Exception:
+        except Exception as exc:
             result.status='failed';result.error={'code':'HOST_EXECUTION_FAILED'}
+            from ..app_server import ExecutionError
+            if isinstance(exc,ExecutionError) and exc.category in {'workspace_routing','network','model','authentication','sandbox','runtime','quota','render','execution'}:
+                # Stable category only: RPC exception text can contain local paths or secrets.
+                result.error['category']=exc.category
         finally:
             result.duration=time.monotonic()-started
             result.usage.setdefault('cost',None)

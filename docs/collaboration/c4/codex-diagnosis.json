@@ -1,0 +1,34 @@
+{
+  "session_ids": [
+    "01a23a97-172a-7753-ba02-ca04783ee32f"
+  ],
+  "turn_ids": [
+    "01a23a97-61bc-7653-87f8-e653cfde588d"
+  ],
+  "event_file_sha256": "ad4dbe7f1e77e4a838724997e12f7083aa4f0e2813a649c04d7ba04200bb6bde",
+  "events": 20,
+  "error_event_count": 10,
+  "session_terminal_error": "workspace routing discovery timed out",
+  "source": "reports/c3/codex/session-diagnostics-private.txt, filtered own session task_complete event",
+  "old_missing_mount_parent": "fixed in C3; real thread and turn were created",
+  "current_wsl_path_checks": {
+    "status": "checked",
+    "cwd_exists": true,
+    "narration_exists": true,
+    "skill_exists": true
+  },
+  "launch": "wsl.exe --distribution Ubuntu-24.04 --user trendflow --cd <mapped technical workspace> --exec existing official Codex app-server --listen stdio://",
+  "requested_model": "gpt-6.1-sol",
+  "sdk": "openai-codex==0.169.1",
+  "sdk_thread_cwd_matches_wsl_launch_cwd": true,
+  "sdk_client_metadata_version": "0.5.0 (existing literal metadata; not proof of routing cause)",
+  "policy_sha256": "18e9433243f9f1da8495c9e26f9019e6bcf697c5b35a79fd47091d8309b3561f",
+  "credential_environment_values_cleared": true,
+  "credential_values_in_report": false,
+  "local_workspace_root_cause": "not established; directory and mapping checks pass, but not a full routing reproduction",
+  "sdk_root_cause": "unknown; offline serialization checks pass; server session also records timeout",
+  "remote_routing_root_cause": "unknown; no remote trace or new request authorized",
+  "minimal_change": "Preserve workspace_routing error category in new host receipts, no auth/model/path/network policy change",
+  "model_requests_this_round": 0,
+  "app_server_threads_started_this_round": 0
+}

@@ -11,6 +11,7 @@ from .service import save
 def classify(error):
     text = str(error).lower()
     for category,terms in (
+        ('workspace_routing',('workspace routing discovery timed out',)),
         ('runtime',('runtime incomplete','code-mode-host','executable is missing')),
         ('sandbox',('sandbox','access is denied','权限','setnamedsecurity')),
         ('authentication',('unauthorized','401','login','authentication')),

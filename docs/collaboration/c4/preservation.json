@@ -1,0 +1,17 @@
+{
+  "baseline": "9cc8cee9dc6fa58a85bdee63b4f94d137db53d2d",
+  "production_hash_before": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_hash_after": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_attempts": 8,
+  "all_config_hashes_unchanged": true,
+  "old_media_raw_and_failure_receipts_unchanged": true,
+  "old_codex_receipt_hashes_unchanged": true,
+  "original_audit_schema_and_validation_source_unchanged": true,
+  "app_server_launch_auth_model_sandbox_and_wsl_mapping_source_unchanged": true,
+  "node_vendor_source_unchanged": true,
+  "new_model_calls": 0,
+  "new_media_uploads": 0,
+  "new_codex_threads": 0,
+  "production_capability_gates_unchanged": true,
+  "D_started": false
+}

@@ -1,0 +1,88 @@
+{
+  "evidence_source": "historical real response replay via MockTransport; not new inference",
+  "rows": [
+    {
+      "kind": "images",
+      "original_gateway_status": "failed",
+      "original_error": {
+        "category": "invalid_or_incomplete_response",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "invalid_or_incomplete_response"
+      },
+      "original_receipt_sha256": "a752eb13c5f726917ba19c91f86bb503fb3472081e5585fd1e2362a3cf8a9c35",
+      "retained_response_sha256": "e64cec0b3d172677faaea490f65fd91e6024befd7daa83beac237048e8cceb94",
+      "raw_body_sha256": "cf3087d20f21689043a3d5a03c00973d55e6623eb848c63f80263b8bcaaf2826",
+      "raw_text_unchanged": true,
+      "new_offline_parse": "passed",
+      "original_schema_passed": true,
+      "known_answer_passed": true,
+      "answer": {
+        "upper_left": "red circle",
+        "upper_right": "blue square",
+        "lower_center": "green triangle"
+      },
+      "replayed_usage_historical_only": {
+        "input_tokens": 1641,
+        "output_tokens": 33,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null
+      },
+      "offline_replay_elapsed_seconds": 0.0,
+      "new_model_requests": 0,
+      "production_capability_state_written": false
+    },
+    {
+      "kind": "video",
+      "original_gateway_status": "failed",
+      "original_error": {
+        "category": "invalid_or_incomplete_response",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "invalid_or_incomplete_response"
+      },
+      "original_receipt_sha256": "9a3e9af5ea7a6983c050307c1d0a0367f5577b992bf76ea247461b9843f265b0",
+      "retained_response_sha256": "da8b180087f194cf9c3adf87233e45dea8bda0f43e77668feaa904dceea3dd74",
+      "raw_body_sha256": "6614a5ef2e7bab1b79313254a462d72ac94467eb18ecdb17af22c1fc354683fb",
+      "raw_text_unchanged": true,
+      "new_offline_parse": "passed",
+      "original_schema_passed": true,
+      "known_answer_passed": true,
+      "answer": {
+        "colors": [
+          "red",
+          "blue",
+          "green"
+        ],
+        "shapes": [
+          "circle",
+          "square",
+          "triangle"
+        ],
+        "positions": [
+          "left",
+          "right",
+          "center"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "replayed_usage_historical_only": {
+        "input_tokens": 1969,
+        "output_tokens": 58,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null
+      },
+      "offline_replay_elapsed_seconds": 0.0,
+      "new_model_requests": 0,
+      "production_capability_state_written": false
+    }
+  ]
+}

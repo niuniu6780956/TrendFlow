@@ -1,0 +1,77 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "source_preview_commit": "f4e65f3",
+  "task_id": "storyboard_director",
+  "attempt_id": "7b9e26bc716a423bb35959a6c0db0ae2",
+  "attempt_number": 1,
+  "evidence_source": "real",
+  "model": {
+    "actual_model_id": "gpt-5.6-sol",
+    "alias": "gpt_planner",
+    "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+    "prompt_hash": "d890890964bf520c4ad2788647bd87218cfc062f012948979be0173a76f9d698",
+    "protocol": "chat",
+    "provider": "relay_08f53a09",
+    "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a"
+  },
+  "request_output_parameter": 1536,
+  "model_calls": 1,
+  "review_calls": 0,
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "model_switches": 0,
+  "scheduler_status": "failed",
+  "error": {
+    "code": "ONE_SHOT_USAGE_EXCEEDS_REQUEST_LIMIT"
+  },
+  "runtime_status": "completed",
+  "runtime_validation": {
+    "schema_passed": true,
+    "semantic_checks_passed": true,
+    "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+    "passed": true
+  },
+  "offline_recheck": {
+    "schema_passed": true,
+    "semantic_checks_passed": true,
+    "scope": "contract and evidence consistency; professional quality needs independent acceptance"
+  },
+  "candidate_shots": 5,
+  "candidate_timeline": {
+    "start": 0,
+    "end": 20
+  },
+  "formal_storyboard_registered": false,
+  "runtime_checked_files": [
+    {
+      "name": "storyboard.json",
+      "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5"
+    }
+  ],
+  "usage": {
+    "cache_creation_tokens": null,
+    "cached_tokens": null,
+    "cost": null,
+    "elapsed_seconds": 35.46899999998277,
+    "input_tokens": 8372,
+    "output_tokens": 2269
+  },
+  "cost_status": "unknown",
+  "duration_seconds": 35.562000000005355,
+  "old_receipts_unchanged": true,
+  "hook_and_frozen_manuscript_unchanged": true,
+  "approval_records_unchanged": true,
+  "review_preview_regenerated": false,
+  "review_stop_reason": "Storyboard task failed and no formal artifact was registered; prerequisite for review authorization was not met.",
+  "token_policy_note": "The submitted parameter was 1536; supplier reports 2269. These are token counts, not an absolute monetary billing cap. Existing one-shot gate rejects over-reported usage before formal registration.",
+  "retained_local_files": {
+    "provider-response.json": "ef1c63d0ff9e53e156c90f9f1d6146d9337af1a79b5e408cb314d43fe85b4c0d",
+    "original-response.json": "eb07d98bc93e98b0911e9a42a304e5048886c886f37cb0b5ca415c30b712b754",
+    "candidate-output.json": "e87f2c7687d7ccefffe76c1f8ad285500aae4520399f6ec78ca3c7b1d7b77095",
+    "validated-output.json": "d3e151a4f5659cbb69c31965597bd93013f5c63b2ec4ded95774d6f4c497068d",
+    "result.json": "47b8c532200c2fac907f4a53c14a3d9e33eabc166f0a05a85b151bfdc2b5ecbe",
+    "attempt.json": "5c47d2bbf8705a9a6a51b384c17b10f21b137e915e34545fe6b16719ccc426a3"
+  },
+  "C_acceptance": "not_completed",
+  "D_started": false
+}

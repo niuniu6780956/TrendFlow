@@ -1,0 +1,116 @@
+{
+  "baseline": "45998d2ce8c5fcf8d085ff6d0e87a31bbcf658b0",
+  "evidence": "fresh authorized execution",
+  "codex": {
+    "calls_started": 1,
+    "max_turns": 1,
+    "animation_runs": 0,
+    "upstream_calls": 0,
+    "media_uploads": 0,
+    "usage": {},
+    "fees": "unknown",
+    "status": "failed",
+    "error_type": "TimeoutError",
+    "error_category": "unknown",
+    "elapsed_seconds": 90.10899999999674,
+    "model": "gpt-6.1-sol",
+    "outer_deadline_seconds": 90,
+    "thread_id": "01a23afd-3239-7e23-9232-08b135663ccc",
+    "turn_id": "01a23afd-95d0-7121-a643-1edfc02abcd7",
+    "session_terminal_event": "turn_aborted",
+    "reason": "interrupted",
+    "proof_file_present": false,
+    "receipt_sha256": "d2904e55d63b3c0f322b4c897eb2bed607f14391078fffd638239392ba72eebf",
+    "events_sha256": "521fbf05a66f9d8f48764b18bd6ca3598d1ee16015329a4cd8e7169307951692"
+  },
+  "gemini": {
+    "alias": "gemini_media",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "preview_semantic_diff": {
+      "read_timeout_seconds": {
+        "before": 110,
+        "after": 60
+      }
+    },
+    "outer_deadline_seconds": 90,
+    "receipts": [
+      {
+        "kind": "audio",
+        "requests": 1,
+        "body_sent": true,
+        "http_status": 502,
+        "usage_metadata": null,
+        "cost": null,
+        "schema_passed": null,
+        "known_answer_passed": null,
+        "serialized_payload_sha256": "4893731030fd3b2c23ccfb92410116297a2f00b418021e0eaad2603e986a32cc",
+        "response_sha256": "2f9e8f715b269991cec0c66b708e496569ba54d8de1e86a55990c3e7197a8aa9",
+        "reported_model": null,
+        "finish_reason": null,
+        "status": "failed",
+        "error": {
+          "category": "upstream_failure",
+          "http_status": 502,
+          "request_id": "167d1e4e-03aa-4b04-9ec6-d223946e6f32",
+          "retry_suggestion": "Explicit bounded retry after inspection",
+          "summary": "upstream_failure"
+        },
+        "elapsed_seconds": 22.812,
+        "upload_bytes": 192044,
+        "fixture_sha256": "d19d8c6ad3bbcc1fd1f1ed54b1b73f1d95ea7fe3e0a974112c435c4e5c6fe81e",
+        "max_output_tokens": 256
+      },
+      {
+        "kind": "audio_video_joint",
+        "requests": 1,
+        "body_sent": true,
+        "http_status": 200,
+        "usage_metadata": {
+          "candidatesTokenCount": 74,
+          "promptTokenCount": 2067,
+          "thoughtsTokenCount": 10,
+          "totalTokenCount": 2151
+        },
+        "cost": null,
+        "schema_passed": true,
+        "known_answer_passed": true,
+        "serialized_payload_sha256": "6de297c5a173c961071d8345f14a7798b9506d7decdf3f785070dfee007390bf",
+        "response_sha256": "fb8b0e53a824fd87c2f9583ec0e9064acb7c7c064395020137344225271597a6",
+        "reported_model": "gemini-4-neon",
+        "finish_reason": "STOP",
+        "status": "passed",
+        "answer": {
+          "spoken_number": 7,
+          "speech": {
+            "color": "red",
+            "shape": "circle",
+            "position": "left"
+          },
+          "single_beep": {
+            "color": "blue",
+            "shape": "square",
+            "position": "right"
+          },
+          "double_beep": {
+            "color": "green",
+            "shape": "triangle",
+            "position": "center"
+          }
+        },
+        "elapsed_seconds": 21.61,
+        "upload_bytes": 21648,
+        "fixture_sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+        "max_output_tokens": 512
+      }
+    ],
+    "input_uploads": 2,
+    "raw_fixture_bytes_sent": 213692
+  },
+  "fees": "unknown for all three",
+  "production_sha256": "07f5532b989fe5065c2f01983ac7382b7fb27bbd474eb6b1c30fc3cdf1aaf64b",
+  "production_attempts": 8,
+  "model_and_provider_configuration_unchanged": true,
+  "production_capability_gates_unchanged": true
+}

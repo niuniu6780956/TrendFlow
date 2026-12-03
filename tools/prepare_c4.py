@@ -111,7 +111,7 @@ def media_preview(root):
             schema={'type':'object','additionalProperties':False,'properties':{'spoken_number':{'type':'integer'},'speech':item,'single_beep':item,'double_beep':item},'required':list(expected)}
             prompt='Watch AND listen to this complete video. Return spoken_number and speech/single_beep/double_beep objects. Every object MUST separately contain color, shape, position (left/right/center). Use English lower-case color and shape names; do not omit color, do not return shape-only strings. No markdown or explanation.'
         jsonschema.validate(expected,schema)
-        data=path.read_bytes();request=Request(messages=[{'role':'user','content':[{'text':prompt},{'inlineData':{'mimeType':row['mime'],'data':base64.b64encode(data).decode()}}]}],schema=schema,max_tokens=budget)
+        data=path.read_bytes();request=Request(messages=[{'role':'user','content':[{'text':prompt},{'inlineData':{'mimeType':row['mime'],'data':base64.b64encode(data).decode()}}]}],schema=schema,max_tokens=budget,read_timeout=60)
         copied=request.model_copy(deep=True)
         if m.prompt_json:
             copied.schema_=None;copied.messages.append({'role':'user','content':'Return only JSON matching this schema: '+json.dumps(schema)})
@@ -136,7 +136,7 @@ def media_preview(root):
         'real_requests_this_round':0}
     atomic_json(root/'audio-diagnosis.json',audio_report)
     atomic_json(root/'media-retest-preview.json',{'authorization_granted':False,'alias':'gemini_media','model_id':m.model_id,'provider':m.provider,'protocol':protocol,
-        'binding_fingerprint':r.fingerprint(m.alias,protocol),'max_calls':2,'output_parameter_total':768,'requests':requests,'read_timeout_seconds':p.timeout,
+        'binding_fingerprint':r.fingerprint(m.alias,protocol),'max_calls':2,'output_parameter_total':768,'requests':requests,'read_timeout_seconds':request.read_timeout,
         'total_per_request_deadline_candidate_seconds':90,'fees':'unknown; media/input billed separately; failures may be charged',
         'automatic_retries':0,'fallbacks':0,'production_capability_gate_update':False,
         'optional_image_video_retest':'not included in these two calls; historical replay first. Separate authorization needed for any fresh strict end-to-end image/video request.',

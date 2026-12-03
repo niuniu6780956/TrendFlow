@@ -166,7 +166,7 @@
       "serialized_payload_sha256": "6de297c5a173c961071d8345f14a7798b9506d7decdf3f785070dfee007390bf"
     }
   ],
-  "read_timeout_seconds": 110.0,
+  "read_timeout_seconds": 60.0,
   "total_per_request_deadline_candidate_seconds": 90,
   "fees": "unknown; media/input billed separately; failures may be charged",
   "automatic_retries": 0,

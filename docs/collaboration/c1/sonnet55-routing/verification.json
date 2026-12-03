@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-03T11:44:03.190358+08:00",
+  "branch": "switch-deepseek-roles-to-sonnet-55",
+  "baseline": "f57a1f9331ef9c8ef46c5ec8396c202b37d3f4aa",
+  "master_unchanged": "5b7483c94611c440decd02f05eaed41cd5cf823f",
+  "outcome": "blocked_no_confirmed_sonnet_55_route",
+  "merged_to_master": false,
+  "external_provider_requests": 0,
+  "external_model_calls": 0,
+  "paid_tests": 0,
+  "changed_roles": {
+    "fact_checker": {
+      "changed_fields": [
+        "model_alias",
+        "model_family"
+      ],
+      "branch_alias": "claude_sonnet_55",
+      "family": "Claude",
+      "local_resolution": {
+        "status": "unconfigured",
+        "code": "MODEL_NOT_CONFIGURED",
+        "verified": {}
+      }
+    },
+    "content_reviewer": {
+      "changed_fields": [
+        "model_alias",
+        "model_family"
+      ],
+      "branch_alias": "claude_sonnet_55",
+      "family": "Claude",
+      "local_resolution": {
+        "status": "unconfigured",
+        "code": "MODEL_NOT_CONFIGURED",
+        "verified": {}
+      }
+    }
+  },
+  "unchanged_other_roles": [
+    "animation_engineer",
+    "art_director",
+    "asset_researcher",
+    "audience_reviewer",
+    "audiovisual_reviewer",
+    "chief_director",
+    "composition_engineer",
+    "copy_editor",
+    "editing_director",
+    "head_writer",
+    "hook_director",
+    "motion_designer",
+    "music_director",
+    "news_scout",
+    "qa_engineer",
+    "researcher",
+    "sound_designer",
+    "story_planner",
+    "storyboard_director",
+    "topic_planner",
+    "visual_reviewer",
+    "voice_director"
+  ],
+  "total_roles": 24,
+  "other_roles_unchanged_count": 22,
+  "schemas_permissions_budgets_prompts_unchanged": true,
+  "validation_file_sha256": {
+    "trendflow/agents/validation.py": "bd01cac0e103748de706aa0a3f2c52a50fbd2136e966954573729e4065eb679e",
+    "trendflow/agents/permissions.py": "0acf6d70b82bb5b6fa8bc2b1c5526c37523c9c83ad7b269ff729ebc2299d2a57",
+    "trendflow/agents/runtime.py": "1e9e6a4ccedbe1a76f9cddf13938e85664887a3510dcec9d82e876b9ad019d2d",
+    "trendflow/gateway/adapters.py": "8189a31e9d0fd57ff475e37c3d5bfe35bdbda594b2c976daa80df20ac0b44f30",
+    "trendflow/agents/prompts/fact_checker.md": "b6d88380efe09cac650e33100ee0faaf817737d3c35e7f2f14ede1baa0bd8dfa",
+    "trendflow/agents/prompts/content_reviewer.md": "37536676128cfb393a25a554ffeaa714559c3107072c20d312b6e5965efd3095"
+  },
+  "local_sonnet_55_alias_present": false,
+  "local_sonnet_55_model_config_present": false,
+  "sonnet_55_success_observation_present": false,
+  "local_configuration_unchanged": true,
+  "production_and_historical_attempts_unchanged": true,
+  "preserved_routes": {
+    "claude_director": {
+      "model_id": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic"
+    },
+    "deepseek_reviewer": {
+      "model_id": "deepseek-v4.1-flash",
+      "provider": "relay_5cac7f40",
+      "protocol": "chat"
+    }
+  },
+  "route_support_at_provider": "unknown; existing Opus success does not verify Sonnet 5.5 availability",
+  "structured_output_sonnet_55": "not_tested; missing route",
+  "decision": "No invented model route or inference. No local model/provider configuration written. Do not merge. Record blocker on preparation branch only."
+}

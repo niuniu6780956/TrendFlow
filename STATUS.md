@@ -2,24 +2,28 @@
 
 更新时间：2026-12-03（Asia/Shanghai）。当前版本：**V0.5.5-C.1**，包版本 `0.5.5c1`。仍属于 C 阶段。
 
-## 待接入：两个审核岗位改用 Claude Sonnet 5.5
+## 最新：Sonnet 5.5路由缺失，准备分支未合并
 
 - 此准备分支仅重绑事实核验员 `fact_checker` 和内容审核员 `content_reviewer` 到独立别名 `claude_sonnet_55`；其他 22 个岗位、原审核契约和历史收据不变。
 - `claude_sonnet_55` 需在运行机器的本地网关绑定实际 `claude-sonnet-5-5` 模型及已验证可用的供应商/协议。此分支不含机器配置或凭据，也不修改共享 `claude_director`。
-- 已离线核对 24 个岗位，仅这两项的模型别名及家族有变；尚未核对 Windows 网关或运行真实 Claude 请求。先在本机验证两个别名解析和结构化输出，再应用到主分支。旧 DeepSeek 许可不可复用；不开启自动备用、重试或 D 阶段。
+- 已在Windows离线核对：本地网关尚无claude_sonnet_55，也没有任何claude-sonnet-5-5模型配置；该分支两个岗位均返回unconfigured / MODEL_NOT_CONFIGURED，不能声称已解析到可用Sonnet。
+- 现有claude_director仍指向claude-opus-5-5 / relay_b155e108 / Anthropic，只有Opus的历史成功记录；不能据此推断Sonnet 5.5可用。本地缓存也无Sonnet 5.5目录或成功观察，供应商是否支持该ID为unknown；本轮没有访问供应商目录或调用模型。
+- 已逐字段比较24岗位：仅两岗的model_alias与model_family改变，其余22岗完全相同；两岗的Schema、权限、预算、超时、提示词及原校验实现均未改。Sonnet结构化输出仍未测试，不把静态比较当成真实验收。
+- 按“没有可用路由就停”条件，不猜测性添加模型，不修改本机模型/供应商/凭据或claude_director，不合并master。master保留5b7483c，历史DeepSeek配置、错误观察、收据和原项目状态均核对未变。
+- 本轮真实供应商请求/模型调用/付费测试/媒体/重试均0；未启动任务或D阶段。本轮仅在准备分支记录[离线核对与阻塞原因](docs/collaboration/c1/sonnet55-routing/acceptance.md)，等待提供或本地配置可确认的Sonnet 5.5路由后重新核对，旧DeepSeek许可不可复用。
 
 ## 仓库同步约定
 
-私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，当前分支 `master`，跟踪 `origin/master`。
+私有仓库：[niuniu6780956/TrendFlow](https://github.com/niuniu6780956/TrendFlow)，主分支 `master`；本轮记录分支 `switch-deepseek-roles-to-sonnet-55`，跟踪同名origin分支。
 首次上传已完成并核对远端提交，初始提交为 `761432c`。
 用户要求后续每轮实质进展随提交推送，并同步更新本文件；该约定已写入根目录 `AGENTS.md`。
-最新一轮基线为 `71e4698`。重建的单次预览与仓库完全一致后，按用户新授权仅执行DeepSeek第3次内容审核。
-唯一请求约50.563秒返回HTTP 200，但finish_reason=length，截断门禁失败；未登记正式审核报告。上游产物未改，已停止，C未完成，未进入D。
+最新一轮基线为准备分支 `f57a1f9`；原master为 `5b7483c`。因Windows缺少可确认的Sonnet 5.5路由，本轮停止，未合并master。
+只更新准备分支的离线证据与文档；没有模型调用或生产状态变更。旧DeepSeek截断失败仍保留，C未完成，未进入D。
 推送失败时必须明确标注未同步，不将仅在本地的修改视为仓库可见进度。
 
 此文件按本地代码、验收报告、执行收据及测试日志整理。模拟通过、基础连接成功、真实岗位交付和人工验收分别记录。
 
-## 最新：DeepSeek第3次单次审核，截断后停止
+## 历史：DeepSeek第3次单次审核，截断后停止
 
 - 从71e4698干净工作区继续，执行前原项目总尝试7、审核2，状态与原证据哈希一致，没有重复尝试。
   离线重建完整preview.json并与仓库逐字段比对一致；第3次、原模型/中转/Chat、输出4096、读取180/任务240、输入版本及签名均匹配。

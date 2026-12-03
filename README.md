@@ -1,5 +1,7 @@
 # TrendFlow — 多模型协作的 AI Agent 视频生产系统
 
+[![离线岗位契约 CI](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml/badge.svg?branch=master)](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml)
+
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-254441) ![SQLite](https://img.shields.io/badge/State-SQLite-315A73) ![FFmpeg](https://img.shields.io/badge/Render-FFmpeg-496A35)
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
@@ -62,6 +64,8 @@ flowchart TD
 .\scripts\bootstrap.ps1
 .\scripts\check-offline.ps1
 ```
+
+上述两条命令与 Windows CI 使用同一入口。测试脚本禁用 Python socket，执行岗位注册和契约测试，并加载示例供应商与模型配置；范围不含全量 Python、Node 或真实推理。
 
 需要配置自己的模型时，双击根目录的 **配置AI模型.bat**。添加供应商、选择协议，隐藏输入 Key 后把岗位别名绑定到服务商提供的完整模型 ID。模型目录与推理能力分别验证，真实请求前核对次数、费用与上传范围。[中文配置教程](docs/model-setup-v055a1.md)
 

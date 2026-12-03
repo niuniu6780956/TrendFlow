@@ -1,0 +1,173 @@
+{
+  "origin": "local PIL/SAPI speech/PCM synthesis/FFmpeg; synthetic no private content",
+  "duration": 6,
+  "speech_text": "Code seven.",
+  "speech_start": 0.25,
+  "speech_end": 1.8343125,
+  "audio_events": {
+    "high_single": 3.0,
+    "low_double": [
+      4.0,
+      4.2
+    ],
+    "silence": [
+      5,
+      6
+    ]
+  },
+  "visual_events": [
+    {
+      "at": 0,
+      "shape": "red circle left A"
+    },
+    {
+      "at": 2,
+      "shape": "blue square right B"
+    },
+    {
+      "at": 4,
+      "shape": "green triangle center C"
+    }
+  ],
+  "fixtures": [
+    {
+      "kind": "images",
+      "file": "positions.png",
+      "mime": "image/png",
+      "bytes": 2305,
+      "sha256": "9691571cc48d7f083b8472665847373b1caa131250575177b56134ed1d8f6488",
+      "output_token_parameter": 128,
+      "prompt": "Name the colors, shapes and positions.",
+      "expected": {
+        "upper_left": "red circle",
+        "upper_right": "blue square",
+        "lower_center": "green triangle"
+      },
+      "upload_mode": "Gemini inlineData / base64 of complete original file",
+      "serialized_bytes": 3700,
+      "serialization_passed": true,
+      "real_request_sent": false
+    },
+    {
+      "kind": "audio",
+      "file": "events.wav",
+      "mime": "audio/wav",
+      "bytes": 192044,
+      "sha256": "d19d8c6ad3bbcc1fd1f1ed54b1b73f1d95ea7fe3e0a974112c435c4e5c6fe81e",
+      "output_token_parameter": 256,
+      "prompt": "Listen to the entire recording. Identify spoken code number, single beep and double beep, and final silence.",
+      "expected": {
+        "spoken_number": 7,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ],
+        "silence_start_seconds": 5.0
+      },
+      "upload_mode": "Gemini inlineData / base64 of complete original file",
+      "serialized_bytes": 256966,
+      "serialization_passed": true,
+      "real_request_sent": false
+    },
+    {
+      "kind": "video",
+      "file": "events.mp4",
+      "mime": "video/mp4",
+      "bytes": 21648,
+      "sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "output_token_parameter": 256,
+      "prompt": "Watch the complete video; list ordered shape/color/position changes and A/B/C labels.",
+      "expected": {
+        "colors": [
+          "red",
+          "blue",
+          "green"
+        ],
+        "shapes": [
+          "circle",
+          "square",
+          "triangle"
+        ],
+        "positions": [
+          "left",
+          "right",
+          "center"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "upload_mode": "Gemini inlineData / base64 of complete original file",
+      "serialized_bytes": 29827,
+      "serialization_passed": true,
+      "real_request_sent": false
+    },
+    {
+      "kind": "audio_video_joint",
+      "file": "events.mp4",
+      "mime": "video/mp4",
+      "bytes": 21648,
+      "sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "output_token_parameter": 384,
+      "prompt": "Watch AND LISTEN to the entire video; associate spoken code and beeps with visible shapes, do not infer absent audio.",
+      "expected": {
+        "spoken_number": 7,
+        "speech_shape": "red circle",
+        "single_beep_shape": "blue square",
+        "double_beep_shape": "green triangle"
+      },
+      "upload_mode": "Gemini inlineData / base64 of complete original file",
+      "serialized_bytes": 29684,
+      "serialization_passed": true,
+      "real_request_sent": false
+    },
+    {
+      "kind": "video_timestamps",
+      "file": "events.mp4",
+      "mime": "video/mp4",
+      "bytes": 21648,
+      "sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "output_token_parameter": 384,
+      "prompt": "Watch AND LISTEN. Return seconds for first blue square, first green triangle, high beep and double beep.",
+      "expected": {
+        "blue_start_seconds": 2.0,
+        "green_start_seconds": 4.0,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ]
+      },
+      "upload_mode": "Gemini inlineData / base64 of complete original file",
+      "serialized_bytes": 29774,
+      "serialization_passed": true,
+      "real_request_sent": false
+    }
+  ],
+  "streams": [
+    {
+      "type": "video",
+      "codec": "h264"
+    },
+    {
+      "type": "audio",
+      "codec": "aac"
+    }
+  ],
+  "model_alias": "gemini_media",
+  "model_id": "gemini-4-neon",
+  "provider": "relay_ee414b79",
+  "protocol": "gemini",
+  "binding_fingerprint": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+  "max_calls": 5,
+  "output_tokens_total": 1408,
+  "automatic_retries": 0,
+  "fees": "unknown; input/media billed separately even on failure",
+  "authorization_granted": false,
+  "real_media_support": "not tested; serialization is not provider acceptance or model understanding",
+  "no_frame_substitution": true,
+  "user_authorization": "explicit five requests and synthetic media uploads authorized; all consumed once"
+}

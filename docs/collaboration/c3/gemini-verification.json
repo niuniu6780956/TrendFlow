@@ -1,0 +1,371 @@
+{
+  "rows": [
+    {
+      "kind": "images",
+      "model_id_requested": "gemini-4-neon",
+      "alias": "gemini_media",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "fixture_sha256": "9691571cc48d7f083b8472665847373b1caa131250575177b56134ed1d8f6488",
+      "mime": "image/png",
+      "file_bytes": 2305,
+      "max_output_tokens": 128,
+      "serialization_passed": true,
+      "calls_started": 1,
+      "media_uploaded": true,
+      "usage": {
+        "cost": null
+      },
+      "billing_status": "unknown",
+      "expected": {
+        "upper_left": "red circle",
+        "upper_right": "blue square",
+        "lower_center": "green triangle"
+      },
+      "automatic_retries": 0,
+      "status": "failed",
+      "error": {
+        "category": "invalid_or_incomplete_response",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "invalid_or_incomplete_response"
+      },
+      "understanding_passed": false,
+      "http_status": 200,
+      "response_sha256": "cf3087d20f21689043a3d5a03c00973d55e6623eb848c63f80263b8bcaaf2826",
+      "model_id_reported": "gemini-4-neon",
+      "finish_reason": "STOP",
+      "elapsed_seconds": 27.781,
+      "original_gateway_status": "failed",
+      "model_visible_text": "```json\n{\n  \"upper_left\": \"red circle\",\n  \"upper_right\": \"blue square\",\n  \"lower_center\": \"green triangle\"\n}\n```",
+      "offline_decoded_answer": {
+        "upper_left": "red circle",
+        "upper_right": "blue square",
+        "lower_center": "green triangle"
+      },
+      "json_fence_present": true,
+      "content_matches_known_answer_offline": true,
+      "gateway_mapping_passed": false,
+      "raw_usage_metadata": {
+        "candidatesTokenCount": 33,
+        "promptTokenCount": 1641,
+        "thoughtsTokenCount": 8,
+        "totalTokenCount": 1682
+      },
+      "note": "Offline reconciliation only. No repaired response, no retry, no publication or production capability-cache write."
+    },
+    {
+      "kind": "audio",
+      "model_id_requested": "gemini-4-neon",
+      "alias": "gemini_media",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "fixture_sha256": "d19d8c6ad3bbcc1fd1f1ed54b1b73f1d95ea7fe3e0a974112c435c4e5c6fe81e",
+      "mime": "audio/wav",
+      "file_bytes": 192044,
+      "max_output_tokens": 256,
+      "serialization_passed": true,
+      "calls_started": 1,
+      "media_uploaded": true,
+      "usage": {
+        "cost": null
+      },
+      "billing_status": "unknown",
+      "expected": {
+        "spoken_number": 7,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ],
+        "silence_start_seconds": 5.0
+      },
+      "automatic_retries": 0,
+      "status": "failed",
+      "error": {
+        "category": "upstream_failure",
+        "http_status": 502,
+        "request_id": "60543f62-ebb8-481c-b5d0-561ec27be479",
+        "retry_suggestion": "Explicit bounded retry after inspection",
+        "summary": "upstream_failure"
+      },
+      "understanding_passed": false,
+      "http_status": 502,
+      "response_sha256": "2f9e8f715b269991cec0c66b708e496569ba54d8de1e86a55990c3e7197a8aa9",
+      "model_id_reported": null,
+      "finish_reason": null,
+      "elapsed_seconds": 23.766,
+      "original_gateway_status": "failed",
+      "model_visible_text": "",
+      "offline_decoded_answer": null,
+      "json_fence_present": false,
+      "content_matches_known_answer_offline": false,
+      "gateway_mapping_passed": false,
+      "raw_usage_metadata": null,
+      "note": "Offline reconciliation only. No repaired response, no retry, no publication or production capability-cache write.",
+      "fixture_defect": "Original authorization expected silence_start=5s, but final low beep ends4.3s. True silence includes5-6s. Correct future expectation4.3; original502 remains failure and is not rescored as pass."
+    },
+    {
+      "kind": "video",
+      "model_id_requested": "gemini-4-neon",
+      "alias": "gemini_media",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "fixture_sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "mime": "video/mp4",
+      "file_bytes": 21648,
+      "max_output_tokens": 256,
+      "serialization_passed": true,
+      "calls_started": 1,
+      "media_uploaded": true,
+      "usage": {
+        "cost": null
+      },
+      "billing_status": "unknown",
+      "expected": {
+        "colors": [
+          "red",
+          "blue",
+          "green"
+        ],
+        "shapes": [
+          "circle",
+          "square",
+          "triangle"
+        ],
+        "positions": [
+          "left",
+          "right",
+          "center"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "automatic_retries": 0,
+      "status": "failed",
+      "error": {
+        "category": "invalid_or_incomplete_response",
+        "http_status": null,
+        "request_id": null,
+        "retry_suggestion": "Inspect configuration or provider response",
+        "summary": "invalid_or_incomplete_response"
+      },
+      "understanding_passed": false,
+      "http_status": 200,
+      "response_sha256": "6614a5ef2e7bab1b79313254a462d72ac94467eb18ecdb17af22c1fc354683fb",
+      "model_id_reported": "gemini-4-neon",
+      "finish_reason": "STOP",
+      "elapsed_seconds": 25.172,
+      "original_gateway_status": "failed",
+      "model_visible_text": "```json\n{\n  \"colors\": [\"red\", \"blue\", \"green\"],\n  \"shapes\": [\"circle\", \"square\", \"triangle\"],\n  \"positions\": [\"left\", \"right\", \"center\"],\n  \"labels\": [\"A\", \"B\", \"C\"]\n}\n```",
+      "offline_decoded_answer": {
+        "colors": [
+          "red",
+          "blue",
+          "green"
+        ],
+        "shapes": [
+          "circle",
+          "square",
+          "triangle"
+        ],
+        "positions": [
+          "left",
+          "right",
+          "center"
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "json_fence_present": true,
+      "content_matches_known_answer_offline": true,
+      "gateway_mapping_passed": false,
+      "raw_usage_metadata": {
+        "candidatesTokenCount": 58,
+        "promptTokenCount": 1969,
+        "thoughtsTokenCount": 7,
+        "totalTokenCount": 2034
+      },
+      "note": "Offline reconciliation only. No repaired response, no retry, no publication or production capability-cache write."
+    },
+    {
+      "kind": "audio_video_joint",
+      "model_id_requested": "gemini-4-neon",
+      "alias": "gemini_media",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "fixture_sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "mime": "video/mp4",
+      "file_bytes": 21648,
+      "max_output_tokens": 384,
+      "serialization_passed": true,
+      "calls_started": 1,
+      "media_uploaded": true,
+      "usage": {
+        "input_tokens": 1909,
+        "output_tokens": 32,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 14.14100000000326
+      },
+      "billing_status": "unknown",
+      "expected": {
+        "spoken_number": 7,
+        "speech_shape": "red circle",
+        "single_beep_shape": "blue square",
+        "double_beep_shape": "green triangle"
+      },
+      "automatic_retries": 0,
+      "status": "failed_understanding",
+      "answer": {
+        "spoken_number": 7,
+        "speech_shape": "circle",
+        "single_beep_shape": "square",
+        "double_beep_shape": "triangle"
+      },
+      "response_complete": true,
+      "relay_accepted_media": true,
+      "understanding_passed": false,
+      "http_status": 200,
+      "response_sha256": "dcdb7489a92b102b063c26ef624c066e620ca13aa51da7d41aeeb920e927026f",
+      "model_id_reported": "gemini-4-neon",
+      "finish_reason": "STOP",
+      "elapsed_seconds": 14.172,
+      "original_gateway_status": "failed_understanding",
+      "model_visible_text": "{\"spoken_number\": 7, \"speech_shape\": \"circle\", \"single_beep_shape\": \"square\", \"double_beep_shape\": \"triangle\"}",
+      "offline_decoded_answer": {
+        "spoken_number": 7,
+        "speech_shape": "circle",
+        "single_beep_shape": "square",
+        "double_beep_shape": "triangle"
+      },
+      "json_fence_present": false,
+      "content_matches_known_answer_offline": false,
+      "gateway_mapping_passed": true,
+      "raw_usage_metadata": {
+        "candidatesTokenCount": 32,
+        "promptTokenCount": 1909,
+        "thoughtsTokenCount": 10,
+        "totalTokenCount": 1951
+      },
+      "note": "Offline reconciliation only. No repaired response, no retry, no publication or production capability-cache write."
+    },
+    {
+      "kind": "video_timestamps",
+      "model_id_requested": "gemini-4-neon",
+      "alias": "gemini_media",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "fixture_sha256": "1d27206c2fc50b24d325468da50709f52eadf87db732dcdb106262546b6006f4",
+      "mime": "video/mp4",
+      "file_bytes": 21648,
+      "max_output_tokens": 384,
+      "serialization_passed": true,
+      "calls_started": 1,
+      "media_uploaded": true,
+      "usage": {
+        "input_tokens": 1934,
+        "output_tokens": 47,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 37.687999999994645
+      },
+      "billing_status": "unknown",
+      "expected": {
+        "blue_start_seconds": 2.0,
+        "green_start_seconds": 4.0,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ]
+      },
+      "automatic_retries": 0,
+      "status": "passed",
+      "answer": {
+        "blue_start_seconds": 2.0,
+        "green_start_seconds": 4.0,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ]
+      },
+      "response_complete": true,
+      "relay_accepted_media": true,
+      "understanding_passed": true,
+      "http_status": 200,
+      "response_sha256": "c28626836cd5705eacaac250a8400a5da13f3c54c5ec297056fef1feb82853eb",
+      "model_id_reported": "gemini-4-neon",
+      "finish_reason": "STOP",
+      "elapsed_seconds": 37.718,
+      "original_gateway_status": "passed",
+      "model_visible_text": "{\"blue_start_seconds\": 2.0, \"green_start_seconds\": 4.0, \"high_beep_seconds\": 3.0, \"low_beeps_seconds\": [4.0, 4.2]}",
+      "offline_decoded_answer": {
+        "blue_start_seconds": 2.0,
+        "green_start_seconds": 4.0,
+        "high_beep_seconds": 3.0,
+        "low_beeps_seconds": [
+          4.0,
+          4.2
+        ]
+      },
+      "json_fence_present": false,
+      "content_matches_known_answer_offline": true,
+      "gateway_mapping_passed": true,
+      "raw_usage_metadata": {
+        "candidatesTokenCount": 47,
+        "promptTokenCount": 1934,
+        "thoughtsTokenCount": 21,
+        "totalTokenCount": 2002
+      },
+      "note": "Offline reconciliation only. No repaired response, no retry, no publication or production capability-cache write."
+    }
+  ],
+  "calls": 5,
+  "media_upload_requests": 5,
+  "retries": 0,
+  "media_substitution": "none; full MP4 bytes supplied in all three video requests",
+  "production_gate_states": {
+    "music_director": {
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "status": "capability_missing",
+      "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+      "capability": "audio",
+      "verified": {}
+    },
+    "editing_director": {
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "status": "ready",
+      "code": null,
+      "verified": {
+        "text": true,
+        "json": true
+      },
+      "warnings": []
+    },
+    "audiovisual_reviewer": {
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "status": "capability_missing",
+      "code": "MEDIA_CAPABILITY_NOT_VERIFIED",
+      "capability": "audio",
+      "verified": {}
+    }
+  },
+  "cache_update": "none; production model/provider/observation files preserved; verified sample evidence is separate from general capability gates"
+}

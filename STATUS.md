@@ -2,6 +2,10 @@
 
 更新时间：2026-12-04（Asia/Shanghai）。当前为 **V0.5.5-C.5 执行器恢复专项**，包版本为 `0.5.5c1`。
 
+## C.6 GPT 单次真实审核结果
+
+用户授权后核对预览一致，第4次审核仅实际调用1次，gpt-5.6-sol / Chat，58.297秒，输入5189、输出845 Token，费用未知。模型把事实ID F1/F2写为 C-F1/C-F2，原校验以 CLAIMS_NOT_REVIEWED_EXACTLY_ONCE 拒绝，未登记正式报告。候选和原始收据保留，上游哈希不变，没有重试。审核及C阶段仍未通过。[真实结果](docs/collaboration/c6/acceptance.md)
+
 ## C.6 内容审核恢复
 
 获准的一次Sonnet最小JSON检查返回503 / upstream_no_available_accounts，3.375秒，未重试；Token及费用未知。随后按用户选择，仅内容审核员改为GPT家族与独立别名gpt_content_reviewer，实际gpt-5.6-sol / relay_08f53a09 / Chat。事实核验和其余22岗不变。正式审核尚未运行。

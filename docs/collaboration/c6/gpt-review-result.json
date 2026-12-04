@@ -1,0 +1,62 @@
+{
+  "id": "c4cf821de7634b86a8ff9d5618ba41ad",
+  "number": 4,
+  "calls_started": 1,
+  "provider": "relay_08f53a09",
+  "status": "failed",
+  "result": {
+    "actual_model_id": "gpt-5.6-sol",
+    "artifacts": [],
+    "duration": 58.296999999991385,
+    "error": {
+      "code": "CLAIMS_NOT_REVIEWED_EXACTLY_ONCE"
+    },
+    "evidence_source": "real",
+    "provider": "relay_08f53a09",
+    "role_id": "content_reviewer",
+    "status": "failed",
+    "summary": "",
+    "task_id": "c4cf821de7634b86a8ff9d5618ba41ad",
+    "usage": {
+      "cache_creation_tokens": null,
+      "cached_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 58.14000000001397,
+      "input_tokens": 5189,
+      "output_tokens": 845
+    },
+    "validation_result": {
+      "passed": false
+    },
+    "warnings": [
+      "Current text capability has no successful dedicated observation"
+    ]
+  },
+  "runtime_receipt": {
+    "calls_started": 1,
+    "max_output_tokens": 2048,
+    "role_definition_sha256": "db5c7f690a8da23fc4dbb61bd14825bd2453dc3b2fb53434bccf7133edeed5a8",
+    "sanitized_context_sha256": "575dcc5bbc298f2bd198dbd809108453ddef313002b35a334628bde5c90f63b8",
+    "status": "failed"
+  },
+  "evidence_hashes": {
+    "attempt.json": "a9f4c18a0281616b55895940ff03a758629164de09530f1c68b631742cf2c1b9",
+    "candidate-output.json": "28f29f9c7b1ca79e4f7146206c77c0d5e315e6fbe7601dd0e156c0ad52b5ccdf",
+    "events.jsonl": "530529933041162aca14d7b476f628a271c75723fcdc9457cc9c92dd113f9fa4",
+    "original-response.json": "8feee47b7ce5952ccd187f8dc16d6c2efd0f7808416257bd84e8420cc5fa911a",
+    "provider-response.json": "38fa6da238df33ec24ad36f7ba375c6724e9625ec3854acecc60e72da84ba6f8",
+    "request-parameters.json": "cb49ea0a923b4c881d3ad3f6cb4dddc977df8d0044b0afa66c9d9bda2885dcaf",
+    "result.json": "dd3ee59ae78b5a306e8874ace7d17c102153192bacc5b260aae7866a12900fd1"
+  },
+  "upstream_hashes_unchanged": true,
+  "fees": "unknown",
+  "registered_review_artifacts": 0,
+  "required_claim_ids": [
+    "F1",
+    "F2"
+  ],
+  "returned_claim_ids": [
+    "C-F2",
+    "C-F1"
+  ]
+}

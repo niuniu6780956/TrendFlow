@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-04",
+  "full_python": {
+    "passed": 606,
+    "failed": 0,
+    "skipped": 1,
+    "seconds": 210.16,
+    "command": "python -m pytest -q",
+    "scope": "offline fixtures; opt-in real render skipped"
+  },
+  "first_full_python": {
+    "passed": 603,
+    "failed": 1,
+    "skipped": 1,
+    "seconds": 234.79,
+    "failure": "Old exact prompt phrase assertion predating C.6 ID wording repair"
+  },
+  "corrected_assertion_file": {
+    "passed": 2,
+    "failed": 0,
+    "seconds": 4.36
+  },
+  "focused_collaboration": {
+    "passed": 15,
+    "failed": 0,
+    "seconds": 46.22
+  },
+  "final_status_field_checks": {
+    "passed": 4,
+    "failed": 0,
+    "seconds": 10.36
+  },
+  "review_input_handoff_checks": {
+    "passed": 8,
+    "failed": 0,
+    "seconds": 9.16
+  },
+  "storyboard_only_revision_check": {
+    "passed": 1,
+    "failed": 0,
+    "seconds": 7.42
+  },
+  "node": {
+    "run_this_batch": false,
+    "reason": "No Node/vendor changes; prior acceptance retained"
+  },
+  "third_stage_real_calls": 0
+}

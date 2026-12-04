@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "claim_id": "F1",
+      "corrected_statement": "据计算机历史博物馆资料，Ada Lovelace的生卒年为1815年至1852年。",
+      "quote": "Ada Lovelace (1815-1852)",
+      "reason": "E1逐字包含姓名及生卒年；文稿和分镜均保留了资料来源限定。该材料仅为单一来源登记，不能升级为独立核实。",
+      "source_ids": [
+        "E1"
+      ],
+      "verdict": "source_claim"
+    },
+    {
+      "claim_id": "F2",
+      "corrected_statement": "据IET生平资料，Ada在1843年翻译了一篇论文。",
+      "quote": "In 1843 Ada translated a paper",
+      "reason": "E2逐字支持年份、人物与翻译论文这一行为；文稿随后明确归因于IET。证据未提供论文篇名、内容、动机或后续影响，相关信息未被补造。",
+      "source_ids": [
+        "E2"
+      ],
+      "verdict": "source_claim"
+    }
+  ],
+  "issues": [
+    {
+      "evidence": "S05的画面文字和主体涉及1843年翻译事件及后续资料不足，未使用Ada的生卒年；但其evidence_ids同时列出F2和F1。",
+      "fix": "将S05的evidence_ids改为仅保留F2；如需保留F1，应在该镜头中明确呈现并使用1815—1852信息。",
+      "issue": "分镜S05对F1的证据映射过宽，镜头实际主张与F1无直接对应。",
+      "location": "storyboard.json version 2，shots[S05].evidence_ids",
+      "severity": "minor"
+    },
+    {
+      "evidence": "正式storyboard的unresolved_assets称“selected_style_policy要求实际查看references/中的四张参考图”，但宿主输入的selected_style_policy为null，reference_images为空。",
+      "fix": "改为“未提供selected_style_policy及参考图，因此无法执行参考图视觉一致性审查”，不要声称存在四图审核要求。",
+      "issue": "分镜限制说明与宿主实际提供的风格策略状态不一致。",
+      "location": "storyboard.json version 2，unresolved_assets[0]",
+      "severity": "minor"
+    }
+  ],
+  "limitations": [
+    "F1与F2均只有单一登记来源，验证状态为source_claim，未进行独立交叉核验。",
+    "未提供1843年论文的篇名、内容、翻译动机或后续研究证据，无法审核这些信息；现有文稿将其保留为未知。",
+    "script.json version 2、narration.md version 2与宿主script.text内容一致；分镜连续覆盖0至20秒，但20秒时长仅为策划估算，未提供实测配音、音乐或节拍结果。",
+    "未提供参考图、字体许可、音乐许可或成片，无法审核视觉一致性、字体与音乐授权、实际卡点及最终画面呈现。"
+  ],
+  "verdict": "partial"
+}

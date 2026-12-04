@@ -1,0 +1,371 @@
+{
+  "baseline": "be2a931",
+  "real_requests": 3,
+  "max_authorized": 5,
+  "unused": 2,
+  "reported_input_tokens": 23335,
+  "reported_output_tokens": 4274,
+  "cost": "unknown",
+  "requests": [
+    {
+      "id": "f42f5c492a134ee0b192a31d51591179",
+      "task_id": "revision_1_storyboard_director",
+      "number": 1,
+      "calls_started": 1,
+      "provider": "relay_08f53a09",
+      "status": "completed",
+      "result": {
+        "actual_model_id": "gpt-5.6-sol",
+        "artifacts": [
+          {
+            "bytes": 4454,
+            "kind": "validated_deliverable",
+            "path": "storyboard.json",
+            "sha256": "4f557a21d1519d4c7f28ad1d28764ca8d1110d0d7f7834cc9380387e81c8f61d"
+          }
+        ],
+        "duration": 61.09400000004098,
+        "error": null,
+        "evidence_source": "real",
+        "provider": "relay_08f53a09",
+        "role_id": "storyboard_director",
+        "status": "completed",
+        "summary": "已基于F1与F2完成20秒最小跨模型分镜交接。内容仅呈现1843年翻译事件、来源限定、1815至1852年生卒年以及“后续研究需要更多资料”的明确边界；不使用虚构历史影像、人物名言或未登记细节。",
+        "task_id": "f42f5c492a134ee0b192a31d51591179",
+        "usage": {
+          "cache_creation_tokens": null,
+          "cached_tokens": null,
+          "cost": null,
+          "elapsed_seconds": 60.96899999998277,
+          "input_tokens": 8368,
+          "output_tokens": 1932
+        },
+        "validation_result": {
+          "passed": true,
+          "schema_passed": true,
+          "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+          "semantic_checks_passed": true
+        },
+        "warnings": [
+          "UPSTREAM_REPORTED_OUTPUT_EXCEEDS_REQUEST_LIMIT: requested 1536, reported 1932",
+          "参考图片未实际提供，因此无法完成政策要求的图片查看与一致性核验。",
+          "当前交付为原创动画方案，不包含真实人物影像；使用真实人物影像需另行提供可追溯且获许可的素材。",
+          "来源与事实均按source_claim处理，未进行独立事实验证。",
+          "未进行实际渲染、解码、字体、遮挡或动态连续性验收。"
+        ]
+      },
+      "runtime_receipt": {
+        "calls_started": 1,
+        "max_output_tokens": 1536,
+        "role_definition_sha256": "2c7889c099f80ce25dc7ca7757c055be4d920efbeafb9572c470a9c020ef8788",
+        "sanitized_context_sha256": "d67b4658784f071d3c396d4f1fa7bca528b18f0fe1d3c1a7cb223f5c7c3a5325",
+        "status": "completed"
+      },
+      "evidence_hashes": {
+        "attempt.json": "d79534073d78e4eeaa0956cd36b1c8de712d1f43b263f3e8b5046d4729f49dde",
+        "candidate-output.json": "5139068762afcf1f5ff129d82e5d6d6d15fc77e83c10e85aa9b3ab0798ccb517",
+        "events.jsonl": "eb4895b14724dcfa5bf65c2b1f2e4eeee535fdcea4f58b9850b2ada7a308e2f5",
+        "original-response.json": "0009dc4536ba7d73edc09d31b8d7c994831cedee287a9ba01a030eba911c461f",
+        "provider-response.json": "c54bfd535815c7fe79d82d85f20d958179384aa70fab88cea934eafdf0de03e2",
+        "request-parameters.json": "2d58fceedf663b00179832cb04c8d86fa657e3ef209a94cf3d052831bea5ce1d",
+        "result.json": "0bc9253d97d53f345032b25a2ab5643a79e17bc7752e6c136062d5eb01f5c547",
+        "validated-output.json": "d7e3cd78b399721a680b66cf81401f4e3cf641eb29b6fa885c6de04990cc3428"
+      },
+      "request_parameters": {
+        "task_id": "f42f5c492a134ee0b192a31d51591179",
+        "protocol": "chat",
+        "parameters": {
+          "model": "gpt-5.6-sol",
+          "max_tokens": 1536
+        },
+        "requested_output_tokens": 1536,
+        "read_timeout": null,
+        "task_timeout": 120.0,
+        "checked_before_submission": true
+      }
+    },
+    {
+      "id": "6cd8ccb4f6ad4c59aeb15cb434faf86b",
+      "task_id": "revision_1_content_reviewer",
+      "number": 1,
+      "calls_started": 1,
+      "provider": "relay_08f53a09",
+      "status": "completed",
+      "result": {
+        "actual_model_id": "gpt-5.6-sol",
+        "artifacts": [
+          {
+            "bytes": 2730,
+            "kind": "validated_deliverable",
+            "path": "content-review.json",
+            "sha256": "e6919f6ceb4159fe17ff384af02e5eb4b5777d52f574f0d215467304124b89c1"
+          }
+        ],
+        "duration": 22.75,
+        "error": null,
+        "evidence_source": "real",
+        "provider": "relay_08f53a09",
+        "role_id": "content_reviewer",
+        "status": "completed",
+        "summary": "F1、F2均与所列单一来源逐字证据相符，必须维持source_claim。正式双稿一致，分镜时间轴完整；发现一处证据映射过宽及一处风格策略状态描述不一致。因缺少独立交叉证据和成片资料，审核结论为partial。",
+        "task_id": "6cd8ccb4f6ad4c59aeb15cb434faf86b",
+        "usage": {
+          "cache_creation_tokens": null,
+          "cached_tokens": null,
+          "cost": null,
+          "elapsed_seconds": 22.65700000000652,
+          "input_tokens": 8352,
+          "output_tokens": 1498
+        },
+        "validation_result": {
+          "passed": true,
+          "schema_passed": true,
+          "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+          "semantic_checks_passed": true
+        },
+        "warnings": [
+          "不得将F1或F2表述为已独立验证。",
+          "证据中的retrieved_at为宿主提供的登记值，本次未通过工具复核网页内容或抓取时间。"
+        ]
+      },
+      "runtime_receipt": {
+        "calls_started": 1,
+        "max_output_tokens": 2048,
+        "role_definition_sha256": "db5c7f690a8da23fc4dbb61bd14825bd2453dc3b2fb53434bccf7133edeed5a8",
+        "sanitized_context_sha256": "672a32245f20e81bf9e57bf040bebb53861accc51cf533f1d0929120f7546012",
+        "status": "completed"
+      },
+      "evidence_hashes": {
+        "attempt.json": "9f308070fbe2653bf06e32e1a21a51bbe95ddd1e554c4cfde9f17ff658add834",
+        "candidate-output.json": "5dc40055d4d7ec0cdda468942814842f59b0da7f49a786b3adc84414a9f6d861",
+        "events.jsonl": "4e743659df742c3d76b92a6252cc290b04404136db90dc62fb6f8c4611f0a256",
+        "original-response.json": "93da9c08e3d26fbd40508e9dd649a244ac3ed08f8de3358de32b7ee5586558ea",
+        "provider-response.json": "576d512d6124ca70b96167c07ee00c6b0860be1901820c46f012e2a4d0cf7506",
+        "request-parameters.json": "23ad97417c227e2c3c7f8a6e39f9ad9c1b9f5690e53f42bd64e0be6ffd909800",
+        "result.json": "b30bfd0bb290db9d8703d4dbe9c8763fe77651c47a74879282d80ca3c8494abc",
+        "validated-output.json": "aa5f25d16827f10ac51a8ced6f518c18e354dc7b5baa3224ae6f98fee6bf74b8"
+      },
+      "request_parameters": {
+        "task_id": "6cd8ccb4f6ad4c59aeb15cb434faf86b",
+        "protocol": "chat",
+        "parameters": {
+          "model": "gpt-5.6-sol",
+          "max_tokens": 2048
+        },
+        "requested_output_tokens": 2048,
+        "read_timeout": null,
+        "task_timeout": 120.0,
+        "checked_before_submission": true
+      }
+    },
+    {
+      "id": "7865865748c14f39859ab9582d87f88e",
+      "task_id": "revision_2_storyboard_director",
+      "number": 1,
+      "calls_started": 1,
+      "provider": "relay_08f53a09",
+      "status": "failed",
+      "result": {
+        "actual_model_id": "gpt-5.6-sol",
+        "artifacts": [],
+        "duration": 18.43699999997625,
+        "error": {
+          "code": "INVALID_TIME_INTERVAL"
+        },
+        "evidence_source": "real",
+        "provider": "relay_08f53a09",
+        "role_id": "storyboard_director",
+        "status": "failed",
+        "summary": "",
+        "task_id": "7865865748c14f39859ab9582d87f88e",
+        "usage": {
+          "cache_creation_tokens": null,
+          "cached_tokens": null,
+          "cost": null,
+          "elapsed_seconds": 18.39100000000326,
+          "input_tokens": 6615,
+          "output_tokens": 844
+        },
+        "validation_result": {
+          "passed": false
+        },
+        "warnings": []
+      },
+      "runtime_receipt": {
+        "calls_started": 1,
+        "max_output_tokens": 1536,
+        "role_definition_sha256": "2c7889c099f80ce25dc7ca7757c055be4d920efbeafb9572c470a9c020ef8788",
+        "sanitized_context_sha256": "ecd76b1fbb664a86325d7b6ffb56ebb63c9871babee96f3c1450b8cbe382e4e5",
+        "status": "failed"
+      },
+      "evidence_hashes": {
+        "attempt.json": "2fdafeca0c068c4a8a726e27dba416a6460088164f88b98a4941621aea442ee1",
+        "candidate-output.json": "7904c09029c302beff2c412a36026b111ea8ffdc62c9856cfe8b5506b2248cd5",
+        "events.jsonl": "36af62fcb7ce4a0841f0675b1720174f17b381ea4e62bdf50ecd194c881df16f",
+        "original-response.json": "15d66c001e4f130f9a5e3d05de442af94a68d186253afeb63a1425202d8d4e90",
+        "provider-response.json": "7372600313cadbc2eedbcf680509ec79ce263df09cf1e9a0dcbe151d53b8434f",
+        "request-parameters.json": "33be84219169ede76fea2966ccde1cba91554e854f8ace8a2f41490ffbe3b6d3",
+        "result.json": "2408b192e7513a4f8969e1df71da5f30cb183f820607f0dbeccc6d340616aaa7"
+      },
+      "request_parameters": {
+        "task_id": "7865865748c14f39859ab9582d87f88e",
+        "protocol": "chat",
+        "parameters": {
+          "model": "gpt-5.6-sol",
+          "max_tokens": 1536
+        },
+        "requested_output_tokens": 1536,
+        "read_timeout": null,
+        "task_timeout": 120.0,
+        "checked_before_submission": true
+      },
+      "invalid_intervals": [
+        {
+          "path": "/output/deliverables/storyboard.json/shots/0",
+          "start": 0,
+          "end": 0
+        }
+      ]
+    }
+  ],
+  "official_artifacts": [
+    {
+      "artifact_id": "17418d59054c423181b51e8124da4415",
+      "artifact_type": "content-review.json",
+      "version": 2,
+      "content_hash": "e6919f6ceb4159fe17ff384af02e5eb4b5777d52f574f0d215467304124b89c1",
+      "creator_task_id": "revision_1_content_reviewer"
+    },
+    {
+      "artifact_id": "dcba425c56484d4d9e111a51d1442ddb",
+      "artifact_type": "storyboard.json",
+      "version": 2,
+      "content_hash": "4f557a21d1519d4c7f28ad1d28764ca8d1110d0d7f7834cc9380387e81c8f61d",
+      "creator_task_id": "revision_1_storyboard_director"
+    }
+  ],
+  "history_hashes_verified": true,
+  "second_round_writer_calls": 0,
+  "second_round_review_calls": 0,
+  "task_states": [
+    {
+      "id": "content_reviewer",
+      "artifact_ids": [
+        "b9bffc5402684d8880184c9db4c239fa"
+      ],
+      "attempt_id": "665d1aaa06134b59b910f1d799ba57b7",
+      "next_attempt": 5,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "head_writer",
+      "artifact_ids": [
+        "25cc962ea69f4103ae3a08d15a1b47b1",
+        "b5dc87391de14dc8b9407df317dfaaff"
+      ],
+      "attempt_id": "d52fbae445ed438eb21ceacc3c9ff7ae",
+      "next_attempt": 3,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "hook_director",
+      "artifact_ids": [
+        "26210fb25d59473b96716ffa6136b42d",
+        "6df64086d02d482cb2588643ccc786e5"
+      ],
+      "attempt_id": "c3ce038457644a18b40d561e8d50ecd6",
+      "next_attempt": 1,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "revision_1_content_reviewer",
+      "artifact_ids": [
+        "17418d59054c423181b51e8124da4415"
+      ],
+      "attempt_id": "6cd8ccb4f6ad4c59aeb15cb434faf86b",
+      "next_attempt": 1,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "revision_1_head_writer",
+      "artifact_ids": [
+        "98e5c079a8f3438598413b85614fc636",
+        "2e6a3746c28d45cca7dbcc46a8dd4671"
+      ],
+      "attempt_id": "11ef397c8b2147f3888a4404c0ea5333",
+      "next_attempt": 1,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "revision_1_storyboard_director",
+      "artifact_ids": [
+        "dcba425c56484d4d9e111a51d1442ddb"
+      ],
+      "attempt_id": "f42f5c492a134ee0b192a31d51591179",
+      "next_attempt": 1,
+      "reason": null,
+      "status": "completed"
+    },
+    {
+      "id": "revision_2_content_reviewer",
+      "artifact_ids": [],
+      "attempt_id": null,
+      "next_attempt": 1,
+      "reason": null,
+      "status": "pending"
+    },
+    {
+      "id": "revision_2_storyboard_director",
+      "artifact_ids": [],
+      "attempt_id": "7865865748c14f39859ab9582d87f88e",
+      "next_attempt": 1,
+      "reason": {
+        "code": "INVALID_TIME_INTERVAL"
+      },
+      "status": "failed"
+    },
+    {
+      "id": "storyboard_director",
+      "artifact_ids": [
+        "cbf489013b5c4051be21acb2e7cae3bd"
+      ],
+      "attempt_id": "7b9e26bc716a423bb35959a6c0db0ae2",
+      "next_attempt": 1,
+      "reason": null,
+      "recovery": {
+        "at": "2026-12-03T02:23:39.882273+00:00",
+        "evidence_hashes": {
+          "attempt.json": "5c47d2bbf8705a9a6a51b384c17b10f21b137e915e34545fe6b16719ccc426a3",
+          "candidate-output.json": "e87f2c7687d7ccefffe76c1f8ad285500aae4520399f6ec78ca3c7b1d7b77095",
+          "original-response.json": "eb07d98bc93e98b0911e9a42a304e5048886c886f37cb0b5ca415c30b712b754",
+          "provider-response.json": "ef1c63d0ff9e53e156c90f9f1d6146d9337af1a79b5e408cb314d43fe85b4c0d",
+          "result.json": "47b8c532200c2fac907f4a53c14a3d9e33eabc166f0a05a85b151bfdc2b5ecbe",
+          "validated-output.json": "d3e151a4f5659cbb69c31965597bd93013f5c63b2ec4ded95774d6f4c497068d"
+        },
+        "new_model_calls": 0,
+        "original_failure_preserved": true,
+        "reason": "用户授权离线复用已生成5镜候选；按原内容校验与原证据哈希复核后恢复正式登记，不调用GPT，保留原失败记录。",
+        "source_attempt_id": "7b9e26bc716a423bb35959a6c0db0ae2",
+        "validation": {
+          "schema_passed": true,
+          "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+          "semantic_checks_passed": true
+        }
+      },
+      "status": "completed"
+    }
+  ],
+  "usage_anomalies": [
+    {
+      "task_id": "revision_1_storyboard_director",
+      "requested": 1536,
+      "reported": 1932,
+      "policy": "Existing project record_only; no validation waived"
+    }
+  ]
+}

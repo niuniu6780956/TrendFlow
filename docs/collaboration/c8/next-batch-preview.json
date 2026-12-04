@@ -1,0 +1,254 @@
+{
+  "stage": "next batch preproduction candidate",
+  "model_calls": 0,
+  "authorized": false,
+  "roles": [
+    {
+      "role": "art_director",
+      "alias": "claude_director",
+      "model_id": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 60.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "facts"
+      ],
+      "dependencies": [],
+      "missing_external_inputs": [],
+      "output_artifacts": [
+        "art-direction.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "motion_designer",
+      "alias": "claude_director",
+      "model_id": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 60.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "shots",
+        "art_direction"
+      ],
+      "dependencies": [
+        "art_director"
+      ],
+      "missing_external_inputs": [],
+      "output_artifacts": [
+        "motion-design.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "asset_researcher",
+      "alias": "gemini_writer",
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 110.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "shots",
+        "assets"
+      ],
+      "dependencies": [],
+      "missing_external_inputs": [
+        "assets"
+      ],
+      "output_artifacts": [
+        "asset-manifest.json",
+        "asset-license-report.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "music_director",
+      "alias": "gemini_media",
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 110.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "story",
+        "music_analysis",
+        "video"
+      ],
+      "dependencies": [],
+      "missing_external_inputs": [
+        "music_analysis",
+        "video"
+      ],
+      "output_artifacts": [
+        "music-direction.json",
+        "music-selection.json"
+      ],
+      "media_upload_required": true,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "voice_director",
+      "alias": "claude_director",
+      "model_id": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 60.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "script"
+      ],
+      "dependencies": [],
+      "missing_external_inputs": [],
+      "output_artifacts": [
+        "voice-direction.json",
+        "prosody.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "editing_director",
+      "alias": "gemini_writer",
+      "model_id": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 110.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "shots",
+        "speech_timeline",
+        "music_analysis",
+        "assets"
+      ],
+      "dependencies": [
+        "asset_researcher",
+        "music_director",
+        "voice_director"
+      ],
+      "missing_external_inputs": [
+        "speech_timeline",
+        "music_analysis"
+      ],
+      "output_artifacts": [
+        "editing-plan.json",
+        "master-timeline.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    },
+    {
+      "role": "sound_designer",
+      "alias": "gpt_planner",
+      "model_id": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat",
+      "max_calls": 1,
+      "output_budget": 4096,
+      "read_timeout": 60.0,
+      "task_timeout": 120,
+      "required_inputs": [
+        "brief",
+        "shots",
+        "speech_timeline"
+      ],
+      "dependencies": [
+        "voice_director"
+      ],
+      "missing_external_inputs": [
+        "speech_timeline"
+      ],
+      "output_artifacts": [
+        "sound-design.json"
+      ],
+      "media_upload_required": false,
+      "cost": "unknown",
+      "authorized": false
+    }
+  ],
+  "max_calls_if_all_authorized": 7,
+  "max_requested_output_tokens": 28672,
+  "input_tokens": "unknown",
+  "cost": "unknown",
+  "remote_concurrency": 2,
+  "per_provider_concurrency": 1,
+  "known_sources": {
+    "brief": [
+      {
+        "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+        "version": 1,
+        "content_hash": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354"
+      }
+    ],
+    "facts": [
+      {
+        "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+        "version": 1,
+        "content_hash": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd"
+      }
+    ],
+    "story": [
+      {
+        "artifact_id": "532fa5ccc7d54b3fbbae5743b19dcf78",
+        "version": 1,
+        "content_hash": "c4b9699b2125afdf2d137474de791210ad543260f781b87427fe6f8ad4e2bba6"
+      }
+    ],
+    "assets": [],
+    "speech_timeline": [],
+    "music_analysis": [],
+    "video": [],
+    "script": [
+      {
+        "artifact_id": "98e5c079a8f3438598413b85614fc636",
+        "version": 2,
+        "content_hash": "37516875d8825d401b1afa1d160d98e7ac2d4bb6ffbafb86f04bb2eabe33b009"
+      }
+    ],
+    "shots": [
+      {
+        "artifact_id": "dcba425c56484d4d9e111a51d1442ddb",
+        "version": 2,
+        "content_hash": "4f557a21d1519d4c7f28ad1d28764ca8d1110d0d7f7834cc9380387e81c8f61d"
+      }
+    ]
+  },
+  "current_content_gate": "not accepted: partial report and second storyboard failed",
+  "execution_grants": [],
+  "future_hashes_fabricated": false,
+  "ready_only_after": [
+    "Resolve current storyboard failure and obtain content acceptance",
+    "Provide licensed source asset inventory",
+    "Provide actual speech timeline, music measurements and authorized complete candidate video",
+    "Generate exact input signatures and fresh per-task grants"
+  ]
+}

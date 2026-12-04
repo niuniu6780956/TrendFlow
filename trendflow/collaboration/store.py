@@ -136,6 +136,34 @@ class CollaborationStore:
             u=attempt.get('result',{}).get('usage',{})
             for key in ('input_tokens','output_tokens'):usage['reported_'+key]+=u.get(key) or 0
             if attempt.get('calls_started')!=0 and (u.get('input_tokens') is None or u.get('output_tokens') is None):usage['attempts_missing_usage']+=1
+        from collections import Counter
+        from .artifacts import ArtifactStore
+        status_labels={'pending':'等待调度','waiting_dependencies':'等待上游产物','ready':'可执行',
+            'running':'正在执行','awaiting_authorization':'等待单次授权','blocked_model':'模型阻塞',
+            'blocked_capability':'能力阻塞','blocked_input':'输入阻塞','completed':'任务已完成',
+            'failed':'任务失败','cancelled':'任务已取消','interrupted':'结果或计费待核查'}
+        task_map={t['spec']['task_id']:t for t in tasks}
+        stale=set(body.get('superseded_artifacts',[]))
+        review_outcomes=[]
+        for artifact in artifacts:
+            if artifact['artifact_type']!='content-review.json' or artifact['artifact_id'] in stale:
+                continue
+            try:
+                _,path=ArtifactStore(self).verify(pid,artifact['artifact_id'])
+                verdict=json.loads(path.read_text(encoding='utf-8'))['verdict']
+            except (ValueError,KeyError,OSError):
+                verdict='unknown'
+            review_outcomes.append({'artifact_id':artifact['artifact_id'],'version':artifact['version'],'verdict':verdict})
+        body.update(task_status_counts=dict(Counter(t['status'] for t in tasks)),
+            waiting_tasks=[t['spec']['task_id'] for t in tasks if t['status'] in ('pending','waiting_dependencies','awaiting_authorization')],
+            task_status_details=[{'task_id':t['spec']['task_id'],'role_id':t['spec']['role_id'],
+                'status':t['status'],'label':status_labels.get(t['status'],'状态待核查'),
+                'waiting_for':[d for d in t['spec']['dependencies'] if task_map[d]['status']!='completed'],
+                'blocked_by':[d for d in t['spec']['dependencies'] if task_map[d]['status'] in ('failed','interrupted','cancelled') or task_map[d]['status'].startswith('blocked')],
+                'outputs_historical':bool(t.get('artifact_ids')) and all(a in stale for a in t['artifact_ids'])} for t in tasks],
+            current_review_outcomes=review_outcomes,
+            content_review_accepted=bool(review_outcomes) and all(r['verdict']=='pass' for r in review_outcomes),
+            content_revision_required=any(r['verdict'] in ('revise','partial') for r in review_outcomes))
         body.update(task_ids=[x['spec']['task_id'] for x in tasks],
             task_dependencies={x['spec']['task_id']:x['spec']['dependencies'] for x in tasks},
             artifact_ids=[a['artifact_id'] for a in artifacts],

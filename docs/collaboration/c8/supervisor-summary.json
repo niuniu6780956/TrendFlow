@@ -1,0 +1,169 @@
+{
+  "status": "planned",
+  "task_status_counts": {
+    "completed": 7,
+    "failed": 1,
+    "pending": 1
+  },
+  "task_status_details": [
+    {
+      "task_id": "hook_director",
+      "role_id": "hook_director",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "head_writer",
+      "role_id": "head_writer",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "storyboard_director",
+      "role_id": "storyboard_director",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "content_reviewer",
+      "role_id": "content_reviewer",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "revision_1_head_writer",
+      "role_id": "head_writer",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "revision_1_storyboard_director",
+      "role_id": "storyboard_director",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "revision_1_content_reviewer",
+      "role_id": "content_reviewer",
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "revision_2_storyboard_director",
+      "role_id": "storyboard_director",
+      "status": "failed",
+      "label": "任务失败",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "revision_2_content_reviewer",
+      "role_id": "content_reviewer",
+      "status": "pending",
+      "label": "等待调度",
+      "waiting_for": [
+        "revision_2_storyboard_director"
+      ],
+      "blocked_by": [
+        "revision_2_storyboard_director"
+      ],
+      "outputs_historical": false
+    }
+  ],
+  "waiting_tasks": [
+    "revision_2_content_reviewer"
+  ],
+  "current_review_outcomes": [
+    {
+      "artifact_id": "17418d59054c423181b51e8124da4415",
+      "version": 2,
+      "verdict": "partial"
+    }
+  ],
+  "content_review_accepted": false,
+  "content_revision_required": true,
+  "events": [
+    {
+      "event_type": "agent_message",
+      "summary": "已提交经过校验的交付物，可由依赖岗位直接读取。",
+      "task_id": "revision_1_content_reviewer"
+    },
+    {
+      "event_type": "handoff_completed",
+      "summary": "产物已登记，后续岗位按明确依赖读取。",
+      "task_id": "revision_1_content_reviewer"
+    },
+    {
+      "event_type": "task_created",
+      "summary": "已建立岗位任务及明确依赖。",
+      "task_id": "revision_2_storyboard_director"
+    },
+    {
+      "event_type": "task_assigned",
+      "summary": "任务已绑定现有岗位；未授予额外权限。",
+      "task_id": "revision_2_storyboard_director"
+    },
+    {
+      "event_type": "task_created",
+      "summary": "已建立岗位任务及明确依赖。",
+      "task_id": "revision_2_content_reviewer"
+    },
+    {
+      "event_type": "task_assigned",
+      "summary": "任务已绑定现有岗位；未授予额外权限。",
+      "task_id": "revision_2_content_reviewer"
+    },
+    {
+      "event_type": "plan_validated",
+      "summary": "宿主已验证任务图、角色契约与权限；计划不等于付费授权。",
+      "task_id": null
+    },
+    {
+      "event_type": "revision_scope_confirmed",
+      "summary": "人工确认修订范围和轮数；尚未授权模型调用。",
+      "task_id": null
+    },
+    {
+      "event_type": "approval_recorded",
+      "summary": "人工确认已绑定具体产物版本。",
+      "task_id": "revision_2_storyboard_director"
+    },
+    {
+      "event_type": "authorization_granted",
+      "summary": "用户已授权这一具体任务的一次执行。",
+      "task_id": "revision_2_storyboard_director"
+    },
+    {
+      "event_type": "agent_started",
+      "summary": "岗位已开始本次授权任务。",
+      "task_id": "revision_2_storyboard_director"
+    },
+    {
+      "event_type": "task_failed",
+      "summary": "岗位未完成；保留实际错误及用量，不自动重试。",
+      "task_id": "revision_2_storyboard_director"
+    }
+  ]
+}

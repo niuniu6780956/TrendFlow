@@ -35,14 +35,14 @@ def propose(scheduler, pid, report_id, segments, issues, max_rounds=2):
         raise ValueError('Confirmed revision limit cannot change')
     if len(cycles) >= max_rounds:
         raise ValueError('Revision limit reached')
-    if cycles and store.task(pid, cycles[-1]['task_ids'][2])['status'] != 'completed':
+    if cycles and store.task(pid, cycles[-1]['task_ids'][-1])['status'] != 'completed':
         raise ValueError('Previous cycle requires a completed independent review')
     report, path = scheduler.artifacts.verify(pid, report_id)
     reviewer = store.task(pid, report['creator_task_id'])
     if (report['artifact_type'] != 'content-review.json' or report['creator_role'] != 'content_reviewer'
             or reviewer['status'] != 'completed' or report_id not in reviewer['artifact_ids']):
         raise ValueError('Current registered independent review required')
-    if cycles and report['creator_task_id'] != cycles[-1]['task_ids'][2]:
+    if cycles and report['creator_task_id'] != cycles[-1]['task_ids'][-1]:
         raise ValueError('Review does not cover the latest revision')
     review = json.loads(path.read_text(encoding='utf-8'))
     if review['verdict'] != 'revise':
@@ -124,7 +124,9 @@ def confirm(scheduler, pid, proposal, signature):
     c = proposal['cycle']
     # Rebuild under the same write transaction as installation.
     with store.transaction():
-        rebuilt = propose(scheduler, pid, c['report_id'], c['segments'], c['issues'], c['max_rounds'])
+        rebuilt = (propose_storyboard_revision(scheduler,pid,c['report_id'],c['issues'],c['max_rounds'])
+                   if c.get('kind')=='storyboard_only' else
+                   propose(scheduler,pid,c['report_id'],c['segments'],c['issues'],c['max_rounds']))
         if rebuilt != proposal or signature != rebuilt['signature']:
             raise ValueError('Confirm the exact current revision scope and versions: '+','.join(k for k in rebuilt if rebuilt[k]!=proposal.get(k)))
         install_plan(store, scheduler.registry, scheduler.artifacts, pid, proposal['plan'])
@@ -141,7 +143,7 @@ def check_inputs(scheduler, pid, spec, records):
     cycle = cycle_for(scheduler.store, pid, spec.task_id)
     stale = set(scheduler.store.body(pid).get('superseded_artifacts', []))
     # Old sources are readable by their own revision writer only.
-    if cycle and spec.task_id == cycle['task_ids'][0]:
+    if cycle and spec.role_id == 'head_writer':
         for source in cycle['sources']:
             artifact, _ = scheduler.artifacts.verify(pid, source['id'])
             if artifact['content_hash'] != source['sha256']:
@@ -149,6 +151,11 @@ def check_inputs(scheduler, pid, spec, records):
             if artifact['artifact_id'] not in {r['artifact_id'] for r in records}:
                 records.append(artifact)
         return
+    if cycle and cycle.get('kind')=='storyboard_only' and spec.role_id=='storyboard_director':
+        for source in cycle['sources']:
+            artifact,_=scheduler.artifacts.verify(pid,source['id'])
+            if artifact['content_hash']!=source['sha256']:raise ValueError('Revision source changed')
+            records.append(artifact)
     pending = [r['artifact_id'] for r in records]
     checked = set()
     while pending:
@@ -176,7 +183,7 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
         while previous:
             slot_task = previous['source_task_ids'][previous['task_ids'].index(slot_task)]
             previous = cycle_for(scheduler.store, pid, slot_task)
-        if spec.task_id == cycle['task_ids'][0]:
+        if spec.role_id == 'head_writer':
             candidate = json.loads(Path(paths['script.json']['path']).read_text(encoding='utf-8'))
             original = cycle['original_script']
             if [s['id'] for s in candidate['segments']] != [s['id'] for s in original['segments']]:
@@ -196,7 +203,7 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
                     parents=[r['artifact_id'] for r in records], schema=schema if name.endswith('.json') else None,
                     validated=True, evidence_source=evidence_source)
             result.append(a['artifact_id'])
-        if cycle and spec.task_id == cycle['task_ids'][0]:
+        if cycle and (spec.role_id == 'head_writer' or (cycle.get('kind')=='storyboard_only' and spec.role_id=='storyboard_director')):
             body = scheduler.store.body(pid)
             body['superseded_artifacts'] = list(dict.fromkeys([
                 *body.get('superseded_artifacts', []), *[s['id'] for s in cycle['sources']], *cycle['affected_artifacts']]))
@@ -204,3 +211,53 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
             scheduler.store.event(pid, 'revision_dependents_invalidated', '新稿版本已登记，旧稿、分镜及审核仅供历史查看。',
                                   spec.task_id, affected_tasks=cycle['affected_tasks'])
     return result
+
+
+def propose_storyboard_revision(scheduler,pid,report_id,issues,max_rounds=2):
+    """A minor storyboard-only review cannot trigger a paid manuscript rewrite."""
+    store=scheduler.store
+    cycles=store.body(pid).get('revision_cycles',[])
+    if (not cycles or max_rounds!=cycles[0]['max_rounds'] or len(cycles)>=max_rounds):
+        raise ValueError('Revision limit or cycle history mismatch')
+    report,path=scheduler.artifacts.verify(pid,report_id)
+    reviewer=store.task(pid,report['creator_task_id'])
+    if (report['artifact_type']!='content-review.json' or report['creator_role']!='content_reviewer'
+        or reviewer['status']!='completed' or reviewer['spec']['task_id']!=cycles[-1]['task_ids'][-1]
+        or report_id not in reviewer['artifact_ids'] or report_id in store.body(pid).get('superseded_artifacts',[])):
+        raise ValueError('Latest completed review required')
+    review=json.loads(path.read_text(encoding='utf8'))
+    if (review['verdict'] not in ('revise','partial') or not issues or len(issues)!=len(set(issues))
+        or any(type(i) is not int for i in issues) or set(issues)!=set(range(len(review['issues'])))):
+        raise ValueError('Explicit complete issue scope required')
+    selected=[review['issues'][i] for i in issues]
+    if any(i['severity']!='minor' or not i['location'].startswith('storyboard.json') for i in selected):
+        raise ValueError('Only minor storyboard-local issues qualify')
+    boards=[store.task(pid,d) for d in reviewer['spec']['dependencies']
+            if store.task(pid,d)['spec']['role_id']=='storyboard_director']
+    if len(boards)!=1 or boards[0]['status']!='completed':raise ValueError('Current storyboard required')
+    board=boards[0];number=len(cycles)+1
+    ids=[f'revision_{number}_storyboard_director',f'revision_{number}_content_reviewer']
+    board_spec=json.loads(dumps(board['spec']))
+    board_spec.update(task_id=ids[0],revision_number=number,
+        objective='根据原已确认文稿和证据修正分镜，仅处理以下审核意见。不得改变文稿、补造事实、来源或参考素材；保留原时间轴验收要求。审核意见：'+dumps(selected),
+        dependencies=list(dict.fromkeys([*board_spec['dependencies'],board['spec']['task_id'],reviewer['spec']['task_id']])),
+        gates=['script'])
+    review_spec=json.loads(dumps(reviewer['spec']))
+    review_spec.update(task_id=ids[1],revision_number=number,
+        dependencies=[ids[0] if d==board['spec']['task_id'] else d for d in review_spec['dependencies']])
+    for b in review_spec['required_artifacts']:
+        if b.get('producer_task')==board['spec']['task_id']:b['producer_task']=ids[0]
+    tasks=[ProductionTask.model_validate(board_spec),ProductionTask.model_validate(review_spec)]
+    sources=[report,*[store.artifact(pid,a) for a in board['artifact_ids']]]
+    affected=[a['artifact_id'] for a in store.artifacts(pid)
+              if set(board['artifact_ids']) & closure(scheduler.artifacts,pid,[a['artifact_id']])]
+    record={'kind':'storyboard_only','round':number,'max_rounds':max_rounds,'report_id':report_id,
+        'segments':[],'issues':issues,'task_ids':ids,
+        'source_task_ids':[board['spec']['task_id'],reviewer['spec']['task_id']],
+        'sources':[{'id':a['artifact_id'],'sha256':a['content_hash'],'version':a['version']} for a in sources],
+        'affected_artifacts':affected,'affected_tasks':[board['spec']['task_id'],reviewer['spec']['task_id']]}
+    plan=TeamPlan(source='user_approved',tasks=[*[ProductionTask.model_validate(t['spec']) for t in store.tasks(pid)],*tasks],
+        note='批量授权范围内的第二轮分镜局部修正；稿件不变，每个岗位单次许可。')
+    value={'production_id':pid,'base_plan_hash':store.body(pid)['plan_hash'],
+        'models':[scheduler.binding(t.model_dump()) for t in tasks],'cycle':record,'plan':plan.model_dump()}
+    return dict(value,signature=digest(value),model_calls=0)

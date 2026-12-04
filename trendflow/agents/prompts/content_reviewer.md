@@ -47,3 +47,5 @@ quote必须逐字来自所列证据；source_claim不得升级verified。未知�
 ID映射示例（仅示意局部字段，完整输出仍须满足原Schema）：输入 facts 的 id 为 F1、F2 时，正确 claims 中 claim_id 为 F1、F2 各一次。错误包括 C-F1/C-F2（加前缀）、F1-review（加后缀）、1/2（重编号）、只返回F1（遗漏）、F1/F1（重复）、F1/F2/F3（新增）。
 正确ID字段片段示例：{"claims":[{"claim_id":"F1"},{"claim_id":"F2"}]}。错误ID字段片段示例：{"claims":[{"claim_id":"C-F1"},{"claim_id":"C-F2"}]}。这些片段只示意ID字段，不是完整交付物；实际每条审核必须保留原Schema的所有字段。
 示例中的F1/F2不能替代实际输入ID。任何新发现的主张问题记入issues，不创建新的claims条目或修改原事实ID。
+
+宿主若在brief中附带正式script.json、narration.md、storyboard.json，须核对它们的实际内容与版本：双稿一致性、分镜画面文字及主体是否符合文稿和事实、时间轴和引用是否完整。不能只凭依赖岗位completed就认为分镜已审核。问题按原issues字段记录；事实仍以required_claim_ids逐项审核，不为分镜新增事实ID。

@@ -49,7 +49,7 @@ def test_4096_is_one_attempt_only_and_reaches_serialized_request(tmp_path):
 
 def test_compact_prompt_preserves_schema_and_evidence_rules(tmp_path):
     r=make_registry(tmp_path);role=r.get('content_reviewer');text=(r.root/role.prompt_path).read_text(encoding='utf-8')
-    assert '精简JSON' in text and '每个输入fact_id恰好审核一次' in text
+    assert '精简JSON' in text and '每个输入 facts[].id 恰好审核一次' in text
     assert 'source_claim不得升级verified' in text
     _,inputs,out=fixture(role)
     from trendflow.agents.validation import validate_semantics

@@ -184,3 +184,47 @@ def test_cli_accepts_the_reviewed_preview_wrapper(revision):
     assert result['signature']==p['signature']
     assert len(s.store.tasks(pid))==7
     assert len(s.runtime.calls)==4  # Only the fixture's original four mock tasks.
+
+
+def test_reviewer_receives_actual_manuscript_and_storyboard(revision):
+    s,pid,report,segment=revision
+    p=propose(s,pid,report,[segment],[0]);c=confirm(s,pid,p,p['signature'])
+    assert execute(s,pid,c['task_ids'][0])['status']=='completed'
+    assert execute(s,pid,c['task_ids'][1])['status']=='completed'
+    spec=ProductionTask.model_validate(s.store.task(pid,c['task_ids'][2])['spec'])
+    inputs,records,data=s._stage(pid,spec,s.store.root/'review-stage')
+    serialized=json.dumps(data,ensure_ascii=False)
+    for producer in c['task_ids'][:2]:
+        for aid in s.store.task(pid,producer)['artifact_ids']:
+            assert aid in serialized
+            assert aid in {r['artifact_id'] for r in records}
+    assert all(name in serialized for name in ('script.json','narration.md','storyboard.json'))
+def test_minor_storyboard_only_cycle_preserves_manuscript(revision):
+    from trendflow.collaboration.revisions import propose_storyboard_revision
+    s,pid,report,segment=revision
+    p=propose(s,pid,report,[segment],[0]);c=confirm(s,pid,p,p['signature'])
+    for tid in c['task_ids']:assert execute(s,pid,tid)['status']=='completed'
+    writer_ids=s.store.task(pid,c['task_ids'][0])['artifact_ids']
+    aid=s.store.task(pid,c['task_ids'][-1])['artifact_ids'][0]
+    a,path=s.artifacts.verify(pid,aid);value=json.loads(path.read_text(encoding='utf8'))
+    value.update(verdict='partial',issues=[dict(severity='minor',location='storyboard.json shots[0]',issue='fixture',evidence='E1',fix='fixture')])
+    src=s.store.root/'board-review.json';src.write_text(json.dumps(value),encoding='utf8')
+    report=s.artifacts.register(pid,src,'content-review.json',slot=a['slot'],creator_role='content_reviewer',
+        creator_task_id=c['task_ids'][-1],parents=a['parent_artifact_ids'],validated=True,evidence_source='mock')
+    s.store.update_task(pid,c['task_ids'][-1],artifact_ids=[report['artifact_id']])
+    p=propose_storyboard_revision(s,pid,report['artifact_id'],[0]);c2=confirm(s,pid,p,p['signature'])
+    assert len(c2['task_ids'])==2 and all('head_writer' not in t for t in c2['task_ids'])
+    for tid in c2['task_ids']:assert execute(s,pid,tid)['status']=='completed'
+    assert not set(writer_ids)&set(s.store.body(pid)['superseded_artifacts'])
+    with pytest.raises(ValueError):propose_storyboard_revision(s,pid,report['artifact_id'],[0])
+
+
+def test_partial_report_is_not_a_supervisor_pass(revision):
+    s,pid,report,segment=revision
+    snapshot=s.store.snapshot(pid)
+    assert snapshot['content_revision_required']
+    assert not snapshot['content_review_accepted']
+    p=propose(s,pid,report,[segment],[0]);c=confirm(s,pid,p,p['signature'])
+    assert execute(s,pid,c['task_ids'][0])['status']=='completed'
+    snapshot=s.store.snapshot(pid)
+    assert all(r['artifact_id']!=report for r in snapshot['current_review_outcomes'])

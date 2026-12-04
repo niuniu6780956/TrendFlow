@@ -1,0 +1,173 @@
+{
+  "preview_only": true,
+  "new_authorization_granted": false,
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "task_id": "content_reviewer",
+  "role_id": "content_reviewer",
+  "manuscript_scope": "C阶段交接测试稿，不是成片最终稿",
+  "model": {
+    "alias": "gpt_content_reviewer",
+    "provider": "relay_08f53a09",
+    "actual_model_id": "gpt-5.6-sol",
+    "protocol": "chat",
+    "fingerprint": "03e775717e6c7c231468b35455ffd6c28361d45728b9acf485d12193ecb680b2",
+    "role_hash": "a67e5069fb050b851e4bebc27179c412a007b32ede42e2e08ddddb940bd35370",
+    "prompt_hash": "eafb810cf1c6a823dbdfb66442362d9b1b5afe04747cf64f2bcef278f66c1c36"
+  },
+  "inputs": [
+    {
+      "input_type": "brief",
+      "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "artifact_type": "brief",
+      "version": 1,
+      "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+      "frozen": true,
+      "creator_task": null,
+      "projection": {
+        "select": [],
+        "fields": [],
+        "adapter": "identity"
+      },
+      "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+    },
+    {
+      "input_type": "facts",
+      "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+      "artifact_type": "facts",
+      "version": 1,
+      "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+      "frozen": true,
+      "creator_task": null,
+      "projection": {
+        "select": [],
+        "fields": [],
+        "adapter": "identity"
+      },
+      "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+    },
+    {
+      "input_type": "evidence",
+      "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+      "artifact_type": "evidence",
+      "version": 1,
+      "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+      "frozen": true,
+      "creator_task": null,
+      "projection": {
+        "select": [],
+        "fields": [],
+        "adapter": "identity"
+      },
+      "projected_value_sha256": "de56624598f65b24ec3154c74a7e7c6f6c6c69329325b8afa48e64a8586e605e"
+    },
+    {
+      "input_type": "script",
+      "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+      "artifact_type": "script.json",
+      "version": 1,
+      "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+      "frozen": true,
+      "creator_task": "head_writer",
+      "projection": {
+        "select": [],
+        "fields": [],
+        "adapter": "script_text"
+      },
+      "projected_value_sha256": "9e52f67d4660f0459af39fa4f7ca73dca73d05c80900456019630d1649678295"
+    }
+  ],
+  "input_schema_passed": true,
+  "dependencies": [
+    {
+      "task_id": "head_writer",
+      "status": "completed",
+      "artifact_versions": [
+        {
+          "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+          "version": 1,
+          "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281"
+        },
+        {
+          "id": "b5dc87391de14dc8b9407df317dfaaff",
+          "version": 1,
+          "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913"
+        }
+      ]
+    },
+    {
+      "task_id": "storyboard_director",
+      "status": "completed",
+      "artifact_versions": [
+        {
+          "id": "cbf489013b5c4051be21acb2e7cae3bd",
+          "version": 1,
+          "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5"
+        }
+      ]
+    }
+  ],
+  "pending_dependencies": [],
+  "gates": [],
+  "authorization_snapshot_resolvable": true,
+  "single_task_authorization_preview": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "content_reviewer",
+    "attempt_number": 5,
+    "plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "task_hash": "8a7685737fb5e775199d891cc5995f4976f49d787d245a43d685310b23f31eb8",
+    "model": {
+      "alias": "gpt_content_reviewer",
+      "provider": "relay_08f53a09",
+      "actual_model_id": "gpt-5.6-sol",
+      "protocol": "chat",
+      "fingerprint": "03e775717e6c7c231468b35455ffd6c28361d45728b9acf485d12193ecb680b2",
+      "role_hash": "a67e5069fb050b851e4bebc27179c412a007b32ede42e2e08ddddb940bd35370",
+      "prompt_hash": "eafb810cf1c6a823dbdfb66442362d9b1b5afe04747cf64f2bcef278f66c1c36"
+    },
+    "max_calls": 1,
+    "output_budget": 2048,
+    "timeout": 120.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "32bc23203690c2643dd8d1344d61ad51653fe0ece21369ad376462a516dc8144"
+  },
+  "why_recheck_required": null,
+  "max_calls": 1,
+  "automatic_retries": 0,
+  "automatic_model_or_provider_switch": false,
+  "media_uploads": 0,
+  "max_output_tokens": 2048,
+  "task_timeout_seconds": 120.0,
+  "provider_timeout_seconds": 60.0,
+  "estimated_input_tokens": "unknown",
+  "estimated_output_tokens": {
+    "minimum": 0,
+    "requested_maximum": 2048
+  },
+  "price_basis": "unknown; no external price lookup",
+  "estimated_cost": "unknown",
+  "billing_note": "Output parameters are not absolute billing caps; timeout or validation failure may still be billed.",
+  "downstream_automatic_execution": false,
+  "future_permission": "Separate explicit permission required before each scoped execution.",
+  "current_attempts": 4,
+  "required_claim_ids": [
+    "F1",
+    "F2"
+  ],
+  "stage": "C.6 GPT review attempt 5 preview",
+  "authorization_granted": false,
+  "next_attempt": 5,
+  "model_calls": 0,
+  "request_parameters": {
+    "model": "gpt-5.6-sol",
+    "max_tokens": 2048
+  },
+  "response_format": "json_schema",
+  "schema_sha256": "c559ca4e1067286354c4da423d6450f4588d80157ba3be1999dfd845045de992",
+  "wire_sha256": "a97d092fce643f2f7b516902f6b9950ae74bd4b9fb427a489f3a1083be140349",
+  "shared_alias_modified": false,
+  "fact_checker_unchanged": true,
+  "production_state_unchanged": true,
+  "execution_command": "python -m trendflow production run 39f058e1af684dc993da664c228b3684 --task content_reviewer --once"
+}

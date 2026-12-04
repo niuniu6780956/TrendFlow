@@ -2,6 +2,10 @@
 
 更新时间：2026-12-04（Asia/Shanghai）。当前为 **V0.5.5-C.5 执行器恢复专项**，包版本为 `0.5.5c1`。
 
+## C.6 事实ID契约提示修复
+
+已统一内容审核提示中的fact_id/claim_id表述，要求逐字复制facts[].id，并在实际请求中列出required_claim_ids；Ada预览清单为F1、F2。原Schema、专业语义校验和绑定配置未改。新增ID变更、遗漏、重复及新增事实回归均按原校验拒绝，相关集合51通过，最终提示新增7项复验通过。原失败候选与上游哈希保留。第5次预览已生成，实际调用0，等待新授权。[修复与授权范围](docs/collaboration/c6/claim-id-fix.md)
+
 ## C.6 GPT 单次真实审核结果
 
 用户授权后核对预览一致，第4次审核仅实际调用1次，gpt-5.6-sol / Chat，58.297秒，输入5189、输出845 Token，费用未知。模型把事实ID F1/F2写为 C-F1/C-F2，原校验以 CLAIMS_NOT_REVIEWED_EXACTLY_ONCE 拒绝，未登记正式报告。候选和原始收据保留，上游哈希不变，没有重试。审核及C阶段仍未通过。[真实结果](docs/collaboration/c6/acceptance.md)

@@ -1,0 +1,50 @@
+{
+  "scope": "Related offline tests only; overlapping groups are not additive",
+  "related_regression": {
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 147.59,
+    "files": [
+      "test_recovery_c9.py",
+      "test_revision_cycle_c7.py",
+      "test_preproduction_c8.py",
+      "test_collaboration.py",
+      "test_usage_recovery.py",
+      "test_agent_contracts.py",
+      "test_agent_permissions.py",
+      "test_agent_cli.py",
+      "test_downstream_preview.py"
+    ]
+  },
+  "final_subgraph_and_recovery": {
+    "passed": 14,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 26.1,
+    "files": [
+      "test_preproduction_c8.py",
+      "test_recovery_c9.py"
+    ]
+  },
+  "legacy_recovery_compatibility": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 30.32,
+    "files": [
+      "test_usage_recovery.py",
+      "test_recovery_c9.py"
+    ]
+  },
+  "node": "unchanged; not rerun",
+  "full_python_suite": "not rerun; earlier results retained in C.8",
+  "evidence_type": "offline fixtures/Mock and local contract validation; real calls reported separately",
+  "public_submission_checks": {
+    "staged_files": 20,
+    "gitleaks": "no leaks found",
+    "known_gateway_and_github_secret_exact_match": "none",
+    "new_public_evidence_private_paths_and_credential_urls": "none",
+    "scope": "new staged files; not a repeat full-history audit"
+  }
+}

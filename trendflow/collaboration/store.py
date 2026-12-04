@@ -142,6 +142,7 @@ class CollaborationStore:
             'running':'正在执行','awaiting_authorization':'等待单次授权','blocked_model':'模型阻塞',
             'blocked_capability':'能力阻塞','blocked_input':'输入阻塞','completed':'任务已完成',
             'failed':'任务失败','cancelled':'任务已取消','interrupted':'结果或计费待核查'}
+        retired=set(body.get('superseded_tasks',[]))
         task_map={t['spec']['task_id']:t for t in tasks}
         stale=set(body.get('superseded_artifacts',[]))
         review_outcomes=[]
@@ -155,8 +156,10 @@ class CollaborationStore:
                 verdict='unknown'
             review_outcomes.append({'artifact_id':artifact['artifact_id'],'version':artifact['version'],'verdict':verdict})
         body.update(task_status_counts=dict(Counter(t['status'] for t in tasks)),
-            waiting_tasks=[t['spec']['task_id'] for t in tasks if t['status'] in ('pending','waiting_dependencies','awaiting_authorization')],
+            active_task_status_counts=dict(Counter(t['status'] for t in tasks if t['spec']['task_id'] not in retired)),
+            waiting_tasks=[t['spec']['task_id'] for t in tasks if t['status'] in ('pending','waiting_dependencies','awaiting_authorization') and t['spec']['task_id'] not in retired],
             task_status_details=[{'task_id':t['spec']['task_id'],'role_id':t['spec']['role_id'],
+                'task_historical':t['spec']['task_id'] in retired,
                 'status':t['status'],'label':status_labels.get(t['status'],'状态待核查'),
                 'waiting_for':[d for d in t['spec']['dependencies'] if task_map[d]['status']!='completed'],
                 'blocked_by':[d for d in t['spec']['dependencies'] if task_map[d]['status'] in ('failed','interrupted','cancelled') or task_map[d]['status'].startswith('blocked')],

@@ -1,0 +1,47 @@
+{
+  "claims": [
+    {
+      "claim_id": "F1",
+      "corrected_statement": "据计算机历史博物馆资料，Ada Lovelace的生卒年为1815年至1852年。",
+      "quote": "Ada Lovelace (1815-1852)",
+      "reason": "稿件与分镜均按登记事实使用该年份范围；证据仅标示姓名与日期，当前状态为source_claim，未有独立交叉核验。",
+      "source_ids": [
+        "E1"
+      ],
+      "verdict": "source_claim"
+    },
+    {
+      "claim_id": "F2",
+      "corrected_statement": "据IET生平资料，Ada在1843年翻译了一篇论文。",
+      "quote": "In 1843 Ada translated a paper",
+      "reason": "稿件准确对应登记事实，并在后续旁白和分镜中提供IET来源限定；当前状态为source_claim，未有独立交叉核验。",
+      "source_ids": [
+        "E2"
+      ],
+      "verdict": "source_claim"
+    }
+  ],
+  "issues": [
+    {
+      "evidence": "分镜S01、S02在画面中先呈现“1843”与“翻译了一篇论文”，直到S03才显示“IET生平资料”及来源字幕。",
+      "fix": "在S01或S02同步加入简短来源限定，例如“据IET资料”，或确保旁白在首次陈述时明确“据IET资料”。",
+      "issue": "F2的来源限定出现滞后，前几秒可能使观众将source_claim误解为已独立核实的事实。",
+      "location": "storyboard.json S01-S03；narration.md第1句至第2句",
+      "severity": "minor"
+    },
+    {
+      "evidence": "分镜标注各镜头覆盖0至20秒，但timing_basis明确说明仅为口播与常规语速估算，未基于实际配音时长或音乐节拍校准。",
+      "fix": "完成实际配音后复核旁白时长、镜头边界与字幕停留时间，再确认20秒成片时长。",
+      "issue": "时间轴目前是策划估算，无法据现有材料确认成片严格满足20秒或完成精准卡点。",
+      "location": "storyboard.json timing_basis；brief duration_seconds",
+      "severity": "minor"
+    }
+  ],
+  "limitations": [
+    "F1与F2均为source_claim，现有材料没有独立交叉核验来源，不能升级为verified。",
+    "未提供实际配音、音乐或成片，无法验证20秒时长、字幕可读性、节拍同步和实际口播效果。",
+    "未提供selected_style_policy、参考图、字体文件或授权信息，无法完成视觉一致性及字体、音乐授权审查。",
+    "本审核未执行网页内容的独立访问或验证；仅依据输入提供的facts与evidence。"
+  ],
+  "verdict": "partial"
+}

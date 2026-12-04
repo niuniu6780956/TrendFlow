@@ -110,12 +110,30 @@ class Scheduler:
             if self.store.task(pid,producer)['status']!='completed':raise ValueError('Dependency not complete for approval')
             for aid in self.store.task(pid,producer).get('artifact_ids',[]):
                 artifact,_=self.artifacts.verify(pid,aid);ids.append((aid,artifact['content_hash']))
+        if 'content' in task.gates:
+            state=self.store.snapshot(pid)
+            if not state['content_review_accepted']:raise ValueError('Content production gate is not accepted')
+            for report in state['current_review_outcomes']:
+                artifact,_=self.artifacts.verify(pid,report['artifact_id'])
+                ids.append((artifact['artifact_id'],artifact['content_hash']))
         return digest({'task':task.model_dump(),'inputs':ids}),[aid for aid,_ in ids]
 
     def _stage(self,pid,spec,workspace):
         inputs,records,data=self.artifacts.stage(pid,spec.required_artifacts,workspace)
         from .revisions import check_inputs
         check_inputs(self,pid,spec,records)
+        if spec.role_id=='storyboard_director':
+            from .revisions import cycle_for
+            cycle=cycle_for(self.store,pid,spec.task_id)
+            if cycle and cycle.get('preserve_timeline'):
+                board,path=self.artifacts.verify(pid,cycle['baseline_storyboard'])
+                for item in inputs:
+                    if item.artifact_type=='brief':
+                        item.data=dict(item.data,preferences=[*item.data.get('preferences',[]),
+                            'reference_storyboard（正式基线，完整五镜，局部修订保留ID和时间轴）：'+
+                            dumps(json.loads(path.read_text(encoding='utf8')))])
+                        data['brief']=item.data
+                if board['artifact_id'] not in {a['artifact_id'] for a in records}:records.append(board)
         review_docs=[]
         for producer in spec.review_sources:
             row=self.store.task(pid,producer)
@@ -173,7 +191,9 @@ class Scheduler:
             if record_only:self.store.event(pid,'budget_policy_changed','用户要求本项目仅记录Token超额，不再因此暂停；保留真实用量和单任务执行授权。',reason=reason)
 
     def approve(self,pid,gate,tid,expected_signature):
-        if gate not in ('plan','research','script','production','final'):raise ValueError('Unknown approval gate')
+        if gate not in ('plan','research','script','production','final','content'):raise ValueError('Unknown approval gate')
+        if gate=='content' and not self.store.snapshot(pid)['content_review_accepted']:
+            raise ValueError('Content review must pass before production')
         if gate=='plan':signature=self.store.body(pid)['plan_hash'];ids=[]
         else:signature,ids=self.inputs_signature(pid,tid)
         if expected_signature!=signature:raise ValueError('Artifact versions or plan changed; approval must be reviewed again')
@@ -415,7 +435,7 @@ class Scheduler:
         if self.store.body(pid)['status'] in ('paused','cancelled','completed'):return False
         running=[];running_ids={}
         for row in self.store.tasks(pid):
-            if row['status'] in TERMINAL|{'running'}:continue
+            if row['status'] in TERMINAL|{'running'} or row['spec']['task_id'] in self.store.body(pid).get('superseded_tasks',[]):continue
             # Cached model/input blocks can be reevaluated locally; attempts never restart here.
             if any(a['number']==row['next_attempt'] for a in self.store.attempts(pid,row['spec']['task_id'])):continue
             prepared=self._ready(pid,row)
@@ -442,7 +462,7 @@ class Scheduler:
 
     def finish(self,pid):
         with self.store.transaction():
-            body=self.store.body(pid);tasks=self.store.tasks(pid)
+            body=self.store.body(pid);tasks=[t for t in self.store.tasks(pid) if t['spec']['task_id'] not in self.store.body(pid).get('superseded_tasks',[])]
             if body['status'] in ('paused','cancelled','completed'):return
             if tasks and all(t['status']=='completed' or (t['status']=='cancelled' and str(t.get('reason','')).startswith('SKIPPED:')) for t in tasks):
                 if not self.gate_ok(pid,'final','*'):

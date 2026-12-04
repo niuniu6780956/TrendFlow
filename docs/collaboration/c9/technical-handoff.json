@@ -1,0 +1,63 @@
+[
+  {
+    "role": "animation_engineer",
+    "alias": "existing_codex",
+    "required_input_fields": [
+      "brief",
+      "shots",
+      "art_direction",
+      "motion_design",
+      "technical_spec"
+    ],
+    "input_properties": [
+      "brief",
+      "shots",
+      "art_direction",
+      "motion_design",
+      "technical_spec"
+    ],
+    "deliverables": [
+      "animation-build-report.json"
+    ],
+    "current_status": "blocked_executor_and_unaccepted_content",
+    "acceptance": "Real source files, hashes, duration, resolution, frame rate and complete decoding remain required; no new technical role execution in C.9"
+  },
+  {
+    "role": "composition_engineer",
+    "alias": "existing_codex",
+    "required_input_fields": [
+      "brief",
+      "shots",
+      "speech_timeline",
+      "technical_spec"
+    ],
+    "input_properties": [
+      "brief",
+      "shots",
+      "speech_timeline",
+      "technical_spec"
+    ],
+    "deliverables": [
+      "render-report.json"
+    ],
+    "current_status": "blocked_executor_and_unaccepted_content",
+    "acceptance": "Real source files, hashes, duration, resolution, frame rate and complete decoding remain required; no new technical role execution in C.9"
+  },
+  {
+    "role": "qa_engineer",
+    "alias": "existing_codex",
+    "required_input_fields": [
+      "brief",
+      "technical_spec"
+    ],
+    "input_properties": [
+      "brief",
+      "technical_spec"
+    ],
+    "deliverables": [
+      "technical-review.json"
+    ],
+    "current_status": "blocked_executor_and_unaccepted_content",
+    "acceptance": "Real source files, hashes, duration, resolution, frame rate and complete decoding remain required; no new technical role execution in C.9"
+  }
+]

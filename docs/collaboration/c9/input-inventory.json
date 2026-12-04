@@ -1,0 +1,115 @@
+{
+  "production_artifact_types": [
+    "art_direction",
+    "brief",
+    "content-review.json",
+    "evidence",
+    "facts",
+    "hook-options.json",
+    "hook-plan.json",
+    "narration.md",
+    "script.json",
+    "story",
+    "storyboard.json"
+  ],
+  "local_font_candidates": [
+    {
+      "file": "Archivo.ttf",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "embedded_names": {
+        "0": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
+        "1": "Archivo SemiBold",
+        "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL",
+        "14": "http://scripts.sil.org/OFL"
+      }
+    },
+    {
+      "file": "NotoSansSC.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "embedded_names": {
+        "0": "(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.",
+        "1": "Noto Sans SC Thin",
+        "13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+        "14": "http://scripts.sil.org/OFL"
+      }
+    }
+  ],
+  "music_inventory": [
+    {
+      "name": "AutoFA original sparse fourths bed",
+      "production_class": null,
+      "origin": "commissioned_original",
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "beats": 89,
+      "sections": 0,
+      "file_hash_verified": true,
+      "approved_platforms": [],
+      "license": "Original commissioned project asset; no third-party samples",
+      "author": "Codex for this user project (code synthesis)",
+      "rights_evidence_present": true,
+      "commercial_use_allowed": true,
+      "adaptation_allowed": true
+    },
+    {
+      "name": "AutoFA four sparse narrative cue stem",
+      "production_class": null,
+      "origin": "commissioned_original",
+      "analysis_basis": "Authored4 cue positions; not a periodic beat or measured music climax",
+      "beats": 0,
+      "sections": 0,
+      "file_hash_verified": true,
+      "approved_platforms": [],
+      "license": "Original commissioned project SFX, no third-party samples",
+      "author": "Codex for this user project via Motion Showreel native synth",
+      "rights_evidence_present": true,
+      "commercial_use_allowed": true,
+      "adaptation_allowed": true
+    },
+    {
+      "name": "Deep Urban",
+      "production_class": "professional_external",
+      "origin": "external",
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "beats": 596,
+      "sections": 6,
+      "file_hash_verified": true,
+      "approved_platforms": [
+        "online_social_video"
+      ],
+      "license": "Mixkit Stock Music Free License",
+      "author": "Eugenio Mininni",
+      "rights_evidence_present": true,
+      "commercial_use_allowed": true,
+      "adaptation_allowed": true
+    },
+    {
+      "name": "Fright Night",
+      "production_class": "professional_external",
+      "origin": "external",
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "beats": 314,
+      "sections": 12,
+      "file_hash_verified": true,
+      "approved_platforms": [
+        "online_social_video"
+      ],
+      "license": "Mixkit Stock Music Free License",
+      "author": "Michael Ramir C.",
+      "rights_evidence_present": true,
+      "commercial_use_allowed": true,
+      "adaptation_allowed": true
+    }
+  ],
+  "checked_speech_timelines": 7,
+  "matching_current_narration_timelines": 0,
+  "registered_inputs_missing": [
+    "assets",
+    "music_analysis",
+    "video",
+    "speech_timeline"
+  ],
+  "content_gate": "closed until a pass report",
+  "stage2_real_requests": 0,
+  "private_references_rights": "Four user references have no confirmed redistribution/processor permission record; not uploaded in this batch",
+  "old_video_scope": "Historical AutoFA/D4 films retained as different projects; no approved Ada candidate video registered"
+}

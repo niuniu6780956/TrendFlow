@@ -1,0 +1,358 @@
+[
+  {
+    "role": "chief_director",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "news_scout",
+    "alias": "gemini_writer",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "topic_planner",
+    "alias": "gpt_planner",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "researcher",
+    "alias": "gemini_writer",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "fact_checker",
+    "alias": "claude_sonnet_55",
+    "model_id": "claude-sonnet-5-5",
+    "provider": "relay_d067fbed",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null,
+    "real_evidence": "Current Sonnet route last authorized check HTTP503; previous DeepSeek evidence is a different binding"
+  },
+  {
+    "role": "story_planner",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "hook_director",
+    "alias": "gpt_planner",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 1,
+    "latest_task_status": "completed",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null,
+    "latest_attempt_id": "c3ce038457644a18b40d561e8d50ecd6"
+  },
+  {
+    "role": "head_writer",
+    "alias": "gemini_writer",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 4,
+    "latest_task_status": "completed",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null,
+    "latest_attempt_id": "11ef397c8b2147f3888a4404c0ea5333"
+  },
+  {
+    "role": "copy_editor",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "art_director",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "storyboard_director",
+    "alias": "gpt_planner",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 3,
+    "latest_task_status": "completed",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null,
+    "latest_attempt_id": "ffbbdb789f754137add02ec9cf814abb"
+  },
+  {
+    "role": "motion_designer",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "asset_researcher",
+    "alias": "gemini_writer",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "music_director",
+    "alias": "gemini_media",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial",
+    "media_evidence": "Gemini video/joint/timestamp capability evidence from C.3-C.5; this is not role production acceptance"
+  },
+  {
+    "role": "voice_director",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "editing_director",
+    "alias": "gemini_writer",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "sound_designer",
+    "alias": "gpt_planner",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": "blocked_content_partial"
+  },
+  {
+    "role": "animation_engineer",
+    "alias": "existing_codex",
+    "model_id": null,
+    "provider": "existing_codex",
+    "protocol": "existing_executor",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "file operations",
+      "animation sources",
+      "rendering",
+      "three-role handoff"
+    ],
+    "next_stage_gate": null,
+    "real_evidence": "Historical C.3/C.4 attempts blocked before verified file/video delivery"
+  },
+  {
+    "role": "composition_engineer",
+    "alias": "existing_codex",
+    "model_id": null,
+    "provider": "existing_codex",
+    "protocol": "existing_executor",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "file operations",
+      "animation sources",
+      "rendering",
+      "three-role handoff"
+    ],
+    "next_stage_gate": null,
+    "real_evidence": "Historical C.3/C.4 attempts blocked before verified file/video delivery"
+  },
+  {
+    "role": "qa_engineer",
+    "alias": "existing_codex",
+    "model_id": null,
+    "provider": "existing_codex",
+    "protocol": "existing_executor",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "file operations",
+      "animation sources",
+      "rendering",
+      "three-role handoff"
+    ],
+    "next_stage_gate": null,
+    "real_evidence": "Historical C.3/C.4 attempts blocked before verified file/video delivery"
+  },
+  {
+    "role": "visual_reviewer",
+    "alias": "claude_director",
+    "model_id": "claude-opus-5-5",
+    "provider": "relay_b155e108",
+    "protocol": "anthropic",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  },
+  {
+    "role": "audiovisual_reviewer",
+    "alias": "gemini_media",
+    "model_id": "gemini-4-neon",
+    "provider": "relay_ee414b79",
+    "protocol": "gemini",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null,
+    "media_evidence": "Gemini video/joint/timestamp capability evidence from C.3-C.5; this is not role production acceptance"
+  },
+  {
+    "role": "content_reviewer",
+    "alias": "gpt_content_reviewer",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 7,
+    "latest_task_status": "completed",
+    "unverified": [
+      "content approval"
+    ],
+    "next_stage_gate": null,
+    "latest_professional_verdict": "partial",
+    "latest_attempt_id": "73f7661be82e40a1922ff578faeead98"
+  },
+  {
+    "role": "audience_reviewer",
+    "alias": "gpt_planner",
+    "model_id": "gpt-5.6-sol",
+    "provider": "relay_08f53a09",
+    "protocol": "chat",
+    "offline_contract": "validated by previous 24-role mock/schema tests; C.9 related regressions recorded separately",
+    "real_task_calls_in_Ada": 0,
+    "latest_task_status": "not_run",
+    "unverified": [
+      "current production final acceptance"
+    ],
+    "next_stage_gate": null
+  }
+]

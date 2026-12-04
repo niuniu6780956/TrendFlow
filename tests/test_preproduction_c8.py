@@ -63,3 +63,14 @@ def test_text_reviews_do_not_wait_for_technical_qa(team):
     assert 'qa_engineer' not in rows['audience_reviewer'].dependencies
     assert 'qa_engineer' in rows['visual_reviewer'].dependencies
     assert 'qa_engineer' in rows['audiovisual_reviewer'].dependencies
+def test_available_subgraph_does_not_block_independent_roles(team):
+    from trendflow.collaboration.preproduction import available_preproduction_plan
+    store,r,pid,_,s=team
+    seeds=mock_seeds(store,r,pid,media=False)
+    for key in ('assets','speech_timeline','music_analysis','video'):seeds.pop(key,None)
+    plan,blocked=available_preproduction_plan(r,pid,seeds,mock=True)
+    assert {t.role_id for t in plan.tasks}=={'art_director','motion_designer','voice_director'}
+    assert blocked['asset_researcher']['missing_inputs']==['assets']
+    assert 'music_director' in blocked['editing_director']['waiting_roles']
+    empty,blocked=available_preproduction_plan(r,pid,{},mock=True)
+    assert empty is None and len(blocked)==7

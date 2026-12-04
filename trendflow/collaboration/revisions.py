@@ -9,7 +9,7 @@ from ..agents.base import AgentBlocked
 
 
 def cycle_for(store, pid, tid):
-    return next((c for c in store.body(pid).get('revision_cycles', [])
+    return next((c for c in (store.body(pid).get('revision_cycles', [])+store.body(pid).get('recovery_exceptions', []))
                  if tid in c['task_ids']), None)
 
 
@@ -151,11 +151,17 @@ def check_inputs(scheduler, pid, spec, records):
             if artifact['artifact_id'] not in {r['artifact_id'] for r in records}:
                 records.append(artifact)
         return
-    if cycle and cycle.get('kind')=='storyboard_only' and spec.role_id=='storyboard_director':
+    if cycle and cycle.get('kind') in ('storyboard_only','storyboard_recovery') and spec.role_id=='storyboard_director':
         for source in cycle['sources']:
             artifact,_=scheduler.artifacts.verify(pid,source['id'])
             if artifact['content_hash']!=source['sha256']:raise ValueError('Revision source changed')
             records.append(artifact)
+    if cycle and cycle.get('kind')=='storyboard_recovery':
+        attempt=next(a for a in scheduler.store.attempts(pid,cycle['failed_task']) if a['id']==cycle['failed_attempt_id'])
+        folder=Path(attempt['workspace'])/'agents'/attempt['id']
+        from .artifacts import file_hash
+        if any(file_hash(folder/name)!=expected for name,expected in cycle['failure_receipts'].items()):
+            raise ValueError('Historical failure evidence changed')
     pending = [r['artifact_id'] for r in records]
     checked = set()
     while pending:
@@ -183,6 +189,21 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
         while previous:
             slot_task = previous['source_task_ids'][previous['task_ids'].index(slot_task)]
             previous = cycle_for(scheduler.store, pid, slot_task)
+        if spec.role_id=='storyboard_director' and cycle.get('preserve_timeline'):
+            candidate=json.loads(Path(paths['storyboard.json']['path']).read_text(encoding='utf8'))
+            actual=[{k:shot[k] for k in ('id','start','end')} for shot in candidate['shots']]
+            if actual!=cycle['baseline_timeline']:
+                raise AgentBlocked('failed','LOCAL_REVISION_TIMELINE_CHANGED')
+            if cycle.get('preserve_storyboard_content'):
+                _,source=scheduler.artifacts.verify(pid,cycle['baseline_storyboard'])
+                baseline=json.loads(source.read_text(encoding='utf8'))
+                if ({k:v for k,v in candidate.items() if k not in ('shots','unresolved_assets')} !=
+                    {k:v for k,v in baseline.items() if k not in ('shots','unresolved_assets')}):
+                    raise AgentBlocked('failed','LOCAL_REVISION_SCOPE_EXCEEDED')
+                for before,after in zip(baseline['shots'],candidate['shots']):
+                    if ({k:v for k,v in before.items() if k!='evidence_ids'} !=
+                        {k:v for k,v in after.items() if k!='evidence_ids'}):
+                        raise AgentBlocked('failed','LOCAL_REVISION_SCOPE_EXCEEDED')
         if spec.role_id == 'head_writer':
             candidate = json.loads(Path(paths['script.json']['path']).read_text(encoding='utf-8'))
             original = cycle['original_script']
@@ -203,8 +224,10 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
                     parents=[r['artifact_id'] for r in records], schema=schema if name.endswith('.json') else None,
                     validated=True, evidence_source=evidence_source)
             result.append(a['artifact_id'])
-        if cycle and (spec.role_id == 'head_writer' or (cycle.get('kind')=='storyboard_only' and spec.role_id=='storyboard_director')):
+        if cycle and (spec.role_id == 'head_writer' or (cycle.get('kind') in ('storyboard_only','storyboard_recovery') and spec.role_id=='storyboard_director')):
             body = scheduler.store.body(pid)
+            if cycle.get('kind')=='storyboard_recovery':
+                body['superseded_tasks']=list(dict.fromkeys([*body.get('superseded_tasks',[]),*cycle['retired_failed_tasks']]))
             body['superseded_artifacts'] = list(dict.fromkeys([
                 *body.get('superseded_artifacts', []), *[s['id'] for s in cycle['sources']], *cycle['affected_artifacts']]))
             scheduler.store.put(pid, body)

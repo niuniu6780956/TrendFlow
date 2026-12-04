@@ -12,15 +12,18 @@ PREPRODUCTION_INPUTS={
 }
 
 
-def preproduction_plan(registry,pid,inputs,*,mock=False):
+def preproduction_plan(registry,pid,inputs,*,mock=False,roles=None):
     """No technical executor, paid grant, missing-input placeholder or TTS invocation."""
     def external(kind):
         value=inputs[kind]
         return value if isinstance(value,InputBinding) else InputBinding(artifact_type=kind,artifact_id=value)
     def produced(kind,role,name,**projection):
         return InputBinding(artifact_type=kind,producer_task=role,output_name=name,**projection)
+    selected=set(PREPRODUCTION_INPUTS if roles is None else roles)
+    if not selected or selected-set(PREPRODUCTION_INPUTS):raise ValueError('Explicit known role subset required')
     tasks=[]
     for rid,kinds in PREPRODUCTION_INPUTS.items():
+        if rid not in selected:continue
         role=registry.get(rid)
         bindings=[external('brief')]
         for kind in kinds:
@@ -38,6 +41,29 @@ def preproduction_plan(registry,pid,inputs,*,mock=False):
             required_artifacts=bindings,dependencies=list(dict.fromkeys(deps)),
             expected_artifacts=list(role.output_schema['properties']['deliverables']['properties']),
             output_budget=role.output_budget,timeout=min(role.timeout,120),stage='preproduction',
-            gates=['script']))
+            gates=['script'] if mock else ['script','content']))
     return TeamPlan(source='mock' if mock else 'user_approved',tasks=tasks,
         note='七岗独立前期子图。缺少实测时间线、合法素材、音乐分析或完整候选视频时保持阻塞；未授权真实请求。')
+
+
+def available_preproduction_plan(registry,pid,inputs,*,mock=False):
+    """Select a closed structural subgraph; runtime capability/content gates still apply."""
+    dependencies={'motion_designer':['art_director'],
+        'editing_director':['asset_researcher','music_director','voice_director'],
+        'sound_designer':['voice_director']}
+    missing={}
+    for rid,kinds in PREPRODUCTION_INPUTS.items():
+        external=['brief',*[k for k in kinds if k!='art_direction' and not (rid=='editing_director' and k=='assets')]]
+        missing[rid]=[k for k in external if k not in inputs]
+    selected=set()
+    for _ in range(len(PREPRODUCTION_INPUTS)):
+        before=len(selected)
+        for rid in PREPRODUCTION_INPUTS:
+            if not missing[rid] and set(dependencies.get(rid,[]))<=selected:
+                selected.add(rid)
+        if len(selected)==before:break
+    blocked={rid:{'missing_inputs':missing[rid],
+        'waiting_roles':[d for d in dependencies.get(rid,[]) if d not in selected]}
+        for rid in PREPRODUCTION_INPUTS if rid not in selected}
+    plan=preproduction_plan(registry,pid,inputs,mock=mock,roles=selected) if selected else None
+    return plan,blocked

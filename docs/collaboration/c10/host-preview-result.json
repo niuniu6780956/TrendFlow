@@ -1,0 +1,42 @@
+{
+  "evidence_type": "real local Chrome/FFmpeg host render; not a model call or Codex delivery",
+  "manuscript_version": 3,
+  "manuscript_sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+  "status": "technical preview only; storyboard update and preproduction review still pending",
+  "sha256": "6cbf543427993ad76ddad1c3741935d98e23c911868c4956f223db4f45c09416",
+  "bytes": 581873,
+  "duration_seconds": 20,
+  "width": 640,
+  "height": 360,
+  "fps": 15,
+  "complete_decode": true,
+  "audio": "20-second licensed Deep Urban excerpt; no narration or TTS",
+  "music_sha256": "ac7e28f0cdd6c607df199c759f34ca66cfebd881ea61c26473fb4cecebe64fa8",
+  "font_sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+  "source_sha256": "7ef771eeac30549e2f853a57e83f9d0bbae7d39bb4fd0928370d3f43ac73f31e",
+  "determinism": {
+    "passed": true,
+    "times": [
+      2,
+      4,
+      8,
+      13,
+      17
+    ],
+    "hashes": [
+      "2b6f34597c632d11c04a025a0a3f1b81d1221a0af331464b911efff3dc02cbb7",
+      "6a095884445f04e43b996b1edd5ae6783284d09606b66790e988ab47075aad1b",
+      "aca8e1484d2e829918813fb744f6a1121de6f21b0239e4722d37156eae927afe",
+      "bf3aceadf10610e0954038d21ea12256fbd1f1466ffdfd4b902c3daf583a1d76",
+      "3043066b97a54fddd075280d924a25d86d1c5cb284698ff9a8399ce67d6cee14"
+    ]
+  },
+  "new_model_calls": 0,
+  "uploads": 0,
+  "not_verified": [
+    "actual narration timing",
+    "musical beat alignment",
+    "seven-role or Codex delivery",
+    "final film quality"
+  ]
+}

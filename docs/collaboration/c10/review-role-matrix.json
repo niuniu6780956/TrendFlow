@@ -1,0 +1,153 @@
+[
+  {
+    "role": "fact_checker",
+    "alias": "claude_sonnet_55",
+    "stages": [
+      "research factual evidence"
+    ],
+    "required_input_types": [
+      "brief",
+      "facts",
+      "evidence"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "facts",
+      "evidence"
+    ],
+    "deliverables": [
+      "fact-check-report.json"
+    ],
+    "schema_sha256": "64b3cb5471d2e554e328c2b8ce43e6bcd5a9c99338347dc126bc155a6990ee69",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "content_reviewer",
+    "alias": "gpt_content_reviewer",
+    "stages": [
+      "preproduction_review",
+      "production_review",
+      "release_review"
+    ],
+    "required_input_types": [
+      "brief",
+      "script",
+      "facts",
+      "evidence"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "script",
+      "facts",
+      "evidence"
+    ],
+    "deliverables": [
+      "content-review.json"
+    ],
+    "schema_sha256": "c559ca4e1067286354c4da423d6450f4588d80157ba3be1999dfd845045de992",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "qa_engineer",
+    "alias": "existing_codex",
+    "stages": [
+      "production_review",
+      "film_review"
+    ],
+    "required_input_types": [
+      "brief",
+      "technical_spec"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "technical_spec"
+    ],
+    "deliverables": [
+      "technical-review.json"
+    ],
+    "schema_sha256": "4a2f6916417c62629ec382b01fe0b064b52fc2edc5a4f1fbfb07b6fb2db90cf1",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "visual_reviewer",
+    "alias": "claude_director",
+    "stages": [
+      "film_review"
+    ],
+    "required_input_types": [
+      "brief",
+      "image"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "image"
+    ],
+    "deliverables": [
+      "visual-review.json"
+    ],
+    "schema_sha256": "5a160b038db5da181b038bc5aa23fda642e3a390bea8e20186ba8fde0fdc1a69",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "audiovisual_reviewer",
+    "alias": "gemini_media",
+    "stages": [
+      "film_review"
+    ],
+    "required_input_types": [
+      "brief",
+      "video"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "video"
+    ],
+    "deliverables": [
+      "audiovisual-review.json"
+    ],
+    "schema_sha256": "45a09ddb7c6992da41b379bf58e6143096664880c77d408b83e700183810ee6e",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "audience_reviewer",
+    "alias": "gpt_planner",
+    "stages": [
+      "film_review"
+    ],
+    "required_input_types": [
+      "brief",
+      "script"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "script"
+    ],
+    "deliverables": [
+      "audience-review.json"
+    ],
+    "schema_sha256": "720ec1f93ef087e18a7fcc06a93514122d6b8f39c4a1b96f14e2be36c9b0b933",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  },
+  {
+    "role": "chief_director",
+    "alias": "claude_director",
+    "stages": [
+      "release coordination; independent review aggregation; human final gate"
+    ],
+    "required_input_types": [
+      "brief",
+      "facts",
+      "story"
+    ],
+    "allowed_artifact_types": [
+      "brief",
+      "facts",
+      "story"
+    ],
+    "deliverables": [
+      "director-brief.json"
+    ],
+    "schema_sha256": "c757798c6092681999b2e3037ef05866ba091f93275c13bda45f7a830168b1f2",
+    "note": "Existing role/schema unchanged. Stage evidence must be actual, current, registered and reviewed; absence is a block, not a successful obligation closure."
+  }
+]

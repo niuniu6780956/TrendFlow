@@ -16,6 +16,10 @@ def validate_plan(plan,registry,pid,artifacts):
         if task.production_id!=pid:raise ValueError('Cross-project task denied')
         if task.status!='pending' or task.attempt_id is not None:raise ValueError('Plans cannot supply execution state')
         role=registry.get(task.role_id)
+        from .preproduction import PREPRODUCTION_INPUTS
+        scoped=bool(artifacts.store.body(pid).get('review_obligations')) or task.stage=='preproduction'
+        if scoped and plan.source!='mock' and task.role_id in PREPRODUCTION_INPUTS and 'preproduction_content' not in task.gates:
+            raise ValueError('Real preproduction tasks require the scoped content gate')
         if task.review_sources and task.role_id!='chief_director':raise ValueError('Only director decision may aggregate independent reviews')
         for producer in task.review_sources:
             if producer not in task.dependencies or tasks[producer].role_id not in REVIEWERS:
@@ -60,6 +64,17 @@ def validate_plan(plan,registry,pid,artifacts):
         for parent in tasks[tid].dependencies:visit(parent)
         visiting.remove(tid);visited.add(tid)
     for tid in tasks:visit(tid)
+    # Include implicit gate edges: a preproduction reviewer cannot wait for
+    # production that itself requires that review, even in an acyclic task DAG.
+    for review in tasks.values():
+        if review.stage!='preproduction_review':continue
+        pending=list(review.dependencies);seen=set()
+        while pending:
+            tid=pending.pop()
+            if tid in seen:continue
+            seen.add(tid)
+            if 'preproduction_content' in tasks[tid].gates:raise ValueError('Cyclic review gate dependency')
+            pending.extend(tasks[tid].dependencies)
     return digest(plan.model_dump())
 
 

@@ -97,13 +97,23 @@ class Scheduler:
 
     def inputs_signature(self,pid,tid):
         if tid=='*':
-            rows=self.store.tasks(pid)
+            if (self.store.body(pid).get('review_obligations') or
+                any(t['spec']['stage']=='preproduction_review' for t in self.store.tasks(pid))):
+                from .review_stages import state
+                if not state(self.store,pid)['final_release_accepted']:raise ValueError('Final release obligations remain unresolved')
+            retired=set(self.store.body(pid).get('superseded_tasks',[]))
+            rows=[t for t in self.store.tasks(pid) if t['spec']['task_id'] not in retired]
             if not rows or any(r['status'] not in ('completed','cancelled') for r in rows):raise ValueError('Project tasks have not finished')
             ids=[aid for r in rows for aid in r.get('artifact_ids',[])]
             values=[self.artifacts.verify(pid,aid)[0] for aid in ids]
             return digest({'plan':self.store.body(pid)['plan_hash'],'artifacts':[(a['artifact_id'],a['content_hash']) for a in values]}),ids
         task=ProductionTask.model_validate(self.store.task(pid,tid)['spec'])
         ids=[]
+        if 'preproduction_content' in task.gates:
+            from .review_stages import state
+            scope=state(self.store,pid)
+            if not scope['preproduction_content_accepted']:raise ValueError('Preproduction content review is not accepted')
+            ids.extend((r['artifact_id'],r['sha256']) for r in scope['scoped_review_reports'] if r['stage']=='preproduction_review')
         for b in task.required_artifacts:
             artifact,_,_=self.artifacts.resolve(pid,b);ids.append((artifact['artifact_id'],artifact['content_hash']))
         for producer in list(dict.fromkeys(task.dependencies+task.review_sources+task.technical_sources)):
@@ -191,7 +201,14 @@ class Scheduler:
             if record_only:self.store.event(pid,'budget_policy_changed','用户要求本项目仅记录Token超额，不再因此暂停；保留真实用量和单任务执行授权。',reason=reason)
 
     def approve(self,pid,gate,tid,expected_signature):
-        if gate not in ('plan','research','script','production','final','content'):raise ValueError('Unknown approval gate')
+        if gate not in ('plan','research','script','production','final','content','preproduction_content'):raise ValueError('Unknown approval gate')
+        if gate=='preproduction_content':
+            from .review_stages import state
+            if not state(self.store,pid)['preproduction_content_accepted']:raise ValueError('Preproduction review must pass')
+        if gate=='final' and (self.store.body(pid).get('review_obligations') or
+            any(t['spec']['stage']=='preproduction_review' for t in self.store.tasks(pid))):
+            from .review_stages import state
+            if not state(self.store,pid)['final_release_accepted']:raise ValueError('Final release obligations remain unresolved')
         if gate=='content' and not self.store.snapshot(pid)['content_review_accepted']:
             raise ValueError('Content review must pass before production')
         if gate=='plan':signature=self.store.body(pid)['plan_hash'];ids=[]
@@ -204,6 +221,10 @@ class Scheduler:
             self.store.event(pid,'approval_recorded','人工确认已绑定具体产物版本。',tid,gate=gate,artifact_ids=ids)
 
     def gate_ok(self,pid,gate,tid):
+        if gate=='final' and (self.store.body(pid).get('review_obligations') or
+            any(t['spec']['stage']=='preproduction_review' for t in self.store.tasks(pid))):
+            from .review_stages import state
+            if not state(self.store,pid)['final_release_accepted']:return False
         try:signature=self.store.body(pid)['plan_hash'] if gate=='plan' else self.inputs_signature(pid,tid)[0]
         except (ValueError,KeyError,TypeError):return False
         return self.store.db.execute('SELECT 1 FROM approvals WHERE pid=? AND gate=? AND subject=? AND signature=?',

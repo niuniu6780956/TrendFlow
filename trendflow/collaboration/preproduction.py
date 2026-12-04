@@ -41,7 +41,7 @@ def preproduction_plan(registry,pid,inputs,*,mock=False,roles=None):
             required_artifacts=bindings,dependencies=list(dict.fromkeys(deps)),
             expected_artifacts=list(role.output_schema['properties']['deliverables']['properties']),
             output_budget=role.output_budget,timeout=min(role.timeout,120),stage='preproduction',
-            gates=['script'] if mock else ['script','content']))
+            gates=['script'] if mock else ['script','preproduction_content']))
     return TeamPlan(source='mock' if mock else 'user_approved',tasks=tasks,
         note='七岗独立前期子图。缺少实测时间线、合法素材、音乐分析或完整候选视频时保持阻塞；未授权真实请求。')
 

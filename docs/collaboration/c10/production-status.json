@@ -1,0 +1,155 @@
+{
+  "tasks": [
+    {
+      "role": "art_director",
+      "task": "c10_art_director",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "ffc92105e6aeb2f66838785689396fc6396f580b291e3f8d38ca23912931627a",
+        "prompt_hash": "af30c0408715f789bb7e6b78775ec4b6f7b8b2f8dabf188e21074ef1edb58879"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {
+        "references": "Four fixed private references need explicit processing permission; unchanged and not uploaded"
+      },
+      "dependencies": [],
+      "requested_output_tokens": 4096,
+      "task_timeout": 120.0
+    },
+    {
+      "role": "motion_designer",
+      "task": "c10_motion_designer",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "cbfa17ce2934129b24d2c74cc781b921f991c6e417759f46e9cec3c0b32b4e3e",
+        "prompt_hash": "e5059444a439ca9313e5061a6832809aa44fd2fdc3920169869ec3a56ece4ea9"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {},
+      "dependencies": [
+        "attribution_storyboard_director",
+        "c10_art_director"
+      ],
+      "requested_output_tokens": 4096,
+      "task_timeout": 120.0
+    },
+    {
+      "role": "asset_researcher",
+      "task": "c10_asset_researcher",
+      "model": {
+        "alias": "gemini_writer",
+        "provider": "relay_ee414b79",
+        "actual_model_id": "gemini-4-neon",
+        "protocol": "gemini",
+        "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+        "role_hash": "a5777c564a060ecdf56b3460c56494df2e79130dd8d5df320b1d057b3503731b",
+        "prompt_hash": "30154185cafef7eead4a681035ebab1e90566661cbb013dcd60464c9209c88e8"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {},
+      "dependencies": [
+        "attribution_storyboard_director"
+      ],
+      "requested_output_tokens": 4096,
+      "task_timeout": 120.0
+    },
+    {
+      "role": "music_director",
+      "task": "c10_music_director",
+      "model": {
+        "alias": "gemini_media",
+        "provider": "relay_ee414b79",
+        "actual_model_id": "gemini-4-neon",
+        "protocol": "gemini",
+        "fingerprint": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+        "role_hash": "656c394ccb12a32e3993bbade6ec3e925a21bd7fa93c99c3f234e150557480ed",
+        "prompt_hash": "c2fab4192bc973649d6f4ea706225fe3e187d9299c5b0e4bdd6eca630031856f"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {},
+      "dependencies": [],
+      "requested_output_tokens": 4096,
+      "task_timeout": 120.0
+    },
+    {
+      "role": "voice_director",
+      "task": "c10_voice_director",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "c0604370e496441a046e1dc917b0a6ffc9dbdd6e84848ef50da193ca0ddbe27e",
+        "prompt_hash": "dbafe19230513f97fe724b51ef1b59b2c3c81c8a29fdfbe74ecbb0e96a479c8d"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {},
+      "dependencies": [],
+      "requested_output_tokens": 4096,
+      "task_timeout": 120.0
+    },
+    {
+      "role": "editing_director",
+      "task": "c10_editing_director",
+      "model": {
+        "alias": "gemini_writer",
+        "provider": "relay_ee414b79",
+        "actual_model_id": "gemini-4-neon",
+        "protocol": "gemini",
+        "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+        "role_hash": "4825f33b5a153aa469e9f183b7b7aa7ea447864dbc2c3c004e8298cb6bc0566b",
+        "prompt_hash": "a1463da8f27c5280585bd0356cde677ad7a1ac73490544d2c390152337e0c358"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {
+        "missing_inputs": [
+          "speech_timeline"
+        ],
+        "waiting_roles": []
+      }
+    },
+    {
+      "role": "sound_designer",
+      "task": "c10_sound_designer",
+      "model": {
+        "alias": "gpt_planner",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+        "role_hash": "510a4c37d9b663667756f574c9a6b366e7f2a299883ddd21a4b4cf6db5eb3ebe",
+        "prompt_hash": "837e18e71501db97cfc0c24fefad479f006fcdeff0d5ad31dd6b59b8cef600c1"
+      },
+      "calls": 0,
+      "gate": "preproduction_content not accepted",
+      "additional_blocks": {
+        "missing_inputs": [
+          "speech_timeline"
+        ],
+        "waiting_roles": []
+      }
+    }
+  ],
+  "global_concurrency": 2,
+  "per_provider": 1,
+  "real_calls": 0,
+  "max_calls": 7,
+  "fees": "unknown",
+  "media_uploads": 0,
+  "actual_video_artifact": "8722a6c3c5114f6e985c72d51fa3e302"
+}

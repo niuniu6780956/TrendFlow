@@ -1,0 +1,139 @@
+{
+  "fonts": [
+    {
+      "id": "NotoSansSC",
+      "url": "https://github.com/notofonts/noto-cjk",
+      "author": "Adobe / Noto project",
+      "license": "SIL OFL 1.1; keep bundled copyright/license; no reserved-name misuse or stand-alone font sale",
+      "event": "Font asset only; not historical person imagery",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "permission_status": "bundled OFL local license checked; project design candidate",
+      "license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "decoded": true
+    },
+    {
+      "id": "Archivo",
+      "url": "https://github.com/Omnibus-Type/Archivo",
+      "author": "The Archivo Project Authors",
+      "license": "SIL OFL 1.1; keep bundled copyright/license; no reserved-name misuse or stand-alone font sale",
+      "event": "Font asset only; not historical person imagery",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "permission_status": "bundled OFL local license checked; project design candidate",
+      "license_sha256": "108b4e57c9c796d3d38d0428ca7ee39de47ad93187302718d9b2d8864b9b716b",
+      "decoded": true
+    }
+  ],
+  "music": [
+    {
+      "name": "AutoFA original sparse fourths bed",
+      "sha256": "31707e84c8a107e6e1658a95b6e933101f4da8077db3cc1c65c73f87afba445b",
+      "decoded": {
+        "decoded": true,
+        "has_video": false,
+        "has_audio": true,
+        "duration": 47.1
+      },
+      "license": "Original commissioned project asset; no third-party samples",
+      "rights_evidence_sha256": "281e539680eaecf9b13a5d3b13e99ff42111393ee07aaa7c5f164d18b8d62d4c",
+      "license_snapshot_checks": {},
+      "source_url": null,
+      "approved_platforms": [],
+      "restrictions": [],
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "production_class": null,
+      "selected_for_Ada": false
+    },
+    {
+      "name": "AutoFA four sparse narrative cue stem",
+      "sha256": "784b158fd2fe9b1f715b67bbc6862be96005d25dd9407585d6b10186046c2a6b",
+      "decoded": {
+        "decoded": true,
+        "has_video": false,
+        "has_audio": true,
+        "duration": 15.0
+      },
+      "license": "Original commissioned project SFX, no third-party samples",
+      "rights_evidence_sha256": "9423e33dafe8a86f089fcc968f84d45e14a19395350fe2a316b51fc39eee175d",
+      "license_snapshot_checks": {},
+      "source_url": null,
+      "approved_platforms": [],
+      "restrictions": [],
+      "analysis_basis": "Authored4 cue positions; not a periodic beat or measured music climax",
+      "production_class": null,
+      "selected_for_Ada": false
+    },
+    {
+      "name": "Deep Urban",
+      "sha256": "ac7e28f0cdd6c607df199c759f34ca66cfebd881ea61c26473fb4cecebe64fa8",
+      "decoded": {
+        "decoded": true,
+        "has_video": false,
+        "has_audio": true,
+        "duration": 288.69
+      },
+      "license": "Mixkit Stock Music Free License",
+      "rights_evidence_sha256": "750408620df8ac36d772bcbd28060f1dabb7c10f191da03e442382311fbde812",
+      "license_snapshot_checks": {
+        "license": "723e4bd4673eeb125480d8d44c11eb591a0391332838485783c9e9928d487177",
+        "terms": "e59902188410d4c5aca85788d4de1e3824561448467c5853d0b5fa0d6fed0c38"
+      },
+      "source_url": "https://mixkit.co/free-stock-music/tag/technology/",
+      "approved_platforms": [
+        "online_social_video"
+      ],
+      "restrictions": [
+        "No standalone source music redistribution",
+        "No music-only remix/release, own-rights claim or Content ID registration",
+        "No TV/radio/games/CD/DVD uses under this license"
+      ],
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "production_class": "professional_external",
+      "selected_for_Ada": false
+    },
+    {
+      "name": "Fright Night",
+      "sha256": "144384cf2bcda8070a0d11c8aa98c3ae547de861a553275788669b7cf6a57bcd",
+      "decoded": {
+        "decoded": true,
+        "has_video": false,
+        "has_audio": true,
+        "duration": 101.28999999999999
+      },
+      "license": "Mixkit Stock Music Free License",
+      "rights_evidence_sha256": "b85c868bb6b72f406fae2d1d02fab61852062d5871a8e87ef7570be277469839",
+      "license_snapshot_checks": {
+        "license": "723e4bd4673eeb125480d8d44c11eb591a0391332838485783c9e9928d487177",
+        "terms": "e59902188410d4c5aca85788d4de1e3824561448467c5853d0b5fa0d6fed0c38"
+      },
+      "source_url": "https://mixkit.co/free-stock-music/mood/mysterious/",
+      "approved_platforms": [
+        "online_social_video"
+      ],
+      "restrictions": [
+        "No standalone source music redistribution",
+        "No music-only remix/release, own-rights claim or Content ID registration",
+        "No TV/radio/games/CD/DVD uses under this license"
+      ],
+      "analysis_basis": "Motion Showreel audio.mjs beats: measured estimates; half/double-time ambiguity, not human-confirmed tempo",
+      "production_class": "professional_external",
+      "selected_for_Ada": false
+    }
+  ],
+  "registered_inputs": [
+    {
+      "kind": "assets",
+      "artifact_id": "6d9d22cbbb2f44f7915c70a4138720cd",
+      "sha256": "d4d191596931aa292e5a62c13afdb0a5caea564873847cb0ec97845b8a5c9c87",
+      "version": 1
+    },
+    {
+      "kind": "music_analysis",
+      "artifact_id": "90cff7cc910d4ebf8c566b9424f2270a",
+      "sha256": "0e9b84f1389ee691a44056d807574177f47b423c8fc7393a191d8be4b1fd8d9c",
+      "version": 1
+    }
+  ],
+  "speech_timeline": "not generated: no matching real narration; no paid TTS authorization",
+  "video": "technical preview may be host-generated; not Codex delivery or final narration acceptance",
+  "private_references": "unchanged; processing/redistribution permission not established; no upload"
+}

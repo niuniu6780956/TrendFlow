@@ -1,0 +1,53 @@
+{
+  "initial_stage_and_related": {
+    "passed": 17,
+    "failed": 2,
+    "skipped": 0,
+    "seconds": 40.54,
+    "failure": "Same-task historical reports were incorrectly included in stage evaluation; fixed by requiring current task artifact_ids"
+  },
+  "first_stage_fix": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 15.22
+  },
+  "related_regression": {
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 135.93
+  },
+  "extended_targeted": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 27.92
+  },
+  "final_stage_checks": {
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 19.4
+  },
+  "final_gate_and_subgraph": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 29.81
+  },
+  "final_closure_and_scope": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 22.18
+  },
+  "public_submission_checks": {
+    "staged_files": 26,
+    "gitleaks": "no leaks found",
+    "known_gateway_tts_and_github_secret_exact_match": "none",
+    "new_evidence_private_paths": "none",
+    "scope": "new staged files; not a repeated full-history audit"
+  },
+  "note": "Overlapping offline groups, not additive. Final stage verification recorded separately; no unrelated Node/full Python repeat."
+}

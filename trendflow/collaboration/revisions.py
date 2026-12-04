@@ -9,7 +9,7 @@ from ..agents.base import AgentBlocked
 
 
 def cycle_for(store, pid, tid):
-    return next((c for c in (store.body(pid).get('revision_cycles', [])+store.body(pid).get('recovery_exceptions', []))
+    return next((c for c in (store.body(pid).get('revision_cycles', [])+store.body(pid).get('recovery_exceptions', [])+store.body(pid).get('special_revisions', []))
                  if tid in c['task_ids']), None)
 
 

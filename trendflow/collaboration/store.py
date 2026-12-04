@@ -175,6 +175,11 @@ class CollaborationStore:
             usage_summary=usage,
             approval_state={f"{r['gate']}:{r['subject']}:{r['signature']}":json.loads(r['body']) for r in
                 self.db.execute('SELECT * FROM approvals WHERE pid=?',(pid,))})
+        from .review_stages import state
+        staged=state(self,pid)
+        if any(r['stage']=='preproduction_review' for r in staged['scoped_review_reports']):
+            body['content_review_accepted']=False
+        body.update(staged)
         return body
 
     @contextmanager

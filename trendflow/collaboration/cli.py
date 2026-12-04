@@ -39,7 +39,7 @@ def add_parser(sub):
             q.add_argument('--single-task',action='store_true');q.add_argument('--next-retry',action='store_true')
             q.add_argument('--attempt-output-budget',type=int)
             q.add_argument('--attempt-read-timeout',type=float);q.add_argument('--attempt-timeout',type=float)
-            q.add_argument('--preview-task');q.add_argument('--grant-file');q.add_argument('--gate',choices=['plan','research','script','production','final','content'])
+            q.add_argument('--preview-task');q.add_argument('--grant-file');q.add_argument('--gate',choices=['plan','research','script','production','final','content','preproduction_content'])
             q.add_argument('--task',default='*');q.add_argument('--signature')
         if name in ('retry-task','skip-task'):q.add_argument('task_id');q.add_argument('--reason',required=True)
         if name=='revision-preview':

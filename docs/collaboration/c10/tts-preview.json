@@ -1,0 +1,44 @@
+{
+  "preview_only": true,
+  "new_requests": 0,
+  "paid_authorized": false,
+  "max_requests_after_new_authorization": 1,
+  "script_artifact_id": "e12fe8e8382f4f5cafaae1a1092da813",
+  "script_version": 3,
+  "script_sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+  "text_sha256": "2c0490181b259205d3971567a911223688261588c60fcda51c455943a1cbc4e4",
+  "characters": 115,
+  "voice_configured": true,
+  "credential_present": true,
+  "endpoint": "https://api.minimax.cn/v1/t2a_v2",
+  "model": "speech-2.8-hd",
+  "region": "cn",
+  "payload_without_private_voice_id": {
+    "model": "speech-2.8-hd",
+    "text": "据IET资料，1843年，Ada翻译了一篇论文。\nIET生平资料记述了这件事；计算机历史博物馆资料标示Ada Lovelace的生卒年为1815年至1852年。\n从这次翻译进入她的人物故事；它如何引出后续研究，还需要更多资料回答。",
+    "stream": false,
+    "voice_setting": {
+      "voice_id": "configured locally; hash-bound below",
+      "speed": 1.0,
+      "pitch": 0,
+      "vol": 1
+    },
+    "audio_setting": {
+      "sample_rate": 44100,
+      "bitrate": 128000,
+      "format": "mp3",
+      "channel": 1
+    },
+    "language_boost": "Chinese",
+    "subtitle_enable": true,
+    "subtitle_type": "word",
+    "output_format": "hex"
+  },
+  "voice_id_sha256": "8e4b39927e9adc9fc6848fa61ada05fcbefaf5070ee7f357707255018e84c21c",
+  "cost": "unknown",
+  "request_timeout_seconds": 120,
+  "automatic_retries": 0,
+  "script_status": "candidate latest manuscript; final confirmation/review still required",
+  "execution": "Existing prepare_narration/Prosody pipeline only after new TTS authorization and hash recheck",
+  "measurement": "Decode actual returned audio to PCM; sample count for duration; provider word/sentence boundaries only. No estimated speech timeline generated."
+}

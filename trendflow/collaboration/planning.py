@@ -1,5 +1,6 @@
 """Untrusted director proposals and fixed/user plans use the same host DAG validator."""
 import json
+from contextlib import nullcontext
 import jsonschema
 from ..agents.base import AgentTask
 from ..agents.permissions import check_permissions, REVIEWERS
@@ -65,7 +66,7 @@ def validate_plan(plan,registry,pid,artifacts):
 def install_plan(store,registry,artifacts,pid,plan):
     plan=TeamPlan.model_validate(plan) if isinstance(plan,dict) else plan
     signature=validate_plan(plan,registry,pid,artifacts)
-    with store.transaction():
+    with (nullcontext() if store.db.in_transaction else store.transaction()):
         body=store.body(pid)
         if body['status'] in ('completed','cancelled'):raise ValueError('Terminal production')
         # Append-only dynamics preserve completed tasks and their execution/authorization lineage.

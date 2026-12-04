@@ -24,7 +24,7 @@ def add_parser(sub):
     p.add_argument('--config-dir',default=str(ROOT/'config'))
     actions=p.add_subparsers(dest='production_action',required=True)
     q=actions.add_parser('create');q.add_argument('objective');q.add_argument('--mode',choices=['manual','staged','mock'],default='staged');q.add_argument('--duration',type=float,default=20)
-    for name in ('inspect','status','doctor','pause','resume','run','cancel','plan','events','artifacts','approve','retry-task','skip-task','review-budget'):
+    for name in ('inspect','status','doctor','pause','resume','run','cancel','plan','events','artifacts','approve','retry-task','skip-task','review-budget','revision-preview','revision-confirm'):
         q=actions.add_parser(name);q.add_argument('production_id')
         if name in ('run','resume'):
             q.add_argument('--mock',action='store_true');q.add_argument('--limits',help='Non-sensitive concurrency JSON file')
@@ -42,6 +42,11 @@ def add_parser(sub):
             q.add_argument('--preview-task');q.add_argument('--grant-file');q.add_argument('--gate',choices=['plan','research','script','production','final'])
             q.add_argument('--task',default='*');q.add_argument('--signature')
         if name in ('retry-task','skip-task'):q.add_argument('task_id');q.add_argument('--reason',required=True)
+        if name=='revision-preview':
+            q.add_argument('--report',required=True);q.add_argument('--segments',required=True)
+            q.add_argument('--issues',required=True);q.add_argument('--max-rounds',type=int,default=2)
+        if name=='revision-confirm':
+            q.add_argument('--file',required=True);q.add_argument('--signature',required=True)
         if name=='review-budget':
             q.add_argument('scope');q.add_argument('--reason',required=True)
             q.add_argument('--record-only',action='store_true',help='User explicitly opts this project into recording overages without pausing')
@@ -81,6 +86,13 @@ def run(args):
             runtime=AgentRuntime(registry,codex_factory=existing_codex_factory)
         scheduler=Scheduler(store,runtime)
         artifacts=scheduler.artifacts
+        if action=='revision-preview':
+            from .revisions import propose
+            return propose(scheduler,pid,args.report,args.segments.split(','),[int(i) for i in args.issues.split(',')],args.max_rounds)
+        if action=='revision-confirm':
+            from .revisions import confirm
+            proposal=read(args.file)
+            return confirm(scheduler,pid,proposal.get('proposal',proposal),args.signature)
         if action=='plan':
             if args.file:install_plan(store,registry,artifacts,pid,TeamPlan.model_validate(read(args.file)))
             if args.seeds:

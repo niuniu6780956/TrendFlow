@@ -1,0 +1,640 @@
+{
+  "production_id": "39f058e1af684dc993da664c228b3684",
+  "proposal": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "base_plan_hash": "dcf29cbe1c355ef00855e89b2e32f418e58e81208eb4dd08628e09c081c83bad",
+    "models": [
+      {
+        "alias": "gemini_writer",
+        "provider": "relay_ee414b79",
+        "actual_model_id": "gemini-4-neon",
+        "protocol": "gemini",
+        "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+        "role_hash": "20ff0d5f8979c79bebbe03e7aa9abf7297bd0d0a77e19f0aa4040a11cd953082",
+        "prompt_hash": "75a192d3edeeed17d4f46fc6680a50bcc690f3e4b626d8ca53133c7dd881f608"
+      },
+      {
+        "alias": "gpt_planner",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+        "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a",
+        "prompt_hash": "d890890964bf520c4ad2788647bd87218cfc062f012948979be0173a76f9d698"
+      },
+      {
+        "alias": "gpt_content_reviewer",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "03e775717e6c7c231468b35455ffd6c28361d45728b9acf485d12193ecb680b2",
+        "role_hash": "a67e5069fb050b851e4bebc27179c412a007b32ede42e2e08ddddb940bd35370",
+        "prompt_hash": "eafb810cf1c6a823dbdfb66442362d9b1b5afe04747cf64f2bcef278f66c1c36"
+      }
+    ],
+    "cycle": {
+      "affected_artifacts": [
+        "25cc962ea69f4103ae3a08d15a1b47b1",
+        "cbf489013b5c4051be21acb2e7cae3bd",
+        "b9bffc5402684d8880184c9db4c239fa"
+      ],
+      "round": 1,
+      "max_rounds": 2,
+      "report_id": "b9bffc5402684d8880184c9db4c239fa",
+      "segments": [
+        "S2",
+        "S3"
+      ],
+      "issues": [
+        0,
+        1
+      ],
+      "task_ids": [
+        "revision_1_head_writer",
+        "revision_1_storyboard_director",
+        "revision_1_content_reviewer"
+      ],
+      "source_task_ids": [
+        "head_writer",
+        "storyboard_director",
+        "content_reviewer"
+      ],
+      "sources": [
+        {
+          "id": "25cc962ea69f4103ae3a08d15a1b47b1",
+          "sha256": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+          "version": 1
+        },
+        {
+          "id": "b5dc87391de14dc8b9407df317dfaaff",
+          "sha256": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913",
+          "version": 1
+        },
+        {
+          "id": "b9bffc5402684d8880184c9db4c239fa",
+          "sha256": "a922fafdc9d06889fefcdc37aa60657da0d31cc3de7def5f3c3ba9d3f416d860",
+          "version": 1
+        },
+        {
+          "id": "cbf489013b5c4051be21acb2e7cae3bd",
+          "sha256": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5",
+          "version": 1
+        }
+      ],
+      "original_script": {
+        "title": "Ada Lovelace：从一份1843年的译稿进入人物故事",
+        "genre": "documentary",
+        "duration_seconds_estimate": 20,
+        "segments": [
+          {
+            "id": "S1",
+            "text": "1843年，Ada翻译了一篇论文。",
+            "fact_ids": [
+              "F2"
+            ],
+            "purpose": "明确人物与译稿主题（对应0—3秒）"
+          },
+          {
+            "id": "S2",
+            "text": "IET生平资料记述了这件事；计算机历史博物馆资料标示，Ada Lovelace生于1815年，卒于1852年。",
+            "fact_ids": [
+              "F1",
+              "F2"
+            ],
+            "purpose": "用已给来源的年份和行为建立人物线索，不补造动机（对应3—15秒）"
+          },
+          {
+            "id": "S3",
+            "text": "从这份译稿进入她的人物故事，她与译稿如何引出后续研究，还需要更多资料回答。",
+            "fact_ids": [
+              "F2"
+            ],
+            "purpose": "提出后续需要资料回答的问题，不先给未经证实的结论（对应15—20秒）"
+          }
+        ],
+        "limitations": [
+          "duration_seconds_estimate（20秒）仅按口播字数与常规纪录片语速估算，不等于实测配音时间。",
+          "F1与F2的验证状态均为source_claim，尚未经独立交叉核验，稿件已保留来源限定语。",
+          "输入材料未提供1843年所译论文的篇名、内容、翻译动机及后续研究细节，相关内容保持unknown，未作补造。"
+        ]
+      },
+      "affected_tasks": [
+        "content_reviewer",
+        "storyboard_director"
+      ]
+    },
+    "plan": {
+      "source": "user_approved",
+      "tasks": [
+        {
+          "task_id": "hook_director",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "hook_director",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "evidence",
+              "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            }
+          ],
+          "expected_artifacts": [
+            "hook-options.json",
+            "hook-plan.json"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 1536,
+          "revision_number": 0,
+          "stage": "cross_model_acceptance",
+          "gates": [],
+          "essential_review": false,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "head_writer",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "head_writer",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [
+            "hook_director"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "evidence",
+              "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "story",
+              "artifact_id": "532fa5ccc7d54b3fbbae5743b19dcf78",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "hook",
+              "artifact_id": null,
+              "producer_task": "hook_director",
+              "output_name": "hook-plan.json",
+              "select": [],
+              "fields": [
+                "opening",
+                "duration_seconds"
+              ],
+              "adapter": "identity"
+            }
+          ],
+          "expected_artifacts": [
+            "script.json",
+            "narration.md"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 1024,
+          "revision_number": 0,
+          "stage": "cross_model_acceptance",
+          "gates": [
+            "research"
+          ],
+          "essential_review": false,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "storyboard_director",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "storyboard_director",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [
+            "head_writer"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "art_direction",
+              "artifact_id": "ea9422a4346c4149a0409e037445d1b7",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "script",
+              "artifact_id": null,
+              "producer_task": "head_writer",
+              "output_name": "script.json",
+              "select": [],
+              "fields": [],
+              "adapter": "script_text"
+            }
+          ],
+          "expected_artifacts": [
+            "storyboard.json"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 1536,
+          "revision_number": 0,
+          "stage": "cross_model_acceptance",
+          "gates": [
+            "script"
+          ],
+          "essential_review": false,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "content_reviewer",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "content_reviewer",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [
+            "head_writer",
+            "storyboard_director"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "evidence",
+              "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "script",
+              "artifact_id": null,
+              "producer_task": "head_writer",
+              "output_name": "script.json",
+              "select": [],
+              "fields": [],
+              "adapter": "script_text"
+            }
+          ],
+          "expected_artifacts": [
+            "content-review.json"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 2048,
+          "revision_number": 0,
+          "stage": "cross_model_acceptance",
+          "gates": [],
+          "essential_review": true,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "revision_1_head_writer",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "head_writer",
+          "objective": "仅按人工确认范围修订原双稿。保持所有段落ID、顺序、fact_ids，未批准段落逐字保留；不添加事实或改变来源确定性。script.json与narration.md必须逐字一致。范围与原稿：{\"approved_issues\":[{\"evidence\":\"E1仅提供“(1815-1852)”这一标示，未在给定材料中逐字展开“生于”和“卒于”。\",\"fix\":\"保留“资料标示Ada Lovelace的生卒年为1815年至1852年”的来源归属表述，避免将其写成未经限定的独立事实。\",\"issue\":\"“生于1815年，卒于1852年”比给定证据的明确措辞更展开，需保留来源限定。\",\"location\":\"脚本第2句\",\"severity\":\"minor\"},{\"evidence\":\"E2的证据只写明“翻译了一篇论文”，未提供“译稿”或其引出后续研究的材料。\",\"fix\":\"可改为“从这次翻译进入她的人物故事；它如何引出后续研究，还需要更多资料回答。”\",\"issue\":\"“这份译稿”及其与后续研究的关联超出当前证据范围，虽然脚本已明确表示仍需更多资料。\",\"location\":\"脚本第3句\",\"severity\":\"minor\"}],\"editable_segment_ids\":[\"S2\",\"S3\"],\"original_script\":{\"duration_seconds_estimate\":20,\"genre\":\"documentary\",\"limitations\":[\"duration_seconds_estimate（20秒）仅按口播字数与常规纪录片语速估算，不等于实测配音时间。\",\"F1与F2的验证状态均为source_claim，尚未经独立交叉核验，稿件已保留来源限定语。\",\"输入材料未提供1843年所译论文的篇名、内容、翻译动机及后续研究细节，相关内容保持unknown，未作补造。\"],\"segments\":[{\"fact_ids\":[\"F2\"],\"id\":\"S1\",\"purpose\":\"明确人物与译稿主题（对应0—3秒）\",\"text\":\"1843年，Ada翻译了一篇论文。\"},{\"fact_ids\":[\"F1\",\"F2\"],\"id\":\"S2\",\"purpose\":\"用已给来源的年份和行为建立人物线索，不补造动机（对应3—15秒）\",\"text\":\"IET生平资料记述了这件事；计算机历史博物馆资料标示，Ada Lovelace生于1815年，卒于1852年。\"},{\"fact_ids\":[\"F2\"],\"id\":\"S3\",\"purpose\":\"提出后续需要资料回答的问题，不先给未经证实的结论（对应15—20秒）\",\"text\":\"从这份译稿进入她的人物故事，她与译稿如何引出后续研究，还需要更多资料回答。\"}],\"title\":\"Ada Lovelace：从一份1843年的译稿进入人物故事\"}}",
+          "dependencies": [
+            "hook_director",
+            "head_writer",
+            "content_reviewer"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "evidence",
+              "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "story",
+              "artifact_id": "532fa5ccc7d54b3fbbae5743b19dcf78",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "hook",
+              "artifact_id": null,
+              "producer_task": "hook_director",
+              "output_name": "hook-plan.json",
+              "select": [],
+              "fields": [
+                "opening",
+                "duration_seconds"
+              ],
+              "adapter": "identity"
+            }
+          ],
+          "expected_artifacts": [
+            "script.json",
+            "narration.md"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 4096,
+          "revision_number": 1,
+          "stage": "cross_model_acceptance",
+          "gates": [],
+          "essential_review": false,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "revision_1_storyboard_director",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "storyboard_director",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [
+            "revision_1_head_writer"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "art_direction",
+              "artifact_id": "ea9422a4346c4149a0409e037445d1b7",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "script",
+              "artifact_id": null,
+              "producer_task": "revision_1_head_writer",
+              "output_name": "script.json",
+              "select": [],
+              "fields": [],
+              "adapter": "script_text"
+            }
+          ],
+          "expected_artifacts": [
+            "storyboard.json"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 1536,
+          "revision_number": 1,
+          "stage": "cross_model_acceptance",
+          "gates": [
+            "script"
+          ],
+          "essential_review": false,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        },
+        {
+          "task_id": "revision_1_content_reviewer",
+          "production_id": "39f058e1af684dc993da664c228b3684",
+          "role_id": "content_reviewer",
+          "objective": "基于Ada已登记证据完成最小跨模型交接；不得补造事实。",
+          "dependencies": [
+            "revision_1_head_writer",
+            "revision_1_storyboard_director"
+          ],
+          "required_artifacts": [
+            {
+              "artifact_type": "brief",
+              "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "facts",
+              "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "evidence",
+              "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+              "producer_task": null,
+              "output_name": null,
+              "select": [],
+              "fields": [],
+              "adapter": "identity"
+            },
+            {
+              "artifact_type": "script",
+              "artifact_id": null,
+              "producer_task": "revision_1_head_writer",
+              "output_name": "script.json",
+              "select": [],
+              "fields": [],
+              "adapter": "script_text"
+            }
+          ],
+          "expected_artifacts": [
+            "content-review.json"
+          ],
+          "required_capabilities": [],
+          "allowed_tools": [],
+          "authorization_scope": "default",
+          "timeout": 120.0,
+          "output_budget": 2048,
+          "revision_number": 1,
+          "stage": "cross_model_acceptance",
+          "gates": [],
+          "essential_review": true,
+          "technical_sources": [],
+          "review_sources": [],
+          "status": "pending",
+          "attempt_id": null
+        }
+      ],
+      "note": "人工确认的有界修订；每次模型调用仍需独立许可。"
+    },
+    "signature": "bd94aa3ac28a25be6335d93cf0fb4d93ea0b58ee2fb4bbf324eec2abfa5f67e0",
+    "model_calls": 0
+  },
+  "writer_authorization_preview": {
+    "production_id": "39f058e1af684dc993da664c228b3684",
+    "task_id": "revision_1_head_writer",
+    "attempt_number": 1,
+    "plan_hash": "fbd84c171febc409bcfe3a731ed66a539ec539e011ac83af32b2334c8713f991",
+    "task_hash": "8b5a1975af7eed07745fa7860e162c190d9d2834e35fe2e5b0aa0ed977cd2142",
+    "model": {
+      "alias": "gemini_writer",
+      "provider": "relay_ee414b79",
+      "actual_model_id": "gemini-4-neon",
+      "protocol": "gemini",
+      "fingerprint": "adff8a10cb0f77547d49f6623a959938abc1dcf757c3a31caa4681c1a25937c4",
+      "role_hash": "20ff0d5f8979c79bebbe03e7aa9abf7297bd0d0a77e19f0aa4040a11cd953082",
+      "prompt_hash": "75a192d3edeeed17d4f46fc6680a50bcc690f3e4b626d8ca53133c7dd881f608"
+    },
+    "max_calls": 1,
+    "output_budget": 4096,
+    "timeout": 120.0,
+    "authorization_scope": "default",
+    "evidence_source": "real",
+    "execution_scope": "single_task",
+    "inputs_signature": "709d686aba199626bbcff5682b211af2fc0d809a4301e65b8dc9de2f63dae740"
+  },
+  "scope_confirmed_in_production": false,
+  "production_tasks_installed": false,
+  "future_command": "python -m trendflow production run 39f058e1af684dc993da664c228b3684 --task revision_1_head_writer --once",
+  "max_writer_calls": 1,
+  "automatic_retries": 0,
+  "media_uploads": 0,
+  "model_calls_this_round": 0,
+  "provider_read_timeout": 110.0,
+  "task_timeout": 120.0,
+  "requested_output_tokens": 4096,
+  "cost": "unknown",
+  "input_tokens": "unknown",
+  "dependent_previews": "Regenerate after actual new dual manuscript and script gate confirmation.",
+  "old_report_not_authorization": true,
+  "production_state_unchanged": true
+}

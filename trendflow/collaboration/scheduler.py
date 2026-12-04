@@ -87,6 +87,9 @@ class Scheduler:
             if row['status'] not in ('failed','interrupted','blocked_model','blocked_capability','blocked_input'):
                 raise ValueError('Only failed, interrupted or blocked tasks can be prepared for explicit retry')
             attempts=self.store.attempts(pid,tid)
+            from .revisions import cycle_for
+            if attempts and cycle_for(self.store,pid,tid):
+                raise ValueError('Revision tasks allow one attempt per confirmed round')
             number=max([a['number'] for a in attempts],default=0)+1
             self.store.update_task(pid,tid,status='awaiting_authorization',reason='EXPLICIT_NEW_ATTEMPT_REQUIRES_NEW_GRANT',next_attempt=number)
             self.store.event(pid,'retry_requested','用户要求新的尝试；原结果与未知费用保留，仍需本次授权。',tid,row['spec']['role_id'],reason=reason,attempt_number=number)
@@ -111,6 +114,8 @@ class Scheduler:
 
     def _stage(self,pid,spec,workspace):
         inputs,records,data=self.artifacts.stage(pid,spec.required_artifacts,workspace)
+        from .revisions import check_inputs
+        check_inputs(self,pid,spec,records)
         review_docs=[]
         for producer in spec.review_sources:
             row=self.store.task(pid,producer)
@@ -264,7 +269,7 @@ class Scheduler:
 
     async def _execute(self,pid,prepared,attempt):
         spec,grant,records,_,_=prepared;tid=spec.task_id;workspace=Path(attempt['workspace']);heavy=None
-        value=None
+        value=None;revision_publication=None
         try:
             inputs,staged_records,data=self._stage(pid,spec,workspace)
             if [(r['artifact_id'],r['content_hash']) for r in records]!=[(r['artifact_id'],r['content_hash']) for r in staged_records]:
@@ -304,11 +309,11 @@ class Scheduler:
                 for name,row in paths.items():
                     path=Path(row['path']).resolve()
                     if not path.is_relative_to(workspace.resolve()) or file_hash(path)!=row['sha256']:raise ValueError('Untrusted deliverable path/hash')
-                    schema=self.registry.get(spec.role_id).output_schema['properties']['deliverables']['properties'][name]
-                    artifact=self.artifacts.register(pid,path,name,slot=tid+'/'+name,creator_role=spec.role_id,creator_task_id=tid,
-                        parents=[r['artifact_id'] for r in records],schema=schema if name.endswith('.json') else None,
-                        validated=True,evidence_source=result.evidence_source)
-                    artifact_ids.append(artifact['artifact_id'])
+                from .revisions import publish,cycle_for
+                if cycle_for(self.store,pid,tid):
+                    revision_publication=(paths,records,result.evidence_source)
+                else:
+                    artifact_ids=publish(self,pid,spec,paths,records,result.evidence_source)
                 for attachment in result.artifacts:
                     if attachment['kind']!='actual_codex_file':continue
                     path=Path(attachment['path']).resolve();technical=(workspace/'technical').resolve()
@@ -340,6 +345,17 @@ class Scheduler:
         finally:
             if heavy:heavy.__exit__(None,None,None)
         with self.store.transaction():
+            if revision_publication is not None and status=='completed':
+                self.store.db.execute('SAVEPOINT revision_publication')
+                try:
+                    from .revisions import publish
+                    artifact_ids=publish(self,pid,spec,*revision_publication)
+                    self.store.db.execute('RELEASE revision_publication')
+                except Exception as exc:
+                    self.store.db.execute('ROLLBACK TO revision_publication')
+                    self.store.db.execute('RELEASE revision_publication')
+                    value.update(status='failed',error={'code':exc.code if isinstance(exc,AgentBlocked) else 'REVISION_PUBLICATION_FAILED'},artifacts=[])
+                    status='failed';artifact_ids=[]
             receipt=workspace/'agents'/attempt['id']/'attempt.json'
             if receipt.is_file():
                 reserved=json.loads(receipt.read_text(encoding='utf-8'))

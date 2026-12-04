@@ -1,0 +1,118 @@
+{
+  "id": "11ef397c8b2147f3888a4404c0ea5333",
+  "number": 1,
+  "calls_started": 1,
+  "provider": "relay_ee414b79",
+  "status": "completed",
+  "result": {
+    "actual_model_id": "gemini-4-neon",
+    "artifacts": [
+      {
+        "bytes": 1438,
+        "kind": "validated_deliverable",
+        "path": "script.json",
+        "sha256": "37516875d8825d401b1afa1d160d98e7ac2d4bb6ffbafb86f04bb2eabe33b009"
+      },
+      {
+        "bytes": 262,
+        "kind": "validated_deliverable",
+        "path": "narration.md",
+        "sha256": "c37fde3bab5f4af538c66130d07ae27dc9b7f1ac605cfbadde174c6507b352b2"
+      }
+    ],
+    "duration": 59.17200000002049,
+    "error": null,
+    "evidence_source": "real",
+    "provider": "relay_ee414b79",
+    "role_id": "head_writer",
+    "status": "completed",
+    "summary": "已按人工确认的修订范围完成第1轮修订：逐字保留S1及全部段落ID、顺序、fact_ids、purpose与来源确定性，仅修订S2中生卒年的来源限定表述与S3中关于翻译及后续研究的表述，并同步生成与script.json.segments[].text按原顺序以单个真实换行符连接后逐字一致的narration.md。",
+    "task_id": "11ef397c8b2147f3888a4404c0ea5333",
+    "usage": {
+      "cache_creation_tokens": null,
+      "cached_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 59.10899999999674,
+      "input_tokens": 3197,
+      "output_tokens": 856
+    },
+    "validation_result": {
+      "passed": true,
+      "schema_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+      "semantic_checks_passed": true
+    },
+    "warnings": [
+      "duration_seconds_estimate（20秒）仅为按口播字数估算，不等于实测配音时间。",
+      "F1与F2当前均为source_claim状态，尚未经独立验证；输入材料缺少1843年所译论文的篇名、内容、翻译动机与后续研究细节。",
+      "本次仅按人工确认范围修订editable_segment_ids（S2、S3），原稿title、S1及各段purpose均未改动。"
+    ]
+  },
+  "runtime_receipt": {
+    "calls_started": 1,
+    "max_output_tokens": 4096,
+    "role_definition_sha256": "ba1fc284547c2aed24059e7c9367d2de6eb9b32827d31f21d6c2acb649e047b6",
+    "sanitized_context_sha256": "b8b66a7a5848c5701f8b86f46e3d99c0c6422a8ee9c4a6ec31f538c4682b7916",
+    "status": "completed"
+  },
+  "fees": "unknown",
+  "new_artifacts": [
+    {
+      "artifact_id": "98e5c079a8f3438598413b85614fc636",
+      "artifact_type": "script.json",
+      "version": 2,
+      "content_hash": "37516875d8825d401b1afa1d160d98e7ac2d4bb6ffbafb86f04bb2eabe33b009",
+      "slot": "head_writer/script.json"
+    },
+    {
+      "artifact_id": "2e6a3746c28d45cca7dbcc46a8dd4671",
+      "artifact_type": "narration.md",
+      "version": 2,
+      "content_hash": "c37fde3bab5f4af538c66130d07ae27dc9b7f1ac605cfbadde174c6507b352b2",
+      "slot": "head_writer/narration.md"
+    }
+  ],
+  "v1_sources_preserved": true,
+  "scope_and_dual_validation": true,
+  "invalidated_artifact_ids": [
+    "25cc962ea69f4103ae3a08d15a1b47b1",
+    "b5dc87391de14dc8b9407df317dfaaff",
+    "b9bffc5402684d8880184c9db4c239fa",
+    "cbf489013b5c4051be21acb2e7cae3bd"
+  ],
+  "gate_approved": false,
+  "downstream_calls": 0,
+  "evidence_hashes": {
+    "attempt.json": "9b5d1c691070b760b10b7864a698c2bc4bf49aa4901e2ff9584a8f70477dc968",
+    "candidate-output.json": "64575618f42bddf4c4ae30d599e2fea9235648f70d9e71b3552be6cba7cf1477",
+    "events.jsonl": "7a8f89e66f863cf82b60cdd61b49423b8d1810af866089a3029fed97cb3676d4",
+    "original-response.json": "18521a936947580f1c43f81853b912f238cea0c63aef1c9add1787e8cc7bfb39",
+    "provider-response.json": "dcc2f6a7872dc1fac1610e7680c1cd50e5228f0301106aae9ceabe6413f85010",
+    "request-parameters.json": "f1583faba87fcaf71519e28032d8972d4780280f845ea71a5b07a7f5b70098e8",
+    "result.json": "e0a6ba4923f819c3cf8d7ee4ab8e2842bcef2726d9e1e772a943c37618f79f85",
+    "validated-output.json": "f64cdb653384c5e31305d07aa72267a0d8d5f0821a874e333e3694de1a41b10a"
+  },
+  "changed_segments": [
+    {
+      "id": "S2",
+      "before": "IET生平资料记述了这件事；计算机历史博物馆资料标示，Ada Lovelace生于1815年，卒于1852年。",
+      "after": "IET生平资料记述了这件事；计算机历史博物馆资料标示Ada Lovelace的生卒年为1815年至1852年。"
+    },
+    {
+      "id": "S3",
+      "before": "从这份译稿进入她的人物故事，她与译稿如何引出后续研究，还需要更多资料回答。",
+      "after": "从这次翻译进入她的人物故事；它如何引出后续研究，还需要更多资料回答。"
+    }
+  ],
+  "request_receipt": {
+    "task_id": "11ef397c8b2147f3888a4404c0ea5333",
+    "protocol": "gemini",
+    "parameters": {},
+    "requested_output_tokens": 4096,
+    "read_timeout": null,
+    "task_timeout": 120.0,
+    "checked_before_submission": true
+  },
+  "effective_provider_read_timeout": 110.0,
+  "read_timeout_basis": "Request override is null, inherits provider timeout verified before execution."
+}

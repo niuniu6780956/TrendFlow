@@ -44,5 +44,360 @@
     "run_this_batch": false,
     "reason": "No Node/vendor changes; prior acceptance retained"
   },
-  "third_stage_real_calls": 0
+  "third_stage_real_calls": 0,
+  "final_template_check": {
+    "passed": 6,
+    "failed": 0,
+    "seconds": 15.63,
+    "scope": "Seven-role subgraph, scheduling edge assertions and complete 24-role mock handoff after final template change"
+  },
+  "role_contracts": [
+    {
+      "role_id": "chief_director",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "story"
+      ],
+      "deliverables": [
+        "director-brief.json"
+      ],
+      "input_schema_sha256": "13b0d542bc8f9997333f6e32e661babb9aa2a604dd0e4765aee385cf3653cad7",
+      "output_schema_sha256": "c757798c6092681999b2e3037ef05866ba091f93275c13bda45f7a830168b1f2"
+    },
+    {
+      "role_id": "news_scout",
+      "model_alias": "gemini_writer",
+      "required_inputs": [
+        "brief",
+        "news"
+      ],
+      "deliverables": [
+        "hotspot-candidates.json"
+      ],
+      "input_schema_sha256": "33918c8080fa1aa4658464dc469cce9da58c0992b5340948c7a20403cec61641",
+      "output_schema_sha256": "c9a4aa0b29d5b61b31a656e39c80de16d6e4dedb088e9f84ed2b2e6e59f0e1f7"
+    },
+    {
+      "role_id": "topic_planner",
+      "model_alias": "gpt_planner",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "topic-proposal.json"
+      ],
+      "input_schema_sha256": "99e74ea7bd8855c72220e6cd3495340d9c00f33c7f141335698a7099cee955af",
+      "output_schema_sha256": "e9555c47487da1476c1eb650956fbce24fb8f9ecb243096f9f36cf425c7a4958"
+    },
+    {
+      "role_id": "researcher",
+      "model_alias": "gemini_writer",
+      "required_inputs": [
+        "brief",
+        "evidence"
+      ],
+      "deliverables": [
+        "research-report.json",
+        "evidence.json"
+      ],
+      "input_schema_sha256": "ca003a576ee705d223bd780dd02d9f6a5745538f006baccdf061b5c7d5ad05df",
+      "output_schema_sha256": "774be0e2c8e8bc7517b2aa8693f694f9e52e13210c358c89dde17a0f39929e92"
+    },
+    {
+      "role_id": "fact_checker",
+      "model_alias": "claude_sonnet_55",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "fact-check-report.json"
+      ],
+      "input_schema_sha256": "99e74ea7bd8855c72220e6cd3495340d9c00f33c7f141335698a7099cee955af",
+      "output_schema_sha256": "64b3cb5471d2e554e328c2b8ce43e6bcd5a9c99338347dc126bc155a6990ee69"
+    },
+    {
+      "role_id": "story_planner",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "story-structure.json"
+      ],
+      "input_schema_sha256": "99e74ea7bd8855c72220e6cd3495340d9c00f33c7f141335698a7099cee955af",
+      "output_schema_sha256": "e8dc68c2ec314c41df3693acb7dd75c608dafe25970fc966ec2c308124cbc4c4"
+    },
+    {
+      "role_id": "hook_director",
+      "model_alias": "gpt_planner",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "hook-options.json",
+        "hook-plan.json"
+      ],
+      "input_schema_sha256": "99e74ea7bd8855c72220e6cd3495340d9c00f33c7f141335698a7099cee955af",
+      "output_schema_sha256": "6eb6aac5bead895f59f451aba04b77f9443cda65018f6d1e8a05f092c0191f5d"
+    },
+    {
+      "role_id": "head_writer",
+      "model_alias": "gemini_writer",
+      "required_inputs": [
+        "brief",
+        "facts",
+        "evidence",
+        "story",
+        "hook"
+      ],
+      "deliverables": [
+        "script.json",
+        "narration.md"
+      ],
+      "input_schema_sha256": "6c7dddc565848c4b4123e183204f10d4c2d2c17650646668d36cc798793e13cd",
+      "output_schema_sha256": "793fede07423b63344ca7dc98fa24e02b52d8f8876333c4f15110047f1ed2978"
+    },
+    {
+      "role_id": "copy_editor",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "script",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "edited-script.json",
+        "script-revision.json"
+      ],
+      "input_schema_sha256": "80658e46606839fc309673ce8a9db569fed5ba51bf0767e882f51a666ab89edb",
+      "output_schema_sha256": "8a92d5580fa26820033121307e19615603536b76d1c1aa04b49fb2b886a6df69"
+    },
+    {
+      "role_id": "art_director",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "facts"
+      ],
+      "deliverables": [
+        "art-direction.json"
+      ],
+      "input_schema_sha256": "bfd32a80601b5d13aa96146d7cd58079a6acecee887c97addefaef3d9fc730c3",
+      "output_schema_sha256": "7d058117883ae5d5c9f8778aa33d0399da6aad340a0a246483b6d7b7c24372ce"
+    },
+    {
+      "role_id": "storyboard_director",
+      "model_alias": "gpt_planner",
+      "required_inputs": [
+        "brief",
+        "script",
+        "facts",
+        "art_direction"
+      ],
+      "deliverables": [
+        "storyboard.json"
+      ],
+      "input_schema_sha256": "2ffeb06262fa28c3ba96f6d01379f14afdf9e957e116b590f2a0db23468b995d",
+      "output_schema_sha256": "25d9858fdd6a68658b154c3ccf73e4b57929d50586b13c1a35bc9c75a6a06069"
+    },
+    {
+      "role_id": "motion_designer",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "art_direction"
+      ],
+      "deliverables": [
+        "motion-design.json"
+      ],
+      "input_schema_sha256": "b9dcc4e106e8f283abf9ff8afb66db4247049e7c4e7ad88e8c3162b976847162",
+      "output_schema_sha256": "81b591d2d498d292d2ef5f1f8888926db05703f3c7332859b4bb005ec128a794"
+    },
+    {
+      "role_id": "asset_researcher",
+      "model_alias": "gemini_writer",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "assets"
+      ],
+      "deliverables": [
+        "asset-manifest.json",
+        "asset-license-report.json"
+      ],
+      "input_schema_sha256": "5a21c6cceecc115bef6510d9c9bfdc727f89993d771199cb24095d10487c9475",
+      "output_schema_sha256": "65a7c8b3409f27fe78ca0b01d3ee36f1ef381ae66817beb2fd6451cc5d12aa55"
+    },
+    {
+      "role_id": "music_director",
+      "model_alias": "gemini_media",
+      "required_inputs": [
+        "brief",
+        "story",
+        "music_analysis",
+        "video"
+      ],
+      "deliverables": [
+        "music-direction.json",
+        "music-selection.json"
+      ],
+      "input_schema_sha256": "d30fcbbaf58d54ce3de8ff280fb5bcd75d30c52627d9b3875ba8ae5d81f5cd49",
+      "output_schema_sha256": "f1b14c348bf31fdb488b6c6006b8d2d6b9ccbbe79860421598f509bf6714e1c6"
+    },
+    {
+      "role_id": "voice_director",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "script"
+      ],
+      "deliverables": [
+        "voice-direction.json",
+        "prosody.json"
+      ],
+      "input_schema_sha256": "1aba19b54d812d3763a8492bffa6f5d30f4c72810d314559b42abf72002174ca",
+      "output_schema_sha256": "21e31d8621fb65e62c35babe8dcb4e074ccdbb8140a1ca132d66465523ba871b"
+    },
+    {
+      "role_id": "editing_director",
+      "model_alias": "gemini_writer",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "speech_timeline",
+        "music_analysis",
+        "assets"
+      ],
+      "deliverables": [
+        "editing-plan.json",
+        "master-timeline.json"
+      ],
+      "input_schema_sha256": "eaa2f38988594579f26b1c3b6587b3c314e26391c578fb5db789801a73592ceb",
+      "output_schema_sha256": "e5ef41ea4fb42fb665c951a22c7f2ea96340e5a28e450c70e9d2e39b55c66e5a"
+    },
+    {
+      "role_id": "sound_designer",
+      "model_alias": "gpt_planner",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "speech_timeline"
+      ],
+      "deliverables": [
+        "sound-design.json"
+      ],
+      "input_schema_sha256": "ffe79ef4de36847af85ed956065a4ddd35a44c23e90a55089a3f3ddcc80a6ecd",
+      "output_schema_sha256": "a14d480509cb9fa994bbbec788772cebc7c4c9fcfac193d97a2bb69934dbd417"
+    },
+    {
+      "role_id": "animation_engineer",
+      "model_alias": "existing_codex",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "art_direction",
+        "motion_design",
+        "technical_spec"
+      ],
+      "deliverables": [
+        "animation-build-report.json"
+      ],
+      "input_schema_sha256": "a2075aefa305128b1622f6d05197d71a113a6a9d356946f02928938d0c6a87aa",
+      "output_schema_sha256": "c7183aef4f6d1715cb10b887a32e93750013584a997efdd0c2ae38d26bbf8134"
+    },
+    {
+      "role_id": "composition_engineer",
+      "model_alias": "existing_codex",
+      "required_inputs": [
+        "brief",
+        "shots",
+        "speech_timeline",
+        "technical_spec"
+      ],
+      "deliverables": [
+        "render-report.json"
+      ],
+      "input_schema_sha256": "535a9be803067727159e7f66e8ee1d0a8c174f2ecb23bb4513ebbb0f20a3ea59",
+      "output_schema_sha256": "ff61999cf9d610ecf60d027f7f2237936e51a6debe08fc897859fee02907e874"
+    },
+    {
+      "role_id": "qa_engineer",
+      "model_alias": "existing_codex",
+      "required_inputs": [
+        "brief",
+        "technical_spec"
+      ],
+      "deliverables": [
+        "technical-review.json"
+      ],
+      "input_schema_sha256": "22d1940fb4a09cc68365d454c3fa7c22970b137f9372191a1ed61a07f6a86328",
+      "output_schema_sha256": "4a2f6916417c62629ec382b01fe0b064b52fc2edc5a4f1fbfb07b6fb2db90cf1"
+    },
+    {
+      "role_id": "visual_reviewer",
+      "model_alias": "claude_director",
+      "required_inputs": [
+        "brief",
+        "image"
+      ],
+      "deliverables": [
+        "visual-review.json"
+      ],
+      "input_schema_sha256": "ce4fee1bf6731343972bfa7414f31ba2b6081f01b031a29b0bd35068d595061c",
+      "output_schema_sha256": "5a160b038db5da181b038bc5aa23fda642e3a390bea8e20186ba8fde0fdc1a69"
+    },
+    {
+      "role_id": "audiovisual_reviewer",
+      "model_alias": "gemini_media",
+      "required_inputs": [
+        "brief",
+        "video"
+      ],
+      "deliverables": [
+        "audiovisual-review.json"
+      ],
+      "input_schema_sha256": "6c785caebcff6ab09d15f59e8e64d2f472e755cc0231d1cd32f34a1090336773",
+      "output_schema_sha256": "45a09ddb7c6992da41b379bf58e6143096664880c77d408b83e700183810ee6e"
+    },
+    {
+      "role_id": "content_reviewer",
+      "model_alias": "gpt_content_reviewer",
+      "required_inputs": [
+        "brief",
+        "script",
+        "facts",
+        "evidence"
+      ],
+      "deliverables": [
+        "content-review.json"
+      ],
+      "input_schema_sha256": "80658e46606839fc309673ce8a9db569fed5ba51bf0767e882f51a666ab89edb",
+      "output_schema_sha256": "c559ca4e1067286354c4da423d6450f4588d80157ba3be1999dfd845045de992"
+    },
+    {
+      "role_id": "audience_reviewer",
+      "model_alias": "gpt_planner",
+      "required_inputs": [
+        "brief",
+        "script"
+      ],
+      "deliverables": [
+        "audience-review.json"
+      ],
+      "input_schema_sha256": "1aba19b54d812d3763a8492bffa6f5d30f4c72810d314559b42abf72002174ca",
+      "output_schema_sha256": "720ec1f93ef087e18a7fcc06a93514122d6b8f39c4a1b96f14e2be36c9b0b933"
+    }
+  ]
 }

@@ -50,3 +50,16 @@ def test_supervisor_exposes_failed_upstream_before_next_wave(team):
     store.update_task(pid,'one',status='failed',reason='fixture')
     summary=next(t for t in store.snapshot(pid)['task_status_details'] if t['task_id']=='two')
     assert summary['waiting_for']==['one'] and summary['blocked_by']==['one']
+
+
+def test_text_reviews_do_not_wait_for_technical_qa(team):
+    from trendflow.collaboration.templates import standard_plan
+    store,r,pid,_,s=team
+    seeds=mock_seeds(store,r,pid)
+    plan=standard_plan(r,pid,seeds,mock=True)
+    rows={t.task_id:t for t in plan.tasks}
+    assert 'qa_engineer' not in rows['content_reviewer'].dependencies
+    assert 'storyboard_director' in rows['content_reviewer'].dependencies
+    assert 'qa_engineer' not in rows['audience_reviewer'].dependencies
+    assert 'qa_engineer' in rows['visual_reviewer'].dependencies
+    assert 'qa_engineer' in rows['audiovisual_reviewer'].dependencies

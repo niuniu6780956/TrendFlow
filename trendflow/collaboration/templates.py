@@ -52,8 +52,8 @@ def standard_plan(registry,pid,seeds,*,specified_topic=False,mock=False):
     add('qa_engineer','technical',[seed('technical_spec')],['composition_engineer'],technical=['composition_engineer'])
     add('visual_reviewer','review',[seed('image') if mock else output('image','composition_engineer','@image')],['qa_engineer'])
     add('audiovisual_reviewer','review',[seed('video') if mock else output('video','composition_engineer','@video')],['qa_engineer'])
-    add('content_reviewer','review',[script,facts,evidence],['qa_engineer'])
-    add('audience_reviewer','review',[script],['qa_engineer'])
+    add('content_reviewer','review',[script,facts,evidence],['storyboard_director'])
+    add('audience_reviewer','review',[script])
     role=registry.get('chief_director')
     reviews=['visual_reviewer','audiovisual_reviewer','content_reviewer','audience_reviewer']
     tasks.append(ProductionTask(task_id='director_final',production_id=pid,role_id='chief_director',

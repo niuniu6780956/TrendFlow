@@ -49,5 +49,18 @@
     "new_evidence_private_paths": "none",
     "scope": "new staged files; not a repeated full-history audit"
   },
-  "note": "Overlapping offline groups, not additive. Final stage verification recorded separately; no unrelated Node/full Python repeat."
+  "note": "Overlapping offline groups, not additive. Final stage verification recorded separately; no unrelated Node/full Python repeat.",
+  "final_release_issue_guard": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 25.48,
+    "scope": "Stage tests including pass with unresolved downstream review issues"
+  },
+  "followup_submission_checks": {
+    "files": 5,
+    "gitleaks": "no leaks found",
+    "known_secret_match": "none",
+    "scope": "final release issue guard follow-up"
+  }
 }

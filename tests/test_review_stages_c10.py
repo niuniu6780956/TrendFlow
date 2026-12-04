@@ -73,11 +73,12 @@ def test_implicit_review_gate_cycle_rejected(revision):
         validate_plan(TeamPlan(source='mock',tasks=tasks),s.registry,pid,s.artifacts)
 
 
-def test_obligation_closure_requires_scope_and_is_revoked_by_stale_inputs(revision):
+@pytest.mark.parametrize('open_issue',[False,True])
+def test_obligation_closure_requires_scope_and_is_revoked_by_stale_inputs(revision,open_issue):
     s,pid,aid,_=revision
     item=register_obligations(s,pid,aid,[{'stage':'production_review','source_field':'issues','source_index':0,
         'required_role':'content_reviewer','required_evidence':'explicit source confirmation','required_artifact_types':[]}])[0]
-    a,p=s.artifacts.verify(pid,aid);doc=json.loads(p.read_text(encoding='utf8'));doc.update(verdict='pass',issues=[])
+    a,p=s.artifacts.verify(pid,aid);doc=json.loads(p.read_text(encoding='utf8'));doc.update(verdict='pass',issues=doc['issues'] if open_issue else [])
     file=s.store.root/'fixture-real-tagged.json';file.write_text(json.dumps(doc),encoding='utf8')
     task=s.store.task(pid,a['creator_task_id']);spec=dict(task['spec'],stage='production_review',objective='Test fixture '+item['id'])
     s.store.db.execute('update tasks set spec=? where pid=? and id=?',(dumps(spec),pid,spec['task_id']))
@@ -86,6 +87,10 @@ def test_obligation_closure_requires_scope_and_is_revoked_by_stale_inputs(revisi
     report=s.artifacts.register(pid,file,'content-review.json',slot=a['slot'],creator_role='content_reviewer',
         creator_task_id=a['creator_task_id'],parents=a['parent_artifact_ids'],validated=True,evidence_source='real')
     s.store.update_task(pid,a['creator_task_id'],artifact_ids=[report['artifact_id']])
+    if open_issue:
+        with pytest.raises(ValueError):close_obligation(s,pid,item['id'],report['artifact_id'])
+        assert state(s.store,pid)['unresolved_review_obligations']
+        return
     close_obligation(s,pid,item['id'],report['artifact_id'])
     assert not state(s.store,pid)['unresolved_review_obligations']
     assert not state(s.store,pid)['final_release_accepted']

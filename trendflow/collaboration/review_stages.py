@@ -61,7 +61,7 @@ def state(store,pid):
                 a,p=artifacts.verify(pid,proof['artifact_id'])
                 if a['artifact_id'] in stale or a['evidence_source']!='real' or a['content_hash']!=proof['sha256']:continue
                 report=json.loads(p.read_text(encoding='utf8'))
-                if report.get('verdict',report.get('overall'))!='pass':continue
+                if report.get('verdict',report.get('overall'))!='pass' or report.get('issues'):continue
                 task=tasks.get(a['creator_task_id'])
                 if (not task or task['spec']['stage']!=item['stage'] or task['status']!='completed'
                     or task['spec']['role_id']!=item.get('required_role','content_reviewer')
@@ -72,8 +72,8 @@ def state(store,pid):
             except (ValueError,KeyError,OSError):continue
         if not closed:unresolved.append(item)
     pre_ok=bool(pre) and all(r['verdict']=='pass' and not r['open_issue_count'] for r in pre)
-    release=any(r['stage']=='release_review' and r['role']=='content_reviewer' and r['verdict']=='pass' for r in reports)
-    film_roles={r['role'] for r in reports if r['stage']=='film_review' and r['verdict']=='pass'}
+    release=any(r['stage']=='release_review' and r['role']=='content_reviewer' and r['verdict']=='pass' and not r['open_issue_count'] for r in reports)
+    film_roles={r['role'] for r in reports if r['stage']=='film_review' and r['verdict']=='pass' and not r['open_issue_count']}
     release=release and {'qa_engineer','visual_reviewer','audiovisual_reviewer','audience_reviewer'}<=film_roles
     return {'preproduction_content_accepted':pre_ok,'scoped_review_reports':reports,
         'unresolved_review_obligations':unresolved,'final_release_accepted':pre_ok and release and not unresolved,
@@ -113,7 +113,7 @@ def close_obligation(scheduler,pid,obligation_id,report_id):
     doc=json.loads(p.read_text(encoding='utf8'))
     if (a['evidence_source']!='real' or task['spec']['stage']!=item['stage']
         or task['spec']['role_id']!=item.get('required_role','content_reviewer')
-        or not any(r['artifact_id']==report_id for r in current) or doc.get('verdict',doc.get('overall'))!='pass'):
+        or not any(r['artifact_id']==report_id for r in current) or doc.get('verdict',doc.get('overall'))!='pass' or doc.get('issues')):
         raise ValueError('Current real pass at obligation stage required')
     # A concrete obligation must be explicitly addressed, not merely associated with a pass.
     if obligation_id not in task['spec']['objective']:raise ValueError('Review must explicitly cover obligation')

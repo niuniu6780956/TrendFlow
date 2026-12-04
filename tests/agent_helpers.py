@@ -17,7 +17,7 @@ def make_registry(tmp_path):
     shutil.copyfile(ROOT/'config/agents.yaml',root/'agents.yaml')
     gw=Registry(root)
     gw.providers['fixture']=ProviderConfig(id='fixture',base_url='https://fixture.invalid',auth=Auth(mode='none'))
-    for alias,protocol in [('claude_director','anthropic'),('claude_sonnet_55','anthropic'),('gemini_writer','gemini'),('gemini_media','gemini'),('gpt_planner','chat'),('deepseek_reviewer','chat')]:
+    for alias,protocol in [('claude_director','anthropic'),('claude_sonnet_55','anthropic'),('gemini_writer','gemini'),('gemini_media','gemini'),('gpt_planner','chat'),('gpt_content_reviewer','chat'),('deepseek_reviewer','chat')]:
         gw.models[alias]=ModelConfig(alias=alias,model_id='explicit-offline-model',provider='fixture',protocol=protocol,prompt_json=protocol=='anthropic')
     gw.save()
     for m in gw.models.values():

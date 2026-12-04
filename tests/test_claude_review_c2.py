@@ -12,7 +12,9 @@ from trendflow.collaboration.planning import install_plan
 
 
 def prepare(tmp_path,mode):
-    r=make_registry(tmp_path);role=r.get('content_reviewer');_,inputs,output=fixture(role);calls=[]
+    r=make_registry(tmp_path)
+    r.assign('content_reviewer','claude_sonnet_55')
+    role=r.get('content_reviewer');_,inputs,output=fixture(role);calls=[]
     def handler(request):
         wire=json.loads(request.content);calls.append(wire)
         assert request.url.path=='/v1/messages' and wire['max_tokens']==2048

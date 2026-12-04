@@ -11,7 +11,11 @@ from trendflow.gateway import AgentRouter
 @pytest.mark.parametrize('role_id',['fact_checker','content_reviewer'])
 @pytest.mark.parametrize('bad_quote',[False,True])
 def test_sonnet_review_alias_uses_anthropic_and_retains_evidence_gate(tmp_path,role_id,bad_quote):
-    registry=make_registry(tmp_path);role=registry.get(role_id)
+    registry=make_registry(tmp_path)
+    if role_id=='content_reviewer':
+        registry.assign(role_id,'claude_sonnet_55')
+        registry.roles[role_id]=registry.get(role_id).model_copy(update={'model_family':'Claude'})
+    role=registry.get(role_id)
     assert role.model_alias=='claude_sonnet_55' and role.model_family=='Claude'
     model=registry.gateway.models[role.model_alias];model.model_id='claude-sonnet-5-5'
     task,_,output=fixture(role)

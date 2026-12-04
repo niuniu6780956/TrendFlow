@@ -1,0 +1,45 @@
+{
+  "claims": [
+    {
+      "claim_id": "F1",
+      "corrected_statement": "计算机历史博物馆资料标示 Ada Lovelace 的生卒年为1815年至1852年。",
+      "quote": "(1815-1852)",
+      "reason": "稿件内容与E1中的年份标示一致，但该证据仅表明这是计算机历史博物馆资料的来源主张，尚无独立核验材料。",
+      "source_ids": [
+        "E1"
+      ],
+      "verdict": "source_claim"
+    },
+    {
+      "claim_id": "F2",
+      "corrected_statement": "IET生平资料记述，Ada Lovelace在1843年翻译了一篇论文。",
+      "quote": "In 1843 Ada translated a paper",
+      "reason": "稿件内容与E2的引文一致；目前只能确认这是IET生平资料的记述，不能升级为独立验证的事实。",
+      "source_ids": [
+        "E2"
+      ],
+      "verdict": "source_claim"
+    }
+  ],
+  "issues": [
+    {
+      "evidence": "E1仅提供“(1815-1852)”这一标示，未在给定材料中逐字展开“生于”和“卒于”。",
+      "fix": "保留“资料标示Ada Lovelace的生卒年为1815年至1852年”的来源归属表述，避免将其写成未经限定的独立事实。",
+      "issue": "“生于1815年，卒于1852年”比给定证据的明确措辞更展开，需保留来源限定。",
+      "location": "脚本第2句",
+      "severity": "minor"
+    },
+    {
+      "evidence": "E2的证据只写明“翻译了一篇论文”，未提供“译稿”或其引出后续研究的材料。",
+      "fix": "可改为“从这次翻译进入她的人物故事；它如何引出后续研究，还需要更多资料回答。”",
+      "issue": "“这份译稿”及其与后续研究的关联超出当前证据范围，虽然脚本已明确表示仍需更多资料。",
+      "location": "脚本第3句",
+      "severity": "minor"
+    }
+  ],
+  "limitations": [
+    "两条事实的verification_status均为source_claim；给定材料没有独立来源交叉核验。",
+    "当前证据不足以支持译稿具体内容、后续研究路径或因果关系。"
+  ],
+  "verdict": "revise"
+}

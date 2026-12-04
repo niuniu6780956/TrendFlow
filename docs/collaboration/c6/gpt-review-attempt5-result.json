@@ -1,0 +1,110 @@
+{
+  "id": "665d1aaa06134b59b910f1d799ba57b7",
+  "number": 5,
+  "calls_started": 1,
+  "provider": "relay_08f53a09",
+  "status": "completed",
+  "result": {
+    "actual_model_id": "gpt-5.6-sol",
+    "artifacts": [
+      {
+        "bytes": 2123,
+        "kind": "validated_deliverable",
+        "path": "content-review.json",
+        "sha256": "a922fafdc9d06889fefcdc37aa60657da0d31cc3de7def5f3c3ba9d3f416d860"
+      }
+    ],
+    "duration": 44.10899999999674,
+    "error": null,
+    "evidence_source": "real",
+    "provider": "relay_08f53a09",
+    "role_id": "content_reviewer",
+    "status": "completed",
+    "summary": "两条登记事实均能在给定证据中找到对应引文，且稿件总体保留了来源归属；需收紧“生于/卒于”和“译稿引出后续研究”的表述，避免超出证据范围。",
+    "task_id": "665d1aaa06134b59b910f1d799ba57b7",
+    "usage": {
+      "cache_creation_tokens": null,
+      "cached_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 44.03200000000652,
+      "input_tokens": 8334,
+      "output_tokens": 1269
+    },
+    "validation_result": {
+      "passed": true,
+      "schema_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+      "semantic_checks_passed": true
+    },
+    "warnings": []
+  },
+  "runtime_receipt": {
+    "calls_started": 1,
+    "max_output_tokens": 2048,
+    "role_definition_sha256": "db5c7f690a8da23fc4dbb61bd14825bd2453dc3b2fb53434bccf7133edeed5a8",
+    "sanitized_context_sha256": "63593c809113450cecd8fae5354e73915bb27459f287c7be51e7d573fa34c9d3",
+    "status": "completed"
+  },
+  "upstream_hashes_unchanged": true,
+  "fees": "unknown",
+  "evidence_hashes": {
+    "attempt.json": "27ea6b668e03673d5cb5b8ebb9cfcaad969f994c7f6c0407da65711cfcfa2538",
+    "candidate-output.json": "99a9ca1bc0590d5237a3d86f730f78f5144188e596542442ac1803a6e65bcf6e",
+    "events.jsonl": "e464d7ee2cd16e8b8218d26771e034c565d1c3417506657ac33db58bbd69b410",
+    "original-response.json": "d4d81f69834059febd1a5186464d84a5cf6099a1d9653e8a425322c332db6122",
+    "provider-response.json": "5078fdb2631866d598f5f29d390664e8e4ac40b6221555530373a619c874ef4b",
+    "request-parameters.json": "c58d68e8773f5a9e476890453fa91318dc146556937ff7786cefb8921864952b",
+    "result.json": "a9979bfc91c48b7334d8dad615cea19909e78676403e17d690ab89c9299f9f95",
+    "validated-output.json": "963389dbba9ee06b64498fd57316cbc5f330293aa0952568fde383a5823eeb67"
+  },
+  "official_review_artifacts": [
+    {
+      "artifact_id": "b9bffc5402684d8880184c9db4c239fa",
+      "artifact_type": "content-review.json",
+      "version": 1,
+      "content_hash": "a922fafdc9d06889fefcdc37aa60657da0d31cc3de7def5f3c3ba9d3f416d860",
+      "validation_status": "validated",
+      "evidence_source": "real"
+    }
+  ],
+  "task_states": [
+    {
+      "id": "content_reviewer",
+      "status": "completed",
+      "dependencies": [
+        "head_writer",
+        "storyboard_director"
+      ]
+    },
+    {
+      "id": "head_writer",
+      "status": "completed",
+      "dependencies": [
+        "hook_director"
+      ]
+    },
+    {
+      "id": "hook_director",
+      "status": "completed",
+      "dependencies": []
+    },
+    {
+      "id": "storyboard_director",
+      "status": "completed",
+      "dependencies": [
+        "head_writer"
+      ]
+    }
+  ],
+  "review_verdict": "revise",
+  "claim_ids": [
+    "F1",
+    "F2"
+  ],
+  "issue_severities": [
+    "minor",
+    "minor"
+  ],
+  "downstream_registered_tasks": [],
+  "new_downstream_calls": 0
+}

@@ -2,6 +2,12 @@
 
 更新时间：2026-12-04（Asia/Shanghai）。当前为 **V0.5.5-C.5 执行器恢复专项**，包版本为 `0.5.5c1`。
 
+## C.6 第5次真实审核通过登记
+
+新授权后核对预览和尝试数，仅请求1次GPT。原JSON、Schema及语义校验全部通过，正式登记content-review.json v1，SHA256 a922fafdc9d06889fefcdc37aa60657da0d31cc3de7def5f3c3ba9d3f416d860。耗时44.109秒，输入8334、输出1269 Token，金额未知。
+
+报告结论revise，含两项minor问题；原冻结稿和五镜未改。Ada最小计划四任务均completed，尚无已登记下游岗位。历史失败保留，C阶段最终验收及Codex技术岗仍待完成。[真实验收与正式报告](docs/collaboration/c6/attempt5-acceptance.md)
+
 ## C.6 事实ID契约提示修复
 
 已统一内容审核提示中的fact_id/claim_id表述，要求逐字复制facts[].id，并在实际请求中列出required_claim_ids；Ada预览清单为F1、F2。原Schema、专业语义校验和绑定配置未改。新增ID变更、遗漏、重复及新增事实回归均按原校验拒绝，相关集合51通过，最终提示新增7项复验通过。原失败候选与上游哈希保留。第5次预览已生成，实际调用0，等待新授权。[修复与授权范围](docs/collaboration/c6/claim-id-fix.md)

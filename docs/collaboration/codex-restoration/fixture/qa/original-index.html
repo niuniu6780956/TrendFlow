@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry exchange fixture</title>
+<style>
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#faf1e5; }
+svg { display:block; width:100%; height:100%; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="A yellow circle and a blue square exchange positions">
+<rect width="640" height="360" fill="#faf1e5"/>
+<circle id="circle" cx="80" cy="180" r="30" fill="#f4c430"/>
+<rect id="square" x="660" y="150" width="60" height="60" fill="#2878d0"/>
+</svg>
+<script>
+'use strict';
+window.READY = false;
+window.DUR = 6;
+window.FPS = 15;
+window.SIZE = [640, 360];
+const circle = document.getElementById('circle');
+const square = document.getElementById('square');
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { const u = clamp(x); return u*u*u*(10 + u*(-15 + 6*u)); };
+const mix = (a,b,u) => a + (b-a)*u;
+window.render = async function render(t) {
+  if (typeof t !== 'number' || !Number.isFinite(t)) {
+    throw new TypeError('render(t) requires a finite number of seconds');
+  }
+  const time = Math.max(0, Math.min(window.DUR, t));
+  let cx = mix(80, 320, ease(time / 2));
+  let cy = 180;
+  let sx = mix(690, 480, ease((time - 2) / 2));
+  let sy = 180;
+  if (time >= 4) {
+    const u = ease((time - 4) / 2);
+    const arc = 65 * Math.sin(Math.PI * u);
+    cx = mix(320, 480, u);
+    sx = mix(480, 320, u);
+    cy = 180 - arc;
+    sy = 180 + arc;
+  }
+  circle.setAttribute('cx', String(cx));
+  circle.setAttribute('cy', String(cy));
+  square.setAttribute('x', String(sx - 30));
+  square.setAttribute('y', String(sy - 30));
+};
+// No assets or fonts need loading; initialization has no asynchronous work.
+window.render(0);
+window.READY = true;
+</script>
+</body>
+</html>

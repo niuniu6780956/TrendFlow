@@ -1,0 +1,315 @@
+[
+  {
+    "role": "animation_engineer",
+    "status": "passed",
+    "runtime_status": "completed",
+    "error": null,
+    "model_binding": "gpt-6.1-sol",
+    "executor": "original WSL App Server",
+    "max_turns": 1,
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 40576,
+        "inputTokens": 40782,
+        "outputTokens": 485,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 41267
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 205952,
+        "inputTokens": 236223,
+        "outputTokens": 3061,
+        "reasoningOutputTokens": 72,
+        "totalTokens": 239284
+      },
+      "cost": null
+    },
+    "elapsed_seconds": 112.17200000002049,
+    "cost": "unknown",
+    "artifact_ids": [
+      "9bd4a787c8084499a83b0fe1254c5aac",
+      "58886ffe9c2e42ee8d0be8c33d73fd27",
+      "dd022c759172409d9de9330b78ea567a",
+      "7bdb123c59114439a8ebb80be456bc5e"
+    ],
+    "artifact_hashes": [
+      {
+        "name": "animation-build-report.json",
+        "sha256": "a1a4b6b59e37a0fdb5a940894f5a86295a5d5096f439295651f0a490a54ea5c2",
+        "kind": "validated_deliverable"
+      },
+      {
+        "name": "geometry.mjs",
+        "sha256": "7a14bf2b917b6e7c7cfa7e832541c2e56ff1459df3253f65d44cd53d209f5449",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "index.html",
+        "sha256": "80bddc2ecd2553ff415d4b8fab9121c03b7fb41e9f71da3e0ad6df5b1d1988f6",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "test-motion.mjs",
+        "sha256": "80bb0f89b0e52d6d5f9020782702094b0a14c55e5dc233ca6c19c432649f8e73",
+        "kind": "actual_codex_file"
+      }
+    ],
+    "unauthorized_handoff_changes": [],
+    "verification_profile": "isolated non-narrated 6s; production QA default unchanged",
+    "actual_codex_turns": 1,
+    "sdk_error_events": 0,
+    "task_id": "f8d10148d5f0490083998e68d1dfa6ab",
+    "task_sha256": "f1c5796cfdd67087daf20b43ccf3fbb61e2f3995fe60ee3135434f3c29caedb4",
+    "result_sha256": "764cef8294bd7839d30b5caf4bee6b598ea9bb801bd4ae345b6b1dc308be67da",
+    "attempt_receipt_sha256": "1373a39aba786c0366e333aa06bad6590086ffdd55b11927c3ee60f0f136e8d4",
+    "events_sha256": "ebc73796ba7a5cc06d13fe8d62ad6e7d81c833a4dfc378188cc8f75a9c410b62",
+    "validation": {
+      "schema_passed": true,
+      "semantic_checks_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+      "passed": true
+    },
+    "zero_turn_fixture_repair": {
+      "model_turns": 0,
+      "calls_started": 0,
+      "reason": "Host fixture omitted required shot composition fields. Original rejected input and receipt retained; no model request was retried.",
+      "original_evidence_hashes": {
+        "task.local.json": "c04e95c0bb26cb3e087e6fa58050cc65419bda484d3ec924e402b334225ff618",
+        "result.local.json": "4fc8148fae166780961b3e460b2c5f35f38dda12151f9fb1c13c575e9998d57c",
+        "receipt.local.json": "72fd721e9f36f037b7f1cc06d858c6f26f7d856cbee98c774ff84d573ad4c8fa"
+      }
+    }
+  },
+  {
+    "role": "composition_engineer",
+    "status": "passed",
+    "runtime_status": "completed",
+    "error": null,
+    "model_binding": "gpt-6.1-sol",
+    "executor": "original WSL App Server",
+    "max_turns": 1,
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 42624,
+        "inputTokens": 43140,
+        "outputTokens": 360,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 43500
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 249216,
+        "inputTokens": 283085,
+        "outputTokens": 1892,
+        "reasoningOutputTokens": 34,
+        "totalTokens": 284977
+      },
+      "cost": null
+    },
+    "elapsed_seconds": 93.60899999999674,
+    "cost": "unknown",
+    "artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ],
+    "artifact_hashes": [
+      {
+        "name": "render-report.json",
+        "sha256": "6d56260909dce9e6a5a855a91ae6956ba02060a74c4b03736583674122a9fc4b",
+        "kind": "validated_deliverable"
+      },
+      {
+        "name": "final.mp4",
+        "sha256": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+        "kind": "actual_codex_file"
+      }
+    ],
+    "unauthorized_handoff_changes": [],
+    "verification_profile": "isolated non-narrated 6s; production QA default unchanged",
+    "professional_verdict": null,
+    "report_matches_measured_spec": true,
+    "actual_codex_turns": 1,
+    "sdk_error_events": 0,
+    "task_id": "21bdb7e6ac104383aab2d17bbe625dc6",
+    "task_sha256": "82761074552e32fb14ffe84409994468c09be1b00348278d54288d393aab02d4",
+    "result_sha256": "5be51f437e78e04517a2da11b1cc7cb68ba62f37a7753eb1bfdc9712f36d7efc",
+    "attempt_receipt_sha256": "d66870305c2fb178c22f1d1d73e7e4baf6e3e32fd129e4c3c15f2ed818c9531d",
+    "events_sha256": "719863ebff88bff22751e437e21e6596c84346aef61d37955bfca9aae26de557",
+    "validation": {
+      "schema_passed": true,
+      "semantic_checks_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+      "host_technical_measurements": {
+        "checks": {
+          "size": true,
+          "fps": true,
+          "duration": true,
+          "frames": true,
+          "audio": true,
+          "no_sustained_black": true,
+          "production_files": true
+        },
+        "actual_duration": 6.0,
+        "passed": true,
+        "subjective_review": "See qa/review_log.md; metadata does not establish visual quality."
+      },
+      "passed": true
+    }
+  },
+  {
+    "role": "qa_engineer",
+    "status": "passed",
+    "runtime_status": "completed",
+    "error": null,
+    "model_binding": "gpt-6.1-sol",
+    "executor": "original WSL App Server",
+    "max_turns": 1,
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 43904,
+        "inputTokens": 44077,
+        "outputTokens": 1123,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 45200
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 430720,
+        "inputTokens": 472694,
+        "outputTokens": 5447,
+        "reasoningOutputTokens": 215,
+        "totalTokens": 478141
+      },
+      "cost": null
+    },
+    "elapsed_seconds": 187.93700000003446,
+    "cost": "unknown",
+    "artifact_ids": [
+      "322f432bc67b4cfeaf14cc94a7662e78",
+      "6c6acf2fa67040c189a7a19dddaf1b1d",
+      "1b0c67a8e4ff422bb6a7b011613bc6e3",
+      "b9f49fd3356c471eb4291011a7f62861",
+      "5b1d42619860404d99b22d0213ced328",
+      "6b5df677b198428698a189dc94b5c471",
+      "ca127386ece94284aaaccbf6f1c6a345",
+      "b1cb83537c984f5baaf55772db295fa2",
+      "8fa43c18405945fca207cdec47200c97",
+      "bbf316568bf84fed97cd0a2ca7f17c76",
+      "3ec899ec935f439db05e3536e3102cae"
+    ],
+    "artifact_hashes": [
+      {
+        "name": "technical-review.json",
+        "sha256": "67f0fca12ea97e5f2e7fa1f50dc06cd2d72dec44a7c2470fea7b06129e5360a9",
+        "kind": "validated_deliverable"
+      },
+      {
+        "name": "ind-execution.json",
+        "sha256": "6422b8f63ee129f8df7870d43c737d00b3a95ca370cb3a247fc9b0d7db44ccda",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-probe.json",
+        "sha256": "050528ed772d1b23fee075c619eb33bd24468a492386a737348b400e441d158d",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-assessment.json",
+        "sha256": "32a924e05f20a7d5cb9bd19e46087007e974333bff2e38f8ac5a69763a61c528",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-black.stderr.log",
+        "sha256": "38dd7532a692590bf7619bba1a5c0f1d30259a259cebc4f585e0eab50aee3d1d",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-audio.json",
+        "sha256": "1adcf622e1ba8672edae1019f260ee7314fc723e05598eb21b428f88b09d1fa1",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-loudness.stderr.log",
+        "sha256": "7a36ac0bbab6f48499b2036fd914d82da76f5b00cb9eb25bee3805a7e5c81f59",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-motion.json",
+        "sha256": "d6f413fe24f0e8dc1c32984e26ff5f2fd05359d74cfd45895dcdac7c462ea49f",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-contact.png",
+        "sha256": "14b82ef4f9ece701c5f6417c4baa3268c77c2e527f2be0f923afb283eb750cb6",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-assessment.json",
+        "sha256": "32a924e05f20a7d5cb9bd19e46087007e974333bff2e38f8ac5a69763a61c528",
+        "kind": "actual_codex_file"
+      },
+      {
+        "name": "ind-execution.json",
+        "sha256": "6422b8f63ee129f8df7870d43c737d00b3a95ca370cb3a247fc9b0d7db44ccda",
+        "kind": "actual_codex_file"
+      }
+    ],
+    "unauthorized_handoff_changes": [],
+    "verification_profile": "isolated non-narrated 6s; production QA default unchanged",
+    "professional_verdict": "pass",
+    "report_matches_measured_spec": true,
+    "actual_codex_turns": 1,
+    "sdk_error_events": 0,
+    "task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "task_sha256": "09f919378be1ce29ae6540b80048d1bf8f8601f3083a8c1be362b489010460f2",
+    "result_sha256": "5c5430498a0cbe52993af3720fa67e5888b6d2b2820e26fe15c848eba5db2c06",
+    "attempt_receipt_sha256": "a2cdfb6715b16b7c419702071c6de2287fbf354c25680966952f82a1fd7f6bcb",
+    "events_sha256": "d942a2902a24ea4148efa4353dfac3a3318279499576af8f431ee16bdd45b154",
+    "validation": {
+      "schema_passed": true,
+      "semantic_checks_passed": true,
+      "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+      "host_technical_measurements": {
+        "passed": true,
+        "checks": {
+          "size": true,
+          "fps": true,
+          "duration": true,
+          "frames": true,
+          "audio": true,
+          "no_sustained_black": true,
+          "production_files": true,
+          "exact_decoded_frame_count": true,
+          "no_full_black_frames": true,
+          "actual_motion": true,
+          "source_corresponds_to_actual_render": true,
+          "trusted_render_succeeded": true,
+          "actual_non_silent_unclipped_test_audio": true
+        },
+        "scope": "isolated non-narrated technical acceptance only",
+        "actual_duration": 6.0,
+        "decoded_frames": 90,
+        "moving_frame_pairs": 76,
+        "video_sha256": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+        "audio_duration": 6.0,
+        "audio_peak_pcm": 1400,
+        "exact_history_source_match": false,
+        "independent_still_replay_equivalent": true,
+        "not_applicable": [
+          "speech alignment: no speech or TTS in this fixture",
+          "production voice loudness standard",
+          "professional editorial quality"
+        ],
+        "production_qa_policy": "unchanged; narrated productions still use production.reviewer.technical_review"
+      },
+      "passed": true
+    }
+  }
+]

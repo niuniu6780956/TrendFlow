@@ -1,0 +1,37 @@
+{
+  "production_artifacts_unchanged": 23,
+  "production_model": "gpt-6.1-sol",
+  "role_bindings_and_policy_files": [
+    {
+      "file": "trendflow/config.py",
+      "unchanged": true
+    },
+    {
+      "file": "trendflow/wsl_runtime.py",
+      "unchanged": true
+    },
+    {
+      "file": "trendflow/executors.py",
+      "unchanged": true
+    },
+    {
+      "file": "trendflow/render_bridge.py",
+      "unchanged": true
+    },
+    {
+      "file": "trendflow/render.mjs",
+      "unchanged": true
+    },
+    {
+      "file": "trendflow/request_render.py",
+      "unchanged": true
+    },
+    {
+      "file": "config/agents.yaml",
+      "unchanged": true
+    }
+  ],
+  "C12_and_other_production_runs": 0,
+  "firewall_bridge_migration_changes": 0,
+  "authentication_changes": 0
+}

@@ -1,0 +1,215 @@
+[
+  {
+    "artifact_id": "9bd4a787c8084499a83b0fe1254c5aac",
+    "artifact_type": "animation-build-report.json",
+    "creator_role": "animation_engineer",
+    "creator_task_id": "f8d10148d5f0490083998e68d1dfa6ab",
+    "version": 1,
+    "slot": "animation_engineer/agents/f8d10148d5f0490083998e68d1dfa6ab/validated/animation-build-report.json",
+    "content_hash": "a1a4b6b59e37a0fdb5a940894f5a86295a5d5096f439295651f0a490a54ea5c2",
+    "parent_artifact_ids": []
+  },
+  {
+    "artifact_id": "58886ffe9c2e42ee8d0be8c33d73fd27",
+    "artifact_type": "technical_file",
+    "creator_role": "animation_engineer",
+    "creator_task_id": "f8d10148d5f0490083998e68d1dfa6ab",
+    "version": 1,
+    "slot": "animation_engineer/technical/src/geometry.mjs",
+    "content_hash": "7a14bf2b917b6e7c7cfa7e832541c2e56ff1459df3253f65d44cd53d209f5449",
+    "parent_artifact_ids": []
+  },
+  {
+    "artifact_id": "dd022c759172409d9de9330b78ea567a",
+    "artifact_type": "technical_file",
+    "creator_role": "animation_engineer",
+    "creator_task_id": "f8d10148d5f0490083998e68d1dfa6ab",
+    "version": 1,
+    "slot": "animation_engineer/technical/src/index.html",
+    "content_hash": "80bddc2ecd2553ff415d4b8fab9121c03b7fb41e9f71da3e0ad6df5b1d1988f6",
+    "parent_artifact_ids": []
+  },
+  {
+    "artifact_id": "7bdb123c59114439a8ebb80be456bc5e",
+    "artifact_type": "technical_file",
+    "creator_role": "animation_engineer",
+    "creator_task_id": "f8d10148d5f0490083998e68d1dfa6ab",
+    "version": 1,
+    "slot": "animation_engineer/technical/qa/test-motion.mjs",
+    "content_hash": "80bb0f89b0e52d6d5f9020782702094b0a14c55e5dc233ca6c19c432649f8e73",
+    "parent_artifact_ids": []
+  },
+  {
+    "artifact_id": "725859c405be47628e31b2d587513440",
+    "artifact_type": "render-report.json",
+    "creator_role": "composition_engineer",
+    "creator_task_id": "21bdb7e6ac104383aab2d17bbe625dc6",
+    "version": 1,
+    "slot": "composition_engineer/agents/21bdb7e6ac104383aab2d17bbe625dc6/validated/render-report.json",
+    "content_hash": "6d56260909dce9e6a5a855a91ae6956ba02060a74c4b03736583674122a9fc4b",
+    "parent_artifact_ids": [
+      "9bd4a787c8084499a83b0fe1254c5aac",
+      "58886ffe9c2e42ee8d0be8c33d73fd27",
+      "dd022c759172409d9de9330b78ea567a",
+      "7bdb123c59114439a8ebb80be456bc5e"
+    ]
+  },
+  {
+    "artifact_id": "7ea079472ecf4c83bbdb4319d5c4f005",
+    "artifact_type": "technical_file",
+    "creator_role": "composition_engineer",
+    "creator_task_id": "21bdb7e6ac104383aab2d17bbe625dc6",
+    "version": 1,
+    "slot": "composition_engineer/technical/out/final.mp4",
+    "content_hash": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+    "parent_artifact_ids": [
+      "9bd4a787c8084499a83b0fe1254c5aac",
+      "58886ffe9c2e42ee8d0be8c33d73fd27",
+      "dd022c759172409d9de9330b78ea567a",
+      "7bdb123c59114439a8ebb80be456bc5e"
+    ]
+  },
+  {
+    "artifact_id": "322f432bc67b4cfeaf14cc94a7662e78",
+    "artifact_type": "technical-review.json",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/agents/eab3f67d8fe347d6b410f89af9507940/validated/technical-review.json",
+    "content_hash": "67f0fca12ea97e5f2e7fa1f50dc06cd2d72dec44a7c2470fea7b06129e5360a9",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "6c6acf2fa67040c189a7a19dddaf1b1d",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-execution.json",
+    "content_hash": "6422b8f63ee129f8df7870d43c737d00b3a95ca370cb3a247fc9b0d7db44ccda",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "1b0c67a8e4ff422bb6a7b011613bc6e3",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-probe.json",
+    "content_hash": "050528ed772d1b23fee075c619eb33bd24468a492386a737348b400e441d158d",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "b9f49fd3356c471eb4291011a7f62861",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-assessment.json",
+    "content_hash": "32a924e05f20a7d5cb9bd19e46087007e974333bff2e38f8ac5a69763a61c528",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "5b1d42619860404d99b22d0213ced328",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-black.stderr.log",
+    "content_hash": "38dd7532a692590bf7619bba1a5c0f1d30259a259cebc4f585e0eab50aee3d1d",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "6b5df677b198428698a189dc94b5c471",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-audio.json",
+    "content_hash": "1adcf622e1ba8672edae1019f260ee7314fc723e05598eb21b428f88b09d1fa1",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "ca127386ece94284aaaccbf6f1c6a345",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-loudness.stderr.log",
+    "content_hash": "7a36ac0bbab6f48499b2036fd914d82da76f5b00cb9eb25bee3805a7e5c81f59",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "b1cb83537c984f5baaf55772db295fa2",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-motion.json",
+    "content_hash": "d6f413fe24f0e8dc1c32984e26ff5f2fd05359d74cfd45895dcdac7c462ea49f",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "8fa43c18405945fca207cdec47200c97",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 1,
+    "slot": "qa_engineer/technical/qa/ind-contact.png",
+    "content_hash": "14b82ef4f9ece701c5f6417c4baa3268c77c2e527f2be0f923afb283eb750cb6",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "bbf316568bf84fed97cd0a2ca7f17c76",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 2,
+    "slot": "qa_engineer/technical/qa/ind-assessment.json",
+    "content_hash": "32a924e05f20a7d5cb9bd19e46087007e974333bff2e38f8ac5a69763a61c528",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  },
+  {
+    "artifact_id": "3ec899ec935f439db05e3536e3102cae",
+    "artifact_type": "technical_file",
+    "creator_role": "qa_engineer",
+    "creator_task_id": "eab3f67d8fe347d6b410f89af9507940",
+    "version": 2,
+    "slot": "qa_engineer/technical/qa/ind-execution.json",
+    "content_hash": "6422b8f63ee129f8df7870d43c737d00b3a95ca370cb3a247fc9b0d7db44ccda",
+    "parent_artifact_ids": [
+      "725859c405be47628e31b2d587513440",
+      "7ea079472ecf4c83bbdb4319d5c4f005"
+    ]
+  }
+]

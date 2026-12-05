@@ -1,0 +1,21 @@
+{
+  "media_files": [
+    "out/final.mp4"
+  ],
+  "width": 640,
+  "height": 360,
+  "fps": 15,
+  "duration": 6,
+  "decode_verified": true,
+  "operations": [
+    "读取 reference/upstream-report.json；源码前后 SHA-256 一致，记录于 qa/composition-input-hashes.json。",
+    "python3 tools/request_render.py final 仅调用一次，退出码0，桥接耗时6.626134秒；记录于 qa/composition-render-result.json。",
+    "/usr/bin/ffprobe 实测：H.264，640×360，15fps，90帧，6秒；AAC单声道，48000Hz，6秒。",
+    "/usr/bin/ffmpeg -xerror 完整解码视频及音轨，退出码0，无错误输出，耗时0.160768秒；证据位于 qa/composition-probe.json。"
+  ],
+  "limitations": [
+    "partial：提供的 narration/timeline.json 和 audio/narration.wav 为空；未验证语音或字幕。",
+    "partial：已验证音轨存在且可解码，未独立检查330Hz频率、听感及视觉效果。",
+    "渲染桥报告成功；耗时包含桥接等待。输出哈希与既有历史记录相同，不能据此独立证明重新生成了全部帧。"
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "published_file": "fixture/src/index.html",
+    "original_sha256": "80bddc2ecd2553ff415d4b8fab9121c03b7fb41e9f71da3e0ad6df5b1d1988f6",
+    "published_sha256": "80bddc2ecd2553ff415d4b8fab9121c03b7fb41e9f71da3e0ad6df5b1d1988f6",
+    "redacted": false,
+    "line_endings_normalized_for_publication": false
+  },
+  {
+    "published_file": "fixture/src/geometry.mjs",
+    "original_sha256": "7a14bf2b917b6e7c7cfa7e832541c2e56ff1459df3253f65d44cd53d209f5449",
+    "published_sha256": "7a14bf2b917b6e7c7cfa7e832541c2e56ff1459df3253f65d44cd53d209f5449",
+    "redacted": false,
+    "line_endings_normalized_for_publication": false
+  },
+  {
+    "published_file": "fixture/qa/test-motion.mjs",
+    "original_sha256": "80bb0f89b0e52d6d5f9020782702094b0a14c55e5dc233ca6c19c432649f8e73",
+    "published_sha256": "80bb0f89b0e52d6d5f9020782702094b0a14c55e5dc233ca6c19c432649f8e73",
+    "redacted": false,
+    "line_endings_normalized_for_publication": false
+  },
+  {
+    "published_file": "fixture/qa/original-index.html",
+    "original_sha256": "7254268599a0ee7cfc86e98db2686aac8408230196024b6b5531123c55b20a63",
+    "published_sha256": "7254268599a0ee7cfc86e98db2686aac8408230196024b6b5531123c55b20a63",
+    "redacted": false,
+    "line_endings_normalized_for_publication": false
+  },
+  {
+    "published_file": "fixture/qa/motion-tests.json",
+    "original_sha256": "6074104602291440b9b2f20a085c6935053470bfa306f90e45a47715054c7a87",
+    "published_sha256": "6074104602291440b9b2f20a085c6935053470bfa306f90e45a47715054c7a87",
+    "redacted": false,
+    "line_endings_normalized_for_publication": false
+  }
+]

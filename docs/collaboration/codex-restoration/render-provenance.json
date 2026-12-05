@@ -1,0 +1,42 @@
+{
+  "L4_trusted_render": {
+    "id": "66de142631904ad8b0d12a85296daa13",
+    "mode": "final",
+    "passed": true,
+    "returncode": 0,
+    "artifacts": [
+      "out/final.mp4",
+      "out/poster.png",
+      "qa/determinism.json"
+    ],
+    "log": "logs/render-host.log",
+    "render_history": "out\\render-history\\bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8"
+  },
+  "L5_composition_actual_new_final_request": [
+    {
+      "request": {
+        "id": "79d5d2ff997243a8a7583e66176889ae",
+        "mode": "final"
+      },
+      "request_sha256": "1b8065ba0fec109d94b7ded340f10004873d31dd483d736b3325ea7d17fc125a",
+      "protected_result": {
+        "id": "79d5d2ff997243a8a7583e66176889ae",
+        "mode": "final",
+        "passed": true,
+        "returncode": 0,
+        "artifacts": [
+          "out/final.mp4",
+          "out/poster.png",
+          "qa/determinism.json"
+        ],
+        "log": "logs/render-host.log",
+        "render_history": "out\\render-history\\bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8"
+      },
+      "protected_result_sha256": "5e3dda466a2d33ae7b9408ff3072071edffe4655151656d7d738c513b74af05c"
+    }
+  ],
+  "unique_host_still_only_replays": 2,
+  "stills_encode_new_video": false,
+  "prior_video_was_an_input": true,
+  "why_identical_output_is_not_a_mock": "Actual new protected final result and encoder output exist; equivalent real source refactor gives the same bytes."
+}

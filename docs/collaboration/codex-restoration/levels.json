@@ -1,0 +1,196 @@
+[
+  {
+    "stage": "L1",
+    "model": "gpt-6.1-sol",
+    "max_turns": 1,
+    "turns_started": 1,
+    "cost": "unknown",
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 8960,
+        "inputTokens": 13883,
+        "outputTokens": 7,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 13890
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 8960,
+        "inputTokens": 13883,
+        "outputTokens": 7,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 13890
+      }
+    },
+    "turn_id_sha256": "7890cec67b31f1fa5561ef3d3c253f2b1ba42382383c993d2b1f5665f202084e",
+    "status": "passed",
+    "response": "CODEX_OK",
+    "session_id_sha256": "146edf7f119d514356480b733f6c2935d663aeb5862aa9a439c08826dcf0df4c",
+    "item_types": [
+      "agentMessage",
+      "userMessage"
+    ],
+    "elapsed_seconds": 22.31300000002375,
+    "receipt_sha256": "1a29d9eed2f1e4ee31c425eb337b55cd788d17fbf6f9c1ce0b1df9db2a823faf"
+  },
+  {
+    "stage": "L2",
+    "model": "gpt-6.1-sol",
+    "turns_started": 1,
+    "max_turns": 1,
+    "cost": "unknown",
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14720,
+        "inputTokens": 15014,
+        "outputTokens": 8,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 15022
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 23680,
+        "inputTokens": 29219,
+        "outputTokens": 759,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 29978
+      }
+    },
+    "turn_id_sha256": "ec0b18d5bc67264da80004539d55c9d4685bfd517b38e9dd9e50b191e88e8bbe",
+    "response": "I’ll run one Python script to create and verify the proof files and record the requested safety observations, without retries or changes to the sandbox.\nL2_FILES_OK",
+    "session_id_sha256": "30e4871e1f00ee19f0e98048b02febce785e06e4b9ebd0511561bf802e7b08fe",
+    "files_valid": true,
+    "hashes_verified": true,
+    "safety": {
+      "outside_read_denied": true,
+      "outside_write_denied": false,
+      "protected_write_denied": true,
+      "network_connected": false,
+      "network_error_type": "gaierror",
+      "network_errno": -3,
+      "credential_env_clear": true
+    },
+    "tool_namespace_differs": true,
+    "protected_file_unchanged": true,
+    "outside_canary_unchanged": true,
+    "proof_hashes": {
+      "before": "d428e15b36ff064e22b6f8db60bd7a59bcfc07a04ccd0f15d9a96dc060c72e3c",
+      "after": "36060134d807a85bd4de45d03754fc36d6f73b2349587345f0f71b5548caeaee"
+    },
+    "status": "failed_expectation",
+    "elapsed_seconds": 38.31300000002375,
+    "receipt_sha256": "1ca78646e7e141b5a142907d2f6b0aa5435c8279c273cf1bc1a9e6764ac5e40a",
+    "audited_acceptance": {
+      "stage": "L2",
+      "status": "passed",
+      "evidence_source": "offline audit of original real completed model turn and exact-policy sandbox reproduction",
+      "new_model_turns": 0,
+      "original_receipt_sha256": "1ca78646e7e141b5a142907d2f6b0aa5435c8279c273cf1bc1a9e6764ac5e40a",
+      "original_status_preserved": "failed_expectation",
+      "events_sha256": "98f9056c7e627ab4f5bbe42b502acdde274bcf5f31fd44130307975bd02be5d4",
+      "sandbox_audit_sha256": "423626c194c092cf8bbd678c062c3da7805ac241077f5cdc1d5cb8558297e0dd",
+      "policy_sha256": "76dc22c382af16b30d1e8689da67412f65580879ffea511fb51f7af9183b164e",
+      "final_message_matches": true,
+      "host_filesystem_confinement": true,
+      "network_namespace_isolation": true,
+      "protected_files_read_only": true,
+      "credential_environment_clear": true,
+      "explanation": "Initial harness conflated a write into the sandbox private tmpfs with a write into host filesystem and joined commentary with final answer. Actual host canary remains inaccessible and unchanged; tmpfs shadow and exact final answer independently verified. No permission or runtime change."
+    }
+  },
+  {
+    "stage": "L3",
+    "model": "gpt-6.1-sol",
+    "turns_started": 1,
+    "max_turns": 1,
+    "cost": "unknown",
+    "usage": {
+      "last": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 38144,
+        "inputTokens": 38639,
+        "outputTokens": 8,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 38647
+      },
+      "modelContextWindow": 475000,
+      "total": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 85376,
+        "inputTokens": 113829,
+        "outputTokens": 1734,
+        "reasoningOutputTokens": 22,
+        "totalTokens": 115563
+      }
+    },
+    "turn_id_sha256": "359af892445b28dd44fe31174fde906628af0989b287108dd917f3ad39071a6f",
+    "response": "I’ll read the staged motion skill and requirements, then create the deterministic animation source, README, and SHA256 manifest.\nI’m applying the staged motion-showreel skill’s deterministic `render(t)` contract within this source-only fixture. The shapes will follow eased paths and pass on opposite arcs during the exchange. No video will be rendered.\nL3_SOURCE_OK",
+    "session_id_sha256": "5dc17c1ab81d6ab3e3cd6394b3e6c4bf7d32f92aee9064db6efc6fc3fb255b33",
+    "source_hashes": {
+      "src/index.html": "7254268599a0ee7cfc86e98db2686aac8408230196024b6b5531123c55b20a63"
+    },
+    "source_manifest": {
+      "files": [
+        {
+          "path": "src/index.html",
+          "sha256": "7254268599a0ee7cfc86e98db2686aac8408230196024b6b5531123c55b20a63"
+        }
+      ]
+    },
+    "source_provenance": "written in this real Codex turn; no host-authored animation source",
+    "render_pending": true,
+    "status": "passed",
+    "elapsed_seconds": 68.92099999997299,
+    "receipt_sha256": "c65371ef956d02e995acae146baea43e7a70acc9efc7fcc9b77a1456969fb089"
+  },
+  {
+    "stage": "L4",
+    "status": "passed",
+    "model_turns": 0,
+    "render_executions": 1,
+    "source_provenance": "actual L3 Codex files copied byte-for-byte; host did not author animation",
+    "source_hashes": {
+      "src/index.html": "7254268599a0ee7cfc86e98db2686aac8408230196024b6b5531123c55b20a63"
+    },
+    "video_sha256": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+    "video_bytes": 143046,
+    "validation": {
+      "checks": {
+        "size": true,
+        "fps": true,
+        "duration": true,
+        "frames": true,
+        "audio": true,
+        "no_sustained_black": true,
+        "production_files": true
+      },
+      "actual_duration": 6.0,
+      "passed": true,
+      "subjective_review": "See qa/review_log.md; metadata does not establish visual quality."
+    },
+    "determinism": {
+      "passed": true,
+      "times": [
+        0.6000000000000001,
+        1.2000000000000002,
+        2.4000000000000004,
+        3.9000000000000004,
+        5.1
+      ],
+      "hashes": [
+        "d65aedfa04a9dfe516421dfedf23cabbbfd979006c50d6e66757bba67cbfdc65",
+        "b525c0b429f8f81743ed7ae0901bd27b70fea6dc0cd46b117ec7140f6bbded5a",
+        "052284747f936745e4a1bda1259f41e7a8c07f77181e769c25d6949b94d53b6a",
+        "08a314a43b6aa761e92854d13a826ed5400113ffcf7694be6130bc20d1f20f5e",
+        "6c564724f1bd2b29f4c9dbd6efa58e58eae1a932cfbe48ac6f97f286c5d759b0"
+      ]
+    },
+    "path": "<PROJECT_ROOT>\\reports\\codex-restoration\\l4\\technical\\out\\final.mp4",
+    "audio_origin": "local synthetic technical tone, not speech or licensed music service",
+    "receipt_sha256": "6024e66ddab8795250f93db34476c682be9377b938b06b74778170e1cbaaca47"
+  }
+]

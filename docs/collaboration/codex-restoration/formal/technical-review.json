@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "QA01-full-decode",
+      "passed": true,
+      "evidence_path": "qa/ind-execution.json",
+      "measurement": "verified：/usr/bin/ffmpeg -xerror完整解码视频和音轨，退出码0；qa/ind-decode.stderr.log为空。"
+    },
+    {
+      "name": "QA02-size-fps-frame-count",
+      "passed": true,
+      "evidence_path": "qa/ind-probe.json",
+      "measurement": "verified：640×360，15/1 fps，实际读取90帧，符合指定规格。"
+    },
+    {
+      "name": "QA03-duration-and-timestamps",
+      "passed": true,
+      "evidence_path": "qa/ind-assessment.json",
+      "measurement": "verified：音视频流及容器均为6秒；视频PTS为0至5.933333秒，相邻帧间隔偏差最大0.000000667秒，小于0.000001秒诊断容差。"
+    },
+    {
+      "name": "QA04-black-frames",
+      "passed": true,
+      "evidence_path": "qa/ind-black.stderr.log",
+      "measurement": "verified：全部90帧运行blackdetect，d=0、pix_th=0.10、pic_th=0.98；未检出黑帧区间。"
+    },
+    {
+      "name": "QA05-pcm-peak-duration-tone",
+      "passed": true,
+      "evidence_path": "qa/ind-audio.json",
+      "measurement": "verified：48000Hz单声道，288768个PCM采样，6.016秒；AAC尾部填充16ms，小于1024采样容差。峰值−26.6927dBFS，削波采样0；过零频率估计329.8Hz，位于330±2Hz诊断范围。"
+    },
+    {
+      "name": "QA06-true-peak",
+      "passed": true,
+      "evidence_path": "qa/ind-loudness.stderr.log",
+      "measurement": "verified：ebur128真峰值−26.7dBFS，低于0dBFS；实测−31.2LUFS、LRA为0LU，仅作测试音描述，不套用生产口播响度标准。"
+    },
+    {
+      "name": "QA07-motion",
+      "passed": true,
+      "evidence_path": "qa/ind-motion.json",
+      "measurement": "verified：测量全部90帧RGB像素；最长连续相同画面跨度0.2秒，低于0.5秒诊断阈值。136个完整入画对象帧的包围框中心与批准轨迹最大偏差1.399px，小于2px。"
+    },
+    {
+      "name": "QA08-actual-frame-inspection",
+      "passed": true,
+      "evidence_path": "qa/ind-contact.png",
+      "measurement": "verified：实际查看第0、15、30、45、60、75、89帧；可见黄色圆、从右侧进入的蓝色方块及分离弧线换位。拼图末格黑色为空位填充，并非视频黑帧；不代表审美通过。"
+    },
+    {
+      "name": "QA09-av-timeline",
+      "passed": true,
+      "evidence_path": "qa/ind-assessment.json",
+      "measurement": "verified：音视频起始PTS均为0，流时长差为0，小于一帧容差。恒定测试音没有语音、节拍或事件同步锚点，对应语义同步不适用。"
+    },
+    {
+      "name": "QA10-media-preservation",
+      "passed": true,
+      "evidence_path": "qa/ind-execution.json",
+      "measurement": "verified：检测前后MP4的SHA-256均为bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8；未修改源码、原始音视频或重新渲染视频。"
+    }
+  ],
+  "overall": "pass",
+  "unmeasured": []
+}

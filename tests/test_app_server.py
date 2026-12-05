@@ -30,6 +30,28 @@ def test_sdk_merge_cannot_forward_voice_or_api_keys(monkeypatch):
     assert sdk_env()['ELEVENLABS_API_KEY']==''
     assert sdk_env()['OPENAI_API_KEY']==''
 
+
+def test_commentary_is_kept_in_events_not_final_json(tmp_path):
+    class Payload:
+        def __init__(self,value):self.value=value
+        def model_dump(self,**kwargs):return self.value
+    class Turn:
+        id='one-turn'
+        async def stream(self):
+            for value in ({'item':{'type':'agentMessage','phase':'commentary','text':'Working'}},
+                          {'item':{'type':'agentMessage','phase':'final_answer','text':'{"ok":true}'}}):
+                yield SimpleNamespace(method='item/completed',payload=Payload(value))
+            yield SimpleNamespace(method='turn/completed',payload=Payload({'turn':{'status':'completed'}}))
+    class Thread:
+        id='one-thread'
+        async def turn(self,*args,**kwargs):return Turn()
+    async def check():
+        events=[];executor=CodexAppServerExecutor(Settings(),tmp_path,events.append);executor.thread=Thread()
+        result=await executor.run('JSON task')
+        assert result['text']=='{"ok":true}'
+        assert any(e.get('params',{}).get('item',{}).get('text')=='Working' for e in events)
+    asyncio.run(check())
+
 def test_sdk_events_and_resume_use_same_thread(tmp_path):
     class Payload:
         def __init__(self,value): self.value=value

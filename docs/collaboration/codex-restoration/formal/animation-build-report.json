@@ -1,0 +1,27 @@
+{
+  "source_files": [
+    "src/geometry.mjs",
+    "src/index.html",
+    "qa/test-motion.mjs"
+  ],
+  "checks": [
+    "verified：node qa/test-motion.mjs 最终退出码0，六项检查通过；结果保存于 qa/motion-tests.json。",
+    "t=0、2、4、6关键坐标断言通过。",
+    "361个时间样本的SVG坐标与 qa/original-index.html 原始实现完全一致。",
+    "重复、逆序调用、返回值独立性、时间钳制、非法输入及阶段边界连续性检查通过。",
+    "场景标记、640×360尺寸、15fps、6秒时长及READY契约保持一致。",
+    "报告已保存至 animation-build-report.json；所有报告产物路径均已实际校验存在。"
+  ],
+  "design_traceability": [
+    "T1 [0,2]：src/geometry.mjs 保留圆形从x=80到320的原始缓动。",
+    "T2 [2,4]：src/geometry.mjs 保留方形中心从x=690到480的入场。",
+    "T3 [4,6]：src/geometry.mjs 保留65像素相反弧线及位置交换。",
+    "art_direction：src/index.html 保留原背景、黄色圆形、蓝色方形及全部尺寸。",
+    "Motion Showreel：沿用确定性render(t)、READY和连续运动约定。"
+  ],
+  "limitations": [
+    "partial：使用Node VM与DOM桩检查，未检查真实浏览器模块加载或像素画面。",
+    "按要求未渲染视频，未进行音频或媒体验收。",
+    "首次测试因跨VM数组原型比较失败；修正元数据比较方式后，完整重跑通过。"
+  ]
+}

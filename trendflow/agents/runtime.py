@@ -26,12 +26,13 @@ RETRYABLE_HEALTH = {'upstream_failure','upstream_no_available_accounts','network
 
 
 class AgentRuntime:
-    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None):
+    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None, isolated_technical_acceptance=False):
         self.registry = registry; self.gateway = registry.gateway
         self.router = router or AgentRouter(self.gateway)
         self.tools = tools or HostTools(); self.source = evidence_source
         self.secrets = list(secrets); self.codex_factory = codex_factory
         self.context_builder = ContextBuilder(registry.root)
+        self.isolated_technical_acceptance=isolated_technical_acceptance
 
     def _load_secrets(self):
         if self.source == 'mock': return
@@ -118,6 +119,8 @@ class AgentRuntime:
         try:
             if attempted.exists():raise AgentBlocked('failed','TASK_ALREADY_ATTEMPTED_CREATE_NEW_TASK_FOR_EXPLICIT_RETRY')
             role=self.registry.get(task.role_id)
+            if self.isolated_technical_acceptance and (task.production_id!='codex_restoration_acceptance' or role.model_family!='Codex'):
+                raise AgentBlocked('failed','ISOLATED_TECHNICAL_ACCEPTANCE_SCOPE_REQUIRED')
             event('preflight_started',{'model_alias':role.model_alias})
             check_permissions(role,task)
             extra=set(task.required_capabilities)
@@ -286,8 +289,12 @@ class AgentRuntime:
                             from ..validation import validate_video
                             actual=await asyncio.to_thread(validate_video,technical,built['inputs']['technical_spec'],imageio_ffmpeg.get_ffmpeg_exe())
                         else:
-                            from ..production.reviewer import technical_review
-                            actual=await asyncio.to_thread(technical_review,technical,'agent-host-review')
+                            if self.isolated_technical_acceptance:
+                                from .technical_acceptance import verify_isolated_video
+                                actual=await asyncio.to_thread(verify_isolated_video,technical,built['inputs']['technical_spec'])
+                            else:
+                                from ..production.reviewer import technical_review
+                                actual=await asyncio.to_thread(technical_review,technical,'agent-host-review')
                         atomic_json(folder/'host-technical-verification.json',actual)
                         if role.role_id=='qa_engineer' and not actual.get('passed'):
                             if output['deliverables']['technical-review.json']['overall']=='pass':

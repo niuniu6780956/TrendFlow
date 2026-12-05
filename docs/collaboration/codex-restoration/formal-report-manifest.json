@@ -1,0 +1,23 @@
+[
+  {
+    "published_file": "formal/animation-build-report.json",
+    "original_sha256": "a1a4b6b59e37a0fdb5a940894f5a86295a5d5096f439295651f0a490a54ea5c2",
+    "published_sha256": "44b332dccf0087661da66e142662fbecad2686e6b2e9a451e1dadf51ce675f4b",
+    "redacted": false,
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "published_file": "formal/render-report.json",
+    "original_sha256": "6d56260909dce9e6a5a855a91ae6956ba02060a74c4b03736583674122a9fc4b",
+    "published_sha256": "8ba177840d1e578ecdf7f6f8f9d4bef31fd26e9b33fcb673d381461e5076bcfb",
+    "redacted": false,
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "published_file": "formal/technical-review.json",
+    "original_sha256": "67f0fca12ea97e5f2e7fa1f50dc06cd2d72dec44a7c2470fea7b06129e5360a9",
+    "published_sha256": "30b286b46eb0429d1dad8874761ae2761d20181f829834b391c64de7985d10d7",
+    "redacted": false,
+    "line_endings_normalized_for_publication": true
+  }
+]

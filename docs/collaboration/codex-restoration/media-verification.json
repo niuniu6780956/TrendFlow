@@ -1,0 +1,86 @@
+{
+  "video": {
+    "file_relative_to_project": "reports/codex-restoration/l5/composition_engineer/technical/out/final.mp4",
+    "sha256": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+    "bytes": 143046,
+    "duration_seconds": 6,
+    "width": 640,
+    "height": 360,
+    "fps": 15,
+    "frames": 90
+  },
+  "independent_QA_audio": {
+    "sample_rate": 48000,
+    "channels": 1,
+    "decoded_samples": 288768,
+    "decoded_duration_seconds": 6.016,
+    "sample_peak_linear": 0.04627698287367821,
+    "sample_peak_dbfs": -26.692699270994535,
+    "rms_dbfs": -30.421820012117667,
+    "clipped_samples": 0,
+    "duration_policy": "AAC decoded padding allowed up to one 1024-sample packet beyond 6s; stream duration must be 6s",
+    "tone_estimate_hz": 329.8
+  },
+  "independent_QA_geometry_and_sync": {
+    "video_first_pts": "0.000000",
+    "video_last_pts": "5.933333",
+    "audio_first_pts": "0.000000",
+    "audio_last_pts": "5.994667",
+    "max_video_interval_error_seconds": 6.666666669957744e-07,
+    "max_geometry_bbox_error_px": 1.3983865736255445,
+    "geometry_compared_object_frames": 136,
+    "motion_policy": "bbox center <=2px from approved analytic trajectory when fully inside frame; identical-frame run <0.5s",
+    "sync_policy": "common start within one frame; streams duration within one frame; no speech/beat/event alignment applicable to constant tone",
+    "visual_inspection": {
+      "artifact": "qa/ind-contact.png",
+      "frame_indices": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        89
+      ],
+      "observations": "Cream background, yellow circle travels right, blue square enters from right then exchanges position via separated vertical arcs; no visible text. Bottom-right empty tile is contact-sheet padding, not a media frame."
+    },
+    "historical_node_vendor_failure": {
+      "status": "unknown",
+      "note": "No historical Node vendor failure evidence found in supplied logs, reference or out/render-history; no Node vendor check rerun, no claim historical failure was resolved."
+    }
+  },
+  "host_verification": {
+    "passed": true,
+    "checks": {
+      "size": true,
+      "fps": true,
+      "duration": true,
+      "frames": true,
+      "audio": true,
+      "no_sustained_black": true,
+      "production_files": true,
+      "exact_decoded_frame_count": true,
+      "no_full_black_frames": true,
+      "actual_motion": true,
+      "source_corresponds_to_actual_render": true,
+      "trusted_render_succeeded": true,
+      "actual_non_silent_unclipped_test_audio": true
+    },
+    "scope": "isolated non-narrated technical acceptance only",
+    "actual_duration": 6.0,
+    "decoded_frames": 90,
+    "moving_frame_pairs": 76,
+    "video_sha256": "bfc371e61ad51c7683c5e033a7ccf34ff01fda41d223c42881bf0327be7872c8",
+    "audio_duration": 6.0,
+    "audio_peak_pcm": 1400,
+    "exact_history_source_match": false,
+    "independent_still_replay_equivalent": true,
+    "not_applicable": [
+      "speech alignment: no speech or TTS in this fixture",
+      "production voice loudness standard",
+      "professional editorial quality"
+    ],
+    "production_qa_policy": "unchanged; narrated productions still use production.reviewer.technical_review"
+  },
+  "QA_source_video_audio_unchanged": true
+}

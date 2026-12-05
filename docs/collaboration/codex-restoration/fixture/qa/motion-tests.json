@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "command": "node qa/test-motion.mjs",
+  "runtime": "v24.23.0",
+  "checks": [
+    {
+      "id": "M01-key-times",
+      "status": "pass"
+    },
+    {
+      "id": "M02-original-equivalence-and-dom-wiring",
+      "status": "pass"
+    },
+    {
+      "id": "M03-repeated-reversed-times",
+      "status": "pass"
+    },
+    {
+      "id": "M04-clamp-invalid-input",
+      "status": "pass"
+    },
+    {
+      "id": "M05-scene-and-contract-preserved",
+      "status": "pass"
+    },
+    {
+      "id": "M06-continuity-at-phase-boundaries",
+      "status": "pass"
+    }
+  ],
+  "keyframes": [
+    {
+      "t": 0,
+      "cx": 80,
+      "cy": 180,
+      "sx": 690,
+      "sy": 180
+    },
+    {
+      "t": 2,
+      "cx": 320,
+      "cy": 180,
+      "sx": 690,
+      "sy": 180
+    },
+    {
+      "t": 4,
+      "cx": 320,
+      "cy": 180,
+      "sx": 480,
+      "sy": 180
+    },
+    {
+      "t": 6,
+      "cx": 480,
+      "cy": 180,
+      "sx": 320,
+      "sy": 180
+    }
+  ],
+  "equivalence_samples": 361,
+  "limitations": [
+    "Node VM DOM stub checks only; browser module loading and pixel appearance not inspected.",
+    "No video rendered; audio and media acceptance outside this refactor."
+  ]
+}

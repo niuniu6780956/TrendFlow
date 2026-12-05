@@ -6,7 +6,7 @@
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.5.5-C.11。** Ada来源双稿v3保留，独立恢复已登记分镜v4；制作前审核读取超时，真实TTS与七岗仍等待门禁。六项后置义务保持开放，Codex仍受外部环境阻塞。[当前状态](STATUS.md) · [本批验收](docs/collaboration/c11/acceptance.md) · [历史迭代](CHANGELOG.md)
+**当前阶段为 V0.5.5-C.11。** Ada来源双稿v3保留，独立恢复已登记分镜v4；制作前审核读取超时，真实TTS与七岗仍等待门禁。六项后置义务保持开放。Codex已按原gpt-6.1-sol通过独立6秒动画及三技术岗真实验收，C.12仍暂停。[执行器恢复](docs/collaboration/codex-restoration/acceptance.md)。[当前状态](STATUS.md) · [本批验收](docs/collaboration/c11/acceptance.md) · [历史迭代](CHANGELOG.md)
 
 ## 先看实际效果
 
@@ -91,7 +91,7 @@ flowchart TD
 | A / B 网关与岗位 | 五类协议及 24 岗契约已实现。离线夹具覆盖 Schema、语义约束及权限，不能据此推断实际供应商可用 |
 | C 多模型交接 | 双稿v3与恢复分镜v4正式登记，制作前审核超时。TTS与七岗未执行，6项后置义务持续阻断发布。[本批验收](docs/collaboration/c11/acceptance.md) |
 | C.3–C.5 技术验收 | C.3 完整 Node 106 通过，含真实宿主渲染的 Python 551 通过；C.5 默认 Python 583 通过、1 项显式渲染跳过。各数字对应各自基线。[历史测试](docs/collaboration/c3/acceptance.md) |
-| 接下来 | 新授权恢复制作前审核，通过后按原范围执行尚未消耗的一次MiniMax配音及七岗任务；真实语音决定时长调整。Codex网络恢复暂缓，C完整验收后再确认D |
+| 接下来 | 新授权恢复制作前审核，通过后按原范围执行尚未消耗的一次MiniMax配音及七岗任务；真实语音决定时长调整。Codex独立技术验收已恢复，C.12待用户另行恢复；C完整验收后再确认D |
 
 [参与开发](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [许可与素材](docs/public/licensing.md)
 

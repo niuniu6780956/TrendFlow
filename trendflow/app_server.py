@@ -82,7 +82,7 @@ class CodexAppServerExecutor:
     async def run(self,prompt,session_id=None,*,image_paths=None):
         if self.thread is None or (session_id and self.thread.id!=session_id):
             await self.start(session_id)
-        messages=[]
+        messages=[];final_messages=[]
         self.last_usage=None
         completed=None
         stream=None
@@ -109,12 +109,14 @@ class CodexAppServerExecutor:
                     self.event({'method':event.method,'params':payload})
                     if event.method=='item/completed':
                         item=payload.get('item',{})
-                        if item.get('type')=='agentMessage': messages.append(item.get('text',''))
+                        if item.get('type')=='agentMessage':
+                            if item.get('phase')=='final_answer':final_messages.append(item.get('text',''))
+                            elif item.get('phase') not in ('commentary','analysis'):messages.append(item.get('text',''))
                     if event.method=='thread/tokenUsage/updated': self.last_usage=payload.get('tokenUsage')
                     if event.method=='turn/completed': completed=payload.get('turn')
             if not completed or completed.get('status')!='completed':
                 raise ExecutionError(str((completed or {}).get('error') or completed or 'Missing completion event'))
-            return {'session_id':self.thread.id,'text':'\n'.join(messages),'usage':self.last_usage,'turn_id':self.active_turn.id}
+            return {'session_id':self.thread.id,'text':'\n'.join(final_messages or messages),'usage':self.last_usage,'turn_id':self.active_turn.id}
         except TimeoutError as exc:
             await self.interrupt()
             raise ExecutionError('App Server turn exceeded timeout; inspect recorded events for model, network or tool activity','timeout') from exc

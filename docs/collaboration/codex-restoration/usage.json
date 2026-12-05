@@ -1,0 +1,17 @@
+{
+  "codex_turns": 6,
+  "levels_L1_L2_L3": 3,
+  "level_L4_model_turns": 0,
+  "L5_role_turns": 3,
+  "input_tokens": 1148933,
+  "cached_input_tokens": 1003904,
+  "output_tokens": 12900,
+  "reasoning_output_tokens": 343,
+  "cost": "unknown; ChatGPT login; no API-price inference",
+  "accounting": "SDK usage.total per Codex turn, includes tool loops; cached tokens are a subset of input, not added again",
+  "model_http_request_count": "not instrumented; six denotes Codex turns, not an HTTP request count",
+  "advisory_budget": "L5 requested output4096 per role, not a hard Codex API cap; QA total output5447 retained, final-response output1123",
+  "model_switches": 0,
+  "extra_production_calls": 0,
+  "tts_or_other_media_service_calls": 0
+}

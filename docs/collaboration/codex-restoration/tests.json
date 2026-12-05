@@ -1,0 +1,32 @@
+{
+  "sandbox_audit_tests": {
+    "passed": 6,
+    "seconds": 2.12
+  },
+  "initial_runtime_tests": {
+    "passed": 19,
+    "seconds": 6.37
+  },
+  "related_final_regression": {
+    "passed": 72,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 29.18
+  },
+  "groups_overlap": true,
+  "initial_collection_error": {
+    "reason": "Test imported AgentRuntime from package __init__ instead of runtime module",
+    "fixed": true,
+    "model_calls": 0
+  },
+  "Node_vendor_suite": "unchanged, not rerun; historic records preserved",
+  "real_media_checks": "separate actual L4/L5 rendering/decoding, not Mock",
+  "full_python_suite": "not rerun; related modules only",
+  "publish_security": {
+    "staged_files": 33,
+    "gitleaks": "passed: no leaks",
+    "known_credentials_exact_match": "passed: absent",
+    "new_report_private_paths": "passed: absent",
+    "raw_logs_configs_video": "not committed"
+  }
+}

@@ -375,6 +375,12 @@
     "ci_conclusion": "success",
     "offline_tests_passed": 165,
     "frontend_build": "passed",
-    "metadata_boundary_followup": "24 focused tests passed; syncing followup commit"
+    "metadata_boundary_followup": "24 focused tests passed; pushed and remote SHA verified; final code CI succeeded",
+    "boundary_commit": "2763210eaec280445fa35f805f85858c7ad32f3f",
+    "final_code_ci_url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47541534348",
+    "final_code_ci_conclusion": "success",
+    "final_code_offline_tests_passed": 166,
+    "final_code_offline_seconds": 42.5,
+    "final_code_frontend_build_seconds": 3.6
   }
 }

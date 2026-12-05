@@ -31,6 +31,7 @@ class Catalog:
                     title=s.get('topic') or s.get('objective')
                     registry=p.parent/'registry/collaboration.sqlite3'
                     if not title and registry.is_file():
+                        registry=bounded_path(registry,self.roots)
                         connection=sqlite3.connect(registry)
                         try:
                             first=connection.execute('SELECT body FROM productions LIMIT 1').fetchone()
@@ -45,9 +46,10 @@ class Catalog:
             if str(p) not in known and (p/'out/final.mp4').is_file():rows.append({'id':identity(p),'root':str(p),'title':label,'status':'historical_candidate','kind':'historical','state':{}})
         for r in self.db.execute('SELECT id,body FROM projects ORDER BY rowid DESC'):
             body=json.loads(r[1]);root=body['config']['output_dir'];path=Path(root)/'status.local.json'
-            s=read(path) if path.is_file() else {}
+            s=read(bounded_path(path,self.roots)) if path.is_file() else {}
             registry=Path(root)/'registry/collaboration.sqlite3'
             if registry.is_file():
+                registry=bounded_path(registry,self.roots)
                 connection=sqlite3.connect(registry)
                 try:
                     first=connection.execute('SELECT body FROM productions LIMIT 1').fetchone()
@@ -67,7 +69,7 @@ class Catalog:
         try:return {'version':version,'label':label,'url':self.file_handle(p),'bytes':Path(p).stat().st_size}
         except (ValueError,OSError):return None
     def summary(self,row,detail=False):
-        s=row['state'];root=Path(row['root']);videos=[]
+        s=row['state'];root=bounded_path(row['root'],self.roots,exists=False,directory=True);videos=[]
         for version in s.get('composition_versions',[]):
             v=self.video(version['video_path'],version['version'],'合成 v'+str(version['version']))
             if v:videos.append({**v,'duration':version.get('duration'),'qa_passed':version.get('qa',{}).get('passed'),'sha256':version.get('video_sha256')})
@@ -96,19 +98,20 @@ class Catalog:
         if not detail:return result
         chapters=[]
         for cid,ch in s.get('chapters',{}).items() if isinstance(s.get('chapters'),dict) else []:
-            w=Path(ch.get('workspace',root));sources=[]
+            w=bounded_path(ch.get('workspace',root),self.roots,directory=True);sources=[]
             for p in (w/'src').glob('*') if (w/'src').is_dir() else []:
                 if p.is_file() and p.suffix in TEXT:
                     try:sources.append({'name':p.name,'url':self.file_handle(p)})
                     except ValueError:pass
-            plan=read(w/'requirements/chapter-plan.json') if (w/'requirements/chapter-plan.json').is_file() else {}
+            plan=read(bounded_path(w/'requirements/chapter-plan.json',self.roots)) if (w/'requirements/chapter-plan.json').is_file() else {}
             chapters.append({'id':cid,'version':ch.get('version'),'status':ch.get('status'),'duration':ch.get('duration'),'offset':ch.get('offset'),
                 'scenes':redacted(plan.get('scenes',[])),'video':self.video(w/'out/final.mp4',ch.get('version',1),cid),'sources':sources,
                 'qa':ch.get('qa',{}),'matching':redacted(ch.get('matching',{})),'professional_review':ch.get('professional_review')})
-        captions=[];delivery=s.get('delivery',{});w=Path(delivery.get('workspace',root))
-        if (w/'narration/captions.json').is_file():captions=read(w/'narration/captions.json').get('captions',[])
+        captions=[];delivery=s.get('delivery',{});w=bounded_path(delivery.get('workspace',root),self.roots,exists=False,directory=True)
+        if (w/'narration/captions.json').is_file():captions=read(bounded_path(w/'narration/captions.json',self.roots)).get('captions',[])
         registry=root/'registry/collaboration.sqlite3';events=[];tasks=[];usage={'cost':None,'reported_input_tokens':0,'reported_output_tokens':0,'attempts':0,'unknown_usage_attempts':0}
         if registry.is_file():
+            registry=bounded_path(registry,self.roots)
             connection=sqlite3.connect(registry)
             try:
                 for seq,body in connection.execute('SELECT seq,body FROM events ORDER BY seq DESC LIMIT 150'):

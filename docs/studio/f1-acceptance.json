@@ -296,12 +296,12 @@
       "skipped": 1,
       "warnings": 1,
       "seconds": 325.24,
-      "collection_note": "20 F.1 API tests at collection; subsequent two project-scope/shortlist tests included in final 22-test focused run"
+      "collection_note": "20 F.1 tests at full-suite collection; subsequent four tests covered by final 24-test focused run"
     },
     "f1_api_final": {
-      "passed": 23,
+      "passed": 24,
       "failed": 0,
-      "seconds": 11.59
+      "seconds": 12.38
     },
     "typescript": "passed",
     "vite_build": "passed",
@@ -365,5 +365,16 @@
     "known_credential_matches": 0,
     "private_paths_in_new_reports": 0,
     "media_databases_logs_or_dependencies_staged": 0
+  },
+  "repository_sync": {
+    "branch": "master",
+    "repository": "niuniu6780956/TrendFlow",
+    "code_commit": "54cf0aa88f020bff8fad2617dbe614d90c82e032",
+    "remote_sha_verified": true,
+    "ci_url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47541050611",
+    "ci_conclusion": "success",
+    "offline_tests_passed": 165,
+    "frontend_build": "passed",
+    "metadata_boundary_followup": "24 focused tests passed; syncing followup commit"
   }
 }

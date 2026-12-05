@@ -234,11 +234,13 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         cursor=max(after,int(last))
         with database() as db:row=Catalog(root,db).get(pid)
         registry=Path(row['root'])/'registry/collaboration.sqlite3'
+        if registry.is_file():registry=bounded_path(registry,[root/'reports',root/'output'])
         async def stream():
             nonlocal cursor
             while not await request.is_disconnected():
                 if registry.is_file():
-                    con=sqlite3.connect(registry)
+                    safe_registry=bounded_path(registry,[root/'reports',root/'output'])
+                    con=sqlite3.connect(safe_registry)
                     try:
                         records=con.execute('SELECT seq,body FROM events WHERE seq>? ORDER BY seq LIMIT 100',(cursor,)).fetchall()
                         for seq,body in records:

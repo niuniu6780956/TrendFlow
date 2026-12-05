@@ -9,7 +9,7 @@ TEXT={'.json','.md','.txt','.srt','.vtt','.js','.mjs','.css','.html','.svg'}
 UPLOAD=MEDIA|TEXT|{'.ttf','.otf','.woff2'}
 
 
-def bounded_path(path,roots,*,exists=True):
+def bounded_path(path,roots,*,exists=True,directory=False):
     p=Path(os.path.abspath(path));allowed=None
     for root in roots:
         root=Path(os.path.abspath(root))
@@ -26,7 +26,7 @@ def bounded_path(path,roots,*,exists=True):
         if cursor.is_symlink() or getattr(s,'st_file_attributes',0)&0x400:raise ValueError('Reparse path denied')
     resolved=p.resolve(strict=exists)
     if not any(resolved.is_relative_to(Path(r).resolve()) for r in roots):raise ValueError('Resolved path escaped approved storage')
-    if exists and not resolved.is_file():raise ValueError('Expected a local file')
+    if exists and not (resolved.is_dir() if directory else resolved.is_file()):raise ValueError('Expected a local directory' if directory else 'Expected a local file')
     return resolved
 
 

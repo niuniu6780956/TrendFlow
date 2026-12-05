@@ -165,3 +165,11 @@ def test_explicit_natural_preference_changes_next_retrieval_immediately(client):
     rows=c.get('/api/assets?q=palette&kind=style').json();assert rows[0]['metadata']['tags']==['blue']
     c.post('/api/preferences/'+r['id'],json={'action':'edit','patch':{'text':'prefer orange'}})
     rows=c.get('/api/assets?q=palette&kind=style').json();assert rows[0]['metadata']['tags']==['orange']
+
+def test_catalog_never_reads_outside_chapter_metadata(client):
+    c,root,app=client;project=root/'reports/production/forged';project.mkdir(parents=True)
+    outside=root/'private';(outside/'narration').mkdir(parents=True)
+    atomic_json(outside/'narration/captions.json',{'captions':[{'text':'synthetic private data, never return'}]})
+    atomic_json(project/'status.local.json',{'status':'completed','delivery':{'workspace':str(outside)}})
+    rows=c.get('/api/projects').json();pid=next(r['id'] for r in rows if r['title']=='forged')
+    result=c.get('/api/projects/'+pid);assert result.status_code==422 and 'synthetic private data' not in result.text

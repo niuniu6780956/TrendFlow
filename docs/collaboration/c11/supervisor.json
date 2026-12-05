@@ -1,0 +1,358 @@
+{
+  "preproduction_content_accepted": false,
+  "final_release_accepted": false,
+  "review_progress_cn": {
+    "content": "制作前内容审核未完成",
+    "preproduction": "前期生产等待内容条件",
+    "film": "成片审核待完成",
+    "release": "最终发布阻塞"
+  },
+  "unresolved_review_obligations": [
+    {
+      "id": "6e1df41b1611d47d5e7dd0a0328e69adf4490f77c9597b73150814c7621b379a",
+      "required_evidence": "当前稿真实语音哈希、完整解码、实际时长与时间轴复核",
+      "required_role": "qa_engineer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "issues",
+      "source_index": 1,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": {
+        "evidence": "分镜标注各镜头覆盖0至20秒，但timing_basis明确说明仅为口播与常规语速估算，未基于实际配音时长或音乐节拍校准。",
+        "fix": "完成实际配音后复核旁白时长、镜头边界与字幕停留时间，再确认20秒成片时长。",
+        "issue": "时间轴目前是策划估算，无法据现有材料确认成片严格满足20秒或完成精准卡点。",
+        "location": "storyboard.json timing_basis；brief duration_seconds",
+        "severity": "minor"
+      },
+      "stage": "production_review"
+    },
+    {
+      "id": "18e6ce3ab1798c66963e611e6038f3f6e7db6868399041a7d9a74ae491ec7188",
+      "required_evidence": "F1/F2的source_claim确定性和来源限定在发布稿/成片中保留，未伪称独立verified",
+      "required_role": "content_reviewer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "limitations",
+      "source_index": 0,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": "F1与F2均为source_claim，现有材料没有独立交叉核验来源，不能升级为verified。",
+      "stage": "release_review"
+    },
+    {
+      "id": "ba3328929702c3f96999b4f9e7031dd487e969453e55c0a33cff525322f97dc0",
+      "required_evidence": "实际成片完整音视频、旁白字幕、音乐节拍及实测20秒检查",
+      "required_role": "audiovisual_reviewer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "limitations",
+      "source_index": 1,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": "未提供实际配音、音乐或成片，无法验证20秒时长、字幕可读性、节拍同步和实际口播效果。",
+      "stage": "film_review"
+    },
+    {
+      "id": "be4db3b8f3f9a28dfb0a5751b05f87c3e0c20d56bd9817e102c26e5ddfe9329e",
+      "required_evidence": "真实风格输入、图像/字体授权和实际视觉一致性",
+      "required_role": "visual_reviewer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "limitations",
+      "source_index": 2,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": "未提供selected_style_policy、参考图、字体文件或授权信息，无法完成视觉一致性及字体、音乐授权审查。",
+      "stage": "film_review"
+    },
+    {
+      "id": "912ced76a80cc4b26f9e420a9c81e4fb30ba2d4ecc2b5edb67c432498dfe9b17",
+      "required_evidence": "所有实际素材和音乐字体来源、适用许可、署名及再分发权限逐项核对",
+      "required_role": "content_reviewer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "limitations",
+      "source_index": 2,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": "未提供selected_style_policy、参考图、字体文件或授权信息，无法完成视觉一致性及字体、音乐授权审查。",
+      "stage": "release_review"
+    },
+    {
+      "id": "9dfebba6d5d65a876a785ce5910a18bc313e2ebf79c4560947526e8b4a5a8e9f",
+      "required_evidence": "发布前真实来源访问核对及确定性限定，未做的独立交叉核验明确保留",
+      "required_role": "content_reviewer",
+      "source_artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+      "source_field": "limitations",
+      "source_index": 3,
+      "source_sha256": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+      "source_value": "本审核未执行网页内容的独立访问或验证；仅依据输入提供的facts与evidence。",
+      "stage": "release_review"
+    }
+  ],
+  "task_status_details": [
+    {
+      "task_id": "hook_director",
+      "role_id": "hook_director",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "head_writer",
+      "role_id": "head_writer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "storyboard_director",
+      "role_id": "storyboard_director",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "content_reviewer",
+      "role_id": "content_reviewer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "revision_1_head_writer",
+      "role_id": "head_writer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "revision_1_storyboard_director",
+      "role_id": "storyboard_director",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "revision_1_content_reviewer",
+      "role_id": "content_reviewer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "revision_2_storyboard_director",
+      "role_id": "storyboard_director",
+      "task_historical": true,
+      "status": "failed",
+      "label": "任务失败",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "revision_2_content_reviewer",
+      "role_id": "content_reviewer",
+      "task_historical": true,
+      "status": "pending",
+      "label": "等待调度",
+      "waiting_for": [
+        "revision_2_storyboard_director"
+      ],
+      "blocked_by": [
+        "revision_2_storyboard_director"
+      ],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "recovery_1_storyboard_director",
+      "role_id": "storyboard_director",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "recovery_1_content_reviewer",
+      "role_id": "content_reviewer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": true
+    },
+    {
+      "task_id": "attribution_head_writer",
+      "role_id": "head_writer",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "attribution_storyboard_director",
+      "role_id": "storyboard_director",
+      "task_historical": true,
+      "status": "blocked_model",
+      "label": "模型阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "attribution_content_reviewer",
+      "role_id": "content_reviewer",
+      "task_historical": true,
+      "status": "pending",
+      "label": "等待调度",
+      "waiting_for": [
+        "attribution_storyboard_director"
+      ],
+      "blocked_by": [
+        "attribution_storyboard_director"
+      ],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c10_art_director",
+      "role_id": "art_director",
+      "task_historical": true,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c10_motion_designer",
+      "role_id": "motion_designer",
+      "task_historical": true,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [
+        "attribution_storyboard_director",
+        "c10_art_director"
+      ],
+      "blocked_by": [
+        "attribution_storyboard_director",
+        "c10_art_director"
+      ],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c10_asset_researcher",
+      "role_id": "asset_researcher",
+      "task_historical": true,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [
+        "attribution_storyboard_director"
+      ],
+      "blocked_by": [
+        "attribution_storyboard_director"
+      ],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c10_music_director",
+      "role_id": "music_director",
+      "task_historical": true,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c10_voice_director",
+      "role_id": "voice_director",
+      "task_historical": true,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_storyboard_recovery",
+      "role_id": "storyboard_director",
+      "task_historical": false,
+      "status": "completed",
+      "label": "任务已完成",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_preproduction_review",
+      "role_id": "content_reviewer",
+      "task_historical": false,
+      "status": "blocked_model",
+      "label": "模型阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_art_director",
+      "role_id": "art_director",
+      "task_historical": false,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_motion_designer",
+      "role_id": "motion_designer",
+      "task_historical": false,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [
+        "c11_art_director"
+      ],
+      "blocked_by": [
+        "c11_art_director"
+      ],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_asset_researcher",
+      "role_id": "asset_researcher",
+      "task_historical": false,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    },
+    {
+      "task_id": "c11_voice_director",
+      "role_id": "voice_director",
+      "task_historical": false,
+      "status": "blocked_input",
+      "label": "输入阻塞",
+      "waiting_for": [],
+      "blocked_by": [],
+      "outputs_historical": false
+    }
+  ]
+}

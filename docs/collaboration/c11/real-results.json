@@ -1,0 +1,423 @@
+{
+  "baseline": "0c7bff1",
+  "model_requests": 2,
+  "model_limit": 11,
+  "recovery_requests": 1,
+  "review_requests": 1,
+  "production_requests": 0,
+  "timing_adjustment_requests": 0,
+  "tts_requests": 0,
+  "tts_limit": 1,
+  "known_input_tokens": 10267,
+  "known_output_tokens": 1778,
+  "review_timeout_usage": "unknown, not zero",
+  "cost": "unknown for both requests",
+  "output_parameter_anomaly": "Recovery requested max_tokens=1536; provider reported output1778; record_only policy retained",
+  "initial_availability_preflight": {
+    "model_requests": 0,
+    "attempts": 0,
+    "reason": "cached prior transient health failure",
+    "resolution": "Unused grant replaced with explicit cached-transient allowance for the new authorized task; no failed network call was repeated"
+  },
+  "source_scope_signature": "6d5d2e9747246de73c50e2f5f3a58379dc94870f14989818531631dd1bf9477e",
+  "source_versions": [
+    {
+      "id": "e12fe8e8382f4f5cafaae1a1092da813",
+      "sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+      "version": 3
+    },
+    {
+      "id": "8eebb4beadd3472bb31c53ef2fae2e89",
+      "sha256": "d559e0ccfb68e0631d0750d402d4e5dd9aba4942761999786cc745473592383d",
+      "version": 3
+    }
+  ],
+  "ordinary_revision_count": 2,
+  "source_special_count": 1,
+  "all_registered_history_hashes_verified": true,
+  "registered_artifacts_checked": 23,
+  "old_timeout_receipts_preserved": true,
+  "official_storyboard": {
+    "artifact_id": "8f9483cbbfc44149866af5eab6fa7fde",
+    "version": 4,
+    "content_hash": "cf4f5351621a83caa89f18e7b83be5ad84ea06dd124564ad686d385e7760be52",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "ea9422a4346c4149a0409e037445d1b7",
+      "e12fe8e8382f4f5cafaae1a1092da813",
+      "083c4d0483464046be74b131028065b8"
+    ]
+  },
+  "requests": [
+    {
+      "task_id": "c11_storyboard_recovery",
+      "status": "completed",
+      "attempt_id": "b7662a31c7ae47c5a15e2ffabdd54402",
+      "calls_started": 1,
+      "result": {
+        "actual_model_id": "gpt-5.6-sol",
+        "artifacts": [
+          {
+            "bytes": 4741,
+            "kind": "validated_deliverable",
+            "path": "storyboard.json",
+            "sha256": "cf4f5351621a83caa89f18e7b83be5ad84ea06dd124564ad686d385e7760be52"
+          }
+        ],
+        "duration": 44.32799999997951,
+        "error": null,
+        "evidence_source": "real",
+        "provider": "relay_08f53a09",
+        "role_id": "storyboard_director",
+        "status": "completed",
+        "summary": "按新版实际双稿完成完整五镜修订：保留S01至S05的镜头ID、顺序及0至20秒连续时间轴，并在S01首次出现1843、S02首次出现翻译陈述时同步明确“据IET资料”。F1与F2及其source_claim状态保持不变。",
+        "task_id": "b7662a31c7ae47c5a15e2ffabdd54402",
+        "usage": {
+          "cache_creation_tokens": null,
+          "cached_tokens": null,
+          "cost": null,
+          "elapsed_seconds": 44.26499999995576,
+          "input_tokens": 10267,
+          "output_tokens": 1778
+        },
+        "validation_result": {
+          "passed": true,
+          "schema_passed": true,
+          "scope": "contract and evidence consistency; professional quality needs independent acceptance",
+          "semantic_checks_passed": true
+        },
+        "warnings": [
+          "EXPLICIT_SINGLE_RETRY_OF_CACHED_TRANSIENT_FAILURE",
+          "UPSTREAM_REPORTED_OUTPUT_EXCEEDS_REQUEST_LIMIT: requested 1536, reported 1778",
+          "未提供实际媒体、参考图、字体文件或音乐信息；相关时长与视觉执行条件均为策划估算或未知，未宣称实测、授权或用户验收。"
+        ]
+      },
+      "pre_execution_preview": {
+        "production_id": "39f058e1af684dc993da664c228b3684",
+        "task_id": "c11_storyboard_recovery",
+        "attempt_number": 1,
+        "plan_hash": "144823a261fb45642d940fe56e60d1f313315d61d423f6261a3699be7cac3e8f",
+        "task_hash": "2ff7c6ab2019164e21e68a70db56cfcdbbe132ccfd8c3641ef7dbd364772533d",
+        "model": {
+          "alias": "gpt_planner",
+          "provider": "relay_08f53a09",
+          "actual_model_id": "gpt-5.6-sol",
+          "protocol": "chat",
+          "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+          "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a",
+          "prompt_hash": "c8518d583965f703c85385101eee40df9db184a3e0d79d4b0df033421a1f508b"
+        },
+        "max_calls": 1,
+        "output_budget": 1536,
+        "timeout": 240.0,
+        "authorization_scope": "default",
+        "evidence_source": "real",
+        "execution_scope": "single_task",
+        "inputs_signature": "313f32f9bc4fc392f01c1d01d1807f32c5f014c07f61e40b39daf48e883e482e",
+        "attempt_read_timeout": 180.0,
+        "attempt_timeout": 240.0
+      },
+      "actual_inputs": [
+        {
+          "input_type": "brief",
+          "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+          "artifact_type": "brief",
+          "version": 1,
+          "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+        },
+        {
+          "input_type": "facts",
+          "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+          "artifact_type": "facts",
+          "version": 1,
+          "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+        },
+        {
+          "input_type": "art_direction",
+          "artifact_id": "ea9422a4346c4149a0409e037445d1b7",
+          "artifact_type": "art_direction",
+          "version": 1,
+          "sha256": "6277f948fd06ab5e1c2de52f407fb53b6328b343f51e15c5090c7e8d309a3c2f",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "720db36e55ba3f464c64dd48f44acbf3798158ccc84674639e7c0d58362c03c2"
+        },
+        {
+          "input_type": "script",
+          "artifact_id": "e12fe8e8382f4f5cafaae1a1092da813",
+          "artifact_type": "script.json",
+          "version": 3,
+          "sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+          "frozen": true,
+          "creator_task": "attribution_head_writer",
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "script_text"
+          },
+          "projected_value_sha256": "72d25cba99725204d9207d747cc78ec0021bcada0c89a16481c647e3ed543e6b"
+        }
+      ],
+      "dependencies": [
+        {
+          "task_id": "attribution_head_writer",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "e12fe8e8382f4f5cafaae1a1092da813",
+              "version": 3,
+              "sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0"
+            },
+            {
+              "id": "8eebb4beadd3472bb31c53ef2fae2e89",
+              "version": 3,
+              "sha256": "d559e0ccfb68e0631d0750d402d4e5dd9aba4942761999786cc745473592383d"
+            }
+          ]
+        },
+        {
+          "task_id": "revision_1_storyboard_director",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "dcba425c56484d4d9e111a51d1442ddb",
+              "version": 2,
+              "sha256": "4f557a21d1519d4c7f28ad1d28764ca8d1110d0d7f7834cc9380387e81c8f61d"
+            }
+          ]
+        },
+        {
+          "task_id": "revision_1_content_reviewer",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "17418d59054c423181b51e8124da4415",
+              "version": 2,
+              "sha256": "e6919f6ceb4159fe17ff384af02e5eb4b5777d52f574f0d215467304124b89c1"
+            }
+          ]
+        }
+      ],
+      "effective_read_timeout": 180,
+      "request_parameters": {
+        "task_id": "b7662a31c7ae47c5a15e2ffabdd54402",
+        "protocol": "chat",
+        "parameters": {
+          "model": "gpt-5.6-sol",
+          "max_tokens": 1536
+        },
+        "requested_output_tokens": 1536,
+        "read_timeout": 180.0,
+        "task_timeout": 240.0,
+        "checked_before_submission": true
+      },
+      "evidence_hashes": {
+        "attempt.json": "5d619b90e3d85a77411fd6e04751b85c580718df70774884d93f4fa2a368dd09",
+        "candidate-output.json": "803950d18b972048effd5cb98350b664acdb4e121230759ae4a6823ac718286f",
+        "events.jsonl": "e6919200904de1672e18c8fbb481fcbd2dd0c1c663cf6933a39cadff2caf4e45",
+        "original-response.json": "3a3c84b01d67abc6d03833b8d56661ed2c33a2a0a9e1ff6191cabe5c1889a8e1",
+        "provider-response.json": "619e97ee889941c78a600f7816ca4d094c81997c4e7d31b156b5647116e13ced",
+        "request-parameters.json": "8e7a39741e90c8879fcd5182c2883df7fd641c114451027f733e120585b9c337",
+        "result.json": "fba955b568456f87d0236a7af2e1912422d5123fd274867a844fa3962e295d18",
+        "validated-output.json": "ab68365e6b8b45838ceee13ce1c6c7c824045999fe966e929d158a513f5a4fe9"
+      },
+      "raw_response_available": true
+    },
+    {
+      "task_id": "c11_preproduction_review",
+      "status": "blocked_model",
+      "attempt_id": "a0d6ea3887e9492796b77e77fa80ad5f",
+      "calls_started": 1,
+      "result": {
+        "actual_model_id": "gpt-5.6-sol",
+        "artifacts": [],
+        "duration": 61.17099999997299,
+        "error": {
+          "category": "network_timeout",
+          "code": "MODEL_UNAVAILABLE",
+          "exception_chain": [
+            "ReadTimeout",
+            "ReadTimeout",
+            "TimeoutError",
+            "CancelledError",
+            "SSLWantReadError"
+          ],
+          "http_status": null,
+          "request_id": null,
+          "retry_suggestion": "Explicit bounded retry after inspection",
+          "summary": "network_timeout",
+          "timeout_phase": "read"
+        },
+        "evidence_source": "real",
+        "provider": "relay_08f53a09",
+        "role_id": "content_reviewer",
+        "status": "unavailable",
+        "summary": "",
+        "task_id": "a0d6ea3887e9492796b77e77fa80ad5f",
+        "usage": {
+          "cost": null
+        },
+        "validation_result": {
+          "passed": false
+        },
+        "warnings": []
+      },
+      "pre_execution_preview": {
+        "production_id": "39f058e1af684dc993da664c228b3684",
+        "task_id": "c11_preproduction_review",
+        "attempt_number": 1,
+        "plan_hash": "144823a261fb45642d940fe56e60d1f313315d61d423f6261a3699be7cac3e8f",
+        "task_hash": "edb96bcdeccc8adbd03b038c0d5fa992df38a4b975bee424e07774eabb2c0b8f",
+        "model": {
+          "alias": "gpt_content_reviewer",
+          "provider": "relay_08f53a09",
+          "actual_model_id": "gpt-5.6-sol",
+          "protocol": "chat",
+          "fingerprint": "03e775717e6c7c231468b35455ffd6c28361d45728b9acf485d12193ecb680b2",
+          "role_hash": "a67e5069fb050b851e4bebc27179c412a007b32ede42e2e08ddddb940bd35370",
+          "prompt_hash": "16293550577af784ba4466acacd88c611db09d0022cab5dbbee34da84801ef9c"
+        },
+        "max_calls": 1,
+        "output_budget": 2048,
+        "timeout": 120.0,
+        "authorization_scope": "default",
+        "evidence_source": "real",
+        "execution_scope": "single_task",
+        "inputs_signature": "9b6abaa723f9655d7ed2a5177024fb8dd536e4903611b45efe7f4f80dc2ed466"
+      },
+      "actual_inputs": [
+        {
+          "input_type": "brief",
+          "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+          "artifact_type": "brief",
+          "version": 1,
+          "sha256": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "76889fd55fefccc56f7bd02957d6378548a7b7b511163182b89b9eb94f8616d7"
+        },
+        {
+          "input_type": "facts",
+          "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+          "artifact_type": "facts",
+          "version": 1,
+          "sha256": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "30201871c07c129e9f90198cb842717ddd4c87bd7119805ea441b2d858744245"
+        },
+        {
+          "input_type": "evidence",
+          "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+          "artifact_type": "evidence",
+          "version": 1,
+          "sha256": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+          "frozen": true,
+          "creator_task": null,
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "identity"
+          },
+          "projected_value_sha256": "de56624598f65b24ec3154c74a7e7c6f6c6c69329325b8afa48e64a8586e605e"
+        },
+        {
+          "input_type": "script",
+          "artifact_id": "e12fe8e8382f4f5cafaae1a1092da813",
+          "artifact_type": "script.json",
+          "version": 3,
+          "sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+          "frozen": true,
+          "creator_task": "attribution_head_writer",
+          "projection": {
+            "select": [],
+            "fields": [],
+            "adapter": "script_text"
+          },
+          "projected_value_sha256": "72d25cba99725204d9207d747cc78ec0021bcada0c89a16481c647e3ed543e6b"
+        }
+      ],
+      "dependencies": [
+        {
+          "task_id": "attribution_head_writer",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "e12fe8e8382f4f5cafaae1a1092da813",
+              "version": 3,
+              "sha256": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0"
+            },
+            {
+              "id": "8eebb4beadd3472bb31c53ef2fae2e89",
+              "version": 3,
+              "sha256": "d559e0ccfb68e0631d0750d402d4e5dd9aba4942761999786cc745473592383d"
+            }
+          ]
+        },
+        {
+          "task_id": "c11_storyboard_recovery",
+          "status": "completed",
+          "artifact_versions": [
+            {
+              "id": "8f9483cbbfc44149866af5eab6fa7fde",
+              "version": 4,
+              "sha256": "cf4f5351621a83caa89f18e7b83be5ad84ea06dd124564ad686d385e7760be52"
+            }
+          ]
+        }
+      ],
+      "effective_read_timeout": 60.0,
+      "request_parameters": {
+        "task_id": "a0d6ea3887e9492796b77e77fa80ad5f",
+        "protocol": "chat",
+        "parameters": {
+          "model": "gpt-5.6-sol",
+          "max_tokens": 2048
+        },
+        "requested_output_tokens": 2048,
+        "read_timeout": null,
+        "task_timeout": 120.0,
+        "checked_before_submission": true
+      },
+      "evidence_hashes": {
+        "attempt.json": "8b3295f5359653b7887be66088d1ba526eb4e14455531a19ce00bb117c6979b6",
+        "events.jsonl": "224b566fb6ab7c9ee1e255851cd4ab0d4fe16e17fe61e7025cc9d867dbeb24a4",
+        "request-parameters.json": "240a2157930778819daeef9f4096386e6bc0b85711986125871ca6bf5fe358fa",
+        "result.json": "dcbc637756de1af4179547d56f495027cb6c4a63f55c09956aae610c5fbc44fc"
+      },
+      "raw_response_available": false
+    }
+  ]
+}

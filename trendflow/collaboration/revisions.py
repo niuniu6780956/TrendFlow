@@ -9,7 +9,7 @@ from ..agents.base import AgentBlocked
 
 
 def cycle_for(store, pid, tid):
-    return next((c for c in (store.body(pid).get('revision_cycles', [])+store.body(pid).get('recovery_exceptions', [])+store.body(pid).get('special_revisions', []))
+    return next((c for c in (store.body(pid).get('revision_cycles', [])+store.body(pid).get('recovery_exceptions', [])+store.body(pid).get('special_revisions', [])+store.body(pid).get('execution_recoveries', []))
                  if tid in c['task_ids']), None)
 
 
@@ -162,6 +162,14 @@ def check_inputs(scheduler, pid, spec, records):
         from .artifacts import file_hash
         if any(file_hash(folder/name)!=expected for name,expected in cycle['failure_receipts'].items()):
             raise ValueError('Historical failure evidence changed')
+    if cycle and cycle.get('kind')=='storyboard_recovery_c11':
+        attempt=next(a for a in scheduler.store.attempts(pid,'attribution_storyboard_director') if a['id']==cycle['failed_attempt_id'])
+        folder=Path(attempt['workspace'])/'agents'/attempt['id']
+        from .artifacts import file_hash
+        if any(file_hash(folder/name)!=expected for name,expected in cycle['failure_hashes'].items()):raise ValueError('Old timeout receipt changed')
+        for source in cycle['sources']:
+            artifact,_=scheduler.artifacts.verify(pid,source['id'])
+            if artifact['content_hash']!=source['sha256']:raise ValueError('C.11 manuscript changed')
     pending = [r['artifact_id'] for r in records]
     checked = set()
     while pending:
@@ -233,6 +241,12 @@ def publish(scheduler, pid, spec, paths, records, evidence_source):
             scheduler.store.put(pid, body)
             scheduler.store.event(pid, 'revision_dependents_invalidated', '新稿版本已登记，旧稿、分镜及审核仅供历史查看。',
                                   spec.task_id, affected_tasks=cycle['affected_tasks'])
+        if cycle and cycle.get('kind')=='storyboard_recovery_c11' and spec.role_id=='storyboard_director':
+            body=scheduler.store.body(pid)
+            body['superseded_tasks']=list(dict.fromkeys([*body.get('superseded_tasks',[]),*cycle['retired_failed_tasks']]))
+            body['superseded_artifacts']=list(dict.fromkeys([*body.get('superseded_artifacts',[]),*cycle['affected_artifacts']]))
+            scheduler.store.put(pid,body)
+            scheduler.store.event(pid,'storyboard_recovery_published','独立恢复分镜已登记，旧超时收据及文稿保持。',spec.task_id)
     return result
 
 

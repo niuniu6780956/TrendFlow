@@ -1,0 +1,40 @@
+{
+  "initial_timeout_and_stages": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 30.26
+  },
+  "related_recovery_tts_revision_and_stage_regression": {
+    "passed": 61,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 103.23,
+    "files": [
+      "test_tts_c11.py",
+      "test_recovery_c11.py",
+      "test_minimax_voice.py",
+      "test_revision_cycle_c7.py",
+      "test_recovery_c9.py",
+      "test_review_stages_c10.py",
+      "test_preproduction_c8.py",
+      "test_usage_recovery.py"
+    ]
+  },
+  "final_recovery_and_tts": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 8.67
+  },
+  "evidence": "offline fixtures/Mock; synthetic PCM measurement is not production narration. Real gateway calls separately reported.",
+  "node": "unchanged, not rerun",
+  "full_python_suite": "not rerun; only modified/relevant modules tested",
+  "public_submission_checks": {
+    "files": 16,
+    "gitleaks": "no leaks found",
+    "known_gateway_tts_github_secrets": "no exact matches",
+    "private_paths_in_new_evidence": "none",
+    "scope": "new staged files; not a repeated full-history audit"
+  }
+}

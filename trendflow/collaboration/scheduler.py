@@ -37,6 +37,9 @@ class Scheduler:
 
     def preview(self,pid,tid,*,single_task=False,next_retry=False,attempt_output_budget=None,attempt_read_timeout=None,attempt_timeout=None):
         row=self.store.task(pid,tid);body=self.store.body(pid);spec=row['spec']
+        if (single_task and spec['stage']=='storyboard_recovery_c11'
+            and attempt_read_timeout is None and attempt_timeout is None):
+            attempt_read_timeout=180;attempt_timeout=240
         value={'production_id':pid,'task_id':tid,'attempt_number':row['next_attempt'],
             'plan_hash':body['plan_hash'],'task_hash':digest(spec),'model':self.binding(spec),
             'max_calls':1,'output_budget':spec['output_budget'],'timeout':spec['timeout'],
@@ -51,16 +54,21 @@ class Scheduler:
             value.update(attempt_output_budget=attempt_output_budget,output_budget=attempt_output_budget)
         if attempt_read_timeout is not None or attempt_timeout is not None:
             role=self.registry.get(spec['role_id'])
-            if (not single_task or spec['role_id']!='content_reviewer'
+            scoped_storyboard=spec['role_id']=='storyboard_director' and spec['stage']=='storyboard_recovery_c11'
+            if (not single_task or (spec['role_id']!='content_reviewer' and not scoped_storyboard)
                 or type(attempt_read_timeout) not in (int,float) or type(attempt_timeout) not in (int,float)
                 or not 0<attempt_read_timeout<attempt_timeout<=min(role.timeout,1800)):
                 raise ValueError('Explicit review attempt timeouts must fit the existing role deadline')
+            if scoped_storyboard and (attempt_read_timeout,attempt_timeout)!=(180,240):
+                raise ValueError('C.11 recovery is limited to read 180 and task 240 seconds')
             value.update(attempt_read_timeout=float(attempt_read_timeout),attempt_timeout=float(attempt_timeout),timeout=float(attempt_timeout))
         return value
 
     def authorize(self,pid,tid,expected,*,paid=False,codex=False,media_ids=(),network=False,retry_transient=False,reference_hashes=()):
         with self.store.transaction():
             row=self.store.task(pid,tid)
+            if row['spec']['stage']=='storyboard_recovery_c11' and expected.get('execution_scope')!='single_task':
+                raise ValueError('C.11 recovery requires a single-task grant')
             if row['status'] in TERMINAL|{'running'}:raise ValueError('Task requires explicit retry operation or is terminal')
             preview=self.preview(pid,tid,single_task=expected.get('execution_scope')=='single_task',attempt_output_budget=expected.get('attempt_output_budget'),attempt_read_timeout=expected.get('attempt_read_timeout'),attempt_timeout=expected.get('attempt_timeout'))
             if expected!=preview:raise ValueError('Authorization must match current reviewed preview exactly')

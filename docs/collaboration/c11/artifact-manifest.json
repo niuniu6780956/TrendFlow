@@ -1,0 +1,386 @@
+[
+  {
+    "artifact_id": "6cc0d4e800e8425098fcda8f58e4f1ee",
+    "artifact_type": "brief",
+    "version": 1,
+    "slot": "ada/brief",
+    "content_hash": "092fa1f230684cc0abe9996b75c8915a1ceb9913f33fe87e0101fd6409152354",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "a5f4b718239b498e84ffeb216c64cb14",
+    "artifact_type": "facts",
+    "version": 1,
+    "slot": "ada/facts",
+    "content_hash": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "44a0604e7950499aa00dadd25ea94fea",
+    "artifact_type": "evidence",
+    "version": 1,
+    "slot": "ada/evidence",
+    "content_hash": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "532fa5ccc7d54b3fbbae5743b19dcf78",
+    "artifact_type": "story",
+    "version": 1,
+    "slot": "ada/story",
+    "content_hash": "c4b9699b2125afdf2d137474de791210ad543260f781b87427fe6f8ad4e2bba6",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "ea9422a4346c4149a0409e037445d1b7",
+    "artifact_type": "art_direction",
+    "version": 1,
+    "slot": "ada/art_direction",
+    "content_hash": "6277f948fd06ab5e1c2de52f407fb53b6328b343f51e15c5090c7e8d309a3c2f",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "26210fb25d59473b96716ffa6136b42d",
+    "artifact_type": "hook-options.json",
+    "version": 1,
+    "slot": "hook_director/hook-options.json",
+    "content_hash": "d598a95cfd6f95df309e3b572bebd1c8ee2480dca28c60627d87a4e1966ebe37",
+    "creator_role": "hook_director",
+    "creator_task_id": "hook_director",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea"
+    ],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "6df64086d02d482cb2588643ccc786e5",
+    "artifact_type": "hook-plan.json",
+    "version": 1,
+    "slot": "hook_director/hook-plan.json",
+    "content_hash": "e3211d7ff33ed828901ce3058ed99722f9cae241c71dbed95e3a712a4cf40ffb",
+    "creator_role": "hook_director",
+    "creator_task_id": "hook_director",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea"
+    ],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "25cc962ea69f4103ae3a08d15a1b47b1",
+    "artifact_type": "script.json",
+    "version": 1,
+    "slot": "head_writer/script.json",
+    "content_hash": "dcdc9f4ed89b507e38f69e96fa0d7cb374479a62addb7a24c68e3919c0223281",
+    "creator_role": "head_writer",
+    "creator_task_id": "head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "b5dc87391de14dc8b9407df317dfaaff",
+    "artifact_type": "narration.md",
+    "version": 1,
+    "slot": "head_writer/narration.md",
+    "content_hash": "e84c0f7892f7603771a76c726669d753489f816d7112d22824c618ddbbb0a913",
+    "creator_role": "head_writer",
+    "creator_task_id": "head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "cbf489013b5c4051be21acb2e7cae3bd",
+    "artifact_type": "storyboard.json",
+    "version": 1,
+    "slot": "storyboard_director/storyboard.json",
+    "content_hash": "e931c34f6036085a666a7edaa6c79c8d51ce172c1c7b8df20da9699988f325c5",
+    "creator_role": "storyboard_director",
+    "creator_task_id": "storyboard_director",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "ea9422a4346c4149a0409e037445d1b7",
+      "25cc962ea69f4103ae3a08d15a1b47b1"
+    ],
+    "frozen": false,
+    "historical": true
+  },
+  {
+    "artifact_id": "b9bffc5402684d8880184c9db4c239fa",
+    "artifact_type": "content-review.json",
+    "version": 1,
+    "slot": "content_reviewer/content-review.json",
+    "content_hash": "a922fafdc9d06889fefcdc37aa60657da0d31cc3de7def5f3c3ba9d3f416d860",
+    "creator_role": "content_reviewer",
+    "creator_task_id": "content_reviewer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "25cc962ea69f4103ae3a08d15a1b47b1"
+    ],
+    "frozen": false,
+    "historical": true
+  },
+  {
+    "artifact_id": "98e5c079a8f3438598413b85614fc636",
+    "artifact_type": "script.json",
+    "version": 2,
+    "slot": "head_writer/script.json",
+    "content_hash": "37516875d8825d401b1afa1d160d98e7ac2d4bb6ffbafb86f04bb2eabe33b009",
+    "creator_role": "head_writer",
+    "creator_task_id": "revision_1_head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5",
+      "25cc962ea69f4103ae3a08d15a1b47b1",
+      "b5dc87391de14dc8b9407df317dfaaff",
+      "b9bffc5402684d8880184c9db4c239fa",
+      "cbf489013b5c4051be21acb2e7cae3bd"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "2e6a3746c28d45cca7dbcc46a8dd4671",
+    "artifact_type": "narration.md",
+    "version": 2,
+    "slot": "head_writer/narration.md",
+    "content_hash": "c37fde3bab5f4af538c66130d07ae27dc9b7f1ac605cfbadde174c6507b352b2",
+    "creator_role": "head_writer",
+    "creator_task_id": "revision_1_head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5",
+      "25cc962ea69f4103ae3a08d15a1b47b1",
+      "b5dc87391de14dc8b9407df317dfaaff",
+      "b9bffc5402684d8880184c9db4c239fa",
+      "cbf489013b5c4051be21acb2e7cae3bd"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "dcba425c56484d4d9e111a51d1442ddb",
+    "artifact_type": "storyboard.json",
+    "version": 2,
+    "slot": "storyboard_director/storyboard.json",
+    "content_hash": "4f557a21d1519d4c7f28ad1d28764ca8d1110d0d7f7834cc9380387e81c8f61d",
+    "creator_role": "storyboard_director",
+    "creator_task_id": "revision_1_storyboard_director",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "ea9422a4346c4149a0409e037445d1b7",
+      "98e5c079a8f3438598413b85614fc636"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "17418d59054c423181b51e8124da4415",
+    "artifact_type": "content-review.json",
+    "version": 2,
+    "slot": "content_reviewer/content-review.json",
+    "content_hash": "e6919f6ceb4159fe17ff384af02e5eb4b5777d52f574f0d215467304124b89c1",
+    "creator_role": "content_reviewer",
+    "creator_task_id": "revision_1_content_reviewer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "98e5c079a8f3438598413b85614fc636",
+      "2e6a3746c28d45cca7dbcc46a8dd4671",
+      "dcba425c56484d4d9e111a51d1442ddb"
+    ],
+    "frozen": true,
+    "historical": true
+  },
+  {
+    "artifact_id": "083c4d0483464046be74b131028065b8",
+    "artifact_type": "storyboard.json",
+    "version": 3,
+    "slot": "storyboard_director/storyboard.json",
+    "content_hash": "2047c795b9ff78478cb62a7d34377803cdc62fbc1976849aa610f6491d1705e9",
+    "creator_role": "storyboard_director",
+    "creator_task_id": "recovery_1_storyboard_director",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "ea9422a4346c4149a0409e037445d1b7",
+      "98e5c079a8f3438598413b85614fc636",
+      "dcba425c56484d4d9e111a51d1442ddb",
+      "17418d59054c423181b51e8124da4415"
+    ],
+    "frozen": false,
+    "historical": true
+  },
+  {
+    "artifact_id": "172ee7e2867b43f5ab8364881883ea9d",
+    "artifact_type": "content-review.json",
+    "version": 3,
+    "slot": "content_reviewer/content-review.json",
+    "content_hash": "b9e1d74d32f1fb3929cc9618fd332caac6c51054750b6422611eac32c28dd9d5",
+    "creator_role": "content_reviewer",
+    "creator_task_id": "recovery_1_content_reviewer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "98e5c079a8f3438598413b85614fc636",
+      "2e6a3746c28d45cca7dbcc46a8dd4671",
+      "083c4d0483464046be74b131028065b8"
+    ],
+    "frozen": false,
+    "historical": true
+  },
+  {
+    "artifact_id": "e12fe8e8382f4f5cafaae1a1092da813",
+    "artifact_type": "script.json",
+    "version": 3,
+    "slot": "head_writer/script.json",
+    "content_hash": "3ca9f493c9accdf332a005723789a0b1290533a478f56781561a9999059cecd0",
+    "creator_role": "head_writer",
+    "creator_task_id": "attribution_head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5",
+      "98e5c079a8f3438598413b85614fc636",
+      "2e6a3746c28d45cca7dbcc46a8dd4671",
+      "083c4d0483464046be74b131028065b8",
+      "172ee7e2867b43f5ab8364881883ea9d"
+    ],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "8eebb4beadd3472bb31c53ef2fae2e89",
+    "artifact_type": "narration.md",
+    "version": 3,
+    "slot": "head_writer/narration.md",
+    "content_hash": "d559e0ccfb68e0631d0750d402d4e5dd9aba4942761999786cc745473592383d",
+    "creator_role": "head_writer",
+    "creator_task_id": "attribution_head_writer",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "44a0604e7950499aa00dadd25ea94fea",
+      "532fa5ccc7d54b3fbbae5743b19dcf78",
+      "6df64086d02d482cb2588643ccc786e5",
+      "98e5c079a8f3438598413b85614fc636",
+      "2e6a3746c28d45cca7dbcc46a8dd4671",
+      "083c4d0483464046be74b131028065b8",
+      "172ee7e2867b43f5ab8364881883ea9d"
+    ],
+    "frozen": true,
+    "historical": false
+  },
+  {
+    "artifact_id": "6d9d22cbbb2f44f7915c70a4138720cd",
+    "artifact_type": "assets",
+    "version": 1,
+    "slot": "c10-input/assets",
+    "content_hash": "d4d191596931aa292e5a62c13afdb0a5caea564873847cb0ec97845b8a5c9c87",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [
+      "e12fe8e8382f4f5cafaae1a1092da813"
+    ],
+    "frozen": false,
+    "historical": false
+  },
+  {
+    "artifact_id": "90cff7cc910d4ebf8c566b9424f2270a",
+    "artifact_type": "music_analysis",
+    "version": 1,
+    "slot": "c10-input/music_analysis",
+    "content_hash": "0e9b84f1389ee691a44056d807574177f47b423c8fc7393a191d8be4b1fd8d9c",
+    "creator_role": "user",
+    "creator_task_id": null,
+    "parent_artifact_ids": [
+      "e12fe8e8382f4f5cafaae1a1092da813"
+    ],
+    "frozen": false,
+    "historical": false
+  },
+  {
+    "artifact_id": "8722a6c3c5114f6e985c72d51fa3e302",
+    "artifact_type": "video",
+    "version": 1,
+    "slot": "c10-input/host-preview-video",
+    "content_hash": "6cbf543427993ad76ddad1c3741935d98e23c911868c4956f223db4f45c09416",
+    "creator_role": "host_technical_preview",
+    "creator_task_id": null,
+    "parent_artifact_ids": [
+      "e12fe8e8382f4f5cafaae1a1092da813"
+    ],
+    "frozen": false,
+    "historical": false
+  },
+  {
+    "artifact_id": "8f9483cbbfc44149866af5eab6fa7fde",
+    "artifact_type": "storyboard.json",
+    "version": 4,
+    "slot": "storyboard_director/storyboard.json",
+    "content_hash": "cf4f5351621a83caa89f18e7b83be5ad84ea06dd124564ad686d385e7760be52",
+    "creator_role": "storyboard_director",
+    "creator_task_id": "c11_storyboard_recovery",
+    "parent_artifact_ids": [
+      "6cc0d4e800e8425098fcda8f58e4f1ee",
+      "a5f4b718239b498e84ffeb216c64cb14",
+      "ea9422a4346c4149a0409e037445d1b7",
+      "e12fe8e8382f4f5cafaae1a1092da813",
+      "083c4d0483464046be74b131028065b8"
+    ],
+    "frozen": false,
+    "historical": false
+  }
+]

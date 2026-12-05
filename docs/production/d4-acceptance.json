@@ -1,0 +1,412 @@
+{
+  "phase": "V0.5.5-D.4",
+  "baseline": "11f30bef99c2c9e7a1ce048db6d7011785b7f85a",
+  "grade": "local_engineering_fixture_candidate",
+  "publication": "blocked",
+  "video": {
+    "path": "reports/production/d4-multichapter/project/compositions/v2-7ed0090d7b/out/final.mp4",
+    "sha256": "a0cec8f0e8678454868e518083329b9dcf328b594ec04d7dcfe083db8ed444ac",
+    "requested_duration": 36,
+    "decoded_container_duration": 36.02,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "diagnostic_decoded_frames": 1081,
+    "normal_qa_passed": true,
+    "checks": {
+      "all_video_frames_decoded": true,
+      "audio": true,
+      "caption_bounds": true,
+      "caption_order": true,
+      "caption_text_complete": true,
+      "decoded_narration_and_mix_consistency": true,
+      "duration": true,
+      "fps": true,
+      "frames": true,
+      "locked_voice_unchanged": true,
+      "measured_loudness": true,
+      "no_full_black_frames": true,
+      "no_sustained_black": true,
+      "page_runtime": true,
+      "production_files": true,
+      "provider_timing_matches_script": true,
+      "shot_timeline_contiguous": true,
+      "size": true,
+      "speech_fits_video": true,
+      "subtitle_geometry_and_exact_text": true,
+      "true_peak": true
+    },
+    "integrated_lufs": "-14.65",
+    "true_peak_dbtp": "-1.72",
+    "subtitle_path": "reports/production/d4-multichapter/project/compositions/v2-7ed0090d7b/narration/captions.srt"
+  },
+  "chapters": [
+    {
+      "id": "ch001",
+      "duration": 12.0,
+      "offset": 0,
+      "baseline_version": 3,
+      "final_version": 3,
+      "baseline_sha256": "8a62b2eb81e8d1d03f22edbe8c9bd748f4f3415b694cf75a645aacb23b25ee3e",
+      "final_sha256": "8a62b2eb81e8d1d03f22edbe8c9bd748f4f3415b694cf75a645aacb23b25ee3e",
+      "unchanged_cache": true,
+      "normal_qa": true,
+      "locked_voice_sha256": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+      "applied_assets": 0,
+      "candidate_retrieval_records": 5
+    },
+    {
+      "id": "ch002",
+      "duration": 12.0,
+      "offset": 12.0,
+      "baseline_version": 4,
+      "final_version": 5,
+      "baseline_sha256": "4d6ed2cd5ebb572e68868b548e64ee49893a5f2767ace6d04eee3cc7efae3135",
+      "final_sha256": "75db7e88d27d1471b72cb50f970477802dbfd47de25956a6edb7a58162bc790e",
+      "unchanged_cache": false,
+      "normal_qa": true,
+      "locked_voice_sha256": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+      "applied_assets": 0,
+      "candidate_retrieval_records": 4
+    },
+    {
+      "id": "ch003",
+      "duration": 12.0,
+      "offset": 24.0,
+      "baseline_version": 4,
+      "final_version": 4,
+      "baseline_sha256": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091",
+      "final_sha256": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091",
+      "unchanged_cache": true,
+      "normal_qa": true,
+      "locked_voice_sha256": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+      "applied_assets": 0,
+      "candidate_retrieval_records": 4
+    }
+  ],
+  "resume": {
+    "chapter_cache_hits": 3,
+    "composition_cache_hit": true,
+    "new_model_calls": 0
+  },
+  "components": {
+    "count": 13,
+    "real_chrome_determinism": true,
+    "cases": [
+      {
+        "chapter": "ch001",
+        "shot": "S01",
+        "component": "dynamic_title",
+        "times": [
+          0.6,
+          1.2,
+          1.7999999999999998
+        ],
+        "hashes": [
+          "12581a75d0461b4e9277558f4a4e67ed65ba3be78b2f513de7802b75dd666fe6",
+          "e3239c3ad3e1b91594838d0edfa11149b75e54b4076a5d819b76dddc04822547",
+          "d5724959d452ec804a59bf28d6f2d52f2ca34dba6c660cc2ff1f6455c51b1b48"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch001",
+        "shot": "S02",
+        "component": "chapter_open",
+        "times": [
+          3,
+          3.5999999999999996,
+          4.199999999999999
+        ],
+        "hashes": [
+          "8e1aac3653b2d411ad31b25490de511d1e73c1658ca41c52d4d605c97e84a08e",
+          "168089de627fc791907ff7ccb900c8b34d4d99d1bb2431edac62af1c3556eeee",
+          "fa687f562a44cbf7600cf5db3ef411f0d3a4313c35ab1fbc97d1673b6a9c3d00"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch001",
+        "shot": "S03",
+        "component": "text_reveal",
+        "times": [
+          5.4,
+          6,
+          6.6
+        ],
+        "hashes": [
+          "32ff693d802ffe6f318b5cfeb934f57a31c6789ffef1e1496f3779452959e831",
+          "d649b41012caadd41b953fd460ecbf7f77c5b01ff10c13a3e44ea58542f3ac4d",
+          "2d4efc5eb426d7bd9dc331357af77846dc5b150c2fe520dd700e2d76f29977b0"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch001",
+        "shot": "S04",
+        "component": "number_roll",
+        "times": [
+          7.8,
+          8.4,
+          9
+        ],
+        "hashes": [
+          "d3908704da0c95d44c5161d2aa8fd5b193a3b795e5dccb3b4a746cc92d48f3f6",
+          "a38cd5612ff59f515ffe72a3ce89ccc2edb6493b7f6f2efda98bab70c17a4d85",
+          "29077ad0a2fbd796baafb7f1b2c14607b37558a685e0de1abe817bfc186517ff"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch001",
+        "shot": "S05",
+        "component": "image_motion",
+        "times": [
+          10.2,
+          10.8,
+          11.4
+        ],
+        "hashes": [
+          "202727a4f6c2946901e2d4a8641059e6784e8c78c9af2213ed3605479226ec07",
+          "15fbf85413b6765e4eddc972b8b73b7ab8b959b67ec2a523147650b49dc47798",
+          "edbf3c5f9276675bad235d46c1879e9a3cdea494fab6e191588bc6624c8e7d5e"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch002",
+        "shot": "S01",
+        "component": "timeline",
+        "times": [
+          0.75,
+          1.5,
+          2.25
+        ],
+        "hashes": [
+          "a195f95b44fbb97cb777ff101292e0185c0d04774612b2076fd7bcabc3801c8e",
+          "6933bca076798b4c682d7d445954df395f1a91ac614320b85794d2bd6e094420",
+          "0242f1f726877ac0c705d2c644c066ab937f8c25c5b5e06ce5150b556f356575"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch002",
+        "shot": "S02",
+        "component": "chart",
+        "times": [
+          3.75,
+          4.5,
+          5.25
+        ],
+        "hashes": [
+          "283f9927f70159e7851a83c1ff0be8caf2572c4bee04594a5227751de2b22857",
+          "9b411cd36b582ad7f47ad76fe7dda40740d5bf38acb9e11274d4b7b5fcfc36da",
+          "b7173216980107f19e19204c75d1c0c706e42856006ba2f8b823e1abec65e06c"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch002",
+        "shot": "S03",
+        "component": "flowchart",
+        "times": [
+          6.75,
+          7.5,
+          8.25
+        ],
+        "hashes": [
+          "1fce29eb7c353b1fac41a18c326e35aad4d8547c916d4941f120b06568f5e93d",
+          "e9bd0569f5dea6bb705cc1e3ebd7a679bd371f5123b01574b780e28e27ba6197",
+          "913739b3f0d001e589c6fc9c40c698a6eff94bb91ec6d6bd5ae655f6090279be"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch002",
+        "shot": "S04",
+        "component": "comparison",
+        "times": [
+          9.75,
+          10.5,
+          11.25
+        ],
+        "hashes": [
+          "eec770330618519253379adb7cd6c5e2e5ca00fff36612140fc703b04c670d4d",
+          "192af1a4b26b104019277b38365e2f7a91b388fd6b985f275d48fbed1a8978b0",
+          "32718f47a48cfd1ce07d5b052fce5dcc3697120d8a2e7c572cd6c553c41dee9a"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch003",
+        "shot": "S01",
+        "component": "code_demo",
+        "times": [
+          0.75,
+          1.5,
+          2.25
+        ],
+        "hashes": [
+          "5fc308daefdb0dd9135578b62b52adcbaff0ef4da0a8aff9fe5d16da60f58596",
+          "064a2e54b77acc4783b3ffe621f40b66246a03a9d1da887bc7c4a7cebcb703e1",
+          "d641d914e111a09e2c988c5d61c76184542cba705b025ced0bafdb1a5ebb8067"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch003",
+        "shot": "S02",
+        "component": "transition",
+        "times": [
+          3.75,
+          4.5,
+          5.25
+        ],
+        "hashes": [
+          "0315c4c612e4c2b7d38d5ebf523eb06a017227be12c03ccdab75b42a432e0cf0",
+          "45e558531d86b7cdc3bcd271788245af652bb32bac25e66c3a402171f65131a9",
+          "61a5050765e6eda02592db7ed2acfb3913c75ec25591db00dba272420189af53"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch003",
+        "shot": "S03",
+        "component": "background",
+        "times": [
+          6.75,
+          7.5,
+          8.25
+        ],
+        "hashes": [
+          "819f0be7b96b2b45ce5005dc096081e8f60ae57b829912e834bcf78f1735ad67",
+          "1e0680e9a8f3821f391c885831401d9893ec3e877ac73ae448fdb423bb7fb1a6",
+          "a742765042874c015f9f9bd36667faf50e6ef277142e21ab106a883eeba33713"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      },
+      {
+        "chapter": "ch003",
+        "shot": "S04",
+        "component": "subtitle_safe",
+        "times": [
+          9.75,
+          10.5,
+          11.25
+        ],
+        "hashes": [
+          "e698c9e259ec6eb7d99feafb6e748b4aa2a113a3986062df473b7c0f53e49358",
+          "6bf4ff12d7126c8bed9f024b23d0968cc5f9e6aa257e1ea70d06ba7b5b4de5ec",
+          "2c2f6eb54752d633f32e12fd29569f9a64d1e1eef8da00b87ce4fa0fe8cbd384"
+        ],
+        "source_sha256": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+        "passed": true
+      }
+    ],
+    "status": "candidate_not_user_approved"
+  },
+  "memory": {
+    "backend_evidence": [
+      "e5-9888b6fad7033c928c950e903761e181e467d9cf7bc06498df428dc70f7d8f39",
+      "keyword_only_explicit"
+    ],
+    "ranking_changed": true,
+    "before_selected": {
+      "id": "edd50f373fc4477ebc1e9bf30572f54f",
+      "version": 1,
+      "sha256": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+      "selection_score": 1.08
+    },
+    "after_selected": {
+      "id": "034256fc8f99464caef7c790e65a6922",
+      "version": 1,
+      "sha256": "6b2e6d2c33db072c8eacb6ce0a6367f31b1676224e13d360c076801f97539f4a",
+      "selection_score": 0.88
+    },
+    "before_quality": 0.0,
+    "after_quality": -0.3,
+    "feedback_source": "historical actual C.13 V1 negative feedback, no new D.4 user opinion",
+    "rating": null,
+    "persistent_preference_created": false,
+    "unknown_license_blocked": true,
+    "deduplication": true,
+    "real_local_analysis_cases": 4
+  },
+  "entry_acceptance": {
+    "voice_multichapter": "real 36 second render passed",
+    "source": {
+      "status": "test_fixture_candidate",
+      "normal_qa": true,
+      "duration": 10.0
+    },
+    "video": "video_ready_for_review",
+    "research_script_storyboard": "hash/schema/provenance checks and missing-input blocking; no new creative calls"
+  },
+  "history_video_hashes_unchanged": {
+    "c12_v1": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+    "c13_v2": "3f4a469689993aa2e4a4f3d3ff40757e6ad91b00380bdbdd3916b01477e17600",
+    "c13_v3": "6b2e6d2c33db072c8eacb6ce0a6367f31b1676224e13d360c076801f97539f4a"
+  },
+  "usage": {
+    "model_calls": 0,
+    "agent_rounds": 0,
+    "tts_calls": 0,
+    "remote_media_uploads": 0,
+    "new_model_tokens": 0,
+    "new_external_service_charges": 0
+  },
+  "tests": {
+    "python_full_initial": {
+      "passed": 741,
+      "failed": 0,
+      "skipped": 1,
+      "warning": 1
+    },
+    "targeted_final": {
+      "passed": 84,
+      "failed": 0
+    },
+    "d4_special": 27,
+    "node_full": {
+      "passed": 105,
+      "failed": 1,
+      "skipped": 0,
+      "seconds": 326.047,
+      "failure": "editor-model.test.mjs locked voice/path rejection assertion: Windows realpathSync UNKNOWN instead of expected outside error; fail-closed; root cause not established"
+    },
+    "python_full_final": {
+      "passed": 743,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": 1,
+      "seconds": 326.64
+    }
+  },
+  "limits": [
+    "not a fresh complete multi-Agent production",
+    "full-video professional review not executed",
+    "source-code patch and >60 second project not newly real-media verified",
+    "candidate components need explicit user approval before formal reuse",
+    "known Node failure retained",
+    "original C/D.1 channel and professional-role gaps remain"
+  ],
+  "security": {
+    "staged_files": 33,
+    "gitleaks_findings": 0,
+    "known_credential_matches": 0,
+    "private_path_matches": 0,
+    "staged_media_logs_databases": 0
+  }
+}

@@ -8,7 +8,7 @@ from .app import ProductionApp
 
 def add_parser(sub):
     p=sub.add_parser('produce',help='可恢复的主题驱动视频生产入口（默认仅预览）')
-    p.add_argument('operation',choices=['preview','run','resume','status'])
+    p.add_argument('operation',choices=['preview','run','resume','status','revise'])
     p.add_argument('--config',required=True)
     p.add_argument('--topic');p.add_argument('--duration',type=float)
     p.add_argument('--style');p.add_argument('--output-dir');p.add_argument('--voice-id')
@@ -21,11 +21,14 @@ def add_parser(sub):
         p.add_argument('--budget-'+group,type=int)
     p.add_argument('--output-tokens',type=int)
     p.add_argument('--creative-root',help='显式接入本地创作记忆库；检索快照绑定任务输入')
+    p.add_argument('--entry-stage',choices=['topic','research','script','storyboard','voice','source','video'])
+    p.add_argument('--imports',dest='import_manifest')
+    p.add_argument('--chapter');p.add_argument('--patch')
     p.add_argument('--allow-paid',action='store_true');p.add_argument('--allow-tts',action='store_true');p.add_argument('--allow-media',action='store_true')
 
 
 def main(args):
-    keys=('topic','duration','style','output_dir','voice_id','width','height','fps','aspect','max_revisions','team','references','requirements')
+    keys=('topic','duration','style','output_dir','voice_id','width','height','fps','aspect','max_revisions','team','references','requirements','entry_stage','import_manifest')
     config=load_config(args.config,**{k:getattr(args,k) for k in keys})
     from .config import Budgets
     budgets=config.budgets.model_dump()
@@ -42,13 +45,20 @@ def main(args):
         print(json.dumps({'config':config.model_dump(),'structure':config.structure(),'cost':'unknown',
             'automatic_retries':0,'max_agent_units':sum(getattr(config.budgets,k) for k in ('content','preproduction','technical','review','revision')),
             'capabilities':{k:runtime.availability(r) for k,r in registry.roles.items()},
-            'long_video':'chapter contracts only; multi-chapter execution not yet accepted'},ensure_ascii=False,indent=2));return
+            'entry_stage':config.entry_stage,'imports':config.import_manifest,
+            'long_video':'bounded local chapter engine; missing Agent/voice inputs block without paid calls'},ensure_ascii=False,indent=2));return
     from ..creative_memory import CreativeLibrary
     memory=CreativeLibrary(args.creative_root) if args.creative_root else None
-    app=ProductionApp(config,resume=args.operation=='resume',allow_paid=args.allow_paid,allow_tts=args.allow_tts,allow_media=args.allow_media,creative_memory=memory)
+    multi=bool(config.import_manifest or config.entry_stage!='topic' or config.duration>config.chapter_seconds)
+    from .service import open_production
+    app=open_production(config,resume=args.operation in ('resume','revise'),creative_memory=memory,allow_paid=args.allow_paid,allow_tts=args.allow_tts,allow_media=args.allow_media)
+    if multi:
+        if args.operation=='revise':
+            if not args.chapter or not args.patch:raise ValueError('Chapter revision requires --chapter and --patch')
+            app.revise(args.chapter,json.loads(Path(args.patch).read_text(encoding='utf8')))
     try:
         result=asyncio.run(app.run())
-        if result['status']=='blocked':raise SystemExit(2)
+        if result['status'].startswith('blocked'):raise SystemExit(2)
     finally:
         app.close()
         if memory:memory.close()

@@ -1,0 +1,15 @@
+{
+  "topic": "多章节本地导入示例",
+  "duration": 36,
+  "chapter_seconds": 18,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "style": "modern_editorial",
+  "team": "reduced",
+  "entry_stage": "voice",
+  "import_manifest": "examples/production/chapters.json",
+  "output_dir": "reports/production/my-chapters",
+  "max_revisions": 2,
+  "budgets": {"content": 0, "preproduction": 0, "technical": 0, "review": 0, "revision": 0, "tts": 0, "output_tokens": 4096}
+}

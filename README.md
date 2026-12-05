@@ -6,7 +6,7 @@
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.5.5-D.1（开发与验收中）。** 用户已确认进入D阶段；C阶段核心视频能力已有真实证据，但并非全部岗位与完整生产验收通过。已新增主题驱动的统一生产CLI、应用层及可恢复阶段流水线；新的30秒项目首个研究请求TLS失败，尚未生成30秒视频，不宣称端到端生产成功。[当前状态](STATUS.md) · [D.1使用与验收](docs/production/D1.md) · [C.13真实记录](docs/collaboration/c13/acceptance.md) · [历史迭代](CHANGELOG.md)
+**当前阶段为 V0.5.5-D.4。** 已接通本地多章节导入、逐章渲染、全局字幕与FFmpeg合成、素材匹配、13类候选组件及用户反馈。统一入口实际生成36秒、1080p/30FPS三章节工程夹具；第二章局部修改后其余两章命中缓存。素材与旁白复用历史真实产物，不是全新24岗生产成片。D.1新主题30秒项目仍保留研究TLS失败记录，C阶段未完成岗位不改为通过。[当前状态](STATUS.md) · [D.4教程与架构](docs/production/D4.md) · [实际验收](docs/production/D4-acceptance.md) · [历史迭代](CHANGELOG.md)
 
 统一入口（默认预览不收费）：
 
@@ -14,7 +14,7 @@ TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗�
 .venv/Scripts/python.exe -m trendflow produce preview --config config/production-examples/30s.json
 ```
 
-`produce run/resume/status`复用现有LangGraph、DAG调度、精确单次许可和ArtifactStore。显式精简团队保留不可用岗位记录，宿主风格/混音不冒充Agent产物；制作前审核通过后才允许真实配音。新配置支持10/30/60秒及长视频章节预览，多章节自动执行仍未验收。真实调用、TTS和完整视频上传分别需要执行开关，详见[D.1教程](docs/production/D1.md)。
+`produce run/resume/status`复用现有LangGraph、DAG调度、精确单次许可和ArtifactStore。显式精简团队保留不可用岗位记录，宿主风格/混音不冒充Agent产物；制作前审核通过后才允许真实配音。D.4支持多阶段产物导入与本地章节执行；缺少真实内容审核、语音或安全认可时明确阻塞。真实调用、TTS和完整视频上传分别需要执行开关，详见[D.1教程](docs/production/D1.md)。
 
 **D.3 Creative Memory本地MVP已实现**：六类创作资产、来源/授权过滤、版本与哈希去重、用户偏好及真实视频反馈、本地E5/关键词检索、有限岗位记忆和候选沉淀。生产可用`--creative-root data/creative`显式接入，快照绑定原任务许可；未确认的模型产物不会自动投产，模型pass不等于用户喜欢。原`trendflow.creative`导演模块保持不变。
 
@@ -24,7 +24,7 @@ TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗�
 .venv/Scripts/python.exe -m trendflow creative preferences list
 ```
 
-本轮使用C.12/C.13实际文件与本地E5验收，未新增付费调用或媒体上传。初始化16条用户明确偏好，个人数据库/素材不上传。D.2章节接口仅离线验证，未声称多章节或记忆驱动成片已通过。[架构与CLI/API](docs/creative-memory/architecture.md) · [真实本地验收与限制](docs/creative-memory/acceptance.md)
+本轮使用C.12/C.13实际文件与本地E5验收，未新增付费调用或媒体上传。初始化16条用户明确偏好，个人数据库/素材不上传。D.4进一步完成真实章节合成、局部缓存、素材反馈排序验证；长期偏好与模型候选依然分别管理。[架构与CLI/API](docs/creative-memory/architecture.md) · [真实本地验收与限制](docs/creative-memory/acceptance.md)
 
 ## 先看实际效果
 
@@ -98,6 +98,7 @@ flowchart TD
 | --- | --- |
 | `trendflow/gateway/`、`trendflow/agents/` | Python、Pydantic、JSON Schema，模型适配、岗位契约与权限 |
 | `trendflow/collaboration/` | LangGraph、SQLite，依赖调度、版本、冻结、恢复与审计 |
+| `trendflow/studio/`、`trendflow/creative_memory/` | 多阶段生产、章节缓存、组件、素材检索与本地用户反馈 |
 | `trendflow/news/` | 新闻采集、ONNX Runtime、向量缓存及候选主题 |
 | `trendflow/app_server.py`、`trendflow/wsl_runtime.py` | 受隔离的 Codex 技术执行入口 |
 | `vendor/motion-showreel-audio/`、`tests/` | Node 工具、渲染与音频检测、离线回归及显式启用的集成测试 |
@@ -108,9 +109,9 @@ flowchart TD
 | 里程碑 | 证据及剩余工作 |
 | --- | --- |
 | A / B 网关与岗位 | 五类协议及 24 岗契约已实现。离线夹具覆盖 Schema、语义约束及权限，不能据此推断实际供应商可用 |
-| C 多模型交接 | 双稿v3与恢复分镜v4正式登记，制作前审核超时。TTS与七岗未执行，6项后置义务持续阻断发布。[本批验收](docs/collaboration/c11/acceptance.md) |
+| C 多模型交接 | C.12真实旁白和10秒视频、C.13新版动画及完整视频审片有实际证据；部分失效岗位和正式合成/QA交接仍未齐。[C.13验收](docs/collaboration/c13/acceptance.md) |
 | C.3–C.5 技术验收 | C.3 完整 Node 106 通过，含真实宿主渲染的 Python 551 通过；C.5 默认 Python 583 通过、1 项显式渲染跳过。各数字对应各自基线。[历史测试](docs/collaboration/c3/acceptance.md) |
-| 接下来 | 新授权恢复制作前审核，通过后按原范围执行尚未消耗的一次MiniMax配音及七岗任务；真实语音决定时长调整。Codex独立技术验收已恢复，C.12待用户另行恢复；C完整验收后再确认D |
+| D.1 / D.3 / D.4 | 统一入口、独立创作记忆、多章节本地工程链路已实现；新主题完整Agent生产、长片全局专业审核及用户美学认可仍分别验收。[D.4证据](docs/production/D4-acceptance.md) |
 
 [参与开发](CONTRIBUTING.md) · [安全报告](SECURITY.md) · [许可与素材](docs/public/licensing.md)
 

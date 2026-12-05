@@ -39,6 +39,8 @@ class ProductionConfig(Strict):
     max_revisions: int = Field(default=2, ge=0, le=2)
     chapter_seconds: float = Field(default=30, ge=10, le=60)
     budgets: Budgets = Field(default_factory=Budgets)
+    entry_stage: Literal['topic','research','script','storyboard','voice','source','video'] = 'topic'
+    import_manifest: str | None = None
     @model_validator(mode='after')
     def valid_request(self):
         a,b=map(int,self.aspect.split(':'))
@@ -48,7 +50,11 @@ class ProductionConfig(Strict):
         return self
 
     @property
-    def signature(self):return digest(self.model_dump())
+    def signature(self):
+        value=self.model_dump()
+        if value['entry_stage']=='topic':value.pop('entry_stage')
+        if value['import_manifest'] is None:value.pop('import_manifest')
+        return digest(value)
 
     def structure(self):
         """Stable chapter clocks; real speech/shot clocks are attached later."""

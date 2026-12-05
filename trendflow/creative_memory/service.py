@@ -122,8 +122,21 @@ class CreativeLibrary:
         from .analysis import analyze
         from ..resource_gate import HeavyWorkGate
         a,p=self.file(aid)
-        with HeavyWorkGate('creative-analysis',timeout=2):analysis=analyze(p,a['metadata']['kind'])
+        with HeavyWorkGate('creative-analysis',timeout=2):
+            analysis=analyze(p,a['metadata']['kind'])
+            from .previews import previews
+            analysis['previews']=previews(p,self.store.root/'previews'/aid/a['sha256'][:16],analysis)
+        analysis['tag_candidates']=[{'tag':'有声视频' if analysis.get('has_video') and analysis.get('has_audio') else '音频' if analysis.get('has_audio') else '本地素材',
+            'origin':'measured_properties','status':'candidate','not_a_semantic_visual_embedding':True}]
         return self.store.save_asset({**a,'analysis':analysis})
+    def ingest(self,path,metadata):
+        a=self.import_file(path,metadata);a=self.analyze(a['id'])
+        if not a['metadata']['description']:
+            description=f"Local {a['metadata']['kind']} file, {a['bytes']} bytes; semantic subject not independently identified"
+            a=self.update(a['id'],{'description':description})
+        results=self.search(a['metadata']['name'],kind=a['metadata']['kind'],production=False,mode='hybrid',limit=1)
+        self.store.audit('asset_ingested',{'id':a['id'],'sha256':a['sha256'],'remote_requests':0,'local_index':results[0]['backend'] if results else 'no match'})
+        return self.describe(a['id'])
     def rate(self,aid,score,*,note,version=None):
         if not 1<=score<=5:raise ValueError('Rating must be1–5')
         a,_=self.file(aid,version);nonsecret(note)

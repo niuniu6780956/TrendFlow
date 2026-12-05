@@ -1,5 +1,5 @@
 """Run the unchanged vendor suite using existing local runtimes, bounded cleanup."""
-import json,os,shutil,subprocess,time
+import argparse,json,os,shutil,subprocess,time
 from pathlib import Path
 from trendflow.config import ROOT
 from trendflow.render_bridge import host_runtime
@@ -20,7 +20,13 @@ def environment():
 
 
 def main():
-    runtime,env=environment();out=ROOT/'reports/c3/node';out.mkdir(parents=True,exist_ok=True)
+    parser=argparse.ArgumentParser();parser.add_argument('--output',default=str(ROOT/'reports/c3/node'))
+    args=parser.parse_args();runtime,env=environment();out=Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
+    from trendflow.collaboration.artifacts import file_hash
+    for name in ('suite.log','process.json'):
+        old=out/name
+        if old.is_file():
+            history=out/'history'/file_hash(old);history.mkdir(parents=True,exist_ok=True);shutil.copyfile(old,history/name)
     cwd=ROOT/'vendor/motion-showreel-audio/scripts'
     files=sorted(p.relative_to(cwd).as_posix() for p in (cwd/'test').glob('*.test.mjs'))
     started=time.monotonic()
@@ -35,6 +41,7 @@ def main():
             code=process.wait(timeout=20)
     row={'files':len(files),'returncode':code,'timeout':timed_out,'seconds':round(time.monotonic()-started,3),'test_timeout_seconds':90,'suite_timeout_seconds':600,'runtime':'existing node/Playwright, Git sh, local ffmpeg+ffprobe; process env only'}
     (out/'process.json').write_text(json.dumps(row,indent=2),encoding='utf-8');print(json.dumps(row))
+    if code:raise SystemExit(code)
 
 
 if __name__=='__main__':main()

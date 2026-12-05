@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "fixture": false,
+  "entry_stage": "voice",
+  "source": "Template only: supply your real immutable inputs and approval proof; empty files deliberately block production",
+  "external_budget": 0,
+  "creative_brief": {
+    "palette": ["#0b1721", "#e8f2e9", "#70e0bb", "#f5be69"],
+    "source": "Editable project request; not inferred permanent preference"
+  },
+  "chapters": [
+    {"id": "ch001", "title": "第一章", "duration": 18, "files": {}, "scenes": [
+      {"id": "S01", "start": 0, "end": 18, "component": "dynamic_title", "text": "替换为已审核标题", "params": {"entry": "slide", "exit": "fade"}}
+    ]},
+    {"id": "ch002", "title": "第二章", "duration": 18, "files": {}, "scenes": [
+      {"id": "S01", "start": 0, "end": 18, "component": "timeline", "text": "替换为已审核内容", "params": {"labels": ["输入", "制作", "渲染", "验收"]}}
+    ]}
+  ]
+}

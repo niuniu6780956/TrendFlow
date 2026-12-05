@@ -38,7 +38,7 @@ class Preference(Strict):
     dimension: str = Field(default='general',max_length=50)
     polarity: Literal['like','dislike','requirement'] = 'like'
     tags: list[str] = Field(default_factory=list,max_length=20)
-    scope: str = Field(default='*',max_length=200)
+    scope: str = Field(default='*',min_length=1,max_length=200)
     origin: Literal['user_explicit','user_project','ai_inferred'] = 'ai_inferred'
     source: str = Field(min_length=1,max_length=1000)
     confidence: float = Field(default=.5,ge=0,le=1)
@@ -47,6 +47,7 @@ class Preference(Strict):
     def authority(self):
         nonsecret(self.model_dump())
         if self.origin=='ai_inferred' and self.status=='active':raise ValueError('AI inference requires user confirmation')
+        if not self.scope.strip():raise ValueError('Empty preference scope')
         if self.origin=='user_project' and self.scope=='*':raise ValueError('Project requirement must stay scoped')
         return self
 

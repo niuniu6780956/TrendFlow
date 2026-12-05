@@ -49,7 +49,10 @@ class UserCreativeProfile:
     def rollback(self,mid,version):return self._save(mid,self.get(mid,version),'rollback to version '+str(version))
     def resolve(self,*,scope='*',project_id='',current=(),project_confirmed=(),include_ai_candidates=False):
         selected={}
-        rows=[p for p in self.list() if p['scope'] in ('*',scope,project_id) and (p['status']=='active' or
+        def applies(p):
+            if p['origin']=='user_project':return bool(project_id) and p['scope']==project_id
+            return p['scope'] in ('*',scope,project_id)
+        rows=[p for p in self.list() if applies(p) and (p['status']=='active' or
             include_ai_candidates and p['origin']=='ai_inferred' and p['status']=='candidate')]
         priorities={'ai_inferred':0,'user_explicit':1,'user_project':2}
         for p in sorted(rows,key=lambda p:(priorities[p['origin']],p['updated_at'])):

@@ -91,6 +91,9 @@ def test_project_scope_does_not_become_global(library):
     with pytest.raises(ValueError):p.add(preference(origin='user_project'))
     p.add(preference(origin='user_project',scope='project-A'))
     assert not p.resolve(project_id='project-B') and p.resolve(project_id='project-A')
+    assert not p.resolve(scope='project-A',project_id='other-project')
+    with pytest.raises(ValueError):p.add(preference(origin='user_project',scope=''))
+    with pytest.raises(ValueError):p.add(preference(origin='user_project',scope=' '))
 
 
 def test_edit_disable_delete_rollback_and_purge(library):
@@ -267,8 +270,10 @@ def test_project_chapter_bridge_is_artifact_bound(library,tmp_path):
     from agent_helpers import make_registry
     r=make_registry(tmp_path)
     app=ProductionApp(ProductionConfig(topic='章节检索测试',team='reduced',output_dir=str(tmp_path/'production')),registry=r,creative_memory=library)
+    scoped=library.profile.add(preference(scope='explainer'))
     brief={'topic':'章节检索测试','audience':'test','duration_seconds':30,'genre':'explainer','preferences':[]}
     bound,snapshot=bind_brief(library,'head_writer',brief,project_id=app.pid,chapter_id='ch003')
+    assert any(p.get('id')==scoped['id'] for p in snapshot['preferences'])
     aid=app.register(snapshot,'creative_snapshot','chapter/ch003/snapshot')
     bid=app.register(bound,'brief','chapter/ch003/brief',[aid])
     assert 'CREATIVE_MEMORY_SNAPSHOT:' in app.load(bid)['preferences'][0]

@@ -10,7 +10,7 @@
 
 生产通过`--creative-root`显式接入，检索快照登记为brief父级产物并绑定原许可；AgentRuntime请求前复核偏好/资产版本、许可和哈希，漂移则阻断，不静默换输入。提供项目/章节/任务级检索、复用和候选沉淀接口。核对本地及远端master均为e17f50d，未发现D.2实现，因此仅完成D.2所需接口的离线协作验证，未声称多章节或记忆驱动成片验收通过。D.1 TLS阻塞及C阶段未完成事项保留，本轮模型/TTS/媒体上传均0。
 
-相关组合118通过；命名兼容专项49通过；全量Python714通过、1跳过；最终D.3专项32通过，CI同款离线组合115通过。既有外网阻断测试保留一项预期警告。初次全量收集发现新creative包遮蔽旧creative.py后改为creative_memory，保留失败并复验，未删除断言。Node/vendor未改，本轮仅做实际复用JS的静态检查。
+相关组合118通过；命名兼容专项49通过；全量Python714通过、1跳过；最终D.3专项32通过，CI同款离线组合115通过。主提交a2f4a7f已同步并通过[GitHub CI](https://github.com/niuniu6780956/TrendFlow/actions/runs/47521513504)。随后加强空范围拒绝、项目偏好仅精确匹配项目ID及生产genre偏好读取，专项32项复验通过。既有外网阻断测试保留一项预期警告。初次全量收集发现新creative包遮蔽旧creative.py后改为creative_memory，保留失败并复验，未删除断言。Node/vendor未改，本轮仅做实际复用JS的静态检查。
 
 本地确定性分析仅提供颜色/亮度、前60秒场景/波形与低置信度情绪候选、源码静态参数，不冒充语义媒体理解。远程分析只有新授权预览，失效渠道未探测。29份提交候选经Gitleaks、现用网关/TTS/GitHub凭据精确匹配及新增公开材料的私有路径扫描，未发现泄漏；数据库、向量、个人反馈及实际媒体均不提交公开仓库。[架构及CLI/API](docs/creative-memory/architecture.md) · [验收报告](docs/creative-memory/acceptance.md) · [脱敏本地证据](docs/creative-memory/acceptance.json)
 

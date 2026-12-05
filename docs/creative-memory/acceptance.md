@@ -33,6 +33,8 @@ CI仍仅运行离线契约与资产库测试。Windows asyncio允许必要回环
 
 最终D.3专项32通过，CI同款组合115通过。29份拟提交代码、模板及脱敏文档经过Gitleaks、当前实际网关/TTS/GitHub凭据精确匹配及新增公开材料的私有路径检查，未发现泄漏。个人库、反馈原始记录、向量和媒体均未纳入提交。[公开离线CI](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml)
 
+主提交a2f4a7f的[CI已通过](https://github.com/niuniu6780956/TrendFlow/actions/runs/47521513504)。收尾增加空范围拒绝、项目偏好精确匹配及实际brief.genre范围读取，不允许项目偏好借用其他项目的类型范围；32项专项继续通过。
+
 初次全量收集曾暴露新包命名遮蔽旧creative.py的问题，已将新包改名creative_memory并复验，未删除失败测试或复制重写旧导演代码。生产快照还验证偏好/授权漂移在出站前阻断，已有请求不会自动补发。
 
 ## 当前能力边界

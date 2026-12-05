@@ -408,5 +408,16 @@
     "known_credential_matches": 0,
     "private_path_matches": 0,
     "staged_media_logs_databases": 0
+  },
+  "repository_sync": {
+    "repository": "niuniu6780956/TrendFlow",
+    "visibility": "public",
+    "branch": "master",
+    "code_commit": "6cb884c249460ba20a0dfdc0a802906bdd94519f",
+    "remote_sha_verified": true,
+    "ci_url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47534684453",
+    "ci_conclusion": "success",
+    "ci_offline_passed": 142,
+    "ci_offline_seconds": 48.72
   }
 }

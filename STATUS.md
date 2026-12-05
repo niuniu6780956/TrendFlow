@@ -20,7 +20,7 @@ D.4实现共享Creative Brief、镜头级有界素材选择、授权与风格/�
 
 首次完整Python741通过、1跳过、0失败；相关最终组合84通过（D.4专项27项）。最终全量Python743通过、0失败、1跳过，1项外网阻断预期警告，326.64秒。原Node/vendor完整106项：105通过、1失败、0跳过，未删除断言；失败为Windows逃逸junction的realpathSync UNKNOWN错误未匹配原outside错误预期，根因尚未确定。测试runner补充历史归档、独立输出及子失败退出码透传。
 
-初期峰值超标和准备夹具错误保留，使用实际混音留量修复峰值，QA阈值未改。33份拟提交文件经Gitleaks及现用网关/TTS/GitHub凭据精确匹配、公开文档隐私路径扫描，未发现泄漏；无媒体/运行日志/数据库进入暂存区。远端提交及CI同步核对中。
+初期峰值超标和准备夹具错误保留，使用实际混音留量修复峰值，QA阈值未改。33份拟提交文件经Gitleaks及现用网关/TTS/GitHub凭据精确匹配、公开文档隐私路径扫描，未发现泄漏；无媒体/运行日志/数据库进入暂存区。代码提交[6cb884c](https://github.com/niuniu6780956/TrendFlow/commit/6cb884c249460ba20a0dfdc0a802906bdd94519f)已核对远端master一致，[GitHub离线CI](https://github.com/niuniu6780956/TrendFlow/actions/runs/47534684453)142通过（48.72秒），仅覆盖离线契约和示例，不将其视作Node完整通过。
 
 ## 尚未完成与下一步
 

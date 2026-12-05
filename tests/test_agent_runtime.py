@@ -152,7 +152,7 @@ def test_three_codex_roles_use_independent_existing_executor_binding(tmp_path,ro
             return Result(text=json.dumps(out,ensure_ascii=False),usage={'input_tokens':1})
     import trendflow.validation,trendflow.production.reviewer
     monkeypatch.setattr(trendflow.validation,'validate_video',lambda *a:{'passed':True,'evidence_source':'mock'})
-    monkeypatch.setattr(trendflow.production.reviewer,'technical_review',lambda *a:{'passed':True,'evidence_source':'mock'})
+    monkeypatch.setattr(trendflow.production.reviewer,'technical_review',lambda *a:({'passed':True,'evidence_source':'mock'},{'frames':[]}))
     runtime=AgentRuntime(r,router=AgentRouter(r.gateway,bindings={'existing_codex':Existing()}),evidence_source='mock')
     result=run(runtime.run(task,workspace,allow_codex=True))
     assert result.status=='completed',result.error

@@ -13,6 +13,7 @@ data/*.lock
 reports/model-gateway-v055a1/
 reports/role-system/
 reports/collaboration/
+reports/production/
 data/collaboration/
 .temp/
 

@@ -6,7 +6,15 @@
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.5.5-C.12。** 独立Ada10秒测试视频已在本地生成（1080p30、真实MiniMax旁白），正常有口播程序QA通过；Gemini完整视频审片revise，最终内容复查partial，非发布合格成片。Claude401及本轮Codex动画回合失败均保留，宿主渲染实际Codex源码不冒充三技术岗正式成功。原20秒产物未改、C阶段未完成。[当前状态](STATUS.md) · [C.12验收与真实记录](docs/collaboration/c12/acceptance.md) · [历史迭代](CHANGELOG.md)
+**当前阶段为 V0.5.5-D.1（开发与验收中）。** 用户已确认进入D阶段；C阶段核心视频能力已有真实证据，但并非全部岗位与完整生产验收通过。已新增主题驱动的统一生产CLI、应用层及可恢复阶段流水线；新的30秒项目首个研究请求TLS失败，尚未生成30秒视频，不宣称端到端生产成功。[当前状态](STATUS.md) · [D.1使用与验收](docs/production/D1.md) · [C.13真实记录](docs/collaboration/c13/acceptance.md) · [历史迭代](CHANGELOG.md)
+
+统一入口（默认预览不收费）：
+
+```powershell
+.venv/Scripts/python.exe -m trendflow produce preview --config config/production-examples/30s.json
+```
+
+`produce run/resume/status`复用现有LangGraph、DAG调度、精确单次许可和ArtifactStore。显式精简团队保留不可用岗位记录，宿主风格/混音不冒充Agent产物；制作前审核通过后才允许真实配音。新配置支持10/30/60秒及长视频章节预览，多章节自动执行仍未验收。真实调用、TTS和完整视频上传分别需要执行开关，详见[D.1教程](docs/production/D1.md)。
 
 ## 先看实际效果
 

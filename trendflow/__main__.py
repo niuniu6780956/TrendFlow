@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--voice-character-budget',type=int,default=2000)
     parser.add_argument("--allow-cli-fallback",action="store_true",help="Explicitly permit CLI only when MCP cannot connect")
     sub = parser.add_subparsers(dest="action",required=True)
+    from .studio.cli import add_parser as add_studio_parser
+    add_studio_parser(sub)
     from .news.cli import add_parser as add_news_parser
     add_news_parser(sub)
     from .production.cli import add_parser as add_pipeline_parser
@@ -54,6 +56,9 @@ def main():
         if name=="revise":
             p.add_argument("feedback")
     args = parser.parse_args()
+    if args.action=='produce':
+        from .studio.cli import main as studio_main
+        studio_main(args);return
     if args.action=='production':
         from .collaboration.cli import main as collaboration_main
         collaboration_main(args);return

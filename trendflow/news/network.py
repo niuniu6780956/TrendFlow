@@ -19,7 +19,7 @@ USER_AGENT='TrendFlowNews/0.4.1 (public RSS/API reader; no authenticated crawlin
 # Only these reviewed publisher/API HTTPS hosts may use that route, and only
 # after an independent HTTPS DNS response confirms public destination records.
 REVIEWED_HOSTS={'huggingface.co','www.ithome.com','www.qbitai.com','github.blog',
-                'api.github.com','hacker-news.firebaseio.com','export.arxiv.org','arxiv.org'}
+                'api.github.com','hacker-news.firebaseio.com','export.arxiv.org','arxiv.org','docs.python.org'}
 TUN_ALIAS_NETWORK=ipaddress.ip_network('198.18.0.0/15')
 
 

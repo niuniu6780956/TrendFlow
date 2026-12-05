@@ -66,7 +66,7 @@ class ProductionState(Strict):
     production_id: str
     user_objective: str
     production_mode: Literal['manual','staged','mock'] = 'staged'
-    target_duration: float = Field(default=20, gt=0, le=20)
+    target_duration: float = Field(default=20, gt=0, le=3600)
     status: str = 'draft'
     task_ids: list[str] = Field(default_factory=list)
     task_dependencies: dict[str,list[str]] = Field(default_factory=dict)

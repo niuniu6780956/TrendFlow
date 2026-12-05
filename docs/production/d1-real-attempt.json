@@ -1,0 +1,42 @@
+{
+  "stage": "D.1",
+  "baseline": "858c153",
+  "project_id": "35119236c4ff4bb2ab40321e82ef444b",
+  "topic": "Python怎样显示二进制数字",
+  "status": "blocked_before_content",
+  "target": {
+    "duration": 30,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "config_hash": "7396af5eb9aca45fe07c0554cfed0269b1338ccdb97fc193b83796a6d15ae26a",
+  "logical_attempts": 1,
+  "task": "research",
+  "role": "researcher",
+  "model_alias": "gemini_writer",
+  "actual_model_id": "gemini-4-neon",
+  "provider": "relay_ee414b79",
+  "protocol": "gemini",
+  "input_signature": "f5118f364a845893168dd6be270ef2450d429718cdfcabbeeba0212c73f1353f",
+  "max_output_tokens": 4096,
+  "read_timeout": 180.0,
+  "task_timeout": 240.0,
+  "elapsed_seconds": 1.7179999999934807,
+  "error_category": "tls_error",
+  "http_status": null,
+  "usage": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost": "unknown"
+  },
+  "tts_requests": 0,
+  "codex_turns": 0,
+  "media_uploads": 0,
+  "new_video": null,
+  "resume_attempt_count": 1,
+  "source_cache_reused": true,
+  "automatic_retries": 0,
+  "release_accepted": false,
+  "cause": "unknown; no channel troubleshooting performed"
+}

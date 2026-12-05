@@ -26,13 +26,15 @@ RETRYABLE_HEALTH = {'upstream_failure','upstream_no_available_accounts','network
 
 
 class AgentRuntime:
-    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None, isolated_technical_acceptance=False):
+    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None, isolated_technical_acceptance=False, technical_duration_limit=20):
         self.registry = registry; self.gateway = registry.gateway
         self.router = router or AgentRouter(self.gateway)
         self.tools = tools or HostTools(); self.source = evidence_source
         self.secrets = list(secrets); self.codex_factory = codex_factory
         self.context_builder = ContextBuilder(registry.root)
         self.isolated_technical_acceptance=isolated_technical_acceptance
+        if not 0<technical_duration_limit<=60:raise ValueError('Technical chapter limit must be at most60 seconds')
+        self.technical_duration_limit=technical_duration_limit
 
     def _load_secrets(self):
         if self.source == 'mock': return
@@ -156,7 +158,7 @@ class AgentRuntime:
                 technical.mkdir(exist_ok=True)
                 for name in ('src','assets','audio','out','qa','logs','requirements','tools'):(technical/name).mkdir(exist_ok=True)
                 spec=built['inputs']['technical_spec']
-                if spec['duration']>20:raise AgentBlocked('failed','STANDALONE_TECHNICAL_DURATION_LIMIT')
+                if spec['duration']>self.technical_duration_limit:raise AgentBlocked('failed','STANDALONE_TECHNICAL_DURATION_LIMIT')
                 atomic_json(technical/'requirements/request.json',{k:spec[k] for k in ('width','height','fps','duration')})
                 from ..render_bridge import host_runtime
                 atomic_json(technical/'requirements/runtime.json',host_runtime())
@@ -296,7 +298,8 @@ class AgentRuntime:
                                 actual=await asyncio.to_thread(verify_isolated_video,technical,built['inputs']['technical_spec'])
                             else:
                                 from ..production.reviewer import technical_review
-                                actual=await asyncio.to_thread(technical_review,technical,'agent-host-review')
+                                reviewed=await asyncio.to_thread(technical_review,technical,'agent-host-review')
+                                actual=reviewed[0] if isinstance(reviewed,tuple) else reviewed
                         atomic_json(folder/'host-technical-verification.json',actual)
                         if role.role_id=='qa_engineer' and not actual.get('passed'):
                             if output['deliverables']['technical-review.json']['overall']=='pass':

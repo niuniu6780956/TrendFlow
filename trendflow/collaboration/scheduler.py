@@ -55,7 +55,8 @@ class Scheduler:
         if attempt_read_timeout is not None or attempt_timeout is not None:
             role=self.registry.get(spec['role_id'])
             scoped_storyboard=spec['role_id']=='storyboard_director' and spec['stage']=='storyboard_recovery_c11'
-            if (not single_task or (spec['role_id']!='content_reviewer' and not scoped_storyboard)
+            scoped_studio=spec['authorization_scope']=='studio_d1' and spec['stage'].startswith('studio_')
+            if (not single_task or (spec['role_id']!='content_reviewer' and not scoped_storyboard and not scoped_studio)
                 or type(attempt_read_timeout) not in (int,float) or type(attempt_timeout) not in (int,float)
                 or not 0<attempt_read_timeout<attempt_timeout<=min(role.timeout,1800)):
                 raise ValueError('Explicit review attempt timeouts must fit the existing role deadline')

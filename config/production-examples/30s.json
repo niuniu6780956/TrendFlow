@@ -1,0 +1,17 @@
+{
+  "topic": "Python怎样显示二进制数字",
+  "duration": 30,
+  "style": "data_viz",
+  "team": "reduced",
+  "chapter_seconds": 30,
+  "references": [
+    "https://docs.python.org/3/library/functions.html#bin"
+  ],
+  "output_dir": "reports/production/python-binary-30s",
+  "requirements": [
+    "只讲Python文档中bin和format的实际示例，明确是文档示例；不扩展计算机硬件等来源外论断。",
+    "清晰的大数字与二进制位，数值关系逐步显现；避免纸张、传记和Ada元素。",
+    "约30秒解说，优先画面节奏，字幕位于下方安全区。"
+  ],
+  "max_revisions": 1
+}

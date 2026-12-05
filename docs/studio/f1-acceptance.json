@@ -1,0 +1,369 @@
+{
+  "phase": "V0.6.0-F.1",
+  "package": "0.6.0.dev1",
+  "baseline": "798ae91c74e5fbe21293d60a9d3f0d6496290f34",
+  "date": "2026-12-06 Asia/Shanghai",
+  "url": "http://127.0.0.1:8855",
+  "browser": {
+    "engine": "real Chrome via Playwright, chromium sandbox enabled",
+    "pages": 7,
+    "checks_initial": [
+      {
+        "name": "page_home",
+        "passed": true
+      },
+      {
+        "name": "page_produce",
+        "passed": true
+      },
+      {
+        "name": "page_agents",
+        "passed": true
+      },
+      {
+        "name": "page_assets",
+        "passed": true
+      },
+      {
+        "name": "page_memory",
+        "passed": true
+      },
+      {
+        "name": "page_history",
+        "passed": true
+      },
+      {
+        "name": "page_settings",
+        "passed": true
+      },
+      {
+        "name": "play_seek_10",
+        "passed": true,
+        "duration": 10,
+        "currentTime": 3.46831,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "play_seek_36",
+        "passed": true,
+        "duration": 36.021354,
+        "currentTime": 3.471423,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "range_request",
+        "passed": true
+      },
+      {
+        "name": "responsive_1024_760",
+        "passed": true
+      },
+      {
+        "name": "preference_create_confirm_edit_rollback_delete",
+        "passed": true
+      },
+      {
+        "name": "exact_request_idempotency",
+        "passed": true
+      },
+      {
+        "name": "active_duplicate_blocked",
+        "passed": true
+      },
+      {
+        "name": "refresh_recovers_running_job",
+        "passed": true
+      }
+    ],
+    "read_only_final": [
+      {
+        "name": "page_home",
+        "passed": true
+      },
+      {
+        "name": "page_produce",
+        "passed": true
+      },
+      {
+        "name": "page_agents",
+        "passed": true
+      },
+      {
+        "name": "page_assets",
+        "passed": true
+      },
+      {
+        "name": "page_memory",
+        "passed": true
+      },
+      {
+        "name": "page_history",
+        "passed": true
+      },
+      {
+        "name": "page_settings",
+        "passed": true
+      },
+      {
+        "name": "play_seek_10",
+        "passed": true,
+        "duration": 10,
+        "currentTime": 3.467993,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "play_seek_36",
+        "passed": true,
+        "duration": 36.021354,
+        "currentTime": 3.465049,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "name": "range_request",
+        "passed": true
+      },
+      {
+        "name": "responsive_1024_760",
+        "passed": true
+      }
+    ],
+    "errors": [],
+    "screenshots": [
+      {
+        "page": "home",
+        "path": "reports/studio/f1/browser/home.png",
+        "sha256": "ce1c6183c2d5ee8745af830f83c4792699ed40d462e3d3fdcb226590267f779b",
+        "published": false
+      },
+      {
+        "page": "produce",
+        "path": "reports/studio/f1/browser/produce.png",
+        "sha256": "ec52475ad1e6f380629080aed9b4c05a18ea45d6290255566e93c66aa2c6b341",
+        "published": false
+      },
+      {
+        "page": "agents",
+        "path": "reports/studio/f1/browser/agents.png",
+        "sha256": "e77ea7d6292d650b181e72d99d831a3bc5cde7e219d84868437fae45ae8aaad3",
+        "published": false
+      },
+      {
+        "page": "assets",
+        "path": "reports/studio/f1/browser/assets.png",
+        "sha256": "99f35a108fc71301f326900990066d7ca9649334cae8580e15f89713c8e3c37b",
+        "published": false
+      },
+      {
+        "page": "memory",
+        "path": "reports/studio/f1/browser/memory.png",
+        "sha256": "80ccd78d5e46fe28347512501c071dd4465c31fea1005c4b4f6eed0f93c90f08",
+        "published": false
+      },
+      {
+        "page": "history",
+        "path": "reports/studio/f1/browser/history.png",
+        "sha256": "53de926cd5955cc514d43e4a7bc84813e1d95d397b19291b89977757ec29e72b",
+        "published": false
+      },
+      {
+        "page": "settings",
+        "path": "reports/studio/f1/browser/settings.png",
+        "sha256": "ac32acb2e2aeca602f407baf8c04ecb20ef593750e95398f7a2935e048e8e8f6",
+        "published": false
+      },
+      {
+        "page": "production-detail",
+        "path": "reports/studio/f1/browser/production-detail.png",
+        "sha256": "a16f021241c88c62a1684c6c18c7fce0eb9b299990a4139d3e823046af7371df",
+        "published": false
+      },
+      {
+        "page": "assets-1024",
+        "path": "reports/studio/f1/browser/assets-1024.png",
+        "sha256": "e0da52f9ed4993f1c88fbfda7cf8b50298eae348fdf06462fd41d4cb5afee486",
+        "published": false
+      },
+      {
+        "page": "memory-760",
+        "path": "reports/studio/f1/browser/memory-760.png",
+        "sha256": "e1454314b808342b0054631c66ccfdfce016bb243b68a5e9d735a30c029850a6",
+        "published": false
+      }
+    ],
+    "feedback": "isolated local test library only; not new actual user preference",
+    "range": "206, 1024 requested bytes verified",
+    "responsive_viewports": [
+      [
+        1600,
+        1000
+      ],
+      [
+        1024,
+        768
+      ],
+      [
+        760,
+        900
+      ]
+    ],
+    "sse": {
+      "first": [
+        1,
+        2
+      ],
+      "resumed": [
+        2,
+        3
+      ],
+      "reconnect_passed": true
+    },
+    "duplicate_submission": "same key returns same job; concurrent new key rejected; refresh preserves job",
+    "unknown_license_real_image_test": {
+      "actual_image_import": 200,
+      "approval": 409,
+      "rights": "unknown",
+      "production_eligible": false,
+      "isolated_library": true,
+      "remote_uploads": 0
+    }
+  },
+  "web_production": {
+    "project_id": "b20d0c55745b409fb6a4d414a2cbfa67",
+    "job_id": "b699124541164e319e669b32820ef482",
+    "entry": "browser plan → project → confirmed local start → open_production",
+    "grade": "host engineering fixture; reused real narration, not new multi-Agent film",
+    "video_path": "reports/studio/b20d0c55745b409fb6a4d414a2cbfa67/compositions/v1-a95e17a3d7/out/final.mp4",
+    "video_sha256": "a7971873ab8fcf7e6c7e2652bdf3d5330c1ffa3b8776e57a60c11365ae4e1a51",
+    "duration": 12.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "diagnostic_frames": 361,
+    "normal_narrated_qa_passed": true,
+    "qa_checks": {
+      "all_video_frames_decoded": true,
+      "audio": true,
+      "caption_bounds": true,
+      "caption_order": true,
+      "caption_text_complete": true,
+      "decoded_narration_and_mix_consistency": true,
+      "duration": true,
+      "fps": true,
+      "frames": true,
+      "locked_voice_unchanged": true,
+      "measured_loudness": true,
+      "no_full_black_frames": true,
+      "no_sustained_black": true,
+      "page_runtime": true,
+      "production_files": true,
+      "provider_timing_matches_script": true,
+      "shot_timeline_contiguous": true,
+      "size": true,
+      "speech_fits_video": true,
+      "subtitle_geometry_and_exact_text": true,
+      "true_peak": true
+    },
+    "lufs": "-14.81",
+    "true_peak_dbtp": "-2.84",
+    "professional_review": "not executed",
+    "publication": "blocked"
+  },
+  "memory": {
+    "actual_local_database_rendered": true,
+    "actual_profile_rendered": true,
+    "test_preference_lifecycle": "create candidate, confirm, edit, rollback, delete",
+    "feedback_persisted": true,
+    "actual_video_chapter_source_mapping": true,
+    "next_retrieval_changed": true,
+    "no_permanent_preference_created_from_temporary_feedback": true,
+    "unapproved_assets_blocked": "API tests and actual isolated UI/API replay",
+    "project_scope_identity": "web ID mapped locally to engine ID without rewriting profile"
+  },
+  "preserved_video_hashes": {
+    "c12_v1": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+    "c13_v2": "3f4a469689993aa2e4a4f3d3ff40757e6ad91b00380bdbdd3916b01477e17600",
+    "c13_v3": "6b2e6d2c33db072c8eacb6ce0a6367f31b1676224e13d360c076801f97539f4a",
+    "d4_36s": "a0cec8f0e8678454868e518083329b9dcf328b594ec04d7dcfe083db8ed444ac"
+  },
+  "tests": {
+    "python_full": {
+      "passed": 763,
+      "failed": 0,
+      "skipped": 1,
+      "warnings": 1,
+      "seconds": 325.24,
+      "collection_note": "20 F.1 API tests at collection; subsequent two project-scope/shortlist tests included in final 22-test focused run"
+    },
+    "f1_api_final": {
+      "passed": 23,
+      "failed": 0,
+      "seconds": 11.59
+    },
+    "typescript": "passed",
+    "vite_build": "passed",
+    "node_vendor": {
+      "files": 11,
+      "passed": 106,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 341.64
+    },
+    "node_path_focused": {
+      "passed": 4,
+      "failed": 0
+    },
+    "ci_local_intermediate": {
+      "passed": 164,
+      "failed": 0,
+      "seconds": 57.66
+    },
+    "frontend_format": "Prettier 3.6.2, source formatted; TypeScript/Vite rechecked"
+  },
+  "node_fix": {
+    "evidence": "Windows existsSync(junction)=false, lstat.isSymbolicLink=true, readlink exposes target, realpathSync=UNKNOWN",
+    "change": "lstat/readlink boundary check before realpath; external target refused unchanged",
+    "original_assertions_preserved": true,
+    "old_failed_receipts_preserved": true
+  },
+  "usage": {
+    "paid_model_calls": 0,
+    "codex_rounds": 0,
+    "tts_calls": 0,
+    "remote_media_uploads": 0,
+    "new_external_service_charges": 0
+  },
+  "limits": [
+    "web paid production disabled",
+    "no safe pause/cancel semantics, controls disabled",
+    "provider bindings and credentials read-only in browser; original CLI remains manager",
+    "asset shortlist is not automatic shot application",
+    "no fresh full multi-Agent production or aesthetic acceptance claim",
+    "D-stage outstanding gates remain open"
+  ],
+  "local_revision": {
+    "entry": "actual friendly web visual parameter form",
+    "project_id": "b20d0c55745b409fb6a4d414a2cbfa67",
+    "job_id": "0a38a7773dd7420eb833937863b2c292",
+    "versions": 2,
+    "final_video_path": "reports/studio/b20d0c55745b409fb6a4d414a2cbfa67/compositions/v2-8d15ef35fe/out/final.mp4",
+    "final_sha256": "390ea0625aa19958d6f035e14310fc43a82d3c54313d7889fe6b5323f42f3ee5",
+    "normal_qa_passed": true,
+    "v1_retained": true,
+    "model_calls": 0,
+    "tts_calls": 0
+  },
+  "security": {
+    "actual_api_responses_checked": 7,
+    "known_credential_exposures": 0,
+    "git_scan": "passed",
+    "staged_files": 39,
+    "gitleaks_findings": 0,
+    "known_credential_matches": 0,
+    "private_paths_in_new_reports": 0,
+    "media_databases_logs_or_dependencies_staged": 0
+  }
+}

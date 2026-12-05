@@ -12,6 +12,20 @@ export function localFile(root, relative, { exists = true } = {}) {
   if (typeof relative !== 'string' || !relative || path.isAbsolute(relative) || relative.includes('\\') || relative.split('/').includes('..') || /[?#\0]/.test(relative)) throw new Error('Expected a project-relative path');
   const file = path.resolve(root, relative), base = fs.realpathSync(root);
   // Resolve symlinks as well as lexical ..; the editor can only expose project files.
+  // Check link targets before realpath: Windows may report UNKNOWN while
+  // resolving a junction even though readlink exposes its absolute target.
+  const parts = path.relative(path.resolve(root), file).split(path.sep);
+  let cursor = path.resolve(root);
+  for (const part of parts) {
+    cursor = path.join(cursor, part);
+    let stat;
+    try { stat = fs.lstatSync(cursor); }
+    catch (error) { if (error.code === 'ENOENT') break; throw error; }
+    if (stat.isSymbolicLink()) {
+      const target = path.resolve(path.dirname(cursor), fs.readlinkSync(cursor));
+      if (target !== base && !target.startsWith(base + path.sep)) throw new Error('File is outside the project');
+    }
+  }
   const real = exists ? fs.realpathSync(file) : fs.realpathSync(path.dirname(file));
   if (!real.startsWith(base + path.sep) && real !== base) throw new Error('File is outside the project');
   if (exists && !fs.statSync(file).isFile()) throw new Error('Expected a file');

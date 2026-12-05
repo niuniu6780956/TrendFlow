@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trendflow"
-version = "0.5.5c1"
+version = "0.6.0.dev1"
 requires-python = ">=3.11"
 dependencies = ["openai-codex==0.169.1", "mcp>=1.20,<2", "jsonschema>=4.20", "imageio-ffmpeg>=0.5", "httpx>=0.27,<1", "pydantic>=2,<3", "APScheduler>=3.11,<4", "feedparser>=6,<7", "beautifulsoup4>=4.12,<5", "langgraph==1.2.24", "langgraph-checkpoint-sqlite==3.1.3", "psutil>=6,<8", "PyYAML>=6,<7"]
 
@@ -14,6 +14,7 @@ edge = ["edge-tts>=7,<8"]
 semantic = ["onnxruntime>=1.20,<2", "tokenizers>=0.21,<1", "psutil>=6,<8", "numpy>=1.26,<3"]
 production = ["Pillow>=10,<14", "numpy>=1.26,<3", "onnxruntime>=1.20,<2", "tokenizers>=0.21,<1"]
 creative = ["Pillow>=10,<14", "numpy>=1.26,<3"]
+studio = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.18,<1", "Pillow>=10,<14", "numpy>=1.26,<3"]
 
 [project.scripts]
 trendflow = "trendflow.__main__:main"
@@ -22,7 +23,7 @@ trendflow = "trendflow.__main__:main"
 include = ["trendflow*"]
 
 [tool.setuptools.package-data]
-trendflow = ["*.mjs", "agents/prompts/*.md", "agents/contracts/*.json"]
+trendflow = ["*.mjs", "agents/prompts/*.md", "agents/contracts/*.json", "studio/components/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

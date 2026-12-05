@@ -83,6 +83,7 @@ trendflow-v02/
 *.local.json
 *.local.txt
 *.har
+*.tsbuildinfo
 
 # Reviewed, hash-verified public render fixture
 !/docs/demo/trusted-render.mp4

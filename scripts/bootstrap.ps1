@@ -8,6 +8,6 @@ try {
         if ($Python) { & $Python -m venv .venv } else { py -3.11 -m venv .venv }
         if ($LASTEXITCODE) { throw 'Python 3.11 virtual environment setup failed' }
     }
-    & $venv -m pip install -e '.[gateway,creative]' pytest pytest-socket
+    & $venv -m pip install -e '.[gateway,creative,studio]' pytest pytest-socket
     if ($LASTEXITCODE) { throw 'Project dependency installation failed' }
 } finally { Pop-Location }

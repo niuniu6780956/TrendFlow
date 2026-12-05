@@ -6,7 +6,16 @@
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.5.5-D.4。** 已接通本地多章节导入、逐章渲染、全局字幕与FFmpeg合成、素材匹配、13类候选组件及用户反馈。统一入口实际生成36秒、1080p/30FPS三章节工程夹具；第二章局部修改后其余两章命中缓存。素材与旁白复用历史真实产物，不是全新24岗生产成片。D.1新主题30秒项目仍保留研究TLS失败记录，C阶段未完成岗位不改为通过。[当前状态](STATUS.md) · [D.4教程与架构](docs/production/D4.md) · [实际验收](docs/production/D4-acceptance.md) · [历史迭代](CHANGELOG.md)
+**当前阶段为 V0.6.0-F.1：本地可视化创作工作台。** 已连接现有生产入口、章节产物、24岗绑定、素材与审美记忆，并从网页实际启动12秒本地工程渲染，通过原正常口播技术QA。新增模型/TTS/远程上传均0；D阶段新主题完整生产与部分C阶段岗位仍未完成，不将工程候选冒充完整多Agent作品。[当前状态](STATUS.md) · [Studio使用与API](docs/studio/F1.md) · [真实联调验收](docs/studio/F1-acceptance.md)
+
+双击根目录 **启动创作工作台.bat**，浏览器访问 **http://127.0.0.1:8855**。用 **停止创作工作台.bat** 停止Web服务；后台本地编码单独保留。工作台只监听本机，支持七个页面、实际视频版本播放与Range拖动、SSE恢复、素材及偏好写入、章节局部修改。未实现的暂停/取消明确禁用；网页付费生产与模型绑定编辑本轮未开放，凭据继续由原CLI和Windows Credential Manager管理。
+
+```powershell
+# 首次安装需现有Python虚拟环境、Node.js 22+及pnpm 11
+.venv/Scripts/python.exe -m trendflow.workbench.setup --install
+.venv/Scripts/python.exe -m trendflow.workbench.server start
+```
+
 
 统一入口（默认预览不收费）：
 

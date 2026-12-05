@@ -17,3 +17,22 @@ jobs:
         run: ./scripts/bootstrap.ps1 -Python (Get-Command python).Source
       - name: Verify role contracts and example routes offline
         run: ./scripts/check-offline.ps1
+  studio-ui:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.25.0'
+      - name: Install locked frontend dependencies without lifecycle scripts
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile --ignore-scripts --node-linker=hoisted
+      - name: Type check and build the actual Studio
+        working-directory: frontend
+        run: pnpm build

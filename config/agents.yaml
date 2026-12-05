@@ -2437,7 +2437,8 @@
       "allowed_tools": [],
       "allowed_artifact_types": [
         "brief",
-        "facts"
+        "facts",
+        "style_reference"
       ],
       "input_schema": {
         "type": "object",
@@ -2525,6 +2526,32 @@
               "additionalProperties": false
             },
             "minItems": 1
+          },
+          "style_reference": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "const": "original_text"
+              },
+              "directions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "provenance": {
+                "const": "original commissioned text; no private reference images"
+              }
+            },
+            "required": [
+              "mode",
+              "directions",
+              "provenance"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -5830,7 +5857,8 @@
       "allowed_tools": [],
       "allowed_artifact_types": [
         "brief",
-        "image"
+        "image",
+        "style_reference"
       ],
       "input_schema": {
         "type": "object",
@@ -5907,6 +5935,32 @@
               "additionalProperties": false
             },
             "minItems": 1
+          },
+          "style_reference": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "const": "original_text"
+              },
+              "directions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "provenance": {
+                "const": "original commissioned text; no private reference images"
+              }
+            },
+            "required": [
+              "mode",
+              "directions",
+              "provenance"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

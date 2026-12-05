@@ -1,0 +1,21 @@
+{
+  "reason": "Normal narrated QA integrated loudness failed at -18.08 LUFS; kept original result, no waiver",
+  "operation": "Host compressor and two-pass normalization, then video stream-copy remux; no new source frames or speech synthesis",
+  "measurement": {
+    "input_i": "-20.28",
+    "input_tp": "-4.78",
+    "input_lra": "6.10",
+    "input_thresh": "-30.62",
+    "output_i": "-15.54",
+    "output_tp": "-1.50",
+    "output_lra": "4.70",
+    "output_thresh": "-25.90",
+    "normalization_type": "dynamic",
+    "target_offset": "1.54"
+  },
+  "previous_video_sha256": "88f7920a831ddd6582ba238a2d1a30a85df8c750f736eec23af8c572eb168e28",
+  "current_video_sha256": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+  "narration_sha256": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+  "model_calls": 0,
+  "tts_calls": 0
+}

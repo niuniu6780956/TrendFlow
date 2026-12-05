@@ -1,0 +1,1280 @@
+[
+  {
+    "unit": "animation_engineer",
+    "role": "animation_engineer",
+    "status": "failed",
+    "error": {
+      "code": "HOST_EXECUTION_FAILED",
+      "category": "execution"
+    },
+    "model": {
+      "alias": "existing_codex",
+      "model": "gpt-6.1-sol",
+      "provider": "existing_codex",
+      "protocol": null
+    },
+    "usage": {
+      "cost": null
+    },
+    "duration": 244.10899999999674,
+    "cost": "unknown",
+    "registered": [],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "CODEX_OUTPUT_LIMIT_IS_ADVISORY: existing executor preserves its own token accounting; timeout and single-turn reservation are enforced"
+    ],
+    "protected_handoff_changes": [],
+    "permit": {
+      "group": "technical",
+      "max_calls": 1,
+      "model": {
+        "alias": "existing_codex",
+        "model": "gpt-6.1-sol",
+        "provider": "existing_codex",
+        "protocol": null
+      },
+      "input_signature": "0b59c2087a805b90ffd2b5122bf57dc2cf9f22c60e00572652b1195c75604b4a",
+      "parent_hashes": {
+        "bc65194ab3ae4cca984880d5d6f2772d": "68bcc9cf761a76fd29659dfc46153a7a5de146cdb0ec66cfec498523d2f1a51a",
+        "7bd44b508eba490e9be5dd473a95d629": "c646d26be55539f78e54285cee0dbad26f523641b6924e12407c90be47f92d37",
+        "1e2958364b8e4eea8408515a8ad02379": "7bfa156e51aa388fd7c4d1a314c9c6362f3c6f8b027deffa089bcefe21f62f16",
+        "3a5176c1610745e7bd9548f58db68b7e": "1b9f8a94c559b67097e1847dfcbcd18688d4c68e8328afee6b4ddb3bdce8cd4b",
+        "127352e5e2884a4ebb3825edae55b520": "e823b92eb81fcb9ba56984bc6787e71cfe4282a8707781e220cc6ebce8b0ae66",
+        "54f5bbfb7c9f4ed1b2de7795a5b246f7": "ddfc997ebeb4fb29b46caff24529eb67a4cf4b5a0d675f19ed03505b5f26e488",
+        "7ffb2a9285dc41ae93ded79679a684b9": "4ca8506f7675d24daedf5dfd07fe0608ffa1ef00b03e6dbcd25d021fa1d815a5",
+        "d1326b8262e7406e87cc26e157cd6033": "73ea292841bcade5cd4a1626cad04db4c0e43c5df3d0a3f3daeb87a70f84919d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "54d6792f0e044af98a7077e61f5b52e4": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+        "848082a129ea4ad7a74f743f25feaabd": "47c327ab6204e7b620213b2858aee2f9f5386447509bfd6d3545661480d91995",
+        "51748527c66f42598360af0c03ce8de5": "5e47d9c619d98d2d47159a41a5d1b40a3c93c9008e9a42f032adfc0980596e22"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": null,
+      "task_timeout": 600.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "art_director",
+    "role": "art_director",
+    "status": "unavailable",
+    "error": {
+      "code": "MODEL_UNAVAILABLE",
+      "category": "authentication",
+      "http_status": 401,
+      "request_id": null,
+      "retry_suggestion": "Inspect configuration or provider response",
+      "summary": "authentication"
+    },
+    "model": {
+      "alias": "claude_director",
+      "model": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic"
+    },
+    "usage": {
+      "cost": null
+    },
+    "duration": 3.7660000000032596,
+    "cost": "unknown",
+    "registered": [],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "claude_director",
+        "model": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic"
+      },
+      "input_signature": "0d16f4498215da6d3cda915f7efb1bc302adaa42ea56c1a3ae2a8b7f0f22d47b",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "ce6992231a864f6ab002861648326fcc": "811adc162f136e9c7254de9f38c63d4b87cf7a9fecd716b0578c945a89e9d9f5"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "asset_researcher",
+    "role": "asset_researcher",
+    "status": "failed",
+    "error": {
+      "code": "ASSET_PROVENANCE_INVENTED"
+    },
+    "model": {
+      "alias": "gemini_writer",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 3431,
+      "output_tokens": 1526,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 47.46899999998277
+    },
+    "duration": 47.51500000001397,
+    "cost": "unknown",
+    "registered": [],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "27310628c71c17db45d30033034b02be92052efd0c8cc152f0e52c66460a711d",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "e54bd8581212494f99b3b2f2be306c7d": "d4d191596931aa292e5a62c13afdb0a5caea564873847cb0ec97845b8a5c9c87"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "audience_reviewer",
+    "role": "audience_reviewer",
+    "status": "failed",
+    "error": {
+      "code": "MODEL_REQUEST_FAILED",
+      "category": "request_or_protocol",
+      "http_status": 400,
+      "request_id": "9d9dadc3-bdfa-4241-94b1-d13c4d61750b",
+      "retry_suggestion": "Inspect configuration or provider response",
+      "summary": "request_or_protocol"
+    },
+    "model": {
+      "alias": "gpt_planner",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "cost": null
+    },
+    "duration": 3.39000000001397,
+    "cost": "unknown",
+    "registered": [],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [],
+    "protected_handoff_changes": [],
+    "permit": {
+      "group": "review",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "4a97d0a274f8c88310180531f46d72bb818c68cf7a8133ceeac1a5f05775da69",
+      "parent_hashes": {
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "audiovisual_reviewer",
+    "role": "audiovisual_reviewer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gemini_media",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 5261,
+      "output_tokens": 1068,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 66.26600000000326
+    },
+    "duration": 67.09400000004098,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "1cc3240d912a42cfa2d376ce25652587",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "audiovisual-review.json",
+        "creator_role": "audiovisual_reviewer",
+        "creator_task_id": "137ad52a36c64bb5843c5f92f08a9451",
+        "version": 1,
+        "content_hash": "25e61f187d5ff5179eb1635ae2ae8d0c3052b689b769cb0b8c1ea1abb906571e",
+        "parent_artifact_ids": [
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "fa13089312fc4ccb879777745f3c1542"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/1cc3240d912a42cfa2d376ce25652587.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:40:49.888873+00:00",
+        "frozen": false,
+        "slot": "audiovisual_reviewer/agents/137ad52a36c64bb5843c5f92f08a9451/validated/audiovisual-review.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "成片5至10秒完全静态且无旁白，需返工调整节奏后再审。",
+      "BGM授权信息与精确技术参数未随输入提供，相关项未能独立核验。"
+    ],
+    "protected_handoff_changes": [],
+    "permit": {
+      "group": "review",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_media",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "06aca06f8344eb18f22e0fd4dbb866455743dcfb421da97ef378047aad4ee5f2",
+      "parent_hashes": {
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "fa13089312fc4ccb879777745f3c1542": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 1
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "editing_director",
+    "role": "editing_director",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gemini_writer",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 5778,
+      "output_tokens": 2948,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 85.23399999999674
+    },
+    "duration": 85.31199999997625,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "54f5bbfb7c9f4ed1b2de7795a5b246f7",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "editing-plan.json",
+        "creator_role": "editing_director",
+        "creator_task_id": "b013687a37ab4305bd356a938c6d4796",
+        "version": 1,
+        "content_hash": "ddfc997ebeb4fb29b46caff24529eb67a4cf4b5a0d675f19ed03505b5f26e488",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa",
+          "54d6792f0e044af98a7077e61f5b52e4",
+          "848082a129ea4ad7a74f743f25feaabd",
+          "51748527c66f42598360af0c03ce8de5",
+          "1e2958364b8e4eea8408515a8ad02379",
+          "127352e5e2884a4ebb3825edae55b520"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/54f5bbfb7c9f4ed1b2de7795a5b246f7.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:30:32.462686+00:00",
+        "frozen": false,
+        "slot": "editing_director/agents/b013687a37ab4305bd356a938c6d4796/validated/editing-plan.json",
+        "evidence_source": "real"
+      },
+      {
+        "artifact_id": "7ffb2a9285dc41ae93ded79679a684b9",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "master-timeline.json",
+        "creator_role": "editing_director",
+        "creator_task_id": "b013687a37ab4305bd356a938c6d4796",
+        "version": 1,
+        "content_hash": "4ca8506f7675d24daedf5dfd07fe0608ffa1ef00b03e6dbcd25d021fa1d815a5",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa",
+          "54d6792f0e044af98a7077e61f5b52e4",
+          "848082a129ea4ad7a74f743f25feaabd",
+          "51748527c66f42598360af0c03ce8de5",
+          "1e2958364b8e4eea8408515a8ad02379",
+          "127352e5e2884a4ebb3825edae55b520"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/7ffb2a9285dc41ae93ded79679a684b9.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:30:32.492379+00:00",
+        "frozen": false,
+        "slot": "editing_director/agents/b013687a37ab4305bd356a938c6d4796/validated/master-timeline.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "时长差异：brief.duration_seconds为9.5秒且输入shots原排布为0-10.0秒，但实测speech_timeline.duration为5.584416666666667秒；master-timeline.json严格锁定实测旁白时长5.584416666666667秒，未冒充或填充视频尾留白。",
+      "资产清单限制：当前assets仅包含两个SIL OFL 1.1字体资产（NotoSansSC、Archivo），尚无已渲染的程序化动画视频文件、独立旁白资产ID或音乐文件资产ID，亦无真实人物影像（符合brief禁用外部素材/伪历史照片的要求）；为严格遵守不新造source_id的约束，clips仅引用NotoSansSC与Archivo作为视觉排版动画层来源，音乐轨道ID仅在editing-plan.json中声明。",
+      "音乐段落属性与授权：music_analysis中两首轨道的sections均标注为inferred energy-change segment（非人工核验曲式），且均受Mixkit Stock Music Free License在线社交视频范围与权利清单限制约束。",
+      "事实与验收状态：S01-S04所涉F2内容属于source_claim（据IET生平资料记述），未经独立核验；当前仅完成基于实测时间信息的剪辑规划，实际渲染成片、混音电平及最终时长验收为partial，须在真实渲染后独立执行。"
+    ],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "52abd42b5a641dbac6472e918b1c43c0f54fd5c470f7af16ea5a0fded6b1013e",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "54d6792f0e044af98a7077e61f5b52e4": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+        "848082a129ea4ad7a74f743f25feaabd": "47c327ab6204e7b620213b2858aee2f9f5386447509bfd6d3545661480d91995",
+        "51748527c66f42598360af0c03ce8de5": "5e47d9c619d98d2d47159a41a5d1b40a3c93c9008e9a42f032adfc0980596e22",
+        "1e2958364b8e4eea8408515a8ad02379": "7bfa156e51aa388fd7c4d1a314c9c6362f3c6f8b027deffa089bcefe21f62f16",
+        "127352e5e2884a4ebb3825edae55b520": "e823b92eb81fcb9ba56984bc6787e71cfe4282a8707781e220cc6ebce8b0ae66"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "final_content_review",
+    "role": "content_reviewer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_content_reviewer",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 12173,
+      "output_tokens": 1957,
+      "cached_tokens": 7821,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 64.03099999995902
+    },
+    "duration": 64.09399999998277,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "1bb0e0a1852c467db3e53f9db652cc4b",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "content-review.json",
+        "creator_role": "content_reviewer",
+        "creator_task_id": "e8bdc24c4e814ddf93a9aeda0ed77ea5",
+        "version": 1,
+        "content_hash": "6bf094e8254d0e8b9d6aab41a8e7ff9756900e9dce0b26d3c07a924c86d49581",
+        "parent_artifact_ids": [
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/1bb0e0a1852c467db3e53f9db652cc4b.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:41:21.070408+00:00",
+        "frozen": false,
+        "slot": "final_content_review/agents/e8bdc24c4e814ddf93a9aeda0ed77ea5/validated/content-review.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "不得将本报告解读为已完成视频可见性、听觉、成片质量或素材许可验收。"
+    ],
+    "protected_handoff_changes": [],
+    "permit": {
+      "group": "review",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "6af95e9f698bb9d5cc1d3caccb9f5863c565b913a6f8b873d29734a232e9da73",
+      "parent_hashes": {
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "head_writer",
+    "role": "head_writer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gemini_writer",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 2596,
+      "output_tokens": 738,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 43.07800000003772
+    },
+    "duration": 43.13999999995576,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "6796986a8f2a4ce1b4d721398c9d1343",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "script.json",
+        "creator_role": "head_writer",
+        "creator_task_id": "93a38e8909ac424380e33a3523ebdc70",
+        "version": 1,
+        "content_hash": "f6276061551462c9ac951f29a5cda095378d3695e74e04e710790c90f13802b9",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "88837d0b2508467a87bfe615f8344218",
+          "505e381233e64fafb2f25ffbcb275029"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/6796986a8f2a4ce1b4d721398c9d1343.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:16:11.417654+00:00",
+        "frozen": false,
+        "slot": "head_writer/agents/93a38e8909ac424380e33a3523ebdc70/validated/script.json",
+        "evidence_source": "real"
+      },
+      {
+        "artifact_id": "b5b7d6c5cfda466aa78048bb342806c9",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "narration.md",
+        "creator_role": "head_writer",
+        "creator_task_id": "93a38e8909ac424380e33a3523ebdc70",
+        "version": 1,
+        "content_hash": "24197975ef8bbc08476e3d86d27e6e41c31f477764adeaca4c1baa874393a638",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "88837d0b2508467a87bfe615f8344218",
+          "505e381233e64fafb2f25ffbcb275029"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/b5b7d6c5cfda466aa78048bb342806c9.md",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:16:11.438524+00:00",
+        "frozen": false,
+        "slot": "head_writer/agents/93a38e8909ac424380e33a3523ebdc70/validated/narration.md",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "预计时长10秒仅为字数与语速估算值，实际声音与成片时长须在真实TTS生成及视频合成后独立实测验收。",
+      "事实F2（source_id: E2）状态为source_claim，仅代表IET资料记述，不可表述为已独立验证的客观定论。"
+    ],
+    "permit": {
+      "group": "creation",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "f8e85e08dc267221206d578061ce49b6955115fca415a8dafa004d4f672c072b",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "88837d0b2508467a87bfe615f8344218": "57db006462ade3fe37418c2f49989ee6cd9325d9138543d2ebb4de177c989ef6",
+        "505e381233e64fafb2f25ffbcb275029": "1faddf7576c857b4d7f7e7070d17dfa5975abbb67149078ef485a30b4020b916"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "head_writer_revision",
+    "role": "head_writer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gemini_writer",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 4326,
+      "output_tokens": 918,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 74.60899999999674
+    },
+    "duration": 74.68699999997625,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "2bfd288ee10c41429d5627d46a3621ef",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "script.json",
+        "creator_role": "head_writer",
+        "creator_task_id": "468755393f324f9ca3cb2bfc0e8cc96c",
+        "version": 1,
+        "content_hash": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "88837d0b2508467a87bfe615f8344218",
+          "505e381233e64fafb2f25ffbcb275029",
+          "fea9a16bb1614b27aa982424b4ecaf60",
+          "6796986a8f2a4ce1b4d721398c9d1343"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/2bfd288ee10c41429d5627d46a3621ef.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:22:51.783027+00:00",
+        "frozen": false,
+        "slot": "head_writer_revision/agents/468755393f324f9ca3cb2bfc0e8cc96c/validated/script.json",
+        "evidence_source": "real"
+      },
+      {
+        "artifact_id": "7ac6c49c4d5c4ce787801d6eedce1511",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "narration.md",
+        "creator_role": "head_writer",
+        "creator_task_id": "468755393f324f9ca3cb2bfc0e8cc96c",
+        "version": 1,
+        "content_hash": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "88837d0b2508467a87bfe615f8344218",
+          "505e381233e64fafb2f25ffbcb275029",
+          "fea9a16bb1614b27aa982424b4ecaf60",
+          "6796986a8f2a4ce1b4d721398c9d1343"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/7ac6c49c4d5c4ce787801d6eedce1511.md",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:22:51.806188+00:00",
+        "frozen": false,
+        "slot": "head_writer_revision/agents/468755393f324f9ca3cb2bfc0e8cc96c/validated/narration.md",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "当前口播正文共26个汉字（含“IET”共29字，不含标点），未达到30-40汉字的建议字数；因审核与策划要求以不补造事实、不新增解释性末句为先，未进行凑字扩展，实际口播可能短于10秒目标时长，建议在后续配音与画面留白节奏中实测确认。",
+      "F1（生卒年）与F2（1843年翻译论文）均为单一来源的source_claim，尚无多源独立核验；本稿按范围仅采用F2。",
+      "未收到真实TTS音频与成片，duration_seconds_estimate仅为估算值，实际时长与视听质量验收状态为未执行。"
+    ],
+    "permit": {
+      "group": "correction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "cd1355115964680e8546cad66c51b4461cbac1491aed7bb718e812e3684da7b4",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "88837d0b2508467a87bfe615f8344218": "57db006462ade3fe37418c2f49989ee6cd9325d9138543d2ebb4de177c989ef6",
+        "505e381233e64fafb2f25ffbcb275029": "1faddf7576c857b4d7f7e7070d17dfa5975abbb67149078ef485a30b4020b916",
+        "fea9a16bb1614b27aa982424b4ecaf60": "8c4dec73a5318828162a3f4412b51ebdae5dcfcad8b64bade44ad3a10c03de6c",
+        "6796986a8f2a4ce1b4d721398c9d1343": "f6276061551462c9ac951f29a5cda095378d3695e74e04e710790c90f13802b9"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "motion_designer",
+    "role": "motion_designer",
+    "status": "unavailable",
+    "error": {
+      "code": "MODEL_UNAVAILABLE"
+    },
+    "model": {
+      "alias": "claude_director",
+      "model": "claude-opus-5-5",
+      "provider": "relay_b155e108",
+      "protocol": "anthropic"
+    },
+    "usage": {
+      "cost": null
+    },
+    "duration": 0.0,
+    "cost": "unknown",
+    "registered": [],
+    "calls_started": 0,
+    "original_qa_profile": true,
+    "warnings": [],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "claude_director",
+        "model": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic"
+      },
+      "input_signature": "3e7e1131537b9f3a60da2599316624df26a2fced629231cf72939b80b5882ec1",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "bc65194ab3ae4cca984880d5d6f2772d": "68bcc9cf761a76fd29659dfc46153a7a5de146cdb0ec66cfec498523d2f1a51a"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "music_director",
+    "role": "music_director",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gemini_media",
+      "model": "gemini-4-neon",
+      "provider": "relay_ee414b79",
+      "protocol": "gemini"
+    },
+    "usage": {
+      "input_tokens": 6259,
+      "output_tokens": 2735,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 67.51500000001397
+    },
+    "duration": 68.03100000001723,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "3a5176c1610745e7bd9548f58db68b7e",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "music-direction.json",
+        "creator_role": "music_director",
+        "creator_task_id": "5302ce11bb3c40d3ae8f7d4e42eee5c6",
+        "version": 1,
+        "content_hash": "1b9f8a94c559b67097e1847dfcbcd18688d4c68e8328afee6b4ddb3bdce8cd4b",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa",
+          "88837d0b2508467a87bfe615f8344218",
+          "09966ab796c54e69b779f475bc5a6671",
+          "dca552174d8f44b9820d4c3606b0a470"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/3a5176c1610745e7bd9548f58db68b7e.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:28:30.879145+00:00",
+        "frozen": false,
+        "slot": "music_director/agents/5302ce11bb3c40d3ae8f7d4e42eee5c6/validated/music-direction.json",
+        "evidence_source": "real"
+      },
+      {
+        "artifact_id": "127352e5e2884a4ebb3825edae55b520",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "music-selection.json",
+        "creator_role": "music_director",
+        "creator_task_id": "5302ce11bb3c40d3ae8f7d4e42eee5c6",
+        "version": 1,
+        "content_hash": "e823b92eb81fcb9ba56984bc6787e71cfe4282a8707781e220cc6ebce8b0ae66",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa",
+          "88837d0b2508467a87bfe615f8344218",
+          "09966ab796c54e69b779f475bc5a6671",
+          "dca552174d8f44b9820d4c3606b0a470"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/127352e5e2884a4ebb3825edae55b520.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:28:30.901138+00:00",
+        "frozen": false,
+        "slot": "music_director/agents/5302ce11bb3c40d3ae8f7d4e42eee5c6/validated/music-selection.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "Current text capability has no successful dedicated observation",
+      "本次仅真实听审了10秒纯色底试音视频candidate.mp4（无旁白、无成片画面），未听最终TTS/人声旁白及完整成片，不能替代真实配音与成片合成后的独立声音及成片验收。",
+      "仅实际听审了Deep Urban的0.0–10.0s片段；原曲全长288.692s的其余部分（10.0–288.692s）未提供音频且未听审，全曲元数据vocal_status仍为unknown（仅确认0.0–10.0s实听无人声）。",
+      "输入材料未提供既往项目的历史用曲清单，跨项目重复使用情况为unknown，需由制作方在发布前自行核对。",
+      "music_analysis中的sections分段标注为inferred energy-change segment（非人工核验曲式），许可核对亦基于输入rights_evidence记录（source_claim），不含平台级专属清权证明。"
+    ],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gemini_media",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "input_signature": "8f4e251be656db13071637ca7b062eff235d38b7b54f4cc8a67e2dd076c21357",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "88837d0b2508467a87bfe615f8344218": "57db006462ade3fe37418c2f49989ee6cd9325d9138543d2ebb4de177c989ef6",
+        "09966ab796c54e69b779f475bc5a6671": "8182e0d273f2f52c8e09fa4340c2e4f72197000089713c5853137477435b4988",
+        "dca552174d8f44b9820d4c3606b0a470": "cded08689006d8d8c91801dac4feed5f73b82a2a27b1786dbaba8add16fa7c0b"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 1
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "preproduction_review",
+    "role": "content_reviewer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_content_reviewer",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 10863,
+      "output_tokens": 2620,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 88.70300000003772
+    },
+    "duration": 88.76600000000326,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "fea9a16bb1614b27aa982424b4ecaf60",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "content-review.json",
+        "creator_role": "content_reviewer",
+        "creator_task_id": "0992876677e34b2a96fd17e5e334da1b",
+        "version": 1,
+        "content_hash": "8c4dec73a5318828162a3f4412b51ebdae5dcfcad8b64bade44ad3a10c03de6c",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "6796986a8f2a4ce1b4d721398c9d1343",
+          "b5b7d6c5cfda466aa78048bb342806c9",
+          "79dcc0f43a2c493ea7e637ba5fccb354"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/fea9a16bb1614b27aa982424b4ecaf60.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:19:31.256048+00:00",
+        "frozen": false,
+        "slot": "preproduction_review/agents/0992876677e34b2a96fd17e5e334da1b/validated/content-review.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "EXPLICIT_SINGLE_RETRY_OF_CACHED_TRANSIENT_FAILURE",
+      "本报告仅代表制作前事实、来源限定、双稿与计划分镜检查结果，不代表TTS、最终媒体、音画同步、实际时长或授权验收已通过。"
+    ],
+    "permit": {
+      "group": "creation",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "85be3cc5ffce56b231daf20aa3fddcdc3af8af2e9893a6b0df3b0cbb3e056642",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "6796986a8f2a4ce1b4d721398c9d1343": "f6276061551462c9ac951f29a5cda095378d3695e74e04e710790c90f13802b9",
+        "b5b7d6c5cfda466aa78048bb342806c9": "24197975ef8bbc08476e3d86d27e6e41c31f477764adeaca4c1baa874393a638",
+        "79dcc0f43a2c493ea7e637ba5fccb354": "00349b73bfeda54014b7f26c4f54e8bc6a37ed88761886a3a2403931e57b56bf"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "preproduction_review_revision",
+    "role": "content_reviewer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_content_reviewer",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 11071,
+      "output_tokens": 1715,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 63.06300000002375
+    },
+    "duration": 63.125,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "2fff587079964b3c95da442cdcf05846",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "content-review.json",
+        "creator_role": "content_reviewer",
+        "creator_task_id": "faef650b617844f699d2c9bf7e30d271",
+        "version": 1,
+        "content_hash": "deae246a9e31dd1de2287b6969dba3a109a77df1f860e3f81d9c3ab518f76cff",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/2fff587079964b3c95da442cdcf05846.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:25:36.559388+00:00",
+        "frozen": false,
+        "slot": "preproduction_review_revision/agents/faef650b617844f699d2c9bf7e30d271/validated/content-review.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [],
+    "permit": {
+      "group": "correction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "c066ccb366d1a1f9d9ccd93bd15767bbaa7837c010d6eff25a048e1f1ab8cc70",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "sound_designer",
+    "role": "sound_designer",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_planner",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 9729,
+      "output_tokens": 1487,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 51.09400000004098
+    },
+    "duration": 51.17099999997299,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "d1326b8262e7406e87cc26e157cd6033",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "sound-design.json",
+        "creator_role": "sound_designer",
+        "creator_task_id": "c7cb8f41ccc248f4a37a1447d8b48288",
+        "version": 1,
+        "content_hash": "73ea292841bcade5cd4a1626cad04db4c0e43c5df3d0a3f3daeb87a70f84919d",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "875189a4471e45a2a5718bd5dff7e0fa",
+          "54d6792f0e044af98a7077e61f5b52e4",
+          "848082a129ea4ad7a74f743f25feaabd",
+          "51748527c66f42598360af0c03ce8de5"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/d1326b8262e7406e87cc26e157cd6033.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:29:31.915979+00:00",
+        "frozen": false,
+        "slot": "sound_designer/agents/c7cb8f41ccc248f4a37a1447d8b48288/validated/sound-design.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "输入存在时长冲突：brief标注成片9.5秒，而S04结束时间为10秒；本设计按9.5秒成片范围处理，片尾0.5秒视觉与音频对齐仍需宿主在真实成片中确认。",
+      "未提供独立环境底噪、音乐或音效素材，且任务明确禁止合成或下载素材，因此无法设计可执行的非静音音频事件。",
+      "当前仅完成基于实测语音时间线和镜头描述的声音设计；未执行真实音频混音、响度测量或成片验收。"
+    ],
+    "permit": {
+      "group": "preproduction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "b53b071b2c9bf4056db3d4756e8949cc203b116f597d1c968a979f0905cf35c4",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "875189a4471e45a2a5718bd5dff7e0fa": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "54d6792f0e044af98a7077e61f5b52e4": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+        "848082a129ea4ad7a74f743f25feaabd": "47c327ab6204e7b620213b2858aee2f9f5386447509bfd6d3545661480d91995",
+        "51748527c66f42598360af0c03ce8de5": "5e47d9c619d98d2d47159a41a5d1b40a3c93c9008e9a42f032adfc0980596e22"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "storyboard",
+    "role": "storyboard_director",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_planner",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 9143,
+      "output_tokens": 1854,
+      "cached_tokens": null,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 60.35899999999674
+    },
+    "duration": 60.42200000002049,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "79dcc0f43a2c493ea7e637ba5fccb354",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "storyboard.json",
+        "creator_role": "storyboard_director",
+        "creator_task_id": "f6ca67b7e969464d8993c118689c2c8d",
+        "version": 1,
+        "content_hash": "00349b73bfeda54014b7f26c4f54e8bc6a37ed88761886a3a2403931e57b56bf",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "6796986a8f2a4ce1b4d721398c9d1343",
+          "b5b7d6c5cfda466aa78048bb342806c9",
+          "a508224e92954c1bb11e1abbfaf7b752"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/79dcc0f43a2c493ea7e637ba5fccb354.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:17:46.115239+00:00",
+        "frozen": false,
+        "slot": "storyboard/agents/f6ca67b7e969464d8993c118689c2c8d/validated/storyboard.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "F2为source_claim，未作独立核验；本分镜不将其扩展为程序史事实、机器运行事实、历史影响或人物动机。",
+      "未引用F1，因为本版解说与画面不需要生卒年信息；避免引入脚本未要求的事实。",
+      "真实TTS、视频渲染、时长卡点、画面可读性和最终审美均尚未执行或验收。"
+    ],
+    "permit": {
+      "group": "creation",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "ad46e8851d266273e4323a1d8ea63552b40cf589460af8717fb399063745b334",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "6796986a8f2a4ce1b4d721398c9d1343": "f6276061551462c9ac951f29a5cda095378d3695e74e04e710790c90f13802b9",
+        "b5b7d6c5cfda466aa78048bb342806c9": "24197975ef8bbc08476e3d86d27e6e41c31f477764adeaca4c1baa874393a638",
+        "a508224e92954c1bb11e1abbfaf7b752": "7b5925da49446be4d38779e6340f53ec20d19905c57172b4e0884411c4beeac8"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  },
+  {
+    "unit": "storyboard_revision",
+    "role": "storyboard_director",
+    "status": "completed",
+    "error": null,
+    "model": {
+      "alias": "gpt_planner",
+      "model": "gpt-5.6-sol",
+      "provider": "relay_08f53a09",
+      "protocol": "chat"
+    },
+    "usage": {
+      "input_tokens": 9788,
+      "output_tokens": 1858,
+      "cached_tokens": 6989,
+      "cache_creation_tokens": null,
+      "cost": null,
+      "elapsed_seconds": 60.60999999998603
+    },
+    "duration": 60.67200000002049,
+    "cost": "unknown",
+    "registered": [
+      {
+        "artifact_id": "875189a4471e45a2a5718bd5dff7e0fa",
+        "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+        "artifact_type": "storyboard.json",
+        "creator_role": "storyboard_director",
+        "creator_task_id": "c0b39a4182bd45afb6f561d261fb8e0f",
+        "version": 1,
+        "content_hash": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+        "parent_artifact_ids": [
+          "dbd5989e8b7144b28dff598bb3a27d18",
+          "991aa853fa7f4101adc6ebe50fba0564",
+          "36ddedf564a24f65852ecbcf073b239e",
+          "2bfd288ee10c41429d5627d46a3621ef",
+          "7ac6c49c4d5c4ce787801d6eedce1511",
+          "79dcc0f43a2c493ea7e637ba5fccb354",
+          "a508224e92954c1bb11e1abbfaf7b752"
+        ],
+        "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/875189a4471e45a2a5718bd5dff7e0fa.json",
+        "validation_status": "validated",
+        "created_at": "2026-12-05T05:24:01.889075+00:00",
+        "frozen": false,
+        "slot": "storyboard_revision/agents/c0b39a4182bd45afb6f561d261fb8e0f/validated/storyboard.json",
+        "evidence_source": "real"
+      }
+    ],
+    "calls_started": 1,
+    "original_qa_profile": true,
+    "warnings": [
+      "F2为单一来源主张source_claim，未升级为独立核验事实。",
+      "10秒为策划目标，不等于真实配音时长；新版正文较短，必须在实际TTS或配音后校准。",
+      "未提供实际参考图、音频或成片，因此无法进行真实音画同步、动态流畅度、字幕可读性和最终渲染验收。"
+    ],
+    "permit": {
+      "group": "correction",
+      "max_calls": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "input_signature": "3b777102634a139b30c99189403f88502294a2be6192f82a0e3641b8a656580c",
+      "parent_hashes": {
+        "dbd5989e8b7144b28dff598bb3a27d18": "5f3d3a768c8025e3c0c770d74c61cf580fde5efe127e0d8f8c10061c49256d3d",
+        "991aa853fa7f4101adc6ebe50fba0564": "a40ce19e300abbdbc4f5459199566bde971088b0d6c85e9712732d0c197870dd",
+        "36ddedf564a24f65852ecbcf073b239e": "663a0473bc2ab6b89a27bd6955a38dd8f3d628514f5b162dd3448fa5a3beb439",
+        "2bfd288ee10c41429d5627d46a3621ef": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+        "7ac6c49c4d5c4ce787801d6eedce1511": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+        "79dcc0f43a2c493ea7e637ba5fccb354": "00349b73bfeda54014b7f26c4f54e8bc6a37ed88761886a3a2403931e57b56bf",
+        "a508224e92954c1bb11e1abbfaf7b752": "7b5925da49446be4d38779e6340f53ec20d19905c57172b4e0884411c4beeac8"
+      },
+      "cost": "unknown",
+      "automatic_retries": 0,
+      "full_video_uploads": 0
+    },
+    "request": {
+      "output_tokens": 4096,
+      "read_timeout": 180.0,
+      "task_timeout": 240.0
+    },
+    "raw_response_preserved_locally": true
+  }
+]

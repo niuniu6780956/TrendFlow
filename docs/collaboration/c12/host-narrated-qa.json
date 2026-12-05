@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "checks": {
+    "size": true,
+    "fps": true,
+    "duration": true,
+    "frames": true,
+    "audio": true,
+    "no_sustained_black": true,
+    "production_files": true,
+    "caption_text_complete": true,
+    "caption_order": true,
+    "caption_bounds": true,
+    "provider_timing_matches_script": true,
+    "shot_timeline_contiguous": true,
+    "speech_fits_video": true,
+    "all_video_frames_decoded": true,
+    "no_full_black_frames": true,
+    "measured_loudness": true,
+    "true_peak": true,
+    "subtitle_geometry_and_exact_text": true,
+    "page_runtime": true,
+    "locked_voice_unchanged": true,
+    "decoded_narration_and_mix_consistency": true
+  },
+  "duration": 10,
+  "actual_decoded_frames": 300,
+  "loudness": {
+    "input_i": "-15.12",
+    "input_tp": "-1.42",
+    "input_lra": "4.50",
+    "input_thresh": "-25.42",
+    "output_i": "-15.20",
+    "output_tp": "-1.50",
+    "output_lra": "3.40",
+    "output_thresh": "-25.50",
+    "normalization_type": "dynamic",
+    "target_offset": "1.20"
+  },
+  "caption_failures": [],
+  "anomaly_diagnostics": {
+    "full_black_frame_indices": [],
+    "one_frame_flash_candidates": [],
+    "near_static_intervals": [],
+    "method": "Every decoded frame spatially reduced160x90; warnings require review, not automatic proof of bad motion"
+  },
+  "page_review": "qa\\c12-host\\page-review.json",
+  "limitations": [
+    "Caption DOM geometry sampled at each real caption midpoint, not OCR of every video frame",
+    "Canvas labels assessed only in actual screenshots",
+    "No subjective listening verdict inferred from measurements"
+  ],
+  "voice_to_residual_diagnostic": {
+    "median_voice_to_residual_db": 11.22954076041358,
+    "voice_to_residual_method": "Per 200ms active speech window, fit original narration gain to decoded final mono track; residual includes music, SFX and codec differences. Diagnostic only, not a subjective intelligibility verdict.",
+    "listening_review": "No human listening verdict inferred from these metrics."
+  }
+}

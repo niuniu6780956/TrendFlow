@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "synthesis_requests": 1,
+  "cost": "unknown",
+  "duration": 5.584416666666667,
+  "measurement": {
+    "samples": 268052,
+    "sample_rate": 48000,
+    "channels": 1,
+    "duration": 5.584416666666667,
+    "peak_dbfs": -5.7806097262223055,
+    "clipped_samples": 0,
+    "quiet_spans": [],
+    "quiet_span_basis": "measured PCM abs(sample)<=100 for >=120ms, not inferred linguistic pauses"
+  },
+  "usage_characters": 58,
+  "requested_characters": 32,
+  "alignment_basis": "minimax-word",
+  "elapsed": 5.405999999959022,
+  "registered": [
+    {
+      "artifact_id": "54d6792f0e044af98a7077e61f5b52e4",
+      "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+      "artifact_type": "audio",
+      "creator_role": "minimax_tts",
+      "creator_task_id": null,
+      "version": 1,
+      "content_hash": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+      "parent_artifact_ids": [
+        "2bfd288ee10c41429d5627d46a3621ef",
+        "7ac6c49c4d5c4ce787801d6eedce1511"
+      ],
+      "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/54d6792f0e044af98a7077e61f5b52e4.wav",
+      "validation_status": "validated",
+      "created_at": "2026-12-05T05:27:49.373167+00:00",
+      "frozen": false,
+      "slot": "voice/audio",
+      "evidence_source": "real"
+    },
+    {
+      "artifact_id": "848082a129ea4ad7a74f743f25feaabd",
+      "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+      "artifact_type": "speech_timeline",
+      "creator_role": "minimax_tts",
+      "creator_task_id": null,
+      "version": 1,
+      "content_hash": "47c327ab6204e7b620213b2858aee2f9f5386447509bfd6d3545661480d91995",
+      "parent_artifact_ids": [
+        "2bfd288ee10c41429d5627d46a3621ef",
+        "7ac6c49c4d5c4ce787801d6eedce1511"
+      ],
+      "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/848082a129ea4ad7a74f743f25feaabd.json",
+      "validation_status": "validated",
+      "created_at": "2026-12-05T05:27:49.384184+00:00",
+      "frozen": false,
+      "slot": "voice/speech_timeline",
+      "evidence_source": "real"
+    },
+    {
+      "artifact_id": "51748527c66f42598360af0c03ce8de5",
+      "production_id": "9a0bbf508bdf40e1b87064ef90980c87",
+      "artifact_type": "captions",
+      "creator_role": "minimax_tts",
+      "creator_task_id": null,
+      "version": 1,
+      "content_hash": "5e47d9c619d98d2d47159a41a5d1b40a3c93c9008e9a42f032adfc0980596e22",
+      "parent_artifact_ids": [
+        "2bfd288ee10c41429d5627d46a3621ef",
+        "7ac6c49c4d5c4ce787801d6eedce1511"
+      ],
+      "file_path": "objects/9a0bbf508bdf40e1b87064ef90980c87/51748527c66f42598360af0c03ce8de5.json",
+      "validation_status": "validated",
+      "created_at": "2026-12-05T05:27:49.394173+00:00",
+      "frozen": false,
+      "slot": "voice/captions",
+      "evidence_source": "real"
+    }
+  ],
+  "speech_speed_changed": false,
+  "speech_trimmed": false,
+  "target_duration_feasible": true,
+  "requested_preview_duration": 9.5
+}

@@ -53,7 +53,7 @@ class AgentRuntime:
             return re.sub(r'(?i)\bsk-[\w-]{8,}|Bearer\s+[A-Za-z0-9._~+/=-]+','[REDACTED]',value)
         return value
 
-    def availability(self, role, extra_capabilities=(), *, retry_transient=False):
+    def availability(self, role, extra_capabilities=(), *, retry_transient=False, text_reference=False):
         if not role.enabled: return {'status':'disabled','code':'ROLE_DISABLED','verified':{}}
         if role.model_family == 'Codex':
             bound = role.model_alias in self.router.bindings or self.codex_factory is not None
@@ -75,6 +75,7 @@ class AgentRuntime:
         if category in UNAVAILABLE and not explicit_retry:
             return dict(base,status='unavailable',code='MODEL_UNAVAILABLE',verified=verified,last_error=state['error'])
         needed=set(role.required_capabilities)|set(extra_capabilities)
+        if text_reference and role.role_id=='art_director':needed.discard('images')
         for cap in needed:
             if model.declared.get(cap) is False or verified.get(cap) is False:
                 return dict(base,status='capability_missing',code='MODEL_CAPABILITY_MISSING',capability=cap,verified=verified)
@@ -125,7 +126,8 @@ class AgentRuntime:
             check_permissions(role,task)
             extra=set(task.required_capabilities)
             extra.update({'image':'images','audio':'audio','video':'video'}[a.artifact_type] for a in task.input_artifacts if a.artifact_type in MEDIA_TYPES)
-            state=self.availability(role,extra,retry_transient=retry_unavailable and allow_paid)
+            text_style=any(a.artifact_type=='style_reference' for a in task.input_artifacts)
+            state=self.availability(role,extra,retry_transient=retry_unavailable and allow_paid,text_reference=text_style)
             result.provider=state.get('provider'); result.actual_model_id=state.get('model_id')
             result.warnings.extend(state.get('warnings',[]))
             if state['status']!='ready':raise AgentBlocked(state['status'],state['code'])
@@ -139,7 +141,7 @@ class AgentRuntime:
                     raise AgentBlocked('failed','TECHNICAL_WORKSPACE_BUSY')
             if role.model_family!='Codex' and not allow_paid:raise AgentBlocked('awaiting_authorization','PAID_CALL_AUTHORIZATION_REQUIRED')
             if extra & MEDIA_CAPS and not allow_media:raise AgentBlocked('awaiting_authorization','MEDIA_UPLOAD_AUTHORIZATION_REQUIRED')
-            if role.role_id in ('art_director','visual_reviewer') and not allow_media:
+            if role.role_id in ('art_director','visual_reviewer') and not text_style and not allow_media:
                 raise AgentBlocked('awaiting_authorization','REFERENCE_IMAGE_UPLOAD_AUTHORIZATION_REQUIRED')
             tool_results=[]
             for call in task.tool_requests:

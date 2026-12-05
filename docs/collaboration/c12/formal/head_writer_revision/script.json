@@ -1,0 +1,21 @@
+{
+  "title": "据IET生平资料记述：Ada Lovelace在1843年翻译了一篇论文",
+  "genre": "explainer",
+  "duration_seconds_estimate": 10,
+  "segments": [
+    {
+      "id": "S1",
+      "text": "据IET生平资料记述，艾达·洛夫莱斯在一八四三年翻译了一篇论文。",
+      "fact_ids": [
+        "F2"
+      ],
+      "purpose": "首次事实陈述即前置IET生平资料来源限定（source_claim），直接且仅陈述F2支持的1843年翻译论文行为，不添加证据外解释或结论"
+    }
+  ],
+  "limitations": [
+    "duration_seconds_estimate=10系遵循brief.duration_seconds设定的目标估算，不等于真实TTS或配音实测时长；因严格遵循不补造事实与不凑字数原则，当前正文仅26个汉字（含“IET”共29字，不含标点），低于30-40汉字建议区间，实际口播时长大概率短于10秒，需在真实TTS与成片阶段独立验收。",
+    "F1与F2均为单一来源主张（source_claim），给定材料未提供多源独立核验，本稿未升级为verified；按策划范围仅使用F2，未纳入F1。",
+    "现有证据E2仅记述“In 1843 Ada translated a paper”，未包含论文内容、译稿实物信息、翻译动机及历史影响，故均未在稿件中展开。",
+    "本次交付仅完成文本修订，未提供TTS音频、成片视频或外部素材授权文件，无法对真实音画同步、实际时长或成片质量进行验收。"
+  ]
+}

@@ -1,0 +1,279 @@
+[
+  {
+    "unit": "audiovisual_reviewer",
+    "type": "audiovisual-review.json",
+    "version": 1,
+    "artifact_id": "1cc3240d912a42cfa2d376ce25652587",
+    "original_sha256": "25e61f187d5ff5179eb1635ae2ae8d0c3052b689b769cb0b8c1ea1abb906571e",
+    "published_sha256": "07968e4584f5ee9890977495f0c2cbd998c6824676e63e5d372f964130e389c1",
+    "published_path": "formal/audiovisual_reviewer/audiovisual-review.json",
+    "parents": [
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "fa13089312fc4ccb879777745f3c1542"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "editing_director",
+    "type": "editing-plan.json",
+    "version": 1,
+    "artifact_id": "54f5bbfb7c9f4ed1b2de7795a5b246f7",
+    "original_sha256": "ddfc997ebeb4fb29b46caff24529eb67a4cf4b5a0d675f19ed03505b5f26e488",
+    "published_sha256": "dc93e641b38b21bb96bb7067f7d6d058ff7464ff333eee8a4553eddda2fcd898",
+    "published_path": "formal/editing_director/editing-plan.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa",
+      "54d6792f0e044af98a7077e61f5b52e4",
+      "848082a129ea4ad7a74f743f25feaabd",
+      "51748527c66f42598360af0c03ce8de5",
+      "1e2958364b8e4eea8408515a8ad02379",
+      "127352e5e2884a4ebb3825edae55b520"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "editing_director",
+    "type": "master-timeline.json",
+    "version": 1,
+    "artifact_id": "7ffb2a9285dc41ae93ded79679a684b9",
+    "original_sha256": "4ca8506f7675d24daedf5dfd07fe0608ffa1ef00b03e6dbcd25d021fa1d815a5",
+    "published_sha256": "4e4aace7db58b59cf2858ba836e2dd7e0afcd418447ecc40988fe58e8e0ae255",
+    "published_path": "formal/editing_director/master-timeline.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa",
+      "54d6792f0e044af98a7077e61f5b52e4",
+      "848082a129ea4ad7a74f743f25feaabd",
+      "51748527c66f42598360af0c03ce8de5",
+      "1e2958364b8e4eea8408515a8ad02379",
+      "127352e5e2884a4ebb3825edae55b520"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "final_content_review",
+    "type": "content-review.json",
+    "version": 1,
+    "artifact_id": "1bb0e0a1852c467db3e53f9db652cc4b",
+    "original_sha256": "6bf094e8254d0e8b9d6aab41a8e7ff9756900e9dce0b26d3c07a924c86d49581",
+    "published_sha256": "9c3c1c3972ce22d36246d544a4cbbc831cc514a15f62d2b3f4c602518f2a9fef",
+    "published_path": "formal/final_content_review/content-review.json",
+    "parents": [
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "head_writer",
+    "type": "script.json",
+    "version": 1,
+    "artifact_id": "6796986a8f2a4ce1b4d721398c9d1343",
+    "original_sha256": "f6276061551462c9ac951f29a5cda095378d3695e74e04e710790c90f13802b9",
+    "published_sha256": "3d99c4f7c4e3d51b13fbf4e8864b69e391fc0c1cce4cf8cc852bb303f55ac91c",
+    "published_path": "formal/head_writer/script.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "88837d0b2508467a87bfe615f8344218",
+      "505e381233e64fafb2f25ffbcb275029"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "head_writer",
+    "type": "narration.md",
+    "version": 1,
+    "artifact_id": "b5b7d6c5cfda466aa78048bb342806c9",
+    "original_sha256": "24197975ef8bbc08476e3d86d27e6e41c31f477764adeaca4c1baa874393a638",
+    "published_sha256": "f7f2415a2fed48e9e3f7f4069aa42dc84a86b78babec6329a863065f9ddd1cd7",
+    "published_path": "formal/head_writer/narration.md",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "88837d0b2508467a87bfe615f8344218",
+      "505e381233e64fafb2f25ffbcb275029"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "head_writer_revision",
+    "type": "script.json",
+    "version": 1,
+    "artifact_id": "2bfd288ee10c41429d5627d46a3621ef",
+    "original_sha256": "72021c857fdd5a6941390808ca74efc8e7abbb3b7eae2902fd679a339c514a88",
+    "published_sha256": "e8998103fba698fef20694d7423c5143af9498d9f951b1f58a643b412f097326",
+    "published_path": "formal/head_writer_revision/script.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "88837d0b2508467a87bfe615f8344218",
+      "505e381233e64fafb2f25ffbcb275029",
+      "fea9a16bb1614b27aa982424b4ecaf60",
+      "6796986a8f2a4ce1b4d721398c9d1343"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "head_writer_revision",
+    "type": "narration.md",
+    "version": 1,
+    "artifact_id": "7ac6c49c4d5c4ce787801d6eedce1511",
+    "original_sha256": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+    "published_sha256": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+    "published_path": "formal/head_writer_revision/narration.md",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "88837d0b2508467a87bfe615f8344218",
+      "505e381233e64fafb2f25ffbcb275029",
+      "fea9a16bb1614b27aa982424b4ecaf60",
+      "6796986a8f2a4ce1b4d721398c9d1343"
+    ],
+    "line_endings_normalized_for_publication": false
+  },
+  {
+    "unit": "music_director",
+    "type": "music-direction.json",
+    "version": 1,
+    "artifact_id": "3a5176c1610745e7bd9548f58db68b7e",
+    "original_sha256": "1b9f8a94c559b67097e1847dfcbcd18688d4c68e8328afee6b4ddb3bdce8cd4b",
+    "published_sha256": "c15bb547bd6014464a374e95ba61371f9dd2011e2a6ecddb1610199a737b186f",
+    "published_path": "formal/music_director/music-direction.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa",
+      "88837d0b2508467a87bfe615f8344218",
+      "09966ab796c54e69b779f475bc5a6671",
+      "dca552174d8f44b9820d4c3606b0a470"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "music_director",
+    "type": "music-selection.json",
+    "version": 1,
+    "artifact_id": "127352e5e2884a4ebb3825edae55b520",
+    "original_sha256": "e823b92eb81fcb9ba56984bc6787e71cfe4282a8707781e220cc6ebce8b0ae66",
+    "published_sha256": "b221918dad840c3083b5ef5809d147ee8c0444d423d289caa91241fc634b8519",
+    "published_path": "formal/music_director/music-selection.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa",
+      "88837d0b2508467a87bfe615f8344218",
+      "09966ab796c54e69b779f475bc5a6671",
+      "dca552174d8f44b9820d4c3606b0a470"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "preproduction_review",
+    "type": "content-review.json",
+    "version": 1,
+    "artifact_id": "fea9a16bb1614b27aa982424b4ecaf60",
+    "original_sha256": "8c4dec73a5318828162a3f4412b51ebdae5dcfcad8b64bade44ad3a10c03de6c",
+    "published_sha256": "a64e448b7114998568dffa89dc61a4682add5db28a1b5c68417201c693170abb",
+    "published_path": "formal/preproduction_review/content-review.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "6796986a8f2a4ce1b4d721398c9d1343",
+      "b5b7d6c5cfda466aa78048bb342806c9",
+      "79dcc0f43a2c493ea7e637ba5fccb354"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "preproduction_review_revision",
+    "type": "content-review.json",
+    "version": 1,
+    "artifact_id": "2fff587079964b3c95da442cdcf05846",
+    "original_sha256": "deae246a9e31dd1de2287b6969dba3a109a77df1f860e3f81d9c3ab518f76cff",
+    "published_sha256": "0e152748281382115f3f4232f8cb27fa50ab4162e85ea76d68f4dcf6efc12dac",
+    "published_path": "formal/preproduction_review_revision/content-review.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "sound_designer",
+    "type": "sound-design.json",
+    "version": 1,
+    "artifact_id": "d1326b8262e7406e87cc26e157cd6033",
+    "original_sha256": "73ea292841bcade5cd4a1626cad04db4c0e43c5df3d0a3f3daeb87a70f84919d",
+    "published_sha256": "65c658d6a3df0a2929ce65a0dfabb86f752d67fc014c78291ce52e81dc95318d",
+    "published_path": "formal/sound_designer/sound-design.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "875189a4471e45a2a5718bd5dff7e0fa",
+      "54d6792f0e044af98a7077e61f5b52e4",
+      "848082a129ea4ad7a74f743f25feaabd",
+      "51748527c66f42598360af0c03ce8de5"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "storyboard",
+    "type": "storyboard.json",
+    "version": 1,
+    "artifact_id": "79dcc0f43a2c493ea7e637ba5fccb354",
+    "original_sha256": "00349b73bfeda54014b7f26c4f54e8bc6a37ed88761886a3a2403931e57b56bf",
+    "published_sha256": "eeaf6fe7ff82d7c13d354933c07081f8179625bdc77765dfaf0ac0957457fad2",
+    "published_path": "formal/storyboard/storyboard.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "6796986a8f2a4ce1b4d721398c9d1343",
+      "b5b7d6c5cfda466aa78048bb342806c9",
+      "a508224e92954c1bb11e1abbfaf7b752"
+    ],
+    "line_endings_normalized_for_publication": true
+  },
+  {
+    "unit": "storyboard_revision",
+    "type": "storyboard.json",
+    "version": 1,
+    "artifact_id": "875189a4471e45a2a5718bd5dff7e0fa",
+    "original_sha256": "e75e69738458b5604f2594b3b9718ceff635b4f6f99feeb44d3eb70396577f49",
+    "published_sha256": "0b5b0387f65401f93260ba594856c2684e50a301741054d2bcc6d7435bfcffa1",
+    "published_path": "formal/storyboard_revision/storyboard.json",
+    "parents": [
+      "dbd5989e8b7144b28dff598bb3a27d18",
+      "991aa853fa7f4101adc6ebe50fba0564",
+      "36ddedf564a24f65852ecbcf073b239e",
+      "2bfd288ee10c41429d5627d46a3621ef",
+      "7ac6c49c4d5c4ce787801d6eedce1511",
+      "79dcc0f43a2c493ea7e637ba5fccb354",
+      "a508224e92954c1bb11e1abbfaf7b752"
+    ],
+    "line_endings_normalized_for_publication": true
+  }
+]

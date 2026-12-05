@@ -1,0 +1,16 @@
+{
+  "gemini_actual_full_video": "revise",
+  "gemini_historical_or_mock_replay": false,
+  "model_video_upload_sha256": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+  "final_content": "partial, no issues, text/source only",
+  "visual_reviewer": "blocked Claude401/image capability, no call",
+  "audience_reviewer": "HTTP400, no retry",
+  "disputed_observation": "Gemini describes5-10s as completely static; full-frame host diagnostic detected no >=2s near-static interval. Preserve both: small subtle motion is measurable, professional perception of stagnation remains actionable.",
+  "caption_advice": "Do not move supplier caption boundaries just to match picture; adjust visual anchors instead.",
+  "next_quality_changes": [
+    "Separate paper margin from title path",
+    "Eliminate overlapping Ada/year crossfade",
+    "Improve continuity at information-flow to final fact transition",
+    "Use meaningful end motion or a shorter authorized narration/story structure rather than silently stretch/cut audio"
+  ]
+}

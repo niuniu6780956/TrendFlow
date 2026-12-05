@@ -1,0 +1,8 @@
+{
+  "track_id": "ac7e28f0cdd6c607df199c759f34ca66cfebd881ea61c26473fb4cecebe64fa8",
+  "in_seconds": 0,
+  "out_seconds": 10,
+  "beat_basis": "基于music_analysis实测BPM 123.95与20个节拍点（0.464, 0.964, 1.451, 1.939, 2.426, 2.902, 3.39, 3.866, 4.354, 4.841, 5.317, 5.805, 6.293, 6.769, 7.256, 7.744, 8.22, 8.707, 9.195, 9.683s）及能量曲线（前段0.155–0.237，后段抬升至0.367–0.407）：0–2s对应前4拍至1.939s（低能量克制入场），2–7s对应2.426–6.769s（平稳叙述推进），7–10s对应7.256–9.683s（能量与织体轻度抬升承接人物引出并收尾）。",
+  "license_basis": "依据输入权利记录（source_claim，导入时采集出版方许可与条目信息及用户提供的匹配文件SHA256与时长）：曲目Deep Urban，作者Eugenio Mininni，出版方Mixkit（production_class: professional_external），来源页[https://mixkit.co/free-stock-music/tag/technology/](https://mixkit.co/free-stock-music/tag/technology/)，适用Mixkit Stock Music Free License（[https://mixkit.co/license/modal/musicFree/](https://mixkit.co/license/modal/musicFree/)）。允许商业/非商业线上及社交媒体视频使用与剪辑适配（commercial_use_allowed: true, adaptation_allowed: true），不强制署名（attribution_required: false，建议保留可选标注“Deep Urban — Eugenio Mininni / Mixkit”）。限制条件：禁止独立音乐再分发、混音发行、Content ID注册及电视/广播/游戏/CD/DVD使用；原曲仍属第三方财产；通用网络/社媒视频许可范围覆盖拟发布的抖音/B站/小红书个人视频，但不构成平台专属清权声明。",
+  "reason": "在限定仅选用给定Deep Urban候选的前提下，已实际听审candidate.mp4全部0.0–10.0s音频：该区间为纯器乐、无突兀掌声、节奏干净现代，前段克制利落适合0–2s直入主题与2–7s客观陈述，后段约6.77s起能量与层次自然抬升契合7–10s转入人物故事的叙事节奏，且符合Mixkit线上社媒视频授权条件。由于10.0–288.692s未在本次试音视频中提供且未实听，唯一可验证且符合10秒片长要求的区间即为0.0–10.0s。"
+}

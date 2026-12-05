@@ -288,13 +288,14 @@ class Scheduler:
         if (grant['preview'].get('execution_scope')=='single_task')!=single_task:
             self._block(pid,row,'awaiting_authorization','EXECUTION_SCOPE_MISMATCH');return None
         spec=spec.model_copy(update={'output_budget':grant['preview']['output_budget'],'timeout':grant['preview']['timeout']})
-        state=self.runtime.availability(role,spec.required_capabilities,retry_transient=grant['retry_transient'])
+        text_reference=bool(data.get('style_reference',{}).get('mode')=='original_text')
+        state=self.runtime.availability(role,spec.required_capabilities,retry_transient=grant['retry_transient'],text_reference=text_reference)
         if state['status']!='ready':
             kind='blocked_capability' if state['status']=='capability_missing' else 'awaiting_authorization' if state['status']=='awaiting_authorization' else 'blocked_model'
             self._block(pid,row,kind,state.get('code') or state['status']);return None
         media={r['artifact_id'] for r in records if r['artifact_type'] in MEDIA_TYPES}
         # Existing visual roles upload fixed style references too. Their explicit grant is separate.
-        if role.role_id in ('art_director','visual_reviewer'):
+        if role.role_id in ('art_director','visual_reviewer') and not text_reference:
             from ..creative_style import reference_images
             reference_hashes=[file_hash(p) for p in reference_images(self.registry.root)]
             if grant.get('reference_hashes')!=reference_hashes:

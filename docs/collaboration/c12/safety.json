@@ -1,0 +1,13 @@
+{
+  "original_model": "gpt-6.1-sol",
+  "model_bindings_unchanged": true,
+  "protected_narration_changes": [],
+  "normal_narrated_QA_used": true,
+  "restore_test_profile_used": false,
+  "firewall_or_network_policy_changes": false,
+  "auth_changes": false,
+  "tools_network_reenabled": false,
+  "private_reference_image_uploads": 0,
+  "host_source_equals_actual_Codex_source": true,
+  "production_source_of_video": "failed real Codex source + explicitly labelled local host rendering; not formal three-role success"
+}

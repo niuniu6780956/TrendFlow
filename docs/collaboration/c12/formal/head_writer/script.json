@@ -1,0 +1,36 @@
+{
+  "title": "Ada Lovelace：1843年的一份译稿",
+  "genre": "explainer",
+  "duration_seconds_estimate": 10,
+  "segments": [
+    {
+      "id": "S1",
+      "text": "艾达与一份译稿。",
+      "fact_ids": [
+        "F2"
+      ],
+      "purpose": "前2秒直入主题，明确艾达与译稿核心线索"
+    },
+    {
+      "id": "S2",
+      "text": "据IET生平资料记述，艾达在1843年翻译了一篇论文。",
+      "fact_ids": [
+        "F2"
+      ],
+      "purpose": "在明确IET来源限定（source_claim）下陈述1843年翻译论文的记录"
+    },
+    {
+      "id": "S3",
+      "text": "这留下了一条关于她的人物线索。",
+      "fact_ids": [
+        "F2"
+      ],
+      "purpose": "从译稿自然收束至人物线索，不添加证据之外的历史结论或动机"
+    }
+  ],
+  "limitations": [
+    "duration_seconds_estimate=10仅为按约37个汉字估算的口播时长，不等于真实TTS或配音实测时长。",
+    "F1与F2均为单一来源主张（source_claim），未经多源独立核验；本稿仅使用F2并在首次陈述时明确标注据IET生平资料记述。",
+    "现有证据仅记录1843年翻译了一篇论文，未包含论文具体内容、翻译动机及历史影响，故均未在稿件中展开。"
+  ]
+}

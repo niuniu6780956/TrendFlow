@@ -97,9 +97,15 @@ class ContextBuilder:
         if role.role_id in VISUAL_ROLES:
             style = safe_path(self.root,'creative/style-guide.md').read_text(encoding='utf-8')
             if role.role_id in ('art_director','visual_reviewer'):
-                refs = reference_images(self.root)
-                if len(refs)!=4: raise AgentBlocked('failed','FOUR_ACTUAL_REFERENCES_REQUIRED')
-                media.extend(media_block(protocol,'image',p) for p in refs)
+                if 'style_reference' in data:
+                    # Explicit, schema-checked original textual direction. Never load
+                    # private reference images or imply they were observed.
+                    if data['style_reference']['mode']!='original_text':raise AgentBlocked('failed','INVALID_STYLE_REFERENCE_MODE')
+                    style='Original text-reference mode: use the four supplied directions; private image references and their default mandatory-image policy do not apply. Preserve typography, safe-frame and continuous-motion requirements. Never claim image observations.'
+                else:
+                    refs = reference_images(self.root)
+                    if len(refs)!=4: raise AgentBlocked('failed','FOUR_ACTUAL_REFERENCES_REQUIRED')
+                    media.extend(media_block(protocol,'image',p) for p in refs)
         supplements = {}
         if role.role_id == 'voice_director':
             # Read the existing planner's supported contract; no synthesis call.

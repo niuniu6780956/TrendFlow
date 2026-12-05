@@ -1,0 +1,56 @@
+{
+  "claims": [
+    {
+      "claim_id": "F1",
+      "corrected_statement": "",
+      "quote": "(1815-1852)",
+      "reason": "F1未出现在正式script、narration或storyboard中。本次策划明确仅使用F2，因此不应擅自补入F1；给定E1仅支持该生卒年为source_claim。",
+      "source_ids": [
+        "E1"
+      ],
+      "verdict": "source_claim"
+    },
+    {
+      "claim_id": "F2",
+      "corrected_statement": "据IET生平资料记述，艾达在1843年翻译了一篇论文。",
+      "quote": "In 1843 Ada translated a paper",
+      "reason": "稿件核心陈述与E2一致，且在S2明确标注IET生平资料；但S1已先行提出“译稿”事实，来源限定并非首次出现。S3的“留下了一条关于她的人物线索”属于证据未直接支持的解释性扩展。",
+      "source_ids": [
+        "E2"
+      ],
+      "verdict": "source_claim"
+    }
+  ],
+  "issues": [
+    {
+      "evidence": "S1及正式narration首句为“艾达与一份译稿。”；来源限定直到S2才出现。",
+      "fix": "将来源限定前置到首次事实陈述，例如：“据IET生平资料记述，艾达与一篇译稿有关。”或删除S1的事实性表述，直接从带来源限定的S2开始。",
+      "issue": "F2的首次陈述未带来源限定，不符合首次出现即明确source_claim的要求。",
+      "location": "script.segments[S1].text；narration第1句",
+      "severity": "major"
+    },
+    {
+      "evidence": "S3及narration末句为“这留下了一条关于她的人物线索。”；E2原文仅为“In 1843 Ada translated a paper”。",
+      "fix": "删除该句，或改为不增加证据外解释的收束，例如重复已支持的事实：“1843年，她翻译了一篇论文。”",
+      "issue": "稿件增加了“留下人物线索”的解释性结论，给定证据未支持该表述。",
+      "location": "script.segments[S3].text；narration第3句；storyboard.S04.screen_text",
+      "severity": "major"
+    },
+    {
+      "evidence": "标题为“1843年的一份译稿”，S1为“艾达与一份译稿”；E2仅明确“In 1843 Ada translated a paper”。",
+      "fix": "将标题和首句中的“一份译稿”改为“1843年翻译了一篇论文”，避免把证据中的行为扩展为已确认存在的特定译稿对象。",
+      "issue": "“译稿”可能将“翻译了一篇论文”改写成证据未明确的具体文稿对象，表述精度不足。",
+      "location": "script.title；script.segments[S1].text；storyboard.S01.screen_text",
+      "severity": "minor"
+    }
+  ],
+  "limitations": [
+    "F1虽已逐项审核，但未被本稿使用；本报告不建议为满足覆盖而违背仅使用F2的策划范围。",
+    "F1与F2均为单一来源主张（source_claim），给定材料未提供多源独立核验；不得升级为verified。",
+    "正式script与narration文本一致，storyboard四镜覆盖0至10秒且无显式时间空档；但仅能核对计划时间轴，不能证明实际配音或成片时长。",
+    "未提供TTS音频，未验证真实口播时长、字幕音画同步、卡点或最终成片质量。",
+    "未提供最终媒体、真实人物影像或外部素材授权文件，无法验收最终素材使用与授权状态。",
+    "参考图片未提供，无法核对参考图风格一致性；本版分镜声明使用原创抽象动画，但尚未进行成片验证。"
+  ],
+  "verdict": "revise"
+}

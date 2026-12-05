@@ -1,0 +1,14 @@
+{
+  "visual_language": "Original editorial paper-to-information transformation: warm ivory, forest green, vermilion date accents; disciplined 1080p hierarchy",
+  "composition_rules": [
+    "Continuous geometry and camera transitions; no static title-card slideshow",
+    "Original diagrams only, not documentary historical images",
+    "Large focal text; reserved bottom caption band, no tiny text",
+    "暖白纸张与墨绿空间，朱红年份作唯一强调色；用大尺度留白表达历史线索。",
+    "译稿页面连续展开、文字行化为信息流；保留物体空间承接，不逐句堆标题卡。",
+    "主标题与年份用大字；字幕固定底部独立安全区，不挡主视觉。",
+    "原创抽象文稿图形不冒充历史实物；所有来源限定与source_claim边界清楚保留。"
+  ],
+  "origin": "Host transcription of user-commissioned original textual visual requirements, NOT art_director model output",
+  "unavailable_role": "art_director: original Claude channel HTTP401; no retry or model substitution"
+}

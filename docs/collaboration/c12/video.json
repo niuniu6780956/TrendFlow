@@ -1,0 +1,17 @@
+{
+  "local_relative_path": "reports/collaboration/c12/host-preview/out/final.mp4",
+  "sha256": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+  "bytes": 1333431,
+  "public_upload": false,
+  "actual_codec_metadata": {
+    "duration_seconds": 10,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "decoded_frames": 300,
+    "complete_decode": true,
+    "bytes": 1333431,
+    "codec": "H264 yuv420p / AAC",
+    "basis": "normal narrated technical_review plus actual ffmpeg complete decode"
+  }
+}

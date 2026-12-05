@@ -1,0 +1,13 @@
+{
+  "movements": [
+    {
+      "trajectory": "Original paper line continuously unfolds into a reading plane, large Ada name and source label visible in opening; camera glides along the line without resetting objects.",
+      "timing_basis": "Commissioned original design constraints; actual provider caption1 0.043-1.579s, caption2 1.579-5.461s."
+    },
+    {
+      "trajectory": "Year and abstract paragraph strokes flow from the same paper, then camera pulls back into generous negative space; maintain controlled subtle motion through a quiet ending.",
+      "timing_basis": "Actual measured voice 5.5844167s, video target10s; no audio stretching or trimming."
+    }
+  ],
+  "origin": "Host commissioned motion constraints from user requirements and measured voice, NOT motion_designer model delivery; actual source must be authored by Codex."
+}

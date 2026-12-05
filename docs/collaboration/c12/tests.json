@@ -1,0 +1,42 @@
+{
+  "related_test_run_1": {
+    "passed": 48,
+    "seconds": 23.73
+  },
+  "related_test_run_2": {
+    "passed": 56,
+    "seconds": 25.19
+  },
+  "related_test_run_3": {
+    "passed": 61,
+    "seconds": 26.38
+  },
+  "groups_overlap": true,
+  "final_regression": {
+    "passed": 77,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 67.01,
+    "scope": "C12, original role contracts/permissions/App Server/technical/captions/preproduction/review stages"
+  },
+  "normal_qa_initial": "production_files missing; no model call; real scaffolding documentation added",
+  "mix_initial": "failed loudness -18.08 LUFS, preserved host-v1",
+  "mix_final": "normal narrated QA all passed; -15.12 LUFS, -1.42dBTP",
+  "model_failures": "retained, no retry",
+  "Node_vendor_full": "not rerun, unrelated",
+  "full_Python": "not rerun, scoped checks only",
+  "previous_regression": {
+    "passed": 76,
+    "failed": 1,
+    "seconds": 65.46,
+    "failure": "Windows WinError448 when traversing untrusted test mount point; preserved log",
+    "fix": "Treat OS traversal refusal as denied path, same original AgentBlocked safety outcome; no sandbox relaxation"
+  },
+  "publish_security": {
+    "staged_files": 59,
+    "exact_known_secrets": "absent",
+    "new_document_private_paths": "absent",
+    "gitleaks": "passed: no leaks",
+    "binary_video_audio_and_contacts": "not staged"
+  }
+}

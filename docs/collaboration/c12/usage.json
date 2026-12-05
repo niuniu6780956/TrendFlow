@@ -1,0 +1,334 @@
+{
+  "rows": [
+    {
+      "unit": "animation_engineer",
+      "status": "failed",
+      "calls_started": 1,
+      "model": {
+        "alias": "existing_codex",
+        "model": "gpt-6.1-sol",
+        "provider": "existing_codex",
+        "protocol": null
+      },
+      "usage": {
+        "cost": null
+      },
+      "duration": 244.10899999999674,
+      "cost": "unknown"
+    },
+    {
+      "unit": "art_director",
+      "status": "unavailable",
+      "calls_started": 1,
+      "model": {
+        "alias": "claude_director",
+        "model": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic"
+      },
+      "usage": {
+        "cost": null
+      },
+      "duration": 3.7660000000032596,
+      "cost": "unknown"
+    },
+    {
+      "unit": "asset_researcher",
+      "status": "failed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 3431,
+        "output_tokens": 1526,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 47.46899999998277
+      },
+      "duration": 47.51500000001397,
+      "cost": "unknown"
+    },
+    {
+      "unit": "audience_reviewer",
+      "status": "failed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "cost": null
+      },
+      "duration": 3.39000000001397,
+      "cost": "unknown"
+    },
+    {
+      "unit": "audiovisual_reviewer",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_media",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 5261,
+        "output_tokens": 1068,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 66.26600000000326
+      },
+      "duration": 67.09400000004098,
+      "cost": "unknown"
+    },
+    {
+      "unit": "editing_director",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 5778,
+        "output_tokens": 2948,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 85.23399999999674
+      },
+      "duration": 85.31199999997625,
+      "cost": "unknown"
+    },
+    {
+      "unit": "final_content_review",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 12173,
+        "output_tokens": 1957,
+        "cached_tokens": 7821,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 64.03099999995902
+      },
+      "duration": 64.09399999998277,
+      "cost": "unknown"
+    },
+    {
+      "unit": "head_writer",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 2596,
+        "output_tokens": 738,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 43.07800000003772
+      },
+      "duration": 43.13999999995576,
+      "cost": "unknown"
+    },
+    {
+      "unit": "head_writer_revision",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_writer",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 4326,
+        "output_tokens": 918,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 74.60899999999674
+      },
+      "duration": 74.68699999997625,
+      "cost": "unknown"
+    },
+    {
+      "unit": "motion_designer",
+      "status": "unavailable",
+      "calls_started": 0,
+      "model": {
+        "alias": "claude_director",
+        "model": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic"
+      },
+      "usage": {
+        "cost": null
+      },
+      "duration": 0.0,
+      "cost": "unknown"
+    },
+    {
+      "unit": "music_director",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gemini_media",
+        "model": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini"
+      },
+      "usage": {
+        "input_tokens": 6259,
+        "output_tokens": 2735,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 67.51500000001397
+      },
+      "duration": 68.03100000001723,
+      "cost": "unknown"
+    },
+    {
+      "unit": "preproduction_review",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 10863,
+        "output_tokens": 2620,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 88.70300000003772
+      },
+      "duration": 88.76600000000326,
+      "cost": "unknown"
+    },
+    {
+      "unit": "preproduction_review_revision",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 11071,
+        "output_tokens": 1715,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 63.06300000002375
+      },
+      "duration": 63.125,
+      "cost": "unknown"
+    },
+    {
+      "unit": "sound_designer",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 9729,
+        "output_tokens": 1487,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 51.09400000004098
+      },
+      "duration": 51.17099999997299,
+      "cost": "unknown"
+    },
+    {
+      "unit": "storyboard",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 9143,
+        "output_tokens": 1854,
+        "cached_tokens": null,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 60.35899999999674
+      },
+      "duration": 60.42200000002049,
+      "cost": "unknown"
+    },
+    {
+      "unit": "storyboard_revision",
+      "status": "completed",
+      "calls_started": 1,
+      "model": {
+        "alias": "gpt_planner",
+        "model": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat"
+      },
+      "usage": {
+        "input_tokens": 9788,
+        "output_tokens": 1858,
+        "cached_tokens": 6989,
+        "cache_creation_tokens": null,
+        "cost": null,
+        "elapsed_seconds": 60.60999999998603
+      },
+      "duration": 60.67200000002049,
+      "cost": "unknown"
+    }
+  ],
+  "totals": {
+    "input_tokens": 90418,
+    "output_tokens": 21424,
+    "cached_tokens": 14810
+  },
+  "logical_model_calls_started": 15,
+  "reserved_units": 16,
+  "tts": {
+    "calls": 1,
+    "requested_characters": 32,
+    "billed_characters": 58
+  },
+  "money": "unknown; not inferred from request token limits",
+  "cache_tokens_subset_of_input": true
+}

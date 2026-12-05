@@ -1,0 +1,6 @@
+{
+  "role": "visual_reviewer",
+  "calls_started": 0,
+  "status": "blocked_authentication_and_image_capability",
+  "basis": "Original Claude director route returned401; image capability also not verified. No substitution or extra call."
+}

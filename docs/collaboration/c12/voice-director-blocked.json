@@ -1,0 +1,7 @@
+{
+  "role": "voice_director",
+  "status": "blocked_authentication",
+  "calls_started": 0,
+  "evidence": "same Claude provider returned401 for art_director; no duplicate auth probe",
+  "tts_uses": "current configured voice and normal pace; no fabricated voice-director plan"
+}

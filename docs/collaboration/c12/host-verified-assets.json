@@ -1,0 +1,24 @@
+{
+  "assets": [
+    {
+      "id": "NotoSansSC",
+      "url": "https://github.com/notofonts/noto-cjk",
+      "author": "Adobe / Noto project",
+      "license": "SIL OFL 1.1; keep bundled copyright/license; no reserved-name misuse or stand-alone font sale",
+      "event": "Font asset only; not historical person imagery",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "permission_status": "bundled OFL local license checked; project design candidate"
+    },
+    {
+      "id": "Archivo",
+      "url": "https://github.com/Omnibus-Type/Archivo",
+      "author": "The Archivo Project Authors",
+      "license": "SIL OFL 1.1; keep bundled copyright/license; no reserved-name misuse or stand-alone font sale",
+      "event": "Font asset only; not historical person imagery",
+      "sha256": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+      "permission_status": "bundled OFL local license checked; project design candidate"
+    }
+  ],
+  "origin": "Original registered inventory plus current host font hash and bundled OFL verification; NOT repaired asset_researcher candidate",
+  "font_license_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+}

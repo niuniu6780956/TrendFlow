@@ -17,7 +17,9 @@ def prepare_technical_workspace(workspace):
         target=root/name
         for part in (target,*target.parents):
             if part==root:break
-            if part.is_symlink() or not part.resolve().is_relative_to(root):
+            try:denied=part.is_symlink() or not part.resolve().is_relative_to(root)
+            except OSError:denied=True  # Windows may reject traversing an untrusted mount point.
+            if denied:
                 raise AgentBlocked('failed','TECHNICAL_WORKSPACE_PATH_DENIED')
         target.mkdir(parents=True,exist_ok=True)
     return root

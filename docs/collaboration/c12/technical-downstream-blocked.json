@@ -1,0 +1,16 @@
+{
+  "composition_engineer": {
+    "calls_started": 0,
+    "reason": "Animation role had no validated formal build report; host rendered retained source instead, no fabricated dependency success"
+  },
+  "qa_engineer": {
+    "calls_started": 0,
+    "reason": "No formal composition role report; normal narrated host QA actually executed separately"
+  },
+  "animation_engineer": {
+    "calls_started": 1,
+    "status": "failed",
+    "seconds": 244.109,
+    "cause": "App Server returned failed turn; exact service-side cause unknown. Direct sandbox browser test separately failed setsockopt EPERM; not sufficient to establish turn failure root cause."
+  }
+}

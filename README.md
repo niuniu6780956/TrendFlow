@@ -6,7 +6,7 @@
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.5.5-C.11。** Ada来源双稿v3保留，独立恢复已登记分镜v4；制作前审核读取超时，真实TTS与七岗仍等待门禁。六项后置义务保持开放。Codex已按原gpt-6.1-sol通过独立6秒动画及三技术岗真实验收，C.12仍暂停。[执行器恢复](docs/collaboration/codex-restoration/acceptance.md)。[当前状态](STATUS.md) · [本批验收](docs/collaboration/c11/acceptance.md) · [历史迭代](CHANGELOG.md)
+**当前阶段为 V0.5.5-C.12。** 独立Ada10秒测试视频已在本地生成（1080p30、真实MiniMax旁白），正常有口播程序QA通过；Gemini完整视频审片revise，最终内容复查partial，非发布合格成片。Claude401及本轮Codex动画回合失败均保留，宿主渲染实际Codex源码不冒充三技术岗正式成功。原20秒产物未改、C阶段未完成。[当前状态](STATUS.md) · [C.12验收与真实记录](docs/collaboration/c12/acceptance.md) · [历史迭代](CHANGELOG.md)
 
 ## 先看实际效果
 
@@ -54,7 +54,8 @@ flowchart TD
 | `claude_director` | 总导演、故事策划师、文案编辑、艺术总监、动画设计师、配音导演、视觉审核员 |
 | `gemini_writer` | 热点侦察员、深度研究员、主编剧、素材研究员、剪辑导演 |
 | `gpt_planner` | 选题策划师、开场导演、分镜导演、声音设计师、观众体验审核员 |
-| `claude_sonnet_55` | 事实核验员、内容审核员 |
+| `claude_sonnet_55` | 事实核验员 |
+| `gpt_content_reviewer` | 内容审核员（C.6迁移后独立绑定） |
 | `gemini_media` | 音乐导演、音画审核员 |
 | `existing_codex` | 动画开发工程师、视频合成工程师、技术测试工程师 |
 

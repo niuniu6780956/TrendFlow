@@ -1,0 +1,33 @@
+{
+  "claims": [
+    {
+      "claim_id": "F1",
+      "corrected_statement": "",
+      "quote": "(1815-1852)",
+      "reason": "当前文稿与分镜未陈述F1，仅按要求完成覆盖审核；给定材料将其标为source_claim，无法将其视为独立核验事实。",
+      "source_ids": [
+        "E1"
+      ],
+      "verdict": "unknown"
+    },
+    {
+      "claim_id": "F2",
+      "corrected_statement": "据IET生平资料记述，艾达·洛夫莱斯在一八四三年翻译了一篇论文。",
+      "quote": "In 1843 Ada translated a paper",
+      "reason": "文稿首次陈述已前置IET生平资料限定，内容仅覆盖1843年、Ada及翻译论文行为；未扩展具体译稿内容、人物线索、动机或历史影响。该事实仍保持source_claim，未升级为verified。正式script与narration一致，分镜文字和时间轴也与该表述一致。",
+      "source_ids": [
+        "E2"
+      ],
+      "verdict": "source_claim"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "F1未纳入当前文稿，不能据此判断其在成片中的呈现效果；当前审核仅确认其未被误用。",
+    "F1与F2均为单一来源主张，给定材料未提供多源独立核验。",
+    "未提供真实TTS或配音音频，无法验证实际口播时长；10秒仅为目标时间轴。",
+    "未提供成片视频、最终字幕渲染、音画同步结果或素材授权文件；这些项目需在制作后独立审核。",
+    "当前分镜时间轴为0–10秒连续四镜，无重叠或空档；实际成片时长仍未验证。"
+  ],
+  "verdict": "pass"
+}

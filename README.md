@@ -16,6 +16,16 @@ TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗�
 
 `produce run/resume/status`复用现有LangGraph、DAG调度、精确单次许可和ArtifactStore。显式精简团队保留不可用岗位记录，宿主风格/混音不冒充Agent产物；制作前审核通过后才允许真实配音。新配置支持10/30/60秒及长视频章节预览，多章节自动执行仍未验收。真实调用、TTS和完整视频上传分别需要执行开关，详见[D.1教程](docs/production/D1.md)。
 
+**D.3 Creative Memory本地MVP已实现**：六类创作资产、来源/授权过滤、版本与哈希去重、用户偏好及真实视频反馈、本地E5/关键词检索、有限岗位记忆和候选沉淀。生产可用`--creative-root data/creative`显式接入，快照绑定原任务许可；未确认的模型产物不会自动投产，模型pass不等于用户喜欢。原`trendflow.creative`导演模块保持不变。
+
+```powershell
+.venv/Scripts/python.exe -m trendflow creative init
+.venv/Scripts/python.exe -m trendflow creative search '自然动画与专业音乐' --mode hybrid --gallery
+.venv/Scripts/python.exe -m trendflow creative preferences list
+```
+
+本轮使用C.12/C.13实际文件与本地E5验收，未新增付费调用或媒体上传。初始化16条用户明确偏好，个人数据库/素材不上传。D.2章节接口仅离线验证，未声称多章节或记忆驱动成片已通过。[架构与CLI/API](docs/creative-memory/architecture.md) · [真实本地验收与限制](docs/creative-memory/acceptance.md)
+
 ## 先看实际效果
 
 [![AutoFA 历史知识解说视频的 3–7 秒无声画面](docs/demo/autofa-visual.gif)](docs/demo/README.md)

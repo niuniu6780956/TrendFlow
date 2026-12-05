@@ -40,7 +40,7 @@ class StudioRuntime(AgentRuntime):
     """Stage only host-registered, hash-bound technical inputs before normal runtime."""
     def __init__(self,app):
         self.app=app
-        super().__init__(app.registry,codex_factory=codex_factory,technical_duration_limit=60)
+        super().__init__(app.registry,codex_factory=codex_factory,technical_duration_limit=60,creative_memory=app.creative_memory)
     async def run(self,task,workspace,**permissions):
         if task.role_id in TECH:
             manifest=self.app.body().get('technical_inputs',{}).get(task.role_id,{})
@@ -65,11 +65,12 @@ class StudioRuntime(AgentRuntime):
 
 
 class ProductionApp:
-    def __init__(self,config:ProductionConfig,*,resume=False,allow_paid=False,allow_tts=False,allow_media=False,registry=None):
+    def __init__(self,config:ProductionConfig,*,resume=False,allow_paid=False,allow_tts=False,allow_media=False,registry=None,creative_memory=None):
         self.config=config;self.root=Path(config.output_dir).resolve()
         self.root.mkdir(parents=True,exist_ok=True)
         self.store=CollaborationStore(self.root/'registry');self.artifacts=ArtifactStore(self.store)
         self.registry=registry or AgentRegistry();self.permissions=(allow_paid,allow_tts,allow_media)
+        self.creative_memory=creative_memory
         identity=self.root/'project.local.json'
         if identity.exists():
             if not resume:raise ValueError('Project exists; use resume, never silently restart billing')
@@ -171,6 +172,12 @@ class ProductionApp:
         availability=self.runtime.availability(role)
         if availability.get('status') in ('unavailable','disabled','unconfigured','capability_missing'):
             raise ProductionBlocked('Known unavailable or missing route, no paid probe: '+rid)
+        inputs=dict(inputs)
+        if not existing and self.creative_memory and 'brief' in inputs:
+            from ..creative_memory.integration import bind_brief
+            brief,context=bind_brief(self.creative_memory,rid,self.load(inputs['brief']),project_id=self.pid)
+            snapshot=self.register(context,'creative_snapshot',key+'/creative-snapshot')
+            inputs['brief']=self.register(brief,'brief',key+'/memory-bound-brief',[inputs['brief'],snapshot])
         bindings=[InputBinding(artifact_type=k,artifact_id=v) for k,v in inputs.items()]
         if not existing:
             task=ProductionTask(task_id=key,production_id=self.pid,role_id=rid,objective=objective,
@@ -398,6 +405,14 @@ class ProductionApp:
         board=self.load(studio['inputs']['board'])
         body['structure']['chapters'][0]['scenes']=[{'id':'scene001','shots':[dict(s,visual_elements=[{'source':'original_programmatic','description':s['subject']}]) for s in board['shots']]}]
         self.store.put(self.pid,body)
+        if self.creative_memory:
+            candidates=[a['artifact_id'] for a in self.store.artifacts(self.pid)
+                if a['creator_role'] in ('animation_engineer','host_render') and a['artifact_type'] in ('technical_file','video')][-12:]
+            try:
+                deposited=self.creative_memory.deposit_artifacts(self.store,self.pid,candidates,chapter_id='ch001')
+                self.update(creative_candidates=[a['id'] for a in deposited])
+            except (ValueError,OSError) as exc:
+                self.event('creative_deposit_blocked','候选资产沉淀遇阻，不影响真实视频交付。',reason=str(exc))
         self.event('candidate_delivered','测试候选已交付；精简团队、缺失正式岗位及最终发布门禁继续保留。')
 
     def stage_cached(self,name):

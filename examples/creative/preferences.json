@@ -1,0 +1,228 @@
+[
+  {
+    "key": "like.knowledge",
+    "text": "精品知识解说",
+    "dimension": "general",
+    "polarity": "like",
+    "tags": [
+      "知识解说"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.comfort",
+    "text": "舒适专业的画面",
+    "dimension": "layout",
+    "polarity": "like",
+    "tags": [
+      "专业",
+      "舒适"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.opening",
+    "text": "具有视觉冲击力的开场",
+    "dimension": "motion",
+    "polarity": "like",
+    "tags": [
+      "冲击力",
+      "开场"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.large_text",
+    "text": "大字表达核心信息",
+    "dimension": "typography",
+    "polarity": "like",
+    "tags": [
+      "大字"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.natural_motion",
+    "text": "自然动画",
+    "dimension": "motion",
+    "polarity": "like",
+    "tags": [
+      "自然动画"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.professional_music",
+    "text": "专业背景音乐",
+    "dimension": "music",
+    "polarity": "like",
+    "tags": [
+      "专业音乐"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.natural_voice",
+    "text": "真人感旁白",
+    "dimension": "voice",
+    "polarity": "like",
+    "tags": [
+      "自然旁白"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "like.tight_edit",
+    "text": "紧凑剪辑节奏",
+    "dimension": "pacing",
+    "polarity": "like",
+    "tags": [
+      "紧凑"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.ppt",
+    "text": "普通PPT式画面",
+    "dimension": "layout",
+    "polarity": "dislike",
+    "tags": [
+      "PPT"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.tiny_text",
+    "text": "大量无意义小字",
+    "dimension": "typography",
+    "polarity": "dislike",
+    "tags": [
+      "小字"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.slow_opening",
+    "text": "冗长铺垫",
+    "dimension": "pacing",
+    "polarity": "dislike",
+    "tags": [
+      "冗长铺垫"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.hard_transition",
+    "text": "生硬转场",
+    "dimension": "motion",
+    "polarity": "dislike",
+    "tags": [
+      "生硬转场"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.overlap",
+    "text": "图文遮挡",
+    "dimension": "layout",
+    "polarity": "dislike",
+    "tags": [
+      "图文遮挡"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.applause",
+    "text": "突兀掌声",
+    "dimension": "music",
+    "polarity": "dislike",
+    "tags": [
+      "掌声"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.robotic_voice",
+    "text": "人机感强的配音",
+    "dimension": "voice",
+    "polarity": "dislike",
+    "tags": [
+      "机械配音"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  },
+  {
+    "key": "dislike.dull",
+    "text": "沉闷的视觉效果",
+    "dimension": "general",
+    "polarity": "dislike",
+    "tags": [
+      "沉闷"
+    ],
+    "scope": "*",
+    "origin": "user_explicit",
+    "source": "用户D.3/P4明确初始化要求；可编辑、禁用或删除",
+    "confidence": 1,
+    "status": "active"
+  }
+]

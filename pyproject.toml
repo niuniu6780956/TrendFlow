@@ -13,6 +13,7 @@ gateway = ["PyYAML>=6,<7", "pywin32>=306; sys_platform == 'win32'"]
 edge = ["edge-tts>=7,<8"]
 semantic = ["onnxruntime>=1.20,<2", "tokenizers>=0.21,<1", "psutil>=6,<8", "numpy>=1.26,<3"]
 production = ["Pillow>=10,<14", "numpy>=1.26,<3", "onnxruntime>=1.20,<2", "tokenizers>=0.21,<1"]
+creative = ["Pillow>=10,<14", "numpy>=1.26,<3"]
 
 [project.scripts]
 trendflow = "trendflow.__main__:main"

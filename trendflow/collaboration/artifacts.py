@@ -34,22 +34,35 @@ def project(value,binding):
 
 
 class ArtifactStore:
-    def __init__(self,store):self.store=store
+    def __init__(self,store,*,max_file_bytes=20_000_000):
+        if type(max_file_bytes) is not int or not 1<=max_file_bytes<=512*1024**2:raise ValueError('Invalid host file limit')
+        self.store=store;self.max_file_bytes=max_file_bytes
 
     def register(self,pid,source,kind,*,slot,creator_role='user',creator_task_id=None,
                  parents=(),schema=None,validated=False,evidence_source='real'):
         if evidence_source=='mock' and self.store.body(pid)['production_mode']!='mock':
             raise ValueError('Mock artifacts cannot enter a real production store')
         source=Path(source).resolve()
-        if not source.is_file() or source.stat().st_size>20_000_000:raise ValueError('Actual bounded file required')
-        data=source.read_bytes()
-        if schema is not None:jsonschema.validate(json.loads(data.decode('utf-8')),schema);validated=True
+        if not source.is_file() or source.stat().st_size>self.max_file_bytes:raise ValueError('Actual bounded file required')
+        if schema is not None:
+            if source.stat().st_size>20_000_000:raise ValueError('Schema document size limit')
+            jsonschema.validate(json.loads(source.read_text(encoding='utf-8')),schema);validated=True
         if kind in MEDIA_TYPES:inspect_media(source,kind);validated=True
         if not validated:raise ValueError('Host validation required before artifact registration')
         aid=uuid4().hex;relative=f'objects/{pid}/{aid}{source.suffix.lower()}'
         target=safe_path(self.store.root,relative,exists=False);target.parent.mkdir(parents=True,exist_ok=True)
-        with target.open('xb') as f:f.write(data)
-        content_hash=hashlib.sha256(data).hexdigest()
+        h=hashlib.sha256();written=0;created=False
+        try:
+            with source.open('rb') as stream,target.open('xb') as f:
+                created=True
+                for chunk in iter(lambda:stream.read(1024*1024),b''):
+                    written+=len(chunk)
+                    if written>self.max_file_bytes:raise ValueError('File grew beyond host limit')
+                    f.write(chunk);h.update(chunk)
+        except BaseException:
+            if created:target.unlink(missing_ok=True)
+            raise
+        content_hash=h.hexdigest()
         # A host recovery may own an outer transaction spanning all registrations.
         with (nullcontext() if self.store.db.in_transaction else self.store.transaction()):
             self.store.body(pid)

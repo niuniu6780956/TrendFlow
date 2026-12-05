@@ -1,0 +1,14 @@
+{
+  "kind": "animation",
+  "name": "原创转场组件",
+  "description": "说明真实内容、参数和适用场景，不把未验证效果写为已通过",
+  "source": "用户自行提供的本地原创素材",
+  "rights": "unknown",
+  "license_note": "填写实际来源和授权依据后再改allowed",
+  "lifecycle": "candidate",
+  "tags": [
+    "转场"
+  ],
+  "generated_by_model": true,
+  "user_confirmed": false
+}

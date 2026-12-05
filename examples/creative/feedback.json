@@ -1,0 +1,14 @@
+{
+  "video_asset": "替换为已导入的实际视频资产ID",
+  "video_version": 1,
+  "rating": null,
+  "likes": [],
+  "dislikes": [],
+  "intervals": [],
+  "aspects": {},
+  "references": [],
+  "comments": "填写你的实际观看意见",
+  "reusable": null,
+  "source": "用户本次明确观看反馈",
+  "origin": "user_explicit"
+}

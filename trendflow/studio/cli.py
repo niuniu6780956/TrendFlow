@@ -20,6 +20,7 @@ def add_parser(sub):
     for group in ('content','preproduction','technical','review','revision','tts'):
         p.add_argument('--budget-'+group,type=int)
     p.add_argument('--output-tokens',type=int)
+    p.add_argument('--creative-root',help='显式接入本地创作记忆库；检索快照绑定任务输入')
     p.add_argument('--allow-paid',action='store_true');p.add_argument('--allow-tts',action='store_true');p.add_argument('--allow-media',action='store_true')
 
 
@@ -42,8 +43,12 @@ def main(args):
             'automatic_retries':0,'max_agent_units':sum(getattr(config.budgets,k) for k in ('content','preproduction','technical','review','revision')),
             'capabilities':{k:runtime.availability(r) for k,r in registry.roles.items()},
             'long_video':'chapter contracts only; multi-chapter execution not yet accepted'},ensure_ascii=False,indent=2));return
-    app=ProductionApp(config,resume=args.operation=='resume',allow_paid=args.allow_paid,allow_tts=args.allow_tts,allow_media=args.allow_media)
+    from ..creative_memory import CreativeLibrary
+    memory=CreativeLibrary(args.creative_root) if args.creative_root else None
+    app=ProductionApp(config,resume=args.operation=='resume',allow_paid=args.allow_paid,allow_tts=args.allow_tts,allow_media=args.allow_media,creative_memory=memory)
     try:
         result=asyncio.run(app.run())
         if result['status']=='blocked':raise SystemExit(2)
-    finally:app.close()
+    finally:
+        app.close()
+        if memory:memory.close()

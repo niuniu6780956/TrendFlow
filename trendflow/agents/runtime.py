@@ -26,7 +26,7 @@ RETRYABLE_HEALTH = {'upstream_failure','upstream_no_available_accounts','network
 
 
 class AgentRuntime:
-    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None, isolated_technical_acceptance=False, technical_duration_limit=20):
+    def __init__(self, registry, *, router=None, tools=None, evidence_source='real', secrets=(), codex_factory=None, isolated_technical_acceptance=False, technical_duration_limit=20, creative_memory=None):
         self.registry = registry; self.gateway = registry.gateway
         self.router = router or AgentRouter(self.gateway)
         self.tools = tools or HostTools(); self.source = evidence_source
@@ -35,6 +35,7 @@ class AgentRuntime:
         self.isolated_technical_acceptance=isolated_technical_acceptance
         if not 0<technical_duration_limit<=60:raise ValueError('Technical chapter limit must be at most60 seconds')
         self.technical_duration_limit=technical_duration_limit
+        self.creative_memory=creative_memory
 
     def _load_secrets(self):
         if self.source == 'mock': return
@@ -151,6 +152,7 @@ class AgentRuntime:
                 tool_results.append(observation);event('host_tool_completed',{'tool':call.name})
             protocol=state.get('protocol','codex')
             built=self.context_builder.build(role,task,workspace,protocol,tool_results=tool_results)
+            if self.creative_memory is not None:self.creative_memory.validate_task(task,built)
             system,prompt=self.context_builder.prompt(role,task,built,self.sanitize)
             technical=workspace/'technical'
             if role.model_family=='Codex':

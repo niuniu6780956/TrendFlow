@@ -1,0 +1,11 @@
+{
+  "key": "motion.inferred",
+  "text": "填写待确认的推断，不能冒充用户明确意见",
+  "dimension": "motion",
+  "origin": "ai_inferred",
+  "source": "填写实际反馈ID或模型分析来源",
+  "confidence": 0.4,
+  "status": "candidate",
+  "scope": "*",
+  "tags": []
+}

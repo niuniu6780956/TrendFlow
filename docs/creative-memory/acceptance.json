@@ -1,0 +1,80 @@
+{
+  "real_local_files": 12,
+  "categories": [
+    "animation",
+    "audio",
+    "experience",
+    "feedback",
+    "style",
+    "visual"
+  ],
+  "dedup_real": true,
+  "confirmed_preferences": 16,
+  "negative_feedback_origin": "actual user C.13 instructions, no invented rating",
+  "negative_feedback_score_before": 0.8171428571428571,
+  "negative_feedback_score_after": 0.5171428571428571,
+  "negative_feedback_lowered_score": true,
+  "semantic_backend": "e5-9888b6fad7033c928c950e903761e181e467d9cf7bc06498df428dc70f7d8f39",
+  "preference_edit_immediate": "verified with real assets in isolated fixture; not a new user opinion",
+  "preference_edit_changed_ranking": true,
+  "semantic_results": [
+    {
+      "name": "Deep Urban 已授权音乐",
+      "score": 0.8670517758528392
+    },
+    {
+      "name": "Ada V3动画源码 index.html",
+      "score": 0.8047072815895081
+    },
+    {
+      "name": "Ada V3真实候选",
+      "score": 0.7766463313500087
+    },
+    {
+      "name": "用户确认的文字创作方向",
+      "score": 0.7469508906205495
+    },
+    {
+      "name": "Ada V3动画源码 motion.js",
+      "score": 0.8043084222078324
+    }
+  ],
+  "per_role_contexts": {
+    "animation_engineer": {
+      "asset_kinds": [
+        "style"
+      ],
+      "assets": 1,
+      "bytes": 1969
+    },
+    "music_director": {
+      "asset_kinds": [
+        "audio",
+        "feedback"
+      ],
+      "assets": 2,
+      "bytes": 2357
+    },
+    "audiovisual_reviewer": {
+      "asset_kinds": [
+        "feedback"
+      ],
+      "assets": 1,
+      "bytes": 1998
+    }
+  },
+  "reused_files": 6,
+  "source_reuse_grade": "candidate_preview_static_Node_checks_only; not production approval",
+  "source_original_artifact_hashes_verified": 5,
+  "unauthorized_blocked": true,
+  "historical_hashes_unchanged": true,
+  "remote_model_calls": 0,
+  "tts_calls": 0,
+  "media_uploads": 0,
+  "money": "no new paid services used",
+  "D2_interface": "project_id + chapter_id accepted; D.2 executor is absent at the inspected baseline, no full D.2 production claim",
+  "verification_scope": "Real local files + local E5; isolated preference edit explicitly a fixture, no new user rating or model execution",
+  "baseline": "e17f50d",
+  "local_library_committed": false,
+  "private_references_imported": false
+}

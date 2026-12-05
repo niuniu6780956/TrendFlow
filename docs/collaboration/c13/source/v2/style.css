@@ -1,0 +1,8 @@
+@font-face{font-family:Noto;src:url('../assets/NotoSansSC.ttf');font-weight:100 900;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;background:#ece6d7;overflow:hidden}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Noto,sans-serif;color:#183b30;transform-origin:0 0}canvas{position:absolute;inset:0;width:100%;height:100%}
+#source,#name,#date,#verb,#fact{position:absolute;transform-origin:0 0;white-space:nowrap;line-height:1.1}
+#source{left:124px;top:100px;font-size:49px;font-weight:650;letter-spacing:1px;border-left:7px solid #b94a36;padding-left:24px}
+#name{left:125px;top:242px}#name b{display:block;font-size:232px;font-weight:850;letter-spacing:-10px;line-height:1.06}#name span{display:block;font-size:130px;font-weight:750;letter-spacing:1px;margin-top:32px}
+#date{left:128px;top:280px;font-size:322px;font-weight:800;letter-spacing:-15px;color:#b84b36;font-variant-numeric:tabular-nums}#date span{font-size:88px;letter-spacing:0;margin-left:16px}
+#verb{left:1265px;top:165px;font-size:125px;font-weight:800;letter-spacing:-5px}#fact{left:132px;top:760px;font-size:104px;font-weight:750;letter-spacing:-2px}
+#caption{position:absolute;left:120px;right:120px;bottom:62px;min-height:70px;text-align:center;font-size:52px;font-weight:550;line-height:1.32;color:#183b30}

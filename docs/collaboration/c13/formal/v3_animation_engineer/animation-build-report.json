@@ -1,0 +1,52 @@
+{
+  "source_files": [
+    "src/index.html",
+    "src/style.css",
+    "src/timeline.js",
+    "src/state.js",
+    "src/motion.js",
+    "assets/NotoSansSC.ttf",
+    "assets/OFL.txt",
+    "assets/c13-light-texture.png",
+    "audio/final.wav",
+    "qa/test-source.cjs",
+    "qa/test-render-logic.cjs",
+    "qa/protected-before.sha256",
+    "qa/frame-states.json",
+    "qa/source-tests.json",
+    "qa/render-logic-tests.json",
+    "qa/build-state.json",
+    "qa/source-tests-first-failed.json",
+    "qa/source-tests-second-failed.json",
+    "qa/source-tests-third-failed.json",
+    "qa/baseline/index.html",
+    "qa/baseline/style.css",
+    "qa/baseline/timeline.js",
+    "qa/baseline/motion.js",
+    "animation-build-report.json"
+  ],
+  "checks": [
+    "PASS：Node语法检查覆盖state.js、motion.js、timeline.js。",
+    "PASS：qa/test-source.cjs检查全部300帧的保守文字/纸张包围盒、安全区与文字碰撞；结果见qa/source-tests.json。",
+    "PASS：实际render(t)通过模拟Canvas/DOM执行，300帧正序与逆序调用结果一致；见qa/render-logic-tests.json。",
+    "PASS：冻结字幕文本和供应商时间边界一致，仅一个data-role=caption元素。",
+    "PASS：sha256sum核验旁白、音乐、audio/final.wav、字幕及旁白时间轴/文稿未变。",
+    "前三轮几何检查存在失败，已修复并保留对应失败记录；最终检查通过。",
+    "PARTIAL：实际浏览器字形边界、像素遮挡、画面质感和音画观感尚未验证。"
+  ],
+  "design_traceability": [
+    "assets/actual-v2-review.json observations[0]：保留开场纸纹、双行人名层级及冻结字幕，增加纸张连续入场。",
+    "observations[1]：人名保持至2.90秒，2.98秒完成退场；年份2.985秒开始进入，避免人名与年份叠印。",
+    "observations[2]：纸内线条及卷角统一裁切到连续变形轮廓；年份连续转位，完整“翻译了一篇论文”从4.1秒呈现。",
+    "observations[3]：完整事实句在旁白结束后持续保留，不再延迟补字。",
+    "observations[4]及assets/c13-music-analysis.json：按5.805、6.293、6.769、7.744、8.707、9.195、9.683秒估计拍点组织纸带压缩、展开、构图与镜头收束。",
+    "assets/c13-direct-requirements.json及assets/c13-visual-plan.json：来源、标题、纸张、字幕独立安全区域；同一原创曲面纸张贯穿，不添加事实、历史图像或音频。",
+    "F2维持给定source_claim来源限定“据IET生平资料记述”，未进行独立事实验证。"
+  ],
+  "limitations": [
+    "几何检查使用保守布局包围盒，并非浏览器实测字形边界；视觉验收仍为partial。",
+    "语音关键词锚点依据审片约略时间，音乐拍点为给定估计值，不宣称毫秒级同步。",
+    "本轮仅源码与Node检查；可信宿主尚未渲染。",
+    "未提供参考图片，未独立核验音乐授权。"
+  ]
+}

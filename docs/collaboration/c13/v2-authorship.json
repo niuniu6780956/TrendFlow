@@ -1,0 +1,12 @@
+{
+  "source": "Host-authored C13 derivative, NOT successful Codex role",
+  "files": {
+    "index.html": "9c8d1ea798afffef555aa1e148b8aabeb6a0ea46fc840089e42ff385a0d03c92",
+    "motion.js": "2e0446db6c3e666e059f373aef4bc37f9c4541aa065e59169a433ffecad94101",
+    "style.css": "baedec797d183f61bb8b0d4bbf950982d7dfcb3571c128638cf055bd23355079",
+    "timeline.js": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa"
+  },
+  "texture_sha256": "f40508586967d024df5ee038afe78707e5aad6edf267393525c9ceaab4c32d26",
+  "models": 0,
+  "TTS": 0
+}

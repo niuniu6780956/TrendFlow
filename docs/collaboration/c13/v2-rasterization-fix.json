@@ -1,0 +1,6 @@
+{
+  "initial": "Exact screenshot roundtrip failed with browser SVG gradient/opacity rasterization; actual diff retained",
+  "fix": "Fixed local light/texture PNG and explicit cleared Canvas path painting, original screenshot equality remains enforced",
+  "policy_change": false,
+  "models": 0
+}

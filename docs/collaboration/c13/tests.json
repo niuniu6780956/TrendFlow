@@ -1,0 +1,29 @@
+{
+  "initial_related": {
+    "passed": 16,
+    "seconds": 3.27
+  },
+  "related_regression": {
+    "passed": 29,
+    "seconds": 8.62
+  },
+  "groups_overlap": true,
+  "actual_browser": "strict byte-identical roundtrip and every-frame trajectory checks; failed trials preserved locally",
+  "actual_video": "V2/V3 normal narrated QA passed, original standards unchanged",
+  "host_only": "not a formal Codex QA pass",
+  "Node_vendor_full": "not rerun, unrelated",
+  "full_Python": "not rerun, scoped regression only",
+  "security": {
+    "files": 46,
+    "gitleaks": "passed, no leaks",
+    "current_known_credentials": "no exact matches",
+    "new_documents_private_paths": "absent including WSL Windows mount paths",
+    "video_audio_contact_sheets": "not staged"
+  },
+  "final_related_regression": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 11.46
+  }
+}

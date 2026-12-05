@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "frames": 300,
+  "fps": 30,
+  "failures": [],
+  "protectedResults": [
+    {
+      "path": "audio/final.wav",
+      "sha256": "506dec29dea31a729604235fff95fdd7f3cfacdfb66ed29d8e38e0ec108d1907",
+      "unchanged": true
+    },
+    {
+      "path": "audio/music.wav",
+      "sha256": "ef5cfba0ab39c87f011ae0b20103671b3b01a52f9edd7b1c73d5cc6c5c97f7b2",
+      "unchanged": true
+    },
+    {
+      "path": "audio/narration.wav",
+      "sha256": "edf7ccd7c722575f7a76dcba717da4538dad1d2d273fa679422d6fa36b5abed6",
+      "unchanged": true
+    },
+    {
+      "path": "narration/captions.json",
+      "sha256": "5e47d9c619d98d2d47159a41a5d1b40a3c93c9008e9a42f032adfc0980596e22",
+      "unchanged": true
+    },
+    {
+      "path": "narration/captions.srt",
+      "sha256": "04303ab2b2fd99f02fa636ee24ba0868c33381c0595350cd65718bce376f6be4",
+      "unchanged": true
+    },
+    {
+      "path": "narration/timeline.json",
+      "sha256": "438811cfc0f53cb1b154ecc69ed5106bdcb8455d14f45c04fb5a3fe2bc9f1e23",
+      "unchanged": true
+    },
+    {
+      "path": "narration/script.md",
+      "sha256": "2460e0c5daad1483b34a0a445c91c6b8440e9608dc5b5aac9a47e3bb4d5547ba",
+      "unchanged": true
+    }
+  ],
+  "checks": [
+    "300 conservative text/paper AABB states; safe bounds and pairwise text collisions",
+    "caption source exact equality; one caption DOM element",
+    "review anchors: name through 2.9; full fact from 4.1",
+    "pure state repeated-call determinism",
+    "all paper internals clipped in source",
+    "no random/wall-clock/timer drivers",
+    "audio/narration hashes unchanged"
+  ],
+  "beatAnchors": [
+    {
+      "t": 5.805,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 6.293,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 6.769,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 7.744,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 8.707,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 9.195,
+      "inSuppliedEstimates": true
+    },
+    {
+      "t": 9.683,
+      "inSuppliedEstimates": true
+    }
+  ],
+  "limitations": [
+    "Conservative layout envelopes; actual font raster bounds, clipping pixels, visual quality and audio sync require trusted host rendering.",
+    "Voice keyword anchors approximate review observations, not measured word alignment."
+  ]
+}

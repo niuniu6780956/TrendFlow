@@ -1,0 +1,85 @@
+{
+  "version": "v2",
+  "video_sha256": "3f4a469689993aa2e4a4f3d3ff40757e6ad91b00380bdbdd3916b01477e17600",
+  "video_relative_to_project": "reports/collaboration/c13/v2_host-candidate/out/final.mp4",
+  "bytes": 2357807,
+  "normal_narrated_QA": {
+    "passed": true,
+    "checks": {
+      "size": true,
+      "fps": true,
+      "duration": true,
+      "frames": true,
+      "audio": true,
+      "no_sustained_black": true,
+      "production_files": true,
+      "caption_text_complete": true,
+      "caption_order": true,
+      "caption_bounds": true,
+      "provider_timing_matches_script": true,
+      "shot_timeline_contiguous": true,
+      "speech_fits_video": true,
+      "all_video_frames_decoded": true,
+      "no_full_black_frames": true,
+      "measured_loudness": true,
+      "true_peak": true,
+      "subtitle_geometry_and_exact_text": true,
+      "page_runtime": true,
+      "locked_voice_unchanged": true,
+      "decoded_narration_and_mix_consistency": true
+    },
+    "duration": 10,
+    "actual_decoded_frames": 300,
+    "loudness": {
+      "input_i": "-15.12",
+      "input_tp": "-1.42",
+      "input_lra": "4.50",
+      "input_thresh": "-25.42",
+      "output_i": "-15.20",
+      "output_tp": "-1.50",
+      "output_lra": "3.40",
+      "output_thresh": "-25.50",
+      "normalization_type": "dynamic",
+      "target_offset": "1.20"
+    },
+    "caption_failures": [],
+    "anomaly_diagnostics": {
+      "full_black_frame_indices": [],
+      "one_frame_flash_candidates": [],
+      "near_static_intervals": [],
+      "method": "Every decoded frame spatially reduced160x90; warnings require review, not automatic proof of bad motion"
+    },
+    "page_review": "qa\\c13-v2\\page-review.json",
+    "limitations": [
+      "Caption DOM geometry sampled at each real caption midpoint, not OCR of every video frame",
+      "Canvas labels assessed only in actual screenshots",
+      "No subjective listening verdict inferred from measurements"
+    ],
+    "voice_to_residual_diagnostic": {
+      "median_voice_to_residual_db": 11.22954076041358,
+      "voice_to_residual_method": "Per 200ms active speech window, fit original narration gain to decoded final mono track; residual includes music, SFX and codec differences. Diagnostic only, not a subjective intelligibility verdict.",
+      "listening_review": "No human listening verdict inferred from these metrics."
+    }
+  },
+  "frozen_audio_and_narration": {
+    "audio/narration.wav": true,
+    "audio/final.wav": true,
+    "audio/music.wav": true,
+    "narration/timeline.json": true,
+    "narration/captions.json": true,
+    "narration/captions.srt": true,
+    "narration/script.md": true,
+    "narration/production-ready.json": true,
+    "narration/direction.json": true
+  },
+  "contact_sheets": [
+    "reports\\collaboration\\c13\\v2_host-candidate\\qa\\c13-v2\\contact-1.jpg",
+    "reports\\collaboration\\c13\\v2_host-candidate\\qa\\c13-v2\\contact-2.jpg",
+    "reports\\collaboration\\c13\\v2_host-candidate\\qa\\c13-v2\\transition-strip.jpg"
+  ],
+  "v1_comparison": "reports\\collaboration\\c13\\v2-comparison\\v1-candidate-comparison.jpg",
+  "transition_comparison": "reports\\collaboration\\c13\\v2-comparison\\transition-comparison.jpg",
+  "frames_origin": "actual MP4 decoding, same timestamps",
+  "professional_acceptance": "separate Gemini full-video review; measurements do not certify aesthetics",
+  "model_calls": 0
+}

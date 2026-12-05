@@ -1,0 +1,56 @@
+[
+  {
+    "version": "v2",
+    "path": "source/v2/index.html",
+    "original_sha256": "9c8d1ea798afffef555aa1e148b8aabeb6a0ea46fc840089e42ff385a0d03c92",
+    "published_sha256": "d149cf67fa096c1b82ecd1f7c3713601532823ffeece13e639c152d4f2eb92ce"
+  },
+  {
+    "version": "v2",
+    "path": "source/v2/motion.js",
+    "original_sha256": "2e0446db6c3e666e059f373aef4bc37f9c4541aa065e59169a433ffecad94101",
+    "published_sha256": "6eaf884a19fccb7febce9cf33af8e58e7156d90ffbf0afeb9a8846bb60e24503"
+  },
+  {
+    "version": "v2",
+    "path": "source/v2/style.css",
+    "original_sha256": "baedec797d183f61bb8b0d4bbf950982d7dfcb3571c128638cf055bd23355079",
+    "published_sha256": "28e8541b2588849f037267613f051705a6117d26ccce0a2dc4e8f866e45a519b"
+  },
+  {
+    "version": "v2",
+    "path": "source/v2/timeline.js",
+    "original_sha256": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa",
+    "published_sha256": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa"
+  },
+  {
+    "version": "v3",
+    "path": "source/v3/index.html",
+    "original_sha256": "877505c9943f349ab40e1c2b066cdd2ccd2c4ae4df0000d8681a8169f628409f",
+    "published_sha256": "877505c9943f349ab40e1c2b066cdd2ccd2c4ae4df0000d8681a8169f628409f"
+  },
+  {
+    "version": "v3",
+    "path": "source/v3/motion.js",
+    "original_sha256": "58cc0a6f74009929d6bdd1b92ad1806f6d9c5fdca2822b6ecc3176a538d3bf57",
+    "published_sha256": "58cc0a6f74009929d6bdd1b92ad1806f6d9c5fdca2822b6ecc3176a538d3bf57"
+  },
+  {
+    "version": "v3",
+    "path": "source/v3/state.js",
+    "original_sha256": "bc9cee13a025887f15d7f3594c0a85b4973d38c6f042c05c8f0c0e25e451e885",
+    "published_sha256": "bc9cee13a025887f15d7f3594c0a85b4973d38c6f042c05c8f0c0e25e451e885"
+  },
+  {
+    "version": "v3",
+    "path": "source/v3/style.css",
+    "original_sha256": "850eaa81f69cf5e497c9d2380db5c14aa2ffc75a8a6947989520cb89cbae7926",
+    "published_sha256": "850eaa81f69cf5e497c9d2380db5c14aa2ffc75a8a6947989520cb89cbae7926"
+  },
+  {
+    "version": "v3",
+    "path": "source/v3/timeline.js",
+    "original_sha256": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa",
+    "published_sha256": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa"
+  }
+]

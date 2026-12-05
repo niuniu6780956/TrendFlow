@@ -1,0 +1,83 @@
+[
+  {
+    "unit": "plan",
+    "artifact_id": "ca86cd12541040138b21ccf6f92f09cd",
+    "type": "storyboard.json",
+    "original_sha256": "6ea0f9eba8642968e7a48c69767a95e37e2d46735cf1e2e07c7ce2f6baa224ba",
+    "published_sha256": "84c3030f0b398c5eb3a25e3e556938024191ba75fbaacb6c7e5be85cadd27c22",
+    "path": "formal/plan/storyboard.json",
+    "parents": [
+      "a534c89fd8974d7f9f59f105708094db",
+      "99d05165fab344f78a28d5d668c5d9dd",
+      "f91a83acbad64be88174d66068606dc6",
+      "d8d947ed8bc14df4a4853d25eb4b2d7f",
+      "779ebba7b9124d408fc348c32e88e25f",
+      "706c1a63e7df4064b5132337af87c186",
+      "868fa84f3eb64b3792d0b3149c504f15",
+      "d794b0346f85454e9a7ffacb085d8643",
+      "6cfb05ea475e47c4aaf9351813df63a1",
+      "780addcbece74a9d8bda6c537cebad77",
+      "92c32e14149e48af9d7c1d734146945c",
+      "ce0a59bf60154f9eb1d0b99955e16e09",
+      "5e2490c5550e40e0884236c6d13d85fb",
+      "cb743c352d1c4d89a0196211774490c7",
+      "c561a8a6f9624aeaab2b4f8c949a3001",
+      "1e8a31e5227041b1badf1f69960b9f54",
+      "7f1c9f669b224a5db66ae10c515e81c2"
+    ]
+  },
+  {
+    "unit": "v2_review",
+    "artifact_id": "4c817972ec01408c975c26b208bcb733",
+    "type": "audiovisual-review.json",
+    "original_sha256": "17ce2312451e05037e32ad19cdba307eac1228491efe9fb706582880c2d0e4f1",
+    "published_sha256": "59b164a686aa5042cfe15cdbb08fd3cd6e26055972f6a41e8653a903ad90e1f5",
+    "path": "formal/v2_review/audiovisual-review.json",
+    "parents": [
+      "ce2d5d89f32d422b8874d75e8d849d02",
+      "85aed1658d4e43ab90eeb8891e56aa7a"
+    ]
+  },
+  {
+    "unit": "v3_animation_engineer",
+    "artifact_id": "489f78638c2e430696a49a7e75f95297",
+    "type": "animation-build-report.json",
+    "original_sha256": "1aa85dbb7e0dc8614d05bad8279b44afd43e79d013cb39f06a0b379c48d2f7f9",
+    "published_sha256": "335bcb62c8ce3730a4eeed7b109c82776931730fa9d510f2fee54af3f37a766c",
+    "path": "formal/v3_animation_engineer/animation-build-report.json",
+    "parents": [
+      "a534c89fd8974d7f9f59f105708094db",
+      "99d05165fab344f78a28d5d668c5d9dd",
+      "f91a83acbad64be88174d66068606dc6",
+      "d8d947ed8bc14df4a4853d25eb4b2d7f",
+      "779ebba7b9124d408fc348c32e88e25f",
+      "706c1a63e7df4064b5132337af87c186",
+      "868fa84f3eb64b3792d0b3149c504f15",
+      "d794b0346f85454e9a7ffacb085d8643",
+      "6cfb05ea475e47c4aaf9351813df63a1",
+      "780addcbece74a9d8bda6c537cebad77",
+      "92c32e14149e48af9d7c1d734146945c",
+      "ce0a59bf60154f9eb1d0b99955e16e09",
+      "5e2490c5550e40e0884236c6d13d85fb",
+      "cb743c352d1c4d89a0196211774490c7",
+      "c561a8a6f9624aeaab2b4f8c949a3001",
+      "1e8a31e5227041b1badf1f69960b9f54",
+      "7f1c9f669b224a5db66ae10c515e81c2",
+      "ca86cd12541040138b21ccf6f92f09cd",
+      "4c817972ec01408c975c26b208bcb733"
+    ]
+  },
+  {
+    "unit": "v3_review",
+    "artifact_id": "2f07e406d53843dfb7670a71cfab904c",
+    "type": "audiovisual-review.json",
+    "original_sha256": "7390f87846a48233dbfe35d6ef0514129b1ebb5f1eb7b8044e99ea0f254c3adb",
+    "published_sha256": "aaa8ad87c11b3df268b42cb8c1dd3bf0a93b595ba75e193e9eae99b2f50a4e6c",
+    "path": "formal/v3_review/audiovisual-review.json",
+    "parents": [
+      "392138122f96471db8697a32714abf68",
+      "4f7e87b8c2b64f44ab625cc0e14d61e8",
+      "4c817972ec01408c975c26b208bcb733"
+    ]
+  }
+]

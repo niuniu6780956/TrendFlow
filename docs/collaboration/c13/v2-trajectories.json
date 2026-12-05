@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "sampled_frames": 300,
+  "text_collisions": [],
+  "safe_frame_failures": [],
+  "paper_bbox_warnings": [
+    {
+      "t": 5.733333333333333,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.766666666666667,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.8,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.833333333333333,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.866666666666666,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.9,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.933333333333334,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 5.966666666666667,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.033333333333333,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.066666666666666,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.1,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.133333333333334,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.166666666666667,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.2,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.233333333333333,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.266666666666667,
+      "ids": [
+        "date"
+      ]
+    },
+    {
+      "t": 6.3,
+      "ids": [
+        "date"
+      ]
+    }
+  ],
+  "errors": [],
+  "method": "Actual Chrome DOM text ranges at every frame; paper bounding-box intersections conservative warnings, inspect real contour screenshots separately."
+}

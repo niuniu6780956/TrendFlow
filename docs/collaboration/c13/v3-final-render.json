@@ -1,0 +1,13 @@
+{
+  "id": "83830dafbe3441ca87e35022617c2b24",
+  "mode": "final",
+  "passed": true,
+  "returncode": 0,
+  "artifacts": [
+    "out/final.mp4",
+    "out/poster.png",
+    "qa/determinism.json"
+  ],
+  "log": "logs/render-host.log",
+  "render_history": "out\\render-history\\6b2e6d2c33db072c8eacb6ce0a6367f31b1676224e13d360c076801f97539f4a"
+}

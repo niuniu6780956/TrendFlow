@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "frames": 300,
+  "reorderedCalls": 300,
+  "checks": [
+    "actual render(t) executes against mock Canvas/DOM without JS errors",
+    "READY after mocked successful font/image loads",
+    "DUR=10",
+    "forward and reverse time produce identical commands and DOM styles"
+  ],
+  "limitations": [
+    "Mock Canvas/DOM verifies logic only; no browser layout, pixels, actual font loading or image decode verified."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "known_tokens": {
+    "input": 1189551,
+    "output": 19132,
+    "cached_input": 1000013
+  },
+  "unknown_usage_units": [
+    "v2_animation_engineer",
+    "v3_composition_engineer",
+    "v3_qa_engineer"
+  ],
+  "calls_started": 7,
+  "reserved_units": 7,
+  "max_units": 9,
+  "TTS_calls": 0,
+  "money": "unknown",
+  "cache_subset_of_input": true,
+  "logical_round_not_HTTP_count": true
+}

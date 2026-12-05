@@ -1,0 +1,64 @@
+{
+  "status": "source_complete_host_visual_review_pending",
+  "revision_scope": "assets/actual-v2-review.json single targeted revision",
+  "duration": 10,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "source_dependencies": [
+    {
+      "path": "src/index.html",
+      "sha256": "877505c9943f349ab40e1c2b066cdd2ccd2c4ae4df0000d8681a8169f628409f"
+    },
+    {
+      "path": "src/style.css",
+      "sha256": "850eaa81f69cf5e497c9d2380db5c14aa2ffc75a8a6947989520cb89cbae7926"
+    },
+    {
+      "path": "src/timeline.js",
+      "sha256": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa"
+    },
+    {
+      "path": "src/state.js",
+      "sha256": "bc9cee13a025887f15d7f3594c0a85b4973d38c6f042c05c8f0c0e25e451e885"
+    },
+    {
+      "path": "src/motion.js",
+      "sha256": "58cc0a6f74009929d6bdd1b92ad1806f6d9c5fdca2822b6ecc3176a538d3bf57"
+    },
+    {
+      "path": "assets/NotoSansSC.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"
+    },
+    {
+      "path": "assets/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+    },
+    {
+      "path": "assets/c13-light-texture.png",
+      "sha256": "f40508586967d024df5ee038afe78707e5aad6edf267393525c9ceaab4c32d26"
+    },
+    {
+      "path": "audio/final.wav",
+      "sha256": "506dec29dea31a729604235fff95fdd7f3cfacdfb66ed29d8e38e0ec108d1907"
+    }
+  ],
+  "checks": [
+    "qa/source-tests.json",
+    "qa/render-logic-tests.json"
+  ],
+  "failed_check_history": [
+    "qa/source-tests-first-failed.json",
+    "qa/source-tests-second-failed.json",
+    "qa/source-tests-third-failed.json"
+  ],
+  "render_requested": false,
+  "browser_launched": false,
+  "video_encoded": false,
+  "protected_manifest": "qa/protected-before.sha256",
+  "source_baseline": "qa/baseline/",
+  "timing_status": "Caption supplier boundaries exact; keyword anchors approximate review observations; beats supplied estimates.",
+  "visual_review": "partial: no raster output generated in this role"
+}

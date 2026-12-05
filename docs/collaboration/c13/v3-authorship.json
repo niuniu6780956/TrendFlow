@@ -1,0 +1,13 @@
+{
+  "source": "Actual formally registered V3 Codex animation source copied byte-for-byte; host render because composition interrupted after backend retry announcement",
+  "formal_build_artifact": "489f78638c2e430696a49a7e75f95297",
+  "formal_composition_passed": false,
+  "source_hashes": {
+    "index.html": "877505c9943f349ab40e1c2b066cdd2ccd2c4ae4df0000d8681a8169f628409f",
+    "motion.js": "58cc0a6f74009929d6bdd1b92ad1806f6d9c5fdca2822b6ecc3176a538d3bf57",
+    "state.js": "bc9cee13a025887f15d7f3594c0a85b4973d38c6f042c05c8f0c0e25e451e885",
+    "style.css": "850eaa81f69cf5e497c9d2380db5c14aa2ffc75a8a6947989520cb89cbae7926",
+    "timeline.js": "ad26ae5ec0a7b2d10bec4cfccb2d894b8f8281d5893bb4f78c6557289faf91aa"
+  },
+  "TTS": 0
+}

@@ -36,8 +36,8 @@ Node/vendor未改，沿用F.3原完整106通过证据，没有重复计为本轮
 
 ## 启动与同步
 
-原入口`http://127.0.0.1:8855`。F.4实际验收使用隔离8858服务，结束后已关闭。前轮主服务重启曾被自动审批拒绝，未重复该被拒操作；若主服务仍为旧进程，请确认无活动生产后依次运行「停止创作工作台.bat」「启动创作工作台.bat」加载新后端。
+原入口`http://127.0.0.1:8855`。F.4实际验收使用隔离8858服务，结束后已关闭。前轮主服务重启曾被自动审批拒绝，未重复该被拒操作；只读核对8855当前仍加载F.2旧后端；请确认无活动生产后依次运行「停止创作工作台.bat」「启动创作工作台.bat」加载新后端。
 
 [F.4教程/API/架构](docs/studio/F4.md) · [验收报告](docs/studio/F4-acceptance.md) · [结构化证据](docs/studio/f4-acceptance.json) · [30秒预览](docs/studio/f4-production-preview.json)。
 
-[截至F.3历史状态](docs/history/STATUS-through-F3.md)完整保留。本轮30份待提交文件的Gitleaks、当前已知凭据精确比对和文档私有路径检查均通过；原始媒体/数据库/日志未暂存。核心提交`ddf9f33`已推送公开master并核对SHA，[CI前端与离线契约均通过](https://github.com/niuniu6780956/TrendFlow/actions/runs/47617660842)。收尾补充了全量成长统计、参考输入互斥及启用记忆时的实现签名；创作智能/记忆专项52项和授权专项16项均通过，收尾提交待远端与CI核对。
+[截至F.3历史状态](docs/history/STATUS-through-F3.md)完整保留。本轮30份待提交文件的Gitleaks、当前已知凭据精确比对和文档私有路径检查均通过；原始媒体/数据库/日志未暂存。核心提交`ddf9f33`已推送公开master并核对SHA，[CI前端与离线契约均通过](https://github.com/niuniu6780956/TrendFlow/actions/runs/47617660842)。收尾补充了全量成长统计、参考输入互斥及启用记忆时的实现签名；创作智能/记忆专项52项和授权专项16项均通过，收尾实现提交`978b1ad`已推送并核对远端SHA，[CI前端构建与离线契约均通过](https://github.com/niuniu6780956/TrendFlow/actions/runs/47617993077)。本段文档同步后，CI实时状态以仓库Actions为准。

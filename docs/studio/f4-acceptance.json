@@ -212,5 +212,20 @@
       "failed": 0,
       "seconds": 11.14
     }
+  },
+  "local_service": {
+    "main_port": 8855,
+    "observed_backend": "0.6.0-F.2",
+    "f4_isolated_port": 8858,
+    "isolated_f4_verified": true,
+    "isolated_server_stopped": true,
+    "restart": "manual existing stop then start scripts; previously blocked restart not repeated"
+  },
+  "ci_delivery": {
+    "commit": "978b1adf7e76fac340e971b98b2647eae47a90ac",
+    "contracts": "success",
+    "studio_ui": "success",
+    "remote_sha_verified": true,
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47617993077"
   }
 }

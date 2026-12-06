@@ -1,4 +1,5 @@
 """Allowlisted host rendering. The unchanged engine stays under supervisor control."""
+from .controlled_process import run as controlled_run
 import asyncio,json,os,re,shutil,subprocess,hashlib
 from pathlib import Path
 from .service import save
@@ -42,12 +43,12 @@ class RenderBridge:
             save(specpath,self.runtime)
             with (self.root/'logs/render-host.log').open('ab') as log:
                 # Fixed supervisor-owned engine, fixed operation enum, no shell.
-                result=subprocess.run([self.runtime['node'],str(self.root/'tools/render.mjs'),mode],
+                result=controlled_run([self.runtime['node'],str(self.root/'tools/render.mjs'),mode],
                     cwd=self.root,env=clean_env(),stdout=log,stderr=log,timeout=1100,
                     creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 if result.returncode:
                     environment=clean_env();environment['TRENDFLOW_DIAGNOSTIC_MODULES']=self.runtime['node_modules']
-                    subprocess.run([self.runtime['node'],str(Path(__file__).with_name('diagnose_page.mjs'))],cwd=self.root,
+                    controlled_run([self.runtime['node'],str(Path(__file__).with_name('diagnose_page.mjs'))],cwd=self.root,
                         env=environment,stdout=log,stderr=log,timeout=30,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             output={'id':rid,'mode':mode,'passed':result.returncode==0,'returncode':result.returncode,
                     'artifacts':['out/final.mp4','out/poster.png','qa/determinism.json'] if mode=='final' else ['out/poster.png','qa/determinism.json'],
@@ -62,6 +63,11 @@ class RenderBridge:
                 output['render_history']=str(history.relative_to(self.root))
         except Exception as exc:
             output={'id':rid,'mode':mode,'passed':False,'error':type(exc).__name__,'log':'logs/render-host.log'}
+        except BaseException as exc:
+            from .workbench.control import Cancelled
+            if isinstance(exc,Cancelled):
+                save(self.root/'.render-results'/f'{rid}.json',{'id':rid,'mode':mode,'passed':False,'cancelled':True,'publication':False,'reason':'用户取消；受控进程已停止，未发布半成品'})
+            raise
         finally:
             save(specpath,original)
         save(self.root/'.render-results'/f'{rid}.json',output)

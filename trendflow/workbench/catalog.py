@@ -10,14 +10,16 @@ def read(p):return json.loads(Path(p).read_text(encoding='utf8'))
 
 
 class Catalog:
-    def __init__(self,root,db):self.root=Path(root);self.db=db;self.roots=[self.root/'reports',self.root/'output',self.root/'data/creative',self.root/'data/studio']
+    def __init__(self,root,db):
+        from .security import storage_roots
+        self.root=Path(root);self.db=db;self.roots=storage_roots(root)
     def file_handle(self,path,context=None):
         from .security import verified_stream
         from ..collaboration.store import digest
         p=bounded_path(path,self.roots)
         if p.suffix.lower() not in MEDIA|TEXT|{'.ttf','.otf','.woff2'}:raise ValueError('File type is not exposed')
         from .security import public_name
-        public_name(p,self.root)
+        public_name(p,next(r for r in [self.root,*self.roots] if p.is_relative_to(r)))
         stat=p.stat();stamp=json.dumps([stat.st_ino,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns])
         prior=self.db.execute('SELECT sha256 FROM files WHERE path=? AND stamp=? AND sha256 IS NOT NULL LIMIT 1',(str(p),stamp)).fetchone()
         if prior:h=prior[0]
@@ -72,10 +74,10 @@ class Catalog:
             'fixture':s.get('fixture',False),'duration':s.get('delivery',{}).get('duration'),'publication':s.get('publication','not_approved')}
         saved=self.db.execute('SELECT id,body FROM jobs WHERE project=? ORDER BY rowid DESC LIMIT 1',(row['id'],)).fetchone()
         job=json.loads(saved[1]) if saved else None
-        if job and job['status'] in ('running','reserved'):
+        if job and job['status'] in __import__('trendflow.workbench.jobs',fromlist=['ACTIVE']).ACTIVE:
             from .jobs import recover
             job=recover(self.db,job)
-            result['status']=job['status'] if job['status']=='interrupted' else row['status'] if row['status']!='planned' else 'running'
+            result['status']=job['status'] if job['status']!='running' else row['status'] if row['status']!='planned' else 'running'
         result['job']=job
         if not detail:return result
         if row['status']=='corrupt':return {**result,'chapters':[],'captions':[],'events':[],'tasks':[],'usage':{'cost':None},'qa':None,'obligations':[],'reason':row.get('error'),'controls':{'pause':False,'cancel':False,'resume':False,'revise':False}}
@@ -100,7 +102,7 @@ class Catalog:
                 for seq,body in connection.execute('SELECT seq,body FROM events ORDER BY seq DESC LIMIT 150'):
                     b=json.loads(body);events.append({'id':seq,'summary':b.get('summary'),'kind':b.get('event_type'),'at':b.get('timestamp'),'role':b.get('role_id')})
                 for spec,state in connection.execute('SELECT spec,state FROM tasks'):
-                    a=json.loads(spec);b=json.loads(state);tasks.append(redacted({'role':a.get('role_id'),'task':a.get('task_id'),'status':b.get('status'),'reason':b.get('reason'),'input':a.get('required_artifacts',[]),'output':b.get('artifact_ids',[]),'elapsed':None,'usage':None}))
+                    a=json.loads(spec);b=json.loads(state);tasks.append(redacted({'role':a.get('role_id'),'task':a.get('task_id'),'status':b.get('status'),'dependencies':a.get('dependencies',[]),'reason':b.get('reason'),'input':a.get('required_artifacts',[]),'output':b.get('artifact_ids',[]),'elapsed':None,'usage':None}))
                 for attempt, in connection.execute('SELECT body FROM attempts'):
                     a=json.loads(attempt);u=a.get('result',{}).get('usage') or {};usage['attempts']+=1
                     usage['reported_input_tokens']+=u.get('input_tokens') or 0;usage['reported_output_tokens']+=u.get('output_tokens') or 0
@@ -111,5 +113,5 @@ class Catalog:
         result.update(chapters=chapters,captions=captions,events=list(reversed(events)),tasks=tasks,usage=usage,
             qa=delivery.get('qa'),obligations=s.get('release_obligations',[]),reason=redacted(s.get('reason')),
             job=job,controls={'pause':False,'cancel':False,'resume':row['kind']=='studio','revise':row['kind']=='studio',
-            'limitation':'本轮不支持安全中断正在编码的进程；暂停/取消不可执行。恢复仅运行本地导入工程，不重发付费请求。'})
+            'limitation':'暂停等待合法操作边界；取消只停止登记的本地进程；远程在途费用可能未知，不自动重发。'})
         return result

@@ -34,7 +34,7 @@ def synthesize(app,inputs):
         preview={'script_sha256':app.artifacts.verify(app.pid,inputs['script'])[0]['content_hash'],
             'narration_sha256':app.artifacts.verify(app.pid,inputs['narration'])[0]['content_hash'],
             'payload_sha256':digest(provider.payload_for(direction)),'voice_id_sha256':hashlib.sha256(provider.voice_id.encode()).hexdigest(),
-            'model':provider.model,'max_calls':1,'cost':'unknown','pace':1.,'automatic_retries':0}
+            'model':provider.model,'region':provider.region,'max_calls':1,'cost':'unknown','pace':1.,'automatic_retries':0}
         app.reserve('tts','tts',preview)
         result=provider.synthesize_segment(direction)
         timing=assemble_narration([direction],[result],p,host_runtime()['ffmpeg'])

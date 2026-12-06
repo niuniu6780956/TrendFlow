@@ -56,8 +56,8 @@ def document(ref,registry=None):
     return value
 
 
-def review_coverage(ref,required_hashes):
-    ref=ImportedFile.model_validate(ref);report=document(ref)
+def review_coverage(ref,required_hashes,registry=None):
+    ref=ImportedFile.model_validate(ref);report=document(ref,registry)
     if report.get('verdict')!='pass' or report.get('issues') or not ref.registry:return False
     s=CollaborationStore(ref.registry)
     try:

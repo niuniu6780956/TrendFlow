@@ -6,8 +6,8 @@ import sqlite3
 import time
 import psutil
 
-ACTIVE={'reserved','running'}
-TERMINAL={'completed','failed','blocked','interrupted'}
+ACTIVE={'reserved','running','pause_requested','paused','cancel_requested'}
+TERMINAL={'completed','failed','blocked','interrupted','cancelled'}
 
 
 def load(db,jid):
@@ -17,6 +17,7 @@ def load(db,jid):
 
 def transition(db,jid,status,**changes):
     """Compare-and-swap protects a final receipt against late launcher writes."""
+    acknowledged=changes.pop('_control_ack',False)
     for _ in range(20):
         row=db.execute('SELECT body FROM jobs WHERE id=?',(jid,)).fetchone()
         if not row:raise ValueError('Unknown local job')
@@ -24,7 +25,8 @@ def transition(db,jid,status,**changes):
         if before['status'] in TERMINAL:return before
         if status not in ACTIVE|TERMINAL:raise ValueError('Invalid job transition')
         if before['status']=='running' and status=='reserved':return before
-        after={**before,**changes,'status':status,'updated_at':time.time()}
+        effective=before['status'] if status=='running' and before['status'] in ('pause_requested','paused','cancel_requested') and not acknowledged else status
+        after={**before,**changes,'status':effective,'updated_at':time.time()}
         if status in TERMINAL:after['finished_at']=time.time()
         changed=db.execute('UPDATE jobs SET body=? WHERE id=? AND body=?',(json.dumps(after),jid,row[0])).rowcount
         if changed:db.commit();return after

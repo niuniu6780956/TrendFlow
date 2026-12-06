@@ -1,4 +1,5 @@
 """Measured stream checks and actual-image Codex review, with honest limits."""
+from ..controlled_process import run as controlled_run
 import asyncio
 import json
 import math
@@ -56,12 +57,12 @@ def technical_review(p,version):
             if path.is_symlink() or not path.resolve().is_relative_to(p):raise ValueError('Review path escapes task workspace')
     ff=imageio_ffmpeg.get_ffmpeg_exe();spec=read(p/'requirements/request.json');out=p/'qa'/version;out.mkdir(exist_ok=True)
     basic=validate_video(p,spec,ff)
-    loud=subprocess.run([ff,'-hide_banner','-i',str(p/'out/final.mp4'),'-af','loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json','-vn','-f','null','-'],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    loud=controlled_run([ff,'-hide_banner','-i',str(p/'out/final.mp4'),'-af','loudnorm=I=-14:TP=-1.5:LRA=7:print_format=json','-vn','-f','null','-'],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     logs=loud.stderr.decode('utf-8',errors='replace');(out/'loudness.log').write_text(logs,encoding='utf-8')
     match=re.search(r'\{\s*"input_i".*?\}',logs,re.S);loudness=json.loads(match[0]) if match else None
     # All frames decoded at the actual video frame rate, then spatially reduced
     # for low-memory anomaly diagnostics. Fast legitimate cuts remain warnings.
-    raw=subprocess.run([ff,'-v','error','-i',str(p/'out/final.mp4'),'-map','0:v:0','-vf','scale=160:90','-pix_fmt','gray','-f','rawvideo','-'],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    raw=controlled_run([ff,'-v','error','-i',str(p/'out/final.mp4'),'-map','0:v:0','-vf','scale=160:90','-pix_fmt','gray','-f','rawvideo','-'],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     frame_count=len(raw.stdout)//14400;frames=np.frombuffer(raw.stdout,dtype=np.uint8).reshape(frame_count,90,160)
     full_black_indices=np.flatnonzero(np.mean(frames,axis=(1,2))<.3).tolist()
     diffs=np.mean(np.abs(frames[1:].astype(np.int16)-frames[:-1].astype(np.int16)),axis=(1,2)) if frame_count>1 else np.array([])
@@ -74,7 +75,7 @@ def technical_review(p,version):
             start=None
     runtime=host_runtime();save(p/'requirements/review-runtime.json',runtime);save(p/'requirements/review-job.json',{'version':version})
     with HeavyWorkGate('review_frames'):
-        result=subprocess.run([runtime['node'],str(ROOT/'trendflow/review_page.mjs')],cwd=p,env=clean_env(),capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        result=controlled_run([runtime['node'],str(ROOT/'trendflow/review_page.mjs')],cwd=p,env=clean_env(),capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
     (out/'page-review.log').write_bytes(result.stdout+result.stderr)
     page=read(out/'page-review.json') if (out/'page-review.json').exists() else {'errors':['Page inspection failed'],'layout':[],'frames':[],'strip':[]}
     # Visual model inputs come from the actual MP4, not the live source page.
@@ -82,7 +83,7 @@ def technical_review(p,version):
     indices=sorted({min(frame_count-1,max(0,round(item['time']*spec['fps']))) for item in requested})
     if indices:
         selection='select='+ '+'.join(f'eq(n\\,{index})' for index in indices)
-        extracted=subprocess.run([ff,'-y','-v','error','-i',str(p/'out/final.mp4'),'-vf',selection,'-fps_mode','passthrough',str(out/'decoded-%03d.png')],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        extracted=controlled_run([ff,'-y','-v','error','-i',str(p/'out/final.mp4'),'-vf',selection,'-fps_mode','passthrough',str(out/'decoded-%03d.png')],capture_output=True,timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         (out/'frame-extraction.log').write_bytes(extracted.stderr)
         if extracted.returncode:raise RuntimeError('Actual MP4 frame extraction failed')
         files={index:out/f'decoded-{i+1:03d}.png' for i,index in enumerate(indices)}

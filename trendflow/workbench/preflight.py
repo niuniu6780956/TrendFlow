@@ -13,7 +13,8 @@ from .security import bounded_path
 
 
 def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chapter=None,resources=True):
-    root=Path(root);roots=[root/'reports',root/'output',root/'data/studio',root/'data/creative',root/'examples']
+    from .security import storage_roots
+    root=Path(root);roots=[*storage_roots(root),root/'examples']
     issues=[];inputs=[];assets=[];state={'revisions':{},'chapters':{}}
     if (Path(config.output_dir)/'registry/collaboration.sqlite3').is_file():
         p=bounded_path(Path(config.output_dir)/'registry/collaboration.sqlite3',roots)
@@ -25,6 +26,8 @@ def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chap
     if not config.import_manifest:return {'executable':False,'issues':['缺少实际导入清单；网页不执行付费创作。'],'signature':digest(config.model_dump()),'assets':[]}
     path=bounded_path(config.import_manifest,roots);manifest=ImportManifest.model_validate(json.loads(path.read_text(encoding='utf8')))
     probe=ChapterProductionApp.__new__(ChapterProductionApp);probe.config=config;probe.manifest=manifest;probe.state=lambda:state
+    from ..agents import AgentRegistry
+    registry=AgentRegistry() if any(c.files for c in manifest.chapters) else None
     if manifest.entry_stage!=config.entry_stage:issues.append('入口与清单不一致')
     if abs(sum(c.duration for c in manifest.chapters)-config.duration)>1/config.fps:issues.append('章节总时间不匹配')
     if len({c.id for c in manifest.chapters})!=len(manifest.chapters):issues.append('章节ID重复')
@@ -55,9 +58,9 @@ def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chap
                 continue
             missing={'script','narration','board','review','voice','timeline','captions','voice_receipt'}-set(ch.files)
             if missing:issues.append(ch.id+' 缺少 '+', '.join(sorted(missing)));continue
-            script=document(ch.files['script']);narr=document(ch.files['narration']);document(ch.files['board'])
+            script=document(ch.files['script'],registry);narr=document(ch.files['narration'],registry);document(ch.files['board'],registry)
             if '\n'.join(x['text'] for x in script['segments']).strip()!=narr.strip():raise ValueError('双稿不一致')
-            if not review_coverage(ch.files['review'],[ch.files[x].sha256 for x in ('script','narration','board')]):raise ValueError('原审核父级闭包未覆盖实际双稿/分镜')
+            if not review_coverage(ch.files['review'],[ch.files[x].sha256 for x in ('script','narration','board')],registry):raise ValueError('原审核父级闭包未覆盖实际双稿/分镜')
             duration=validate_voice(ch.files['voice'],ch.files['timeline'],ch.files['captions'],narr)
             if duration>ch.duration-1.5:raise ValueError('实测旁白不能容纳于章节')
             if document(ch.files['voice_receipt'])['audio_sha256']!=ch.files['voice'].sha256:raise ValueError('语音收据哈希不一致')

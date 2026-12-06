@@ -60,7 +60,7 @@ def record(catalog,root,pid,title=None,kind=None,request=None):
                 first=con.execute('SELECT body FROM productions LIMIT 1').fetchone()
                 if first:
                     body=json.loads(first[0]);title=title or body.get('user_objective')
-                    if kind=='studio':state=body.get('chapter_engine',state)
+                    if kind=='studio':state=body.get('chapter_engine',body.get('studio',state))
             finally:con.close()
         row.update(title=title or state.get('topic') or state.get('objective') or root.name,state=state,status=state.get('status','planned'),kind=kind or ('chapter' if 'chapters' in state else 'production'))
     except (ValueError,OSError,sqlite3.Error,TypeError):row.update(status='corrupt',error='项目状态或注册库损坏；其他项目仍可访问。')

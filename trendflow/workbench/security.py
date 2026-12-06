@@ -11,6 +11,17 @@ TEXT={'.json','.md','.txt','.srt','.vtt','.js','.mjs','.css','.html','.svg'}
 UPLOAD=MEDIA|TEXT|{'.ttf','.otf','.woff2'}
 
 
+def storage_roots(root):
+    root=Path(root)
+    roots=[root/'reports',root/'output',root/'data/creative',root/'data/studio']
+    if os.name=='nt':
+        managed=Path('D:/TrendFlowWorkspace')
+        if (managed/'.trendflow-owned-workspace').is_file():
+            # Explicitly created application storage, never a junction permission.
+            bounded_path(managed,[managed],directory=True);roots.append(managed)
+    return roots
+
+
 def bounded_path(path,roots,*,exists=True,directory=False):
     p=Path(os.path.abspath(path));allowed=None
     for root in roots:

@@ -9,6 +9,7 @@ def snapshot(workspace,roots,version,duration=None):
     w=bounded_path(workspace,roots,directory=True);files={};documents={}
     names=['narration/captions.json','narration/timeline.json','storyboard/shots.json','requirements/chapter-plan.json','src/data.js','qa/global-qa/technical-review.json','qa/chapter-qa/technical-review.json']
     names.extend(p.relative_to(w).as_posix() for p in (w/'src').glob('*') if p.is_file())
+    names.extend(['audio/music.wav','audio/music-timeline.json','audio/narration.wav','audio/final.wav','audio/mix.json','assets/provenance.json','assets/selection.json'])
     for name in dict.fromkeys(names):
         p=w/name
         if not p.is_file():continue

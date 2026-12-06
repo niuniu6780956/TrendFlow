@@ -41,6 +41,7 @@ class Launch(Strict):
     operation: str='run'
     chapter: str|None=None
     patch: dict|None=None
+    authorization_id: str|None=None
 class Mutation(Strict):
     action: str
     patch: dict=Field(default_factory=dict)
@@ -81,7 +82,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         columns={r[1] for r in db.execute('PRAGMA table_info(files)')}
         for name in ('sha256','stamp','context'):
             if name not in columns:db.execute('ALTER TABLE files ADD COLUMN '+name+' TEXT')
-    app=FastAPI(title='TrendFlow Studio',version='0.6.0-f.2',docs_url=None,redoc_url=None,openapi_url=None)
+    app=FastAPI(title='TrendFlow Studio',version='0.6.0-f.3',docs_url=None,redoc_url=None,openapi_url=None)
     app.state.csrf=token;app.state.data_root=data
     @contextmanager
     def library():
@@ -94,7 +95,16 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         if not row:err('历史项目只读；请导入为独立本地工程。')
         return json.loads(row[0])
     def validate_config(raw,pid=None):
-        raw=dict(raw);raw['output_dir']=str(root/'reports/studio'/str(pid or 'preview'))
+        raw=dict(raw);default=root/'reports/studio'
+        with database() as db:
+            saved=db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone() if pid else None
+            settings=db.execute('SELECT body FROM settings WHERE id=1').fetchone()
+        if saved:target=Path(json.loads(saved[0])['config']['output_dir'])
+        else:
+            base=Path(json.loads(settings[0]).get('workspace_root',default)) if settings else default
+            target=base/str(pid or 'preview')
+        from .security import storage_roots
+        raw['output_dir']=str(bounded_path(target,storage_roots(root),exists=False,directory=True))
         config=ProductionConfig.model_validate(raw)
         if config.import_manifest:
             p=bounded_path(config.import_manifest,[root/'reports',root/'data/studio',root/'examples'])
@@ -102,7 +112,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             if manifest.entry_stage!=config.entry_stage:raise ValueError('入口与导入清单不一致')
             for ch in manifest.chapters:
                 for ref in [*ch.files.values(),*ch.source_files.values()]:
-                    bounded_path(ref.path,[root/'reports',root/'output',root/'data/studio',root/'data/creative']);ref.verify()
+                    bounded_path(ref.path,storage_roots(root));ref.verify()
                     if ref.registry:bounded_path(Path(ref.registry)/'collaboration.sqlite3',[root/'reports',root/'data/studio'])
             if manifest.component_approval:bounded_path(manifest.component_approval.path,[root/'reports',root/'data/studio'])
         return config
@@ -172,7 +182,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request,exc):return JSONResponse({'detail':'输入字段、类型或范围不符合接口契约，请核对表单。'},422)
     @app.get('/api/session')
-    def session():return {'token':token,'version':'0.6.0-F.2','paid_execution':False,'media_upload_to_models':False}
+    def session():return {'token':token,'version':'0.6.0-F.3','paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
     @app.get('/api/projects')
     def projects(offset:int=0,limit:int=100,refresh:bool=False):
         if offset<0 or not 1<=limit<=200:err('分页范围无效',422)
@@ -188,6 +198,10 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             catalog=Catalog(root,db)
             try:result=catalog.summary(catalog.get(pid),True)
             except (KeyError,TypeError,AttributeError):err('该项目记录字段不完整或类型不符，请核对本地证据；其他项目不受影响。',422)
+            saved_version=db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone()
+            if not video and saved_version:
+                default=json.loads(saved_version[0]).get('active_version')
+                if default:video=default.rsplit('/',1)[-1]
             if video:
                 if video not in {v['url'].rsplit('/',1)[-1] for v in result['videos']}|{c['video']['url'].rsplit('/',1)[-1] for c in result['chapters'] if c['video']}:err('视频不属于此项目',409)
                 context=json.loads(db.execute('SELECT context FROM files WHERE id=?',(video,)).fetchone()[0])
@@ -202,7 +216,16 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 result['qa']=None;result['version_scope']='所选版本的冻结字幕/源码；不借用最新章节或QA'
                 docs=context.get('documents',{});result['qa']=docs.get('qa/global-qa/technical-review.json') or docs.get('qa/chapter-qa/technical-review.json')
             row=db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone()
-            if row and result['status']!='corrupt':result['preview']=plan(json.loads(row[0]),pid)
+            if row and result['status']!='corrupt':
+                from .jobs import ACTIVE
+                if result.get('job') and result['job']['status'] in ACTIVE:
+                    result['preview']={'executable':False,'signature':None,'missing':['已有Worker正在执行或暂停；当前只能控制同一任务，不创建新执行。']}
+                else:result['preview']=plan(json.loads(row[0]),pid)
+            result['events'].extend({'id':'web-'+str(r[0]),**redacted(json.loads(r[1]))} for r in db.execute('SELECT seq,body FROM web_events WHERE project=? ORDER BY seq LIMIT 100',(pid,)))
+            for e in result['events']:
+                if 'summary' not in e:e['summary']=e.get('message')
+                if 'at' not in e:e['at']=e.get('timestamp')
+            if row:result['active_version']=json.loads(row[0]).get('active_version')
             return result
     @app.post('/api/projects/{pid}/assets')
     def project_asset(pid:str,value:dict):
@@ -228,7 +251,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.post('/api/projects/{pid}/execute')
     def execute(pid:str,req:Launch):
         if not allow_worker:err('Worker disabled in this test server')
-        if req.operation not in ('run','resume','revise'):err('Unsupported local operation',422)
+        if req.operation not in ('run','resume','revise','produce','produce_resume'):err('Unsupported operation',422)
         with database() as db:
             db.execute('BEGIN IMMEDIATE')
             repeated=db.execute('SELECT project,body FROM jobs WHERE request_key=?',(req.idempotency_key,)).fetchone()
@@ -237,22 +260,31 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 old=json.loads(repeated[1])
                 if old.get('request_signature') and old['request_signature']!=digest(req.model_dump(exclude={'idempotency_key'})):err('同一幂等键对应的操作范围发生变化')
                 return {**old,'deduplicated':True}
-            body=cfg_for(pid,db);preview=plan(body,pid)
+            body=cfg_for(pid,db)
+            if req.operation in ('produce','produce_resume'):
+                preview=app.state.formal_plan(body,pid)
+                if req.preview_signature!=preview['signature'] or not req.authorization_id:err('正式生产需要当前预览与独立授权')
+                from .authorization import Authorizer
+                consent=Authorizer(db_path,req.authorization_id,pid).record(db)
+                if consent['request']['plan']!=preview['signature']:err('授权绑定的输入/路由已变更')
+                if preview['blocked']:err('；'.join(preview['blocked']))
+                preview={**preview,'input_basis':preview['signature']}
+            else:preview=plan(body,pid)
             if req.preview_signature!=preview['signature']:err('预览或输入版本已变化，请重新核对。')
             if not preview['executable']:err('缺少已审核内容/真实语音等导入输入；付费入口本轮未开放。')
             from .jobs import recover
             for row in db.execute('SELECT body FROM jobs').fetchall():
                 job=recover(db,json.loads(row[0]))
-                if job['status'] in ('reserved','running'):err('已有本地生产在执行，稍后恢复。')
+                if job['status'] in __import__('trendflow.workbench.jobs',fromlist=['ACTIVE']).ACTIVE:err('已有本地生产在执行或暂停，稍后恢复。')
             # Recovery may commit; reserve under a new immediate lock and recheck.
             if not db.in_transaction:db.execute('BEGIN IMMEDIATE')
             for row in db.execute('SELECT body FROM jobs'):
-                if json.loads(row[0])['status'] in ('reserved','running'):err('已有本地生产在执行，稍后恢复。')
+                if json.loads(row[0])['status'] in __import__('trendflow.workbench.jobs',fromlist=['ACTIVE']).ACTIVE:err('已有本地生产在执行或暂停，稍后恢复。')
             if req.operation=='revise' and (not req.chapter or not req.patch):err('需要具体章节及局部补丁',422)
             jid=uuid4().hex;folder=data/'jobs'/jid
             config=validate_config(body['config'],pid)
             from .preflight import check
-            execution=check(config,root,creative if body['use_memory'] else None,pid,operation=req.operation,patch=req.patch,chapter=req.chapter)
+            execution={'executable':True,'basis':preview['signature'],'signature':preview['signature']} if req.operation in ('produce','produce_resume') else check(config,root,creative if body['use_memory'] else None,pid,operation=req.operation,patch=req.patch,chapter=req.chapter)
             if not execution['executable']:err('执行检查未通过：'+'；'.join(execution['issues']))
             if execution.get('basis')!=preview.get('input_basis'):err('预检期间实际输入发生变化，请重新确认计划。')
             folder.mkdir(parents=True);atomic_json(folder/'config.local.json',config.model_dump())
@@ -260,12 +292,18 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 'request_signature':digest(req.model_dump(exclude={'idempotency_key'})),'request_path':str((folder/'request.local.json').resolve())}
             payload={'root':str(root),'creative':str(creative) if body['use_memory'] else None,'config':str(folder/'config.local.json'),
                 'input_signature':execution['signature'],'pid':pid,'job':jid,'db':str(db_path),'operation':req.operation,'chapter':req.chapter,'patch':req.patch}
+            payload['authorization_id']=req.authorization_id
+            settings=db.execute('SELECT body FROM settings WHERE id=1').fetchone()
+            temporary=json.loads(settings[0]).get('temporary_root') if settings else None
+            from .resources import inspect
+            resource=inspect(config,data,temporary)
+            if resource['issues']:err('；'.join(resource['issues']))
             atomic_json(folder/'request.local.json',payload)
             db.execute('INSERT INTO jobs VALUES(?,?,?,?)',(jid,pid,req.idempotency_key,json.dumps(job)));db.commit()
             try:
                 with (folder/'worker.local.log').open('wb') as log:
                     process=subprocess.Popen([sys.executable,'-m','trendflow.workbench.worker',str(folder/'request.local.json')],cwd=root,stdin=subprocess.DEVNULL,stdout=log,stderr=log,
-                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),env={**os.environ,'PYTHONUTF8':'1'})
+                        creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),env={**os.environ,'PYTHONUTF8':'1',**({'TEMP':temporary,'TMP':temporary} if temporary else {})})
                 from .jobs import transition,identity,load
                 try:job=transition(db,jid,'running',**identity(process.pid,folder/'request.local.json'))
                 except __import__('psutil').NoSuchProcess:job=load(db,jid)
@@ -281,12 +319,13 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         cursor=max(after,int(last))
         with database() as db:row=Catalog(root,db).get(pid)
         registry=Path(row['root'])/'registry/collaboration.sqlite3'
-        if registry.is_file():registry=bounded_path(registry,[root/'reports',root/'output'])
+        if registry.is_file():registry=bounded_path(registry,Catalog(root,db).roots)
         async def stream():
             nonlocal cursor
             while not await request.is_disconnected():
                 if registry.is_file():
-                    safe_registry=bounded_path(registry,[root/'reports',root/'output'])
+                    from .security import storage_roots
+                    safe_registry=bounded_path(registry,storage_roots(root))
                     con=sqlite3.connect(safe_registry)
                     try:
                         records=con.execute('SELECT seq,body FROM events WHERE seq>? ORDER BY seq LIMIT 100',(cursor,)).fetchall()
@@ -314,7 +353,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             if not row[1]:err('旧文件能力已失效，请刷新页面。',410)
             catalog=Catalog(root,db);path=bounded_path(row[0],catalog.roots)
             from .security import public_name
-            public_name(path,root)
+            public_name(path,next(r for r in [root,*catalog.roots] if path.is_relative_to(r)))
         context=verified_stream(path,catalog.roots,row[1])
         try:stream,_,path=context.__enter__()
         except (ValueError,OSError):err('该文件已被替换、移动或正被写入，请刷新并选择有效版本。',410)
@@ -514,8 +553,12 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     def save_settings(value:dict):
         if set(value)-{'max_concurrency','default_budget','output_directory'}:err('设置字段不允许',422)
         if value.get('max_concurrency',1)!=1 or value.get('default_budget',0)!=0 or value.get('output_directory','reports/studio')!='reports/studio':err('本轮只允许本地单任务、预算0和受控输出目录')
-        with database() as db:db.execute('INSERT OR REPLACE INTO settings VALUES(1,?)',(json.dumps(value),))
+        with database() as db:
+            prior=db.execute('SELECT body FROM settings WHERE id=1').fetchone();settings=json.loads(prior[0]) if prior else {}
+            settings.update(value);db.execute('INSERT OR REPLACE INTO settings VALUES(1,?)',(json.dumps(settings),))
         return {'saved':True}
+    from .f3 import install as install_f3
+    install_f3(app,root,data,creative,database,library,cfg_for,validate_config,agents,plan,execute)
     dist=root/'frontend/dist'
     if dist.is_dir():app.mount('/',StaticFiles(directory=dist,html=True),name='studio')
     return app

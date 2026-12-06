@@ -11,6 +11,10 @@ const runtime=JSON.parse(fs.readFileSync('requirements/runtime.json','utf8'));
 const require=createRequire(path.join(runtime.node_modules,'package.json'));
 const {chromium}=require('playwright');
 let browser, encoder, encoding;
+function checkCancelled(){
+ const marker=process.env.TRENDFLOW_RENDER_CANCEL_FILE;
+ if(marker&&fs.existsSync(marker))throw Error('CONTROLLED_RENDER_CANCELLED');
+}
 try {
  // Virtual HTTP origin: Playwright fulfills local files in memory, no listening
  // socket or network exemption is needed inside the offline Codex sandbox.
@@ -30,6 +34,7 @@ try {
  await page.goto(origin+'/src/index.html?w='+spec.width+'&h='+spec.height);
  await page.waitForFunction(()=>window.READY===true,{},{timeout:30000});
  async function shot(t,type='png') {
+  checkCancelled();
   await page.evaluate(async t=>{await window.render(t)},t);
   if(errors.length)throw Error(errors.join('; '));
   return page.screenshot({type,...(type==='jpeg'?{quality:98}:{})});
@@ -61,10 +66,11 @@ try {
    if(i%30===0)console.log(JSON.stringify({rendered_frames:i,total}));
   }
   encoder.stdin.end();await encoding;
-  fs.renameSync(temporary,'out/final.mp4');
+  checkCancelled();fs.renameSync(temporary,'out/final.mp4');
   console.log(JSON.stringify({rendered_frames:total,total,output:'out/final.mp4'}));
  }
 } finally {
  if(encoder&&encoder.exitCode===null)encoder.kill();
  await browser?.close();
+ if(process.env.TRENDFLOW_RENDER_CANCEL_FILE&&fs.existsSync(process.env.TRENDFLOW_RENDER_CANCEL_FILE))fs.rmSync('out/rendering.mp4',{force:true});
 }

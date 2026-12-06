@@ -65,7 +65,8 @@ class StudioRuntime(AgentRuntime):
 
 
 class ProductionApp:
-    def __init__(self,config:ProductionConfig,*,resume=False,allow_paid=False,allow_tts=False,allow_media=False,registry=None,creative_memory=None):
+    def __init__(self,config:ProductionConfig,*,resume=False,allow_paid=False,allow_tts=False,allow_media=False,registry=None,creative_memory=None,authorizer=None):
+        self.authorizer=authorizer
         self.config=config;self.root=Path(config.output_dir).resolve()
         self.root.mkdir(parents=True,exist_ok=True)
         self.store=CollaborationStore(self.root/'registry');self.artifacts=ArtifactStore(self.store)
@@ -146,8 +147,11 @@ class ProductionApp:
         return rows
 
     def reserve(self,key,group,preview):
-        if not self.permissions[0] and group!='tts':raise ProductionBlocked('Paid execution not authorized')
-        if group=='tts' and not self.permissions[1]:raise ProductionBlocked('TTS not authorized')
+        from ..workbench.control import checkpoint
+        checkpoint()
+        if self.authorizer:self.authorizer.consume(self,key,group,preview)
+        if not self.authorizer and not self.permissions[0] and group!='tts':raise ProductionBlocked('Paid execution not authorized')
+        if not self.authorizer and group=='tts' and not self.permissions[1]:raise ProductionBlocked('TTS not authorized')
         with self.store.transaction():
             body=self.body();units=body['studio']['units']
             if key in units:raise ProductionBlocked('Existing or uncertain one-use unit; never replay: '+key)
@@ -158,7 +162,9 @@ class ProductionApp:
         atomic_json(self.root/'permits'/f'{key}.local.json',preview)
 
     async def role(self,key,rid,objective,inputs,*,deps=(),group='content',stage=None,media=()):
-        if not self.permissions[0] or group not in ('content','preproduction','technical','review','revision'):
+        from ..workbench.control import checkpoint
+        checkpoint()
+        if (not self.permissions[0] and not self.authorizer) or group not in ('content','preproduction','technical','review','revision'):
             raise ProductionBlocked('Agent execution requires its own paid-unit authorization; TTS permission is separate')
         if self.route(rid)!=self.body()['studio']['route_signatures'][rid]:
             raise ProductionBlocked('Route/contract changed before request')
@@ -193,9 +199,10 @@ class ProductionApp:
         if media and not self.permissions[2]:raise ProductionBlocked('Full media upload not authorized')
         self.reserve(key,group,preview_record)
         self.scheduler.authorize(self.pid,key,preview,paid=rid not in TECH,codex=rid in TECH,
-            media_ids=media,retry_transient=True)
+            media_ids=media,retry_transient=False if self.authorizer else True)
         self.event('studio_role','正在执行岗位；本任务最多一次。',role=rid,task=key)
         await self.scheduler.run_once(self.pid,key)
+        checkpoint()
         row=self.store.task(self.pid,key)
         if row['status']!='completed':raise ProductionBlocked(key+':'+str(row.get('reason')))
         return row
@@ -351,6 +358,10 @@ class ProductionApp:
         # A failed host QA still permits a labelled test candidate and full-video diagnosis.
 
     async def review(self):
+        if self.authorizer and not self.authorizer.options().get('auto_review',False):
+            self.update(film_review={'verdict':'unverified','reason':'User did not select automatic full-video model review; release remains blocked'})
+            self.event('film_review_waiting','完整视频审片未选择执行；发布门禁仍阻塞。')
+            return
         await self.review_video('film_review','review')
 
     async def review_video(self,key,group):
@@ -432,15 +443,19 @@ class ProductionApp:
         import os,psutil
         if lock.exists():
             old=json.loads(lock.read_text())
-            if psutil.pid_exists(old['pid']):raise ProductionBlocked('Application runner already active')
+            try:
+                if old.get('created') and abs(psutil.Process(old['pid']).create_time()-old['created'])<.01:raise ProductionBlocked('Application runner already active')
+            except psutil.NoSuchProcess:pass
             lock.unlink()
-        with lock.open('x') as f:json.dump({'pid':os.getpid()},f)
+        with lock.open('x') as f:json.dump({'pid':os.getpid(),'created':psutil.Process().create_time()},f)
         try:
             self.update(capabilities=self.capabilities())
             class Cursor(TypedDict):stage: str
             graph=StateGraph(Cursor)
             for index,name in enumerate(STAGES):
                 async def step(state,name=name):
+                    from ..workbench.control import checkpoint
+                    checkpoint()
                     if self.stage_cached(name):
                         self.event('stage_reused','已核对产物哈希，复用完成阶段；未重新调用模型。',stage=name)
                         return {'stage':name}

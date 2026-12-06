@@ -1,4 +1,5 @@
 """Bounded trusted-host calls to unchanged Skill audio/narration tools."""
+from ..controlled_process import run as controlled_run
 import hashlib,json,os,subprocess,time
 from pathlib import Path
 from ..config import ROOT
@@ -27,7 +28,7 @@ class SkillAudioEngine:
         stem=name or tool+'-'+args[0];log=p/'logs'/(stem+'.log')
         with HeavyWorkGate('music',timeout=120):
             with log.open('wb') as stream:
-                result=subprocess.run([self.runtime['node'],str(self.vendor/f'scripts/{tool}.mjs'),*[str(a) for a in args]],cwd=p,env=env,stdout=stream,stderr=stream,
+                result=controlled_run([self.runtime['node'],str(self.vendor/f'scripts/{tool}.mjs'),*[str(a) for a in args]],cwd=p,env=env,stdout=stream,stderr=stream,
                     timeout=300,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         save(p/'logs'/(stem+'-run.json'),{'tool':tool,'args':[str(a) for a in args],'started_at':now(),'elapsed_seconds':time.monotonic()-start,'returncode':result.returncode,'log':str(log),'skill_script_sha256':sha(self.vendor/f'scripts/{tool}.mjs')})
         if result.returncode:raise RuntimeError('Skill '+stem+' failed; inspect '+str(log))

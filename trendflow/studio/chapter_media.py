@@ -1,4 +1,5 @@
 """Sample-accurate reused narration, trusted chapter rendering and bounded concat."""
+from ..controlled_process import run as controlled_run
 import asyncio
 import copy as pycopy
 import json
@@ -111,8 +112,8 @@ def prepare_audio(app,ch,p,offset):
     filters=f'atrim=duration={duration}'
     if offset==0:filters+=',afade=t=in:d=0.25'
     if abs(offset+duration-app.config.duration)<.01:filters+=f',afade=t=out:st={duration-1.5}:d=1.5'
-    subprocess.run([ff,'-v','error','-y','-ss',str(start),'-i',music['absolute_path'],'-t',str(duration),'-af',filters,'-ar','48000',str(p/'audio/music.wav')],capture_output=True,check=True,timeout=90)
-    subprocess.run([ff,'-v','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t',str(duration),str(p/'audio/sfx.wav')],capture_output=True,check=True,timeout=60)
+    controlled_run([ff,'-v','error','-y','-ss',str(start),'-i',music['absolute_path'],'-t',str(duration),'-af',filters,'-ar','48000',str(p/'audio/music.wav')],capture_output=True,check=True,timeout=90)
+    controlled_run([ff,'-v','error','-y','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t',str(duration),str(p/'audio/sfx.wav')],capture_output=True,check=True,timeout=60)
     timing=read(p/'narration/timeline.json');clock={'duration':timing['duration'],'segments':[{'start':u['start'],'end':u['end'],'text':u['text']} for s in timing['segments'] for u in s['timestamps']]}
     engine=SkillAudioEngine();(p/'music').mkdir(exist_ok=True)
     engine.run(p,'narration',MusicService()._import_args(p,clock))
@@ -122,7 +123,7 @@ def prepare_audio(app,ch,p,offset):
     tmp=p/'audio/final-headroom.wav'
     before=file_hash(p/'audio/final.wav')
     shutil.copyfile(p/'audio/mix.json',p/'audio/mix-pre-master.json')
-    subprocess.run([ff,'-v','error','-y','-i',str(p/'audio/final.wav'),'-af',f'volume=-1dB,afade=t=in:d=0.008,afade=t=out:st={duration-.008}:d=0.008',str(tmp)],capture_output=True,check=True,timeout=60)
+    controlled_run([ff,'-v','error','-y','-i',str(p/'audio/final.wav'),'-af',f'volume=-1dB,afade=t=in:d=0.008,afade=t=out:st={duration-.008}:d=0.008',str(tmp)],capture_output=True,check=True,timeout=60)
     tmp.replace(p/'audio/final.wav')
     receipt=read(p/'audio/mix.json');receipt.update(pre_master_sha256=before,audioSha256=file_hash(p/'audio/final.wav'),post_master_gain_db=-1,chapter_seam_fade_seconds=.008)
     atomic_json(p/'audio/mix.json',receipt)
@@ -133,12 +134,13 @@ def prepare_audio(app,ch,p,offset):
 
 def assemble_clocks(app,p):
     timing={'duration':0.,'segments':[],'timing_source':'original provider timestamps + actual PCM samples + explicit chapter holds'}
-    captions=[];shots=[];plans=[];offset=0.;texts=[];raw=bytearray()
+    captions=[];shots=[];plans=[];offset=0.;texts=[];raw=bytearray();music_segments=[]
     # Audio only is streamed; frames are never gathered into project memory.
     with wave.open(str(p/'audio/narration.wav'),'wb') as voice:
         voice.setparams((1,2,48000,0,'NONE','not compressed'))
         for index,ch in enumerate(app.manifest.chapters):
             w=Path(app.state()['chapters'][ch.id]['workspace']);local=read(w/'narration/timeline.json')
+            if (w/'audio/music.wav').is_file():music_segments.append({'chapter':ch.id,'start':offset,'end':offset+ch.duration,'sha256':file_hash(w/'audio/music.wav'),'source':'actual chapter music PCM, mixed into final audio'})
             for s in local['segments']:
                 s=copy_module(s);s['start']+=offset;s['end']+=offset
                 for u in s['timestamps']:u['start']+=offset;u['end']+=offset
@@ -169,6 +171,7 @@ def assemble_clocks(app,p):
                 while chunk:=src.readframes(48000):dest.writeframes(chunk)
     from ..captions import srt_time
     atomic_json(p/'narration/timeline.json',timing);atomic_json(p/'narration/captions.json',{'captions':captions,'source':['original provider boundaries; chapter offsets only']})
+    atomic_json(p/'audio/music-timeline.json',{'segments':music_segments,'measured_source':'actual chapter PCM files, not a waveform estimate'})
     (p/'narration/captions.srt').write_text('\n\n'.join(f"{i+1}\n{srt_time(c['start'])} --> {srt_time(c['end'])}\n{c['text']}" for i,c in enumerate(captions))+'\n',encoding='utf8')
     text='\n'.join(texts);(p/'narration/script.md').write_text(text,encoding='utf8');atomic_json(p/'narration/direction.json',{'text':text,'pace':1,'source':'existing narration reused, no TTS'})
     original_models={document(ch.files['voice_receipt']).get('model','user_provided_unknown') for ch in app.manifest.chapters}
@@ -184,7 +187,7 @@ def copy_module(value):return pycopy.deepcopy(value)
 async def compose_project(app):
     chapters=[app.state()['chapters'][ch.id] for ch in app.manifest.chapters]
     import inspect
-    signature=digest({'chapters':[(c['key'],c['files']['out/final.mp4']) for c in chapters],'fps':app.config.fps,'brief':app.manifest.creative_brief.signature,
+    signature=digest({'timeline_evidence_schema':1,'chapters':[(c['key'],c['files']['out/final.mp4']) for c in chapters],'fps':app.config.fps,'brief':app.manifest.creative_brief.signature,
         'composition_code':digest([inspect.getsource(f) for f in (compose_project,assemble_clocks,copy_module)])})
     previous=app.state().get('delivery')
     if previous and previous['composition_key']==signature:
@@ -197,7 +200,7 @@ async def compose_project(app):
     (p/'qa/review_log.md').write_text('Host chapter composition; professional release gates remain open.',encoding='utf8')
     plans,actual_duration=assemble_clocks(app,p)
     pre=p/'audio/final-pre-master.wav';shutil.copyfile(p/'audio/final.wav',pre)
-    subprocess.run([host_runtime()['ffmpeg'],'-v','error','-y','-i',str(pre),'-af','loudnorm=I=-14:TP=-4.5:LRA=7','-ar','48000','-c:a','pcm_s16le',str(p/'audio/final.wav')],capture_output=True,check=True,timeout=180)
+    controlled_run([host_runtime()['ffmpeg'],'-v','error','-y','-i',str(pre),'-af','loudnorm=I=-14:TP=-4.5:LRA=7','-ar','48000','-c:a','pcm_s16le',str(p/'audio/final.wav')],capture_output=True,check=True,timeout=180)
     atomic_json(p/'audio/global-mastering.json',{'source_sha256':file_hash(pre),'output_sha256':file_hash(p/'audio/final.wav'),
         'filter':'loudnorm=I=-14:TP=-4.5:LRA=7','reason':'measured AAC overshoot, original final decode thresholds unchanged','locked_narration_changed':False})
     if abs(actual_duration-app.config.duration)>1/app.config.fps:raise ValueError('Global timeline duration mismatch')
@@ -215,13 +218,13 @@ async def compose_project(app):
             old=p/'out/final.mp4'
             if old.exists():
                 history=p/'out/render-history'/file_hash(old);history.mkdir(parents=True,exist_ok=True);shutil.copyfile(old,history/'final.mp4')
-            result=subprocess.run(cmd,capture_output=True,timeout=600)
+            result=controlled_run(cmd,capture_output=True,timeout=600)
             (p/'logs/compose.log').write_bytes(result.stderr)
             if result.returncode:raise ValueError('FFmpeg chapter concatenation failed')
     await asyncio.to_thread(encode)
     # Poster and browser geometry use the same component state at global times.
     from PIL import Image
-    subprocess.run([ff,'-v','error','-y','-ss',str(actual_duration*.4),'-i',str(p/'out/final.mp4'),'-frames:v','1',str(p/'out/poster.png')],capture_output=True,check=True,timeout=30)
+    controlled_run([ff,'-v','error','-y','-ss',str(actual_duration*.4),'-i',str(p/'out/final.mp4'),'-frames:v','1',str(p/'out/poster.png')],capture_output=True,check=True,timeout=30)
     from ..production.reviewer import technical_review,contact_sheets
     if actual_duration<=60 and app.manifest.entry_stage!='source':
         qa,page=await asyncio.to_thread(technical_review,p,'global-qa');await asyncio.to_thread(contact_sheets,p,'global-qa',page)

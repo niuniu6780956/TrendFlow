@@ -1,0 +1,119 @@
+{
+  "stage": "V0.6.0-F.3",
+  "baseline": "9aba7ee",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "model_calls": 0,
+  "codex_rounds": 0,
+  "tts_calls": 0,
+  "remote_media_uploads": 0,
+  "external_service_cost": 0,
+  "browser": {
+    "checks": [
+      {
+        "name": "project_from_browser",
+        "passed": true
+      },
+      {
+        "name": "unpaid_production_refused",
+        "passed": true
+      },
+      {
+        "name": "actual_pause_refresh_resume",
+        "passed": true
+      },
+      {
+        "name": "actual_two_chapter_render_and_qa",
+        "passed": true
+      },
+      {
+        "name": "real_local_revision_other_chapter_cache",
+        "passed": true
+      },
+      {
+        "name": "actual_version_comparison",
+        "passed": true
+      },
+      {
+        "name": "isolated_real_video_feedback",
+        "passed": true
+      },
+      {
+        "name": "actual_revision_experience_candidate",
+        "passed": true
+      },
+      {
+        "name": "restart_preserves_completed_job",
+        "passed": true
+      }
+    ],
+    "page_errors": [],
+    "screenshots": [
+      {
+        "name": "local-plan",
+        "local_only": true
+      },
+      {
+        "name": "paused-real-worker",
+        "local_only": true
+      },
+      {
+        "name": "v1-two-chapter-timeline",
+        "local_only": true
+      },
+      {
+        "name": "actual-local-creative-plan",
+        "local_only": true
+      },
+      {
+        "name": "v1-v2-comparison",
+        "local_only": true
+      }
+    ]
+  },
+  "video_versions": [
+    {
+      "version": 1,
+      "sha256": "3d2c5a976a3416356f134b888bd50d3aa78fe2873479fed5123988ad8d3848bb",
+      "bytes": 5981875,
+      "duration": 24,
+      "qa_passed": true
+    },
+    {
+      "version": 2,
+      "sha256": "7403582e4b5c50c582ba43a014f1a5c38c9fffcb57f384e5197fd8232581e96b",
+      "bytes": 6011764,
+      "duration": 24,
+      "qa_passed": true
+    }
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 24,
+    "chapters": 2
+  },
+  "cache": {
+    "unchanged_chapter": "ch002",
+    "before_version": 1,
+    "after_version": 1,
+    "same_video_sha256": true
+  },
+  "scope": "real local engineering fixture, reused speech and facts; not new paid multi-Agent production",
+  "pending": [
+    "final regression",
+    "final browser/control",
+    "sanitized scan/CI",
+    "new paid production and semantic edits",
+    "C/D incomplete acceptance",
+    "unavailable channels left unchanged"
+  ],
+  "python_first_full": {
+    "passed": 816,
+    "failed": 0,
+    "skipped": 1,
+    "warning": 1,
+    "seconds": 325.38
+  }
+}

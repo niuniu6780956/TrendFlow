@@ -54,6 +54,15 @@ import {
 import { Button } from "./components/ui/button";
 import { Dialog } from "./components/ui/dialog";
 import { api, initialize, upload } from "./api";
+import {
+  Tracks,
+  CreativeAssistant,
+  ProductionConsent,
+  VersionCompare,
+  PaneHandle,
+  ResourcePanel,
+  TeamFlow,
+} from "./creation";
 
 type Row = Record<string, any>;
 const nav = [
@@ -425,7 +434,7 @@ export function App() {
             <ShieldCheck size={13} />
             仅本机访问 · 本轮付费执行关闭
           </span>
-          <span>TrendFlow Studio / 0.6.0-F.2</span>
+          <span>TrendFlow Studio / 0.6.0-F.3</span>
         </footer>
       </div>
       {notice && (
@@ -677,6 +686,7 @@ function CreateDialog({
       style: "modern_editorial",
       team: "reduced",
       voice_id: "",
+      evidence_file: "",
       entry_stage: "topic",
       import_manifest: "",
       requirements: "",
@@ -711,6 +721,7 @@ function CreateDialog({
       style: form.style,
       team: form.team,
       voice_id: form.voice_id || null,
+      evidence_file: form.evidence_file || null,
       entry_stage: form.entry_stage,
       import_manifest: form.import_manifest || null,
       requirements: form.requirements.split("\n").filter(Boolean),
@@ -991,6 +1002,13 @@ function CreateDialog({
                 placeholder="每行一项；当前要求优先于长期审美记忆。"
               />
             </Field>
+            <Field label="研究证据文件（本机已核对JSON）" wide>
+              <input
+                value={form.evidence_file || ""}
+                onChange={(e) => change("evidence_file", e.target.value)}
+                placeholder="提供可追溯来源，正式生产前校验"
+              />
+            </Field>
             <Field label="参考资料（每行一个链接或本机引用）" wide>
               <textarea
                 rows={2}
@@ -1098,6 +1116,8 @@ function ProjectDetail({
     [tab, setTab] = useState("字幕"),
     [current, setCurrent] = useState(0),
     [comment, setComment] = useState(""),
+    [creativeRange, setCreativeRange] = useState<[number, number]>([0, 1]),
+    [rightTab, setRightTab] = useState("assistant"),
     [source, setSource] = useState(""),
     [sourceName, setSourceName] = useState(""),
     [patchOpen, setPatchOpen] = useState(false),
@@ -1109,8 +1129,15 @@ function ProjectDetail({
   const video = useRef<HTMLVideoElement>(null),
     requestKey = useRef(crypto.randomUUID());
   const selectedFile = useRef(""),
-    generation = useRef(0);
+    generation = useRef(0),
+    refreshing = useRef(false),
+    queuedRefresh = useRef(false);
   const refresh = async () => {
+    if (refreshing.current) {
+      queuedRefresh.current = true;
+      return;
+    }
+    refreshing.current = true;
     const ticket = ++generation.current;
     try {
       const d = await api(
@@ -1122,8 +1149,12 @@ function ProjectDetail({
       if (!d || !Array.isArray(d.videos) || !Array.isArray(d.chapters))
         throw Error("项目返回格式无效");
       if (!selectedFile.current && d.videos.length) {
-        setVersion(d.videos.length - 1);
-        selectedFile.current = d.videos.at(-1).url.split("/").at(-1);
+        const chosen = d.active_version
+          ? d.videos.findIndex((v: Row) => v.url === d.active_version)
+          : -1;
+        const index = chosen >= 0 ? chosen : d.videos.length - 1;
+        setVersion(index);
+        selectedFile.current = d.videos[index].url.split("/").at(-1);
       }
       setData(d);
       setLoadError("");
@@ -1131,6 +1162,12 @@ function ProjectDetail({
       if (ticket !== generation.current) return;
       setLoadError((e as Error).message);
       fail((e as Error).message);
+    } finally {
+      refreshing.current = false;
+      if (queuedRefresh.current) {
+        queuedRefresh.current = false;
+        void refresh();
+      }
     }
   };
   useEffect(() => {
@@ -1172,7 +1209,13 @@ function ProjectDetail({
     versions = data.videos,
     selected =
       chapterData?.video || versions[Math.min(version, versions.length - 1)],
-    running = ["running", "reserved"].includes(data.job?.status);
+    running = [
+      "running",
+      "reserved",
+      "paused",
+      "pause_requested",
+      "cancel_requested",
+    ].includes(data.job?.status);
   const execute = async (operation: string) => {
     setBusy(true);
     try {
@@ -1208,6 +1251,30 @@ function ProjectDetail({
             : "保留原版本、收据及专业审核门禁"
         }
       >
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label="折叠项目结构"
+          onClick={() =>
+            document
+              .querySelector(".f3-editor")
+              ?.classList.toggle("left-hidden")
+          }
+        >
+          项目结构
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          aria-label="折叠创作助手"
+          onClick={() =>
+            document
+              .querySelector(".f3-editor")
+              ?.classList.toggle("right-hidden")
+          }
+        >
+          创作助手
+        </Button>
         {badge(data.status)}
         {data.controls.resume && (
           <Button
@@ -1227,7 +1294,7 @@ function ProjectDetail({
           </Button>
         )}
       </Head>
-      <div className="studio-columns">
+      <div className="studio-columns f3-editor">
         <aside className="panel chapter-panel">
           <div className="section-heading">
             <h2>章节与镜头</h2>
@@ -1310,6 +1377,7 @@ function ProjectDetail({
             )}
           </div>
         </aside>
+        <PaneHandle side="left" />
         <section className="center-stage">
           <div className="player-toolbar">
             <span>
@@ -1384,30 +1452,32 @@ function ProjectDetail({
               </a>
             )}
           </div>
-          <div className="timeline">
-            <div className="timeline-header">
-              <Clock size={14} />
-              <span>全局章节时间轴</span>
-            </div>
-            <div className="timeline-tracks">
-              {data.chapters.map((ch: Row) => (
-                <button
-                  key={ch.id}
-                  style={{ flex: ch.duration }}
-                  className={chapter === ch.id ? "focused" : ""}
-                  onClick={() => {
-                    setChapter(ch.id);
-                    setCurrent(0);
-                  }}
-                >
-                  <span>{ch.id}</span>
-                  <small>
-                    {sec(ch.offset)} — {sec(ch.offset + ch.duration)}
-                  </small>
-                </button>
-              ))}
-            </div>
-          </div>
+          <Tracks
+            project={id}
+            selected={selected}
+            video={video}
+            current={current}
+            onRange={(a, b) => setCreativeRange([a, b])}
+          />
+          <VersionCompare videos={versions} current={version} />
+          {selected && data.kind === "studio" && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                act(
+                  () =>
+                    api("projects/" + id + "/active-version", {
+                      video_url: selected.url,
+                    }),
+                  "默认查看版本已切换，历史产物未删除",
+                )
+              }
+            >
+              将此版本设为默认查看
+            </Button>
+          )}
+          <ProductionConsent id={id} fail={fail} refresh={refresh} />
           <div className="panel detail-tabs">
             <div className="tabbar">
               {["字幕", "动画源码", "素材引用", "审核结果"].map((t) => (
@@ -1543,109 +1613,113 @@ function ProjectDetail({
             </div>
           </div>
         </section>
+        <PaneHandle side="right" />
         <aside className="panel activity-panel">
-          <div className="section-heading">
-            <h2>制作动态</h2>
-            <Activity size={17} />
+          <div className="assistant-tabs">
+            <button
+              className={rightTab === "assistant" ? "active" : ""}
+              onClick={() => setRightTab("assistant")}
+            >
+              创作助手
+            </button>
+            <button
+              className={rightTab === "team" ? "active" : ""}
+              onClick={() => setRightTab("team")}
+            >
+              团队动态
+            </button>
           </div>
-          <div className="job-status">
-            {badge(data.job?.status || data.status)}
-            <p>
-              {data.reason ||
-                (running
-                  ? "本地任务由独立后台进程运行，关闭页面不会重复启动。"
-                  : "仅展示真实状态与事件，没有模拟Agent聊天。")}
-            </p>
-            <p>
-              {data.job
-                ? "本轮模型 / TTS / 远程上传：0；外部服务费用：0。"
-                : `任务库已记录${data.usage.attempts || 0}次尝试；费用未知，历史独立调用可能不在本库。`}
-            </p>
-          </div>
-          <div className="event-feed">
-            {data.events.length ? (
-              data.events.slice(-20).map((e: Row) => (
-                <div key={e.id} className="event">
-                  <span className="event-dot" />
-                  <div>
-                    <p>{e.summary}</p>
-                    <small>
-                      {e.at ? new Date(e.at).toLocaleTimeString("zh-CN") : ""}
-                      {e.role ? " · " + e.role : ""}
-                    </small>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <p className="empty-inline">还没有执行事件。</p>
-            )}
-          </div>
-          <div className="feedback-form">
-            <h3>这个时间点，你怎么看？</h3>
-            <span className="small muted">
-              {sec(current)} · 绑定当前实际视频版本
-            </span>
-            <textarea
-              aria-label="视频时间点反馈"
-              rows={3}
-              value={comment}
-              onChange={(e) => setComment(e.target.value)}
-              placeholder="比如：这里文字太小，或这段动画很好看。"
+          {rightTab === "assistant" ? (
+            <CreativeAssistant
+              id={id}
+              selected={selected}
+              range={creativeRange}
+              job={data.job}
+              refresh={refresh}
+              fail={fail}
             />
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!selected || !comment.trim()}
-              onClick={() =>
-                act(async () => {
-                  await api("feedback", {
-                    project: id,
-                    video_url: selected.url,
-                    text: comment,
-                    start: current,
-                    end: Math.min(
-                      current + 1,
-                      chapterData?.duration || data.duration || 10,
-                    ),
-                  });
-                  setComment("");
-                }, "反馈已绑定视频；仅用于本次要求")
-              }
-            >
-              保存反馈
-              <MessageSquare size={14} />
-            </Button>
-          </div>
-          <div className="production-controls">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled
-              title={data.controls.limitation}
-            >
-              暂停调度（暂不支持）
-            </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              disabled
-              title={data.controls.limitation}
-            >
-              取消任务（暂不支持）
-            </Button>
-            {data.controls.revise && (
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={running || !data.chapters.length}
-                onClick={() => setPatchOpen(true)}
-              >
-                <RefreshCw size={14} />
-                定向修改章节
-              </Button>
-            )}
-          </div>
-          <p className="small muted control-note">{data.controls.limitation}</p>
+          ) : (
+            <>
+              <div className="section-heading">
+                <h2>制作动态</h2>
+                <Activity size={17} />
+              </div>
+              <div className="job-status">
+                {badge(data.job?.status || data.status)}
+                <p>
+                  {data.reason ||
+                    (running
+                      ? "本地任务由独立后台进程运行，关闭页面不会重复启动。"
+                      : "仅展示真实状态与事件，没有模拟Agent聊天。")}
+                </p>
+                <p>
+                  {data.job
+                    ? `本任务模型 ${data.job.model_calls ?? "未知"} / TTS ${data.job.tts_calls ?? "未知"} / 上传 ${data.job.media_uploads ?? "未知"}；费用以实际收据为准。`
+                    : `任务库已记录${data.usage.attempts || 0}次尝试；费用未知，历史独立调用可能不在本库。`}
+                </p>
+              </div>
+              <TeamFlow tasks={data.tasks} />
+              <div className="event-feed">
+                {data.events.length ? (
+                  data.events.slice(-20).map((e: Row) => (
+                    <div key={e.id} className="event">
+                      <span className="event-dot" />
+                      <div>
+                        <p>{e.summary}</p>
+                        <small>
+                          {e.at
+                            ? new Date(e.at).toLocaleTimeString("zh-CN")
+                            : ""}
+                          {e.role ? " · " + e.role : ""}
+                        </small>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <p className="empty-inline">还没有执行事件。</p>
+                )}
+              </div>
+              <div className="feedback-form">
+                <h3>这个时间点，你怎么看？</h3>
+                <span className="small muted">
+                  {sec(current)} · 绑定当前实际视频版本
+                </span>
+                <textarea
+                  aria-label="视频时间点反馈"
+                  rows={3}
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                  placeholder="比如：这里文字太小，或这段动画很好看。"
+                />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={!selected || !comment.trim()}
+                  onClick={() =>
+                    act(async () => {
+                      await api("feedback", {
+                        project: id,
+                        video_url: selected.url,
+                        text: comment,
+                        start: current,
+                        end: Math.min(
+                          current + 1,
+                          chapterData?.duration || data.duration || 10,
+                        ),
+                      });
+                      setComment("");
+                    }, "反馈已绑定视频；仅用于本次要求")
+                  }
+                >
+                  保存反馈
+                  <MessageSquare size={14} />
+                </Button>
+              </div>
+              <p className="small muted control-note">
+                暂停在当前操作完成后生效；取消仅停止本任务登记的进程。
+              </p>
+            </>
+          )}
         </aside>
       </div>
       <Dialog
@@ -2674,6 +2748,13 @@ function Settings({
         title="模型及系统设置"
         sub="显示当前真实绑定；本轮不探测失效渠道、不修改生产模型。"
       />
+      <ResourcePanel
+        fail={(s) =>
+          act(async () => {
+            throw new Error(s);
+          })
+        }
+      />
       <div className="settings-layout">
         <section className="panel">
           <div className="section-heading">
@@ -2748,13 +2829,13 @@ function Settings({
               <dt>监听地址</dt>
               <dd>127.0.0.1</dd>
               <dt>模型调用</dt>
-              <dd>关闭 · 本轮额度0</dd>
+              <dd>按项目逐项授权，无永久付费开关</dd>
               <dt>本地并发</dt>
               <dd>1（原模型并发不变）</dd>
               <dt>输出目录</dt>
               <dd>reports/studio</dd>
               <dt>MiniMax</dt>
-              <dd>沿用原配置，TTS禁用</dd>
+              <dd>沿用原配置，真实TTS需独立许可</dd>
             </dl>
             <Button
               variant="outline"

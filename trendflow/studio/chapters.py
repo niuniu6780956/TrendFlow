@@ -177,6 +177,8 @@ class ChapterProductionApp:
         from .source_revision import effective_chapter
         return prepare_chapter(self,effective_chapter(self,ch),workspace,global_start)
     async def execute_chapter(self,ch,offset):
+        from ..workbench.control import checkpoint
+        checkpoint()
         key=self.key(ch)
         if self.cached(ch,key):return
         version=1+len([a for a in self.store.artifacts(self.pid) if a['slot']==ch.id+'/video'])
@@ -190,6 +192,7 @@ class ChapterProductionApp:
         matching=self.prepare(ch,workspace,offset)
         self.event('chapter_render_started','开始章节真实Chrome/FFmpeg渲染。',chapter=ch.id)
         result=await asyncio.to_thread(RenderBridge(workspace).render,{'id':uuid4().hex,'mode':'final'})
+        checkpoint()
         if not result.get('passed'):raise ValueError('Chapter render failed; original version retained')
         from ..production.reviewer import technical_review,contact_sheets
         qa,page=await asyncio.to_thread(technical_review,workspace,'chapter-qa')
@@ -228,6 +231,8 @@ class ChapterProductionApp:
             deposits.append({'id':a['id'],'sha256':a['sha256'],'status':'candidate'})
         body=self.body();body['chapter_engine']['chapters'][chapter_id]['deposits']=deposits;self.store.put(self.pid,body)
     async def compose(self):
+        from ..workbench.control import checkpoint
+        checkpoint()
         from .chapter_media import compose_project
         if self.memory:
             for ch in self.state()['chapters'].values():
@@ -254,6 +259,8 @@ class ChapterProductionApp:
         async def chapters(state):
             offset=0
             for ch in self.manifest.chapters:
+                from ..workbench.control import checkpoint
+                checkpoint()
                 try:await self.execute_chapter(ch,offset)
                 except Exception as exc:
                     self.event('chapter_failed','章节失败，保留证据并继续独立章节。',chapter=ch.id,reason=str(exc))

@@ -32,7 +32,7 @@
 
 ## 历史与同步
 
-[截至F.2完整状态](docs/history/STATUS-through-F2.md)保留。核心提交`8917b13`及收尾提交`08b4fdc`已同步公开master并核对远端SHA；核心CI通过，收尾CI的前端任务已通过、contracts仍运行，最终状态见GitHub Actions。待提交文件经Gitleaks及当前已知凭据精确比对均未发现泄漏，未上传个人数据库、原始日志、截图或媒体。
+[截至F.2完整状态](docs/history/STATUS-through-F2.md)保留。核心提交`8917b13`及收尾提交`08b4fdc`已同步公开master并核对远端SHA；核心及两次收尾提交的CI均通过；最新已核对实现提交`abd6169`的[Actions](https://github.com/niuniu6780956/TrendFlow/actions/runs/47605622765)中前端构建与离线契约均成功。待提交文件经Gitleaks及当前已知凭据精确比对均未发现泄漏，未上传个人数据库、原始日志、截图或媒体。
 
 ## 本地服务加载限制
 

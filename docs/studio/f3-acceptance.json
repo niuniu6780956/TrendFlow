@@ -183,7 +183,6 @@
   },
   "scope": "real local engineering fixture, reused speech and facts; not new paid multi-Agent production",
   "pending": [
-    "CI of final follow-up; use GitHub run status",
     "new paid production and semantic edits",
     "C/D incomplete acceptance",
     "unavailable channels left unchanged"
@@ -252,8 +251,18 @@
   },
   "ci_follow_up": {
     "commit": "08b4fdc74b96c53b40ad085bf9c8f47d50607b68",
-    "status": "in_progress",
+    "status": "completed",
     "studio_ui": "success",
-    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47605452847"
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47605452847",
+    "conclusion": "success",
+    "contracts": "success"
+  },
+  "ci_delivery": {
+    "commit": "abd6169b57270846f20233227ce9ef4ccefb93a5",
+    "status": "completed",
+    "conclusion": "success",
+    "studio_ui": "success",
+    "contracts": "success",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47605622765"
   }
 }

@@ -41,19 +41,29 @@ class ProductionConfig(Strict):
     budgets: Budgets = Field(default_factory=Budgets)
     entry_stage: Literal['topic','research','script','storyboard','voice','source','video'] = 'topic'
     import_manifest: str | None = None
+    prepared_content_manifest: str | None = None
     @model_validator(mode='after')
     def valid_request(self):
         a,b=map(int,self.aspect.split(':'))
         if abs(self.width/self.height-a/b)>.01:raise ValueError('Resolution/aspect mismatch')
         if self.width%2 or self.height%2:raise ValueError('H264 requires even dimensions')
+        if self.prepared_content_manifest and (self.import_manifest or self.entry_stage!='topic' or self.duration>self.chapter_seconds):raise ValueError('Prepared external content uses the single-chapter formal production route, not a local import route')
+        if self.prepared_content_manifest and not self.evidence_file:raise ValueError('Prepared external content requires its explicit local evidence file; no automatic source collection')
         nonsecret(self.model_dump())
         return self
+
+    def model_dump(self,*args,**kwargs):
+        value=super().model_dump(*args,**kwargs)
+        # The optional route must not alter serialized legacy configurations.
+        if value.get('prepared_content_manifest') is None:value.pop('prepared_content_manifest',None)
+        return value
 
     @property
     def signature(self):
         value=self.model_dump()
         if value['entry_stage']=='topic':value.pop('entry_stage')
         if value['import_manifest'] is None:value.pop('import_manifest')
+        if value.get('prepared_content_manifest') is None:value.pop('prepared_content_manifest',None)
         return digest(value)
 
     def structure(self):

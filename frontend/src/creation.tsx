@@ -549,7 +549,10 @@ export function ProductionConsent({
         onClick={async () => {
           setBusy(true);
           try {
-            setPlan(await api("projects/" + id + "/production-plan"));
+            const latest = await api("projects/" + id + "/production-plan");
+            setPlan(latest);
+            if (latest.prepared_content)
+              setChars(Array.from(latest.prepared_content.narration).length);
             setGrant("");
             setRoles([]);
           } catch (e) {
@@ -565,6 +568,68 @@ export function ProductionConsent({
       {plan && (
         <div>
           <h3>本次生产范围</h3>
+          {plan.prepared_content && (
+            <div className="creative-evidence">
+              <strong>路线A：外部资料与双稿</strong>
+              <p>
+                来源：本轮公开资料准备，不是研究员/开场导演/主编剧模型交付。当前计划最多
+                {plan.prepared_content.planned_max_units}
+                个Agent单元，未用额度不挪用。
+              </p>
+              <details>
+                <summary>审阅待确认研究与文稿</summary>
+                <details>
+                  <summary>查看真实来源</summary>
+                  {plan.prepared_content.evidence?.map((e: Row) => (
+                    <article key={e.id}>
+                      <strong>{e.id}</strong>
+                      <p>{e.url}</p>
+                      <p>{e.body}</p>
+                    </article>
+                  ))}
+                </details>
+                <p>{plan.prepared_content.script.title}</p>
+                <pre style={{ whiteSpace: "pre-wrap" }}>
+                  {plan.prepared_content.narration}
+                </pre>
+                <pre style={{ whiteSpace: "pre-wrap" }}>
+                  {JSON.stringify(plan.prepared_content.facts, null, 2)}
+                </pre>
+              </details>
+              <p>
+                {plan.prepared_content.confirmed
+                  ? "资料和稿件已确认；仍需另行确认收费范围。"
+                  : "资料和双稿尚未确认，收费生产保持阻塞。"}
+              </p>
+              {!plan.prepared_content.confirmed && (
+                <Button
+                  variant="outline"
+                  disabled={busy}
+                  onClick={async () => {
+                    setBusy(true);
+                    try {
+                      await api(
+                        "projects/" + id + "/prepared-content/confirm",
+                        {
+                          signature: plan.prepared_content.signature,
+                          confirmed: true,
+                        },
+                      );
+                      setPlan(await api("projects/" + id + "/production-plan"));
+                      setGrant("");
+                    } catch (e) {
+                      fail((e as Error).message);
+                    } finally {
+                      setBusy(false);
+                    }
+                  }}
+                >
+                  确认本版研究资料与双稿（不授权收费）
+                </Button>
+              )}
+            </div>
+          )}
+
           <p>
             模型最多{plan.max_agent_calls}次，每次输出参数≤
             {plan.output_tokens_per_call}{" "}

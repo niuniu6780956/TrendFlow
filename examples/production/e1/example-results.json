@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    3,
+    3
+  ],
+  "outputs": [
+    9,
+    9
+  ],
+  "after_first": {
+    "hits": 0,
+    "misses": 1,
+    "maxsize": 8,
+    "currsize": 1
+  },
+  "after_second": {
+    "hits": 1,
+    "misses": 1,
+    "maxsize": 8,
+    "currsize": 1
+  },
+  "method": "actual local Python stdlib execution",
+  "speedup_measured": false,
+  "model_calls": 0
+}

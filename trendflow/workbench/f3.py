@@ -44,6 +44,17 @@ def install(app,root,data,creative,database,library,config_for,validate_config,a
     def production_plan(pid:str):
         with database() as db:body=config_for(pid,db)
         return formal(body,pid)
+    @app.post('/api/projects/{pid}/prepared-content/confirm')
+    def confirm_prepared(pid:str,value:dict):
+        if set(value)!={'signature','confirmed'} or value['confirmed'] is not True:raise ValueError('Explicit external manuscript confirmation required; no billing authorization')
+        with database() as db:body=config_for(pid,db)
+        config=validate_config(body['config'],pid)
+        if not config.prepared_content_manifest:raise ValueError('No prepared research/manuscript package')
+        from ..studio.prepared import confirm
+        from ..agents import AgentRegistry
+        result=confirm(config.prepared_content_manifest,AgentRegistry(),root=root,signature=value['signature'],source='Studio用户明确确认该版本外部研究资料与双稿；未授权收费调用')
+        with database() as db:event(db,pid,'external_content_confirmed','已确认外部资料与双稿；尚未授权或调用模型/TTS。',signature=result['signature'])
+        return {'confirmed':True,'signature':result['signature'],'billable_authorization':False,'model_calls':0,'tts_calls':0}
     @app.post('/api/projects/{pid}/authorize')
     def authorize(pid:str,value:dict):
         if set(value)!={'signature','scope','idempotency_key'}:raise ValueError('Explicit production scope required')

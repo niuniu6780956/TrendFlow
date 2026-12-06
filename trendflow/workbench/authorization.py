@@ -40,6 +40,15 @@ def preview(config,root,creative,options,roles,temporary=None):
     registry=AgentRegistry();runtime=AgentRuntime(registry);scheduler=Scheduler(None,runtime)
     routes={};issues=[];inputs=[]
     selected=ROLES
+    prepared=None
+    if config.prepared_content_manifest:
+        from ..studio.prepared import load,SKIPPED_ROLES
+        prepared=load(config.prepared_content_manifest,registry,root=root)
+        selected=tuple(r for r in ROLES if r not in SKIPPED_ROLES)
+        if not prepared['confirmed']:issues.append('外部研究资料与双稿尚未由用户确认；不发起任何收费请求')
+        inputs.append({'kind':'prepared_manifest','path':str(Path(config.prepared_content_manifest).resolve()),'sha256':file_hash(config.prepared_content_manifest)})
+        for name,ref in prepared['refs'].items():inputs.append({'kind':'prepared_'+name,'path':ref.path,'sha256':ref.sha256})
+        if prepared['confirmation_file']:inputs.append({'kind':'prepared_confirmation','path':str(prepared['confirmation_file']),'sha256':file_hash(prepared['confirmation_file'])})
     if config.team=='full':
         issues.extend(r['id']+' 完整团队必要渠道不可用' for r in roles if r['availability'].get('status') in ('unavailable','disabled','unconfigured','capability_missing'))
     for rid in selected:
@@ -69,7 +78,7 @@ def preview(config,root,creative,options,roles,temporary=None):
         'options':options,'temporary':resources['temporary'],
         'tts_settings_hash':file_hash(Path(root)/'minimax-settings.json') if (Path(root)/'minimax-settings.json').is_file() else None}
     snapshot['codex_configuration']=file_hash(Path(root)/'config/production.json') if (Path(root)/'config/production.json').is_file() else None
-    modules=('studio/app.py','studio/host.py','studio/executor.py','workbench/authorization.py')
+    modules=('studio/app.py','studio/host.py','studio/executor.py','workbench/authorization.py','studio/prepared.py')
     if options.get('use_memory'):modules+=('creative_memory/service.py','creative_intelligence/service.py','creative_intelligence/strategy.py')
     snapshot['implementation']={name:file_hash(Path(root)/'trendflow'/name) for name in modules if (Path(root)/'trendflow'/name).is_file()}
     configured_codex=json.loads((Path(root)/'config/production.json').read_text(encoding='utf8')).get('model') if (Path(root)/'config/production.json').is_file() else None
@@ -78,6 +87,7 @@ def preview(config,root,creative,options,roles,temporary=None):
     snapshot['tts_route']={'model':os.getenv('MINIMAX_MODEL') or tts.get('model') or 'speech-2.8-hd','region':os.getenv('MINIMAX_REGION') or tts.get('region') or 'cn','voice_id_sha256':__import__('hashlib').sha256((voice or '').encode()).hexdigest()}
     caps=config.budgets.model_dump();groups={k:caps[k] for k in ('content','preproduction','technical','review','revision')}
     return {'signature':digest(snapshot),'snapshot':snapshot,'roles':[{**r,'model':configured_codex if r.get('family')=='Codex' else r.get('model')} for r in roles if r['id'] in selected],
+        'prepared_content':({'signature':prepared['signature'],'confirmed':prepared['confirmed'],'origin':prepared['origin'],'script':prepared['values']['script'],'narration':prepared['values']['narration'],'facts':prepared['values']['facts'],'evidence':prepared['values']['evidence'],'skipped_roles':prepared['skipped_roles'],'initial_units':6,'planned_max_units':6+min(config.budgets.revision,2*config.max_revisions)} if prepared else None),
         'groups':groups,'max_agent_calls':sum(groups.values()),'output_tokens_per_call':caps['output_tokens'],
         'tts_calls':caps['tts'],'tts_characters':'须冻结实际稿后核对字符数并生成单次子许可',
         'media_scope':'仅本项目最终视频及修订版，上传前登记实际SHA256；私人参考不在委托范围',

@@ -106,6 +106,10 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         from .security import storage_roots
         raw['output_dir']=str(bounded_path(target,storage_roots(root),exists=False,directory=True))
         config=ProductionConfig.model_validate(raw)
+        if config.prepared_content_manifest:
+            from ..studio.prepared import load
+            from ..agents import AgentRegistry
+            load(config.prepared_content_manifest,AgentRegistry(),root=root)
         if config.import_manifest:
             p=bounded_path(config.import_manifest,[root/'reports',root/'data/studio',root/'examples'])
             manifest=ImportManifest.model_validate(read(p))

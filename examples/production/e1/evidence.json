@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CACHE-E1",
+    "url": "https://docs.python.org/3.11/library/functools.html#functools.lru_cache",
+    "body": "官方文档核对摘要：lru_cache是保存近期函数调用结果的记忆化包装，重复参数可以复用结果，参数必须可哈希。短摘录：most recent calls。中文部分为本轮整理，不是逐字引文。",
+    "retrieved_at": "2026-12-06"
+  },
+  {
+    "id": "CACHE-E2",
+    "url": "https://docs.python.org/3.11/library/functools.html#functools.lru_cache",
+    "body": "官方文档核对摘要：适用于复用近期结果，不适合直接缓存带副作用或结果随时间变化的函数。短摘录：functions with side-effects。缓存持有参数及返回值的引用，需要考虑内存。短摘录：arguments and return values。中文部分为转述。",
+    "retrieved_at": "2026-12-06"
+  },
+  {
+    "id": "CACHE-E3",
+    "url": "local://TrendFlow/examples/production/e1/cache_probe.py",
+    "body": "本轮真实本地Python示例：输入三，第一次返回九，缓存misses为1、hits为0；相同输入再次返回九，misses仍为1、hits为1。没有测量加速倍数。结果文件sha256=7e13bf8ad97826151ee9f49c1b5e232ca4f48ac4d6e6002ad7e5de85d9df9c56",
+    "retrieved_at": "2026-12-06"
+  }
+]

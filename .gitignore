@@ -87,3 +87,6 @@ trendflow-v02/
 
 # Reviewed, hash-verified public render fixture
 !/docs/demo/trusted-render.mp4
+
+# Local user manuscript confirmations are approvals, never public source fixtures.
+examples/production/e1/confirmations/

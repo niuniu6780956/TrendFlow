@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "origin": "E.1 external research/draft preparation requested by user; not Agent model output",
+  "opening_source": "用户E.1创作要求：先显示重复计算核心问题；本轮原创可视化方案，不占用开场导演调用",
+  "inputs": {
+    "evidence": {
+      "path": "examples/production/e1/evidence.json",
+      "sha256": "d4090e5c3c19f6a9cf04f9e05cce8e8a51d857a1951485341157a831ae648f3c",
+      "kind": "evidence",
+      "version": 1,
+      "source": "本轮按用户请求整理官方资料与本地示例；待用户确认的外部输入，不是Agent交付",
+      "review_status": "unreviewed"
+    },
+    "facts": {
+      "path": "examples/production/e1/facts.json",
+      "sha256": "11797fb32c52c6b639c4959e3078b70df47984b509765e92343a70381b52b5ab",
+      "kind": "facts",
+      "version": 1,
+      "source": "本轮按用户请求整理官方资料与本地示例；待用户确认的外部输入，不是Agent交付",
+      "review_status": "unreviewed"
+    },
+    "script": {
+      "path": "examples/production/e1/script.json",
+      "sha256": "a457abb167cb66ecb84689f3715f64be5ecc7450e973adff65631114620e6694",
+      "kind": "script.json",
+      "version": 1,
+      "source": "本轮按用户请求整理官方资料与本地示例；待用户确认的外部输入，不是Agent交付",
+      "review_status": "unreviewed"
+    },
+    "narration": {
+      "path": "examples/production/e1/narration.md",
+      "sha256": "8309d129adaa8eefc7dbfdaf294bee7da40f4b8c1cc40c92dd99cd6f3c481df9",
+      "kind": "narration.md",
+      "version": 1,
+      "source": "本轮按用户请求整理官方资料与本地示例；待用户确认的外部输入，不是Agent交付",
+      "review_status": "unreviewed"
+    }
+  }
+}

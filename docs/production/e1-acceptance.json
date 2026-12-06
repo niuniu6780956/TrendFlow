@@ -1,0 +1,141 @@
+{
+  "stage": "V0.6.0-E.1 preparation only",
+  "baseline": "609f415",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "project": "6a58e0d3e59c49bb9c65bc8419f59607",
+  "route": "A selected by user; public material prepared by assistant at user request; external draft awaits user confirmation",
+  "actual_calls": {
+    "models": 0,
+    "codex": 0,
+    "tts": 0,
+    "uploads": 0
+  },
+  "paid_authorizations_created": 0,
+  "jobs_created": 0,
+  "draft_confirmed": false,
+  "schema_and_double_draft": "passed original validators",
+  "inputs": [
+    {
+      "kind": "prepared_manifest",
+      "sha256": "de0354adcef86111e7ffb38f59ebfd39132e7db0ea2f2e2bdcdbd71ef477a362"
+    },
+    {
+      "kind": "prepared_evidence",
+      "sha256": "d4090e5c3c19f6a9cf04f9e05cce8e8a51d857a1951485341157a831ae648f3c"
+    },
+    {
+      "kind": "prepared_facts",
+      "sha256": "11797fb32c52c6b639c4959e3078b70df47984b509765e92343a70381b52b5ab"
+    },
+    {
+      "kind": "prepared_script",
+      "sha256": "a457abb167cb66ecb84689f3715f64be5ecc7450e973adff65631114620e6694"
+    },
+    {
+      "kind": "prepared_narration",
+      "sha256": "8309d129adaa8eefc7dbfdaf294bee7da40f4b8c1cc40c92dd99cd6f3c481df9"
+    },
+    {
+      "kind": "evidence",
+      "sha256": "d4090e5c3c19f6a9cf04f9e05cce8e8a51d857a1951485341157a831ae648f3c"
+    }
+  ],
+  "max_scope": {
+    "agents": 11,
+    "output_tokens_per_request": 4096,
+    "tts": 1,
+    "full_video_uploads": 2
+  },
+  "planned_route_A": {
+    "initial_content": 2,
+    "technical": 3,
+    "initial_review": 1,
+    "revision_and_review": 2,
+    "maximum": 8,
+    "no_unused_quota_reassignment": true
+  },
+  "target": {
+    "seconds": 30,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "voice_timing": "not_generated"
+  },
+  "tts": {
+    "model": "speech-2.8-hd",
+    "raw_characters": 90,
+    "voice_configured": true,
+    "credential_present": true,
+    "actual_duration": null
+  },
+  "resources": {
+    "volumes": [
+      {
+        "kind": "system",
+        "volume": "C:\\",
+        "free_bytes": 547233792,
+        "total_bytes": 128849014784
+      },
+      {
+        "kind": "output",
+        "volume": "D:\\",
+        "free_bytes": 77721382912,
+        "total_bytes": 368641568768
+      },
+      {
+        "kind": "temporary",
+        "volume": "D:\\",
+        "free_bytes": 77721382912,
+        "total_bytes": 368641568768
+      }
+    ],
+    "estimated_working_bytes": 305230336,
+    "estimate_basis": "有界本地编码/PCM/QA保守估算，非实测成片大小",
+    "available_memory_bytes": 2810933248,
+    "render_concurrency": 1,
+    "issues": []
+  },
+  "browser": {
+    "checks": [
+      "real_saved_project_route_A_formal_entry",
+      "actual_draft_sources_and_claims_visible",
+      "separate_content_confirmation_visible_not_clicked",
+      "billable_confirmation_and_start_blocked",
+      "actual_downstream_models_and_scope_visible",
+      "refresh_preserves_project_without_execution",
+      "no_confirmation_grant_job_or_external_model_post"
+    ],
+    "page_errors": [],
+    "write_requests": [],
+    "screenshots": "local only"
+  },
+  "related_python": {
+    "passed": 134,
+    "failed": 0,
+    "warning": 1,
+    "seconds": 78.19
+  },
+  "typescript": "passed",
+  "vite": "passed",
+  "node_vendor": "unchanged; not rerun",
+  "full_python": "running",
+  "security": {
+    "gitleaks": "no leaks found",
+    "staged_files": 31,
+    "known_credentials": "exact comparison passed",
+    "private_paths": "public documents passed",
+    "user_confirmations": "ignored/local only",
+    "databases_raw_logs_screenshots": "not staged"
+  },
+  "ci": "pending push",
+  "blocked": [
+    "外部研究资料与双稿尚未由用户确认；不发起任何收费请求"
+  ],
+  "remaining": [
+    "user confirmation of external draft",
+    "new explicit fee/TTS/media authorization",
+    "actual new-theme production and quality acceptance",
+    "low system disk and historical concurrency/network issues retained"
+  ]
+}

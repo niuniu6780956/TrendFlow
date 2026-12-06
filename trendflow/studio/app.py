@@ -133,6 +133,9 @@ class ProductionApp:
 
     def capabilities(self):
         selected={'researcher','hook_director','head_writer','storyboard_director','content_reviewer',*TECH,'audiovisual_reviewer'}
+        if self.config.prepared_content_manifest:
+            from .prepared import SKIPPED_ROLES
+            selected-=set(SKIPPED_ROLES)
         rows=[]
         for rid,role in self.registry.roles.items():
             state=self.runtime.availability(role)
@@ -233,35 +236,50 @@ class ProductionApp:
 
     async def content(self):
         inputs=self.body()['studio']['inputs'];evidence=inputs['evidence']
-        brief=self.register(self.brief(['只使用给定来源，不添加来源外事实。所有来源陈述明确归因；不得将source_claim升级为verified。']), 'brief','brief/research')
-        await self.role('research','researcher','研究给定主题，从实际输入提取少量可追溯事实。保留准确source_id和逐字quote；不要扩展新事实。',{'brief':brief,'evidence':evidence})
-        research,report=self.output('research','research-report.json')
-        facts=self.register(report['findings'],'facts','facts/current',[research,evidence])
-        b=self.register(self.brief(), 'brief','brief/content')
-        await self.role('hook','hook_director','设计三种开场并选择一种，主题在前2秒可见，只围绕原事实，不引入夸大断言。',{'brief':b,'facts':facts,'evidence':evidence},deps=['research'])
-        hook,h=self.output('hook','hook-plan.json')
-        hook_input=self.register({k:h[k] for k in ('opening','duration_seconds')},'hook','host/hook-adapter',[hook])
         n=max(3,min(10,round(self.config.duration/5)))
-        story=self.register({'main_question':self.config.topic,'beats':[{'start':i*self.config.duration/n,'end':(i+1)*self.config.duration/n,
-            'purpose':['直接提出问题','逐步解释机制','用图示归纳'][min(2,i//max(1,n//3))],
-            'evidence_ids':[f['source_id'] for f in report['findings']]} for i in range(n)]},'story','host/director-plan',[facts])
-        b=self.register(self.brief([f'目标口播约{int(self.config.duration*3)}至{int(self.config.duration*3.7)}汉字；预留至少2秒结尾，不加速口播。',
-            '证据外结论不要写；source_claim必须来源限定前置。每句尽量短，利于字幕。',
-            'narration.md只能是segments.text逐段换行拼接，不能有标题或说明。']), 'brief','brief/writer')
-        await self.role('writer','head_writer','生成短小、清楚、可核对的中文解说双稿。严格保持事实ID，不制造额外历史或性能结论。',
-            {'brief':b,'facts':facts,'evidence':evidence,'story':story,'hook':hook_input},deps=['hook','research'])
-        script,s=self.output('writer','script.json');narration,text=self.output('writer','narration.md')
-        if '\n'.join(seg['text'] for seg in s['segments']).strip()!=text.strip():raise ProductionBlocked('Double manuscript mismatch')
+        if self.config.prepared_content_manifest:
+            from .prepared import load
+            prepared=load(self.config.prepared_content_manifest,self.registry,root=ROOT,require_confirmed=True)
+            if prepared['values']['evidence']!=self.load(evidence):raise ProductionBlocked('Prepared evidence differs from production source input')
+            facts=self.register(prepared['values']['facts'],'facts','facts/external-confirmed',[evidence])
+            s=prepared['values']['script'];text=prepared['values']['narration']
+            script=self.register(s,'script.json','external/script',[facts,evidence])
+            narration=self.register(text,'narration.md','external/narration',[script])
+            b=self.register(self.brief(['用户已确认的外部双稿不可改写；开场采用用户确认的创作方案，不冒充研究员、开场导演或主编剧产物。']),'brief','brief/external-content')
+            content_dependencies=[]
+            self.update(external_content={'signature':prepared['signature'],'origin':prepared['origin'],'skipped_roles':prepared['skipped_roles'],'formal_Agent_deliverables':False})
+            self.event('external_content_accepted','已核对用户确认的外部资料与双稿；未调用研究员、开场导演或主编剧。')
+        else:
+            brief=self.register(self.brief(['只使用给定来源，不添加来源外事实。所有来源陈述明确归因；不得将source_claim升级为verified。']), 'brief','brief/research')
+            await self.role('research','researcher','研究给定主题，从实际输入提取少量可追溯事实。保留准确source_id和逐字quote；不要扩展新事实。',{'brief':brief,'evidence':evidence})
+            research,report=self.output('research','research-report.json')
+            facts=self.register(report['findings'],'facts','facts/current',[research,evidence])
+            b=self.register(self.brief(), 'brief','brief/content')
+            await self.role('hook','hook_director','设计三种开场并选择一种，主题在前2秒可见，只围绕原事实，不引入夸大断言。',{'brief':b,'facts':facts,'evidence':evidence},deps=['research'])
+            hook,h=self.output('hook','hook-plan.json')
+            hook_input=self.register({k:h[k] for k in ('opening','duration_seconds')},'hook','host/hook-adapter',[hook])
+            n=max(3,min(10,round(self.config.duration/5)))
+            story=self.register({'main_question':self.config.topic,'beats':[{'start':i*self.config.duration/n,'end':(i+1)*self.config.duration/n,
+                'purpose':['直接提出问题','逐步解释机制','用图示归纳'][min(2,i//max(1,n//3))],
+                'evidence_ids':[f['source_id'] for f in report['findings']]} for i in range(n)]},'story','host/director-plan',[facts])
+            b=self.register(self.brief([f'目标口播约{int(self.config.duration*3)}至{int(self.config.duration*3.7)}汉字；预留至少2秒结尾，不加速口播。',
+                '证据外结论不要写；source_claim必须来源限定前置。每句尽量短，利于字幕。',
+                'narration.md只能是segments.text逐段换行拼接，不能有标题或说明。']), 'brief','brief/writer')
+            await self.role('writer','head_writer','生成短小、清楚、可核对的中文解说双稿。严格保持事实ID，不制造额外历史或性能结论。',
+                {'brief':b,'facts':facts,'evidence':evidence,'story':story,'hook':hook_input},deps=['hook','research'])
+            script,s=self.output('writer','script.json');narration,text=self.output('writer','narration.md')
+            if '\n'.join(seg['text'] for seg in s['segments']).strip()!=text.strip():raise ProductionBlocked('Double manuscript mismatch')
+            content_dependencies=['writer']
         art=self.register({'visual_language':self.config.style,'rules':[*STYLE[self.config.style],*self.config.requirements,
             '字幕位于画面底部安全区，主视觉不与字幕重叠；禁止使用未授权私人图片。']},'art_direction','host/user-style')
         script_text=self.register({'text':text,'fact_ids':list(dict.fromkeys(f for seg in s['segments'] for f in seg['fact_ids']))},'script','host/script-adapter',[script,narration])
         await self.role('storyboard','storyboard_director',f'为{self.config.duration}秒原创程序动画规划{n}镜。时间轴从0到目标时长连续无空隙；每镜end严格大于start。证据ID使用source_id。不可新增事实。',
-            {'brief':b,'script':script_text,'facts':facts,'art_direction':art},deps=['writer'])
+            {'brief':b,'script':script_text,'facts':facts,'art_direction':art},deps=content_dependencies)
         board,_=self.output('storyboard','storyboard.json')
         reviewbrief=self.register(self.brief(['本次为制作前内容审核：严格验证来源、事实ID、引用、双稿、分镜。尚未生成的媒体仅记limitations，不冒充通过。',
             '文稿、旁白与分镜均作为真实依赖附带，完整复核。']), 'brief','brief/preproduction-review')
         await self.role('content_review','content_reviewer','执行制作前内容审核，所有原始事实恰好审核一次，claim_id逐字复制。不能修改ID或降低证据要求。',
-            {'brief':reviewbrief,'script':script_text,'facts':facts,'evidence':evidence},deps=['writer','storyboard'],stage='preproduction_review')
+            {'brief':reviewbrief,'script':script_text,'facts':facts,'evidence':evidence},deps=[*content_dependencies,'storyboard'],stage='preproduction_review')
         review,r=self.output('content_review','content-review.json')
         if r['verdict']!='pass' or r['issues']:raise ProductionBlocked('Preproduction review not accepted: '+r['verdict'])
         self.artifacts.freeze(self.pid,[script,narration,board,review])

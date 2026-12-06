@@ -1,0 +1,32 @@
+{
+  "topic": "为什么重复计算可以用缓存：Python lru_cache的用途与边界",
+  "duration": 30,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "aspect": "16:9",
+  "style": "knowledge",
+  "requirements": [
+    "开头直接展示重复输入与重复计算问题；用大字、流程与代码对照解释。",
+    "只使用CACHE-E1/E2和后续正式研究验证的事实，不虚构性能倍数。",
+    "现代编辑设计；正文和字幕各有安全区，保持真实旁白，不强制裁切或加速。",
+    "精简团队，缺席岗位设计来自用户明确要求和已确认风格，不冒充其正式产物。",
+    "路线A：已确认的外部研究与双稿作为输入，跳过研究员、开场导演、主编剧，不伪造其报告。",
+    "画面采用重复计算→缓存写入→命中旁路→适用边界；直接使用三的平方实例，禁用Ada纸张主题。"
+  ],
+  "evidence_file": "examples/production/e1/evidence.json",
+  "output_dir": "reports/production/e1-cache-30s",
+  "team": "reduced",
+  "max_revisions": 1,
+  "chapter_seconds": 30,
+  "budgets": {
+    "content": 5,
+    "preproduction": 0,
+    "technical": 3,
+    "review": 1,
+    "revision": 2,
+    "tts": 1,
+    "output_tokens": 4096
+  },
+  "prepared_content_manifest": "examples/production/e1/prepared-content.json"
+}

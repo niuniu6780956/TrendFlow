@@ -1,0 +1,30 @@
+[
+  {
+    "id": "F1",
+    "statement": "按Python文档，LRU缓存复用近期调用结果。",
+    "source_id": "CACHE-E1",
+    "quote": "most recent calls",
+    "verification_status": "source_claim"
+  },
+  {
+    "id": "F2",
+    "statement": "文档不建议直接缓存带副作用的函数。",
+    "source_id": "CACHE-E2",
+    "quote": "functions with side-effects",
+    "verification_status": "source_claim"
+  },
+  {
+    "id": "F3",
+    "statement": "缓存持有参数和返回值引用，需要考虑内存占用。",
+    "source_id": "CACHE-E2",
+    "quote": "arguments and return values",
+    "verification_status": "source_claim"
+  },
+  {
+    "id": "F4",
+    "statement": "本轮本地示例中，三的平方两次返回九；首次miss，第二次hit。",
+    "source_id": "CACHE-E3",
+    "quote": "相同输入再次返回九，misses仍为1、hits为1",
+    "verification_status": "source_claim"
+  }
+]

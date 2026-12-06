@@ -23,7 +23,7 @@ def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chap
             row=db.execute('SELECT body FROM productions LIMIT 1').fetchone()
             if row:state=json.loads(row[0]).get('chapter_engine',state)
         finally:db.close()
-    if not config.import_manifest:return {'executable':False,'issues':['缺少实际导入清单；网页不执行付费创作。'],'signature':digest(config.model_dump()),'assets':[]}
+    if not config.import_manifest:return {'executable':False,'issues':['没有本地工程导入清单；此项目请使用正式生产计划与独立授权入口。'],'signature':digest(config.model_dump()),'assets':[]}
     path=bounded_path(config.import_manifest,roots);manifest=ImportManifest.model_validate(json.loads(path.read_text(encoding='utf8')))
     probe=ChapterProductionApp.__new__(ChapterProductionApp);probe.config=config;probe.manifest=manifest;probe.state=lambda:state
     from ..agents import AgentRegistry

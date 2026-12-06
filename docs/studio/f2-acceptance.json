@@ -10,12 +10,13 @@
   "remote_media_uploads": 0,
   "new_external_cost": 0,
   "python": {
-    "passed": 792,
+    "passed": 802,
     "failed": 0,
     "skipped": 1,
     "warning": 1,
-    "seconds": 319.03,
-    "skip": "existing test_render_integration opt-in TRENDFLOW_TEST_RENDER; actual Node rendering tested separately"
+    "seconds": 297.35,
+    "skip": "existing opt-in test_render_integration; Node real rendering separately passed",
+    "temporary_storage": "dedicated D-drive test-only directory"
   },
   "node_vendor": {
     "passed": 106,
@@ -309,8 +310,41 @@
   },
   "bug_groups": 20,
   "python_followup": {
-    "status": "running_on_isolated_D_temp",
-    "prior_C_temp_run": "ENOSPC; partial log retained, not accepted",
-    "production_paths_moved": false
-  }
+    "status": "passed",
+    "production_paths_moved": false,
+    "user_files_deleted": false
+  },
+  "python_history": [
+    {
+      "passed": 792,
+      "failed": 0,
+      "skipped": 1,
+      "warning": 1,
+      "seconds": 319.03,
+      "skip": "existing test_render_integration opt-in TRENDFLOW_TEST_RENDER; actual Node rendering tested separately"
+    },
+    {
+      "status": "failed_environment_ENOSPC",
+      "counts_complete": false,
+      "partial_log_preserved": true
+    }
+  ],
+  "browser_additional": {
+    "checks": [
+      "navigation_collapse_expand",
+      "component_module_fault_visible",
+      "dialog_close_after_fault"
+    ],
+    "errors": [],
+    "scope": "read-only main Studio; no feedback or library mutation"
+  },
+  "browser_total_checks": 22,
+  "screenshots_local_only": 18,
+  "ci": {
+    "code_sha": "f0fd988dd7a26f7535052c86e1cb93ab046eff3e",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47594831661",
+    "contracts": "success",
+    "studio_ui": "success"
+  },
+  "bugs": 20
 }

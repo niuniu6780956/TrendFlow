@@ -12,7 +12,7 @@
 
 事实来源：[Python 3.11官方文档](https://docs.python.org/3.11/library/functools.html#functools.lru_cache)。事实ID F1–F4与证据CACHE-E1–E3保持稳定，外部来源陈述仍为`source_claim`，后续须过原制作前内容审核。
 
-## 待确认旁白
+## 用户已确认旁白（未授权收费）
 
 > 同一道计算，为什么要反复做？
 >

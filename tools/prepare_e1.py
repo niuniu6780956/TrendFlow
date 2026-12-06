@@ -53,11 +53,19 @@ def prepare():
     # Identical reruns do not create a new version or pretend a fresh call.
     write_preparation(target,manifest);checked=load(target,AgentRegistry(),root=ROOT)
     config=json.loads((ROOT/'examples/intelligence/python-cache-30s.json').read_text(encoding='utf8'))
+    config['requirements'][1]='只使用CACHE-E1/E2官方资料、CACHE-E3真实本地例子及本版F1–F4；不得新增未经核对的事实或固定加速倍数。'
     config.update(prepared_content_manifest=target.relative_to(ROOT).as_posix(),evidence_file=(base/'evidence.json').relative_to(ROOT).as_posix(),
         output_dir='reports/production/e1-cache-30s')
     config['requirements'] += ['路线A：已确认的外部研究与双稿作为输入，跳过研究员、开场导演、主编剧，不伪造其报告。',
-        '画面采用重复计算→缓存写入→命中旁路→适用边界；直接使用三的平方实例，禁用Ada纸张主题。']
-    write_preparation(base/'production.json',config)
+        '画面采用重复计算→缓存写入→命中旁路→适用边界；直接使用三的平方实例，禁用Ada纸张主题。',
+        '连续对象动画：相同的3进入计算通路得到9，9写入缓存；第二个3经缓存旁路取得原9。对象位置和速度连续，不用多页卡片替代叙事。',
+        '色彩语义：深蓝灰空间基底，浅色大字，青绿表示命中，暖琥珀表示首次计算。字幕独立底部安全区，不遮挡主图，避免装饰性小字。',
+        '正式镜头时间依据本次真实PCM与供应商边界；30秒粗编排不是实测字幕。配音结束后仍须有意义的机制或边界视觉总结。']
+    target_config=base/'production.json'
+    if target_config.exists():
+        old=json.loads(target_config.read_text(encoding='utf8'))
+        if old!=config:atomic_json(ROOT/'reports/studio/e1/config-history'/(digest(old)+'.json'),old)
+    target_config.write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf8',newline='\n')
     print('External draft prepared; confirmed:',checked['confirmed'],'characters:',len(''.join(s[1] for s in segments)),'model/TTS/uploads:0')
     return checked
 

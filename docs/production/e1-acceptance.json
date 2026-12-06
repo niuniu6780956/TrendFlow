@@ -13,7 +13,7 @@
   },
   "paid_authorizations_created": 0,
   "jobs_created": 0,
-  "draft_confirmed": false,
+  "draft_confirmed": true,
   "schema_and_double_draft": "passed original validators",
   "inputs": [
     {
@@ -129,13 +129,41 @@
     "databases_raw_logs_screenshots": "not staged"
   },
   "ci": "pending push",
-  "blocked": [
-    "外部研究资料与双稿尚未由用户确认；不发起任何收费请求"
-  ],
+  "blocked": [],
   "remaining": [
-    "user confirmation of external draft",
     "new explicit fee/TTS/media authorization",
     "actual new-theme production and quality acceptance",
     "low system disk and historical concurrency/network issues retained"
-  ]
+  ],
+  "content_confirmation": {
+    "user_statement": "确认资料与双稿，仅作内容确认",
+    "original_input_signature_matched": true,
+    "local_receipt": "not published",
+    "fee_authorization": false
+  },
+  "browser_after_user_confirmation": {
+    "checks": [
+      "real_saved_project_route_A_formal_entry",
+      "actual_draft_sources_and_claims_visible",
+      "explicit_user_content_confirmation_persisted",
+      "billable_confirmation_and_start_blocked",
+      "actual_downstream_models_and_scope_visible",
+      "refresh_preserves_project_without_execution",
+      "no_confirmation_grant_job_or_external_model_post"
+    ],
+    "page_errors": [],
+    "write_requests": []
+  },
+  "ci_initial": {
+    "commit": "5f5e4a0f45c8089a8b667ab126d1176d6aa253ef",
+    "studio_ui": "success",
+    "contracts": "failure",
+    "reason": "3 test fixture reads omitted UTF-8 on English Windows cp1252; explicit encoding added, original assertions retained",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47632890593"
+  },
+  "encoding_fix_test": {
+    "passed": 7,
+    "failed": 0,
+    "seconds": 29.02
+  }
 }

@@ -2,7 +2,7 @@
   "stage": "E.1",
   "project": "6a58e0d3e59c49bb9c65bc8419f59607",
   "route": "A",
-  "confirmed": false,
+  "confirmed": true,
   "formal_inputs": [
     {
       "kind": "prepared_manifest",
@@ -23,6 +23,10 @@
     {
       "kind": "prepared_narration",
       "sha256": "8309d129adaa8eefc7dbfdaf294bee7da40f4b8c1cc40c92dd99cd6f3c481df9"
+    },
+    {
+      "kind": "prepared_confirmation",
+      "sha256": "3a8874dd8028a75b26856b2533c9120ea90d8fa0d8ac6bdca1b0f8f4396248b3"
     },
     {
       "kind": "evidence",
@@ -258,7 +262,7 @@
       "prompt_hash": "cb4d758d2267a1e7ebd0700fe486628cd3fa209b982e5afc8271979d6fb6204a"
     }
   },
-  "formal_signature": "fdbdbb21ccfaeacbb3e919c55ba401681d37ea35873f34d1dd5ad913f5b31b7b",
+  "formal_signature": "fc86db9dad68a06a056720516d205845f0160fe1f0997f7fde9d89bd5a92c2a7",
   "prepared_signature": "1e1c8ee337b7372fc2fffaaedfcee1a7f42c538b012673e3a691bff7edfcd6e8",
   "max_scope": {
     "agent_units": 11,
@@ -321,32 +325,30 @@
       {
         "kind": "system",
         "volume": "C:\\",
-        "free_bytes": 547233792,
+        "free_bytes": 6623518720,
         "total_bytes": 128849014784
       },
       {
         "kind": "output",
         "volume": "D:\\",
-        "free_bytes": 77721382912,
+        "free_bytes": 77049020416,
         "total_bytes": 368641568768
       },
       {
         "kind": "temporary",
         "volume": "D:\\",
-        "free_bytes": 77721382912,
+        "free_bytes": 77049020416,
         "total_bytes": 368641568768
       }
     ],
     "estimated_working_bytes": 305230336,
     "estimate_basis": "有界本地编码/PCM/QA保守估算，非实测成片大小",
-    "available_memory_bytes": 2810933248,
+    "available_memory_bytes": 1643687936,
     "render_concurrency": 1,
     "issues": []
   },
-  "blocked": [
-    "外部研究资料与双稿尚未由用户确认；不发起任何收费请求"
-  ],
-  "executable": false,
+  "blocked": [],
+  "executable": true,
   "source_policy": "No upstream facts, script, TTS, media or Agent success is fabricated",
   "actual_calls": {
     "models": 0,

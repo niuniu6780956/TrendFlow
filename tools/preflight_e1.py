@@ -29,7 +29,17 @@ def main():
         post('resources/temporary',{'path':'D:/TrendFlowTemporary/e1-production'})
         raw=json.loads((ROOT/'examples/production/e1/production.json').read_text(encoding='utf8'))
         marker=out/'project.local.json'
-        if marker.exists():pid=json.loads(marker.read_text())['project']
+        if marker.exists():
+            pid=json.loads(marker.read_text())['project']
+            # This preparation-only project's explicit brief may evolve before any job/grant.
+            # Preserve prior requests; never mutate an executing/authorized production.
+            with sqlite3.connect(app.state.data_root/'studio.sqlite3') as db:
+                old=json.loads(db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone()[0]);updated={**raw,'output_dir':old['config']['output_dir']}
+                if old['config']!=updated:
+                    if db.execute('SELECT 1 FROM jobs WHERE project=? LIMIT 1',(pid,)).fetchone() or db.execute('SELECT 1 FROM production_authorizations WHERE project=? LIMIT 1',(pid,)).fetchone():raise ValueError('Cannot change an executed/authorized project brief; create a new explicit production version')
+                    old.setdefault('preparation_history',[]).append({'config':old['config'],'reason':'E1 user requirements and exact source/visual plan clarified before any fee authorization'})
+                    old['config']=ProductionConfig.model_validate(updated).model_dump()
+                    db.execute('UPDATE projects SET body=? WHERE id=?',(json.dumps(old,ensure_ascii=False),pid))
         else:
             result=post('projects',{'config':raw,'use_memory':True,'auto_review':True,'music_direction':'专业器乐、克制、人声优先','video_type':'编程知识教学'})
             pid=result['id'];atomic_json(marker,{'project':pid,'stage':'E.1','no_paid_authorization':True})
@@ -66,7 +76,7 @@ def main():
         'tts_preview':tts,'source_provenance':'official Python docs + actual local cache probe + unconfirmed external draft; not paid Agent output',
         'actual_calls':{'models':0,'codex':0,'tts':0,'uploads':0},'web_counts':counts,'route':'A requested by user; assistant sourced public material at user request; draft awaits user confirmation'}
     atomic_json(out/'preparation.local.json',result)
-    public={'stage':'E.1','project':pid,'route':'A','confirmed':False,'formal_inputs':preview['snapshot']['inputs'],
+    public={'stage':'E.1','project':pid,'route':'A','confirmed':preview['prepared_content']['confirmed'],'formal_inputs':preview['snapshot']['inputs'],
         'roles':preview['roles'],'routes':preview['snapshot']['routes'],'formal_signature':preview['signature'],
         'prepared_signature':preview['prepared_content']['signature'],'max_scope':{'agent_units':11,'content':5,'technical':3,'review':1,'revision':2,'tts':1,'complete_video_uploads':2,'output_tokens_per_request':4096},
         'actual_A_plan':{'content':2,'technical':3,'first_review':1,'revision_and_review':2,'max_agent_units':8,'skipped':['researcher','hook_director','head_writer'],'unused_budget':'not reassigned'},

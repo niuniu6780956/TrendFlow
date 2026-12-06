@@ -37,18 +37,18 @@ def test_exact_user_confirmation_does_not_authorize_billing(package):
     with pytest.raises(ValueError):confirm(p,r,root=root,signature='changed',source='fixture')
     yes=confirm(p,r,root=root,signature=v['signature'],source='isolated explicit user confirmation')
     assert yes['confirmed']
-    receipt=json.loads(yes['confirmation_file'].read_text());assert receipt['billable_authorization'] is False
+    receipt=json.loads(yes['confirmation_file'].read_text(encoding='utf8'));assert receipt['billable_authorization'] is False
 
 
 def test_changed_double_manuscript_and_escaping_path_are_rejected(package,tmp_path):
-    root,p,r=package;raw=json.loads(p.read_text());ref=raw['inputs']['narration'];Path(ref['path']).write_text('changed',encoding='utf8')
+    root,p,r=package;raw=json.loads(p.read_text(encoding='utf8'));ref=raw['inputs']['narration'];Path(ref['path']).write_text('changed',encoding='utf8')
     with pytest.raises(ValueError):load(p,r,root=root)
     raw['inputs']['narration']['path']=str(tmp_path.parent/'outside.md');atomic_json(p,raw)
     with pytest.raises(ValueError):load(p,r,root=root)
 
 
 def test_original_schema_semantics_and_claim_status_unchanged(package):
-    root,p,r=package;raw=json.loads(p.read_text());ref=raw['inputs']['facts'];facts=json.loads(Path(ref['path']).read_text());facts[0]['verification_status']='verified';atomic_json(ref['path'],facts);ref['sha256']=file_hash(ref['path']);atomic_json(p,raw)
+    root,p,r=package;raw=json.loads(p.read_text(encoding='utf8'));ref=raw['inputs']['facts'];facts=json.loads(Path(ref['path']).read_text(encoding='utf8'));facts[0]['verification_status']='verified';atomic_json(ref['path'],facts);ref['sha256']=file_hash(ref['path']);atomic_json(p,raw)
     with pytest.raises(ValueError,match='self-upgrade'):load(p,r,root=root)
 
 
@@ -65,7 +65,7 @@ def test_api_preview_skips_unavailable_roles_but_still_requires_confirmation(pac
     app=create_app(root,allow_worker=False)
     with TestClient(app) as client:
         client.headers['X-Studio-Token']=client.get('/api/session').json()['token']
-        evidence=json.loads(p.read_text())['inputs']['evidence']['path']
+        evidence=json.loads(p.read_text(encoding='utf8'))['inputs']['evidence']['path']
         response=client.post('/api/projects',json={'config':{'topic':'E1 isolated preview','duration':30,'team':'reduced','max_revisions':1,'evidence_file':evidence,'prepared_content_manifest':str(p)},'use_memory':False})
         assert response.status_code==200,response.text
         pid=response.json()['id'];preview=client.get('/api/projects/'+pid+'/production-plan').json()

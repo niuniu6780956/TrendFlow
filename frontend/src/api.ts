@@ -115,7 +115,11 @@ export function api(
             : { "Content-Type": "application/json", "X-Studio-Token": token },
         body: body === undefined ? undefined : JSON.stringify(body),
       },
-      path.includes("preview") || path.includes("execute") ? 60000 : 20000,
+      path.endsWith("/agent-execute")
+        ? 130000
+        : path.includes("preview") || path.includes("execute")
+          ? 60000
+          : 20000,
     );
   })();
   if (key) {

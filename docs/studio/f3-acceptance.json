@@ -183,7 +183,7 @@
   },
   "scope": "real local engineering fixture, reused speech and facts; not new paid multi-Agent production",
   "pending": [
-    "final follow-up scan/CI",
+    "CI of final follow-up; use GitHub run status",
     "new paid production and semantic edits",
     "C/D incomplete acceptance",
     "unavailable channels left unchanged"
@@ -237,5 +237,23 @@
     "seconds": 331.08,
     "skip_reason": "opt-in render integration; real rendering verified separately in browser fixture",
     "warning_reason": "expected external socket blocked"
+  },
+  "security": {
+    "gitleaks": "no leaks found",
+    "known_credentials": "staged exact comparison passed",
+    "private_paths": "public documents passed",
+    "databases_media_logs_screenshots": "local only"
+  },
+  "service_reload": {
+    "attempt": "blocked by policy before execution",
+    "bypass": false,
+    "action": "user stop/start scripts after confirming no active jobs",
+    "isolated_f3_browser_server": "verified and stopped"
+  },
+  "ci_follow_up": {
+    "commit": "08b4fdc74b96c53b40ad085bf9c8f47d50607b68",
+    "status": "in_progress",
+    "studio_ui": "success",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47605452847"
   }
 }

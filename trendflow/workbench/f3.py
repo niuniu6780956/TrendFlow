@@ -204,3 +204,6 @@ def install(app,root,data,creative,database,library,config_for,validate_config,a
         return {'saved':True,'new_projects_only':True,'path':str(p),'moved_files':0,'deleted_files':0}
     from .assistant import install as install_assistant
     install_assistant(app,database,context,event)
+
+    from .intelligence import install as install_intelligence
+    install_intelligence(app,library,database,context,agents)

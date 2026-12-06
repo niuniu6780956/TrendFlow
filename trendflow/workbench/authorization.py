@@ -25,7 +25,10 @@ def memory_snapshot(creative):
                 if file_hash(bounded_path(a['local_path'],[Path(creative)]))!=a['sha256']:raise ValueError('Active asset content changed')
                 assets.append([a['id'],a['version'],a['sha256'],a['metadata']])
         prefs=[json.loads(r[0]) for r in con.execute('SELECT v.body FROM creative_memories m JOIN creative_memory_versions v ON m.id=v.memory_id AND m.current_version=v.version')]
-        return {'assets':sorted(assets,key=lambda a:a[0]),'preferences':sorted(prefs,key=lambda p:p['id'])}
+        intelligence=[]
+        if con.execute("SELECT name FROM sqlite_master WHERE name='intelligence_records'").fetchone():
+            intelligence=[(r[0],r[1],__import__('hashlib').sha256(r[2].encode()).hexdigest()) for r in con.execute("SELECT id,version,body FROM intelligence_records r WHERE kind IN ('reference','technique') AND version=(SELECT MAX(version) FROM intelligence_records WHERE id=r.id) ORDER BY id")]
+        return {'assets':sorted(assets,key=lambda a:a[0]),'preferences':sorted(prefs,key=lambda p:p['id']),'intelligence':intelligence}
     finally:con.close()
 
 

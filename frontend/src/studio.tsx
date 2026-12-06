@@ -54,6 +54,7 @@ import {
 import { Button } from "./components/ui/button";
 import { Dialog } from "./components/ui/dialog";
 import { api, initialize, upload } from "./api";
+import { IntelligenceLibrary } from "./intelligence";
 import {
   Tracks,
   CreativeAssistant,
@@ -434,7 +435,7 @@ export function App() {
             <ShieldCheck size={13} />
             仅本机访问 · 本轮付费执行关闭
           </span>
-          <span>TrendFlow Studio / 0.6.0-F.3</span>
+          <span>TrendFlow Studio / 0.6.0-F.4</span>
         </footer>
       </div>
       {notice && (
@@ -2011,6 +2012,7 @@ function Assets({
           导入本地素材
         </Button>
       </Head>
+      <IntelligenceLibrary fail={fail} />
       <form className="filterbar asset-filters" onSubmit={search}>
         <div className="search-input">
           <Search size={17} />
@@ -2512,6 +2514,14 @@ function Memory({
       >
         <span className="badge">当前要求始终优先</span>
       </Head>
+      <IntelligenceLibrary
+        mode="memory"
+        fail={(s) => {
+          void act(async () => {
+            throw new Error(s);
+          });
+        }}
+      />
       <div className="memory-layout">
         <section>
           <div className="filterbar">

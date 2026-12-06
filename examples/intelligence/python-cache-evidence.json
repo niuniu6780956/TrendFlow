@@ -1,0 +1,14 @@
+[
+  {
+    "id": "CACHE-E1",
+    "url": "https://docs.python.org/3.11/library/functools.html#functools.lru_cache",
+    "body": "Python官方文档说明，lru_cache会缓存函数近期调用的参数和结果；对耗时函数的重复调用可以因此受益。缓存键要求参数可哈希。此处是中文转述，不是原文引号引用。",
+    "retrieved_at": "2026-12-06"
+  },
+  {
+    "id": "CACHE-E2",
+    "url": "https://docs.python.org/3.11/library/functools.html#functools.lru_cache",
+    "body": "Python官方文档同时说明：缓存会持有参数和返回值的引用；LRU适合复用近期结果。带副作用、需要每次产生新可变对象或结果随时间变化的函数通常不适合直接使用它。此处是中文转述，不能推出任何固定加速倍数。",
+    "retrieved_at": "2026-12-06"
+  }
+]

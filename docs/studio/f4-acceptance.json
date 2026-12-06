@@ -1,0 +1,198 @@
+{
+  "stage": "V0.6.0-F.4",
+  "baseline": "40ee39d",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "scope": "external creative memory and real isolated local engineering; not weight training or new complete paid production",
+  "python": {
+    "passed": 838,
+    "failed": 0,
+    "skipped": 1,
+    "warning": 1,
+    "seconds": 347.61,
+    "skip": "opt-in Chrome render integration; real browser rendering verified separately",
+    "warning_reason": "expected offline external socket block"
+  },
+  "new_f4_offline_tests": 20,
+  "typescript": "passed",
+  "vite": "passed",
+  "node_vendor": "unchanged; F.3 full106 passed, not rerun or counted as new F.4 acceptance",
+  "browser": {
+    "checks": [
+      {
+        "name": "browser_reference_import_actual_mp4",
+        "passed": true
+      },
+      {
+        "name": "real_media_keyframes_and_honest_semantic_unknown",
+        "passed": true
+      },
+      {
+        "name": "whole_video_preview_no_upload",
+        "passed": true
+      },
+      {
+        "name": "candidate_confirmation_changes_actual_retrieval_not_quality_score",
+        "passed": true
+      },
+      {
+        "name": "real_memory_and_growth_page",
+        "passed": true
+      },
+      {
+        "name": "new_independent_24second_1080p_candidate_rendered",
+        "passed": true
+      },
+      {
+        "name": "actual_version_context_assets_components_and_rules",
+        "passed": true
+      },
+      {
+        "name": "real_model_route_preview_without_request",
+        "passed": true
+      },
+      {
+        "name": "controlled_local_revision_other_chapter_cached_and_qa_passed",
+        "passed": true
+      },
+      {
+        "name": "verified_revision_experience_deposited_in_library_as_candidate",
+        "passed": true
+      },
+      {
+        "name": "geometry_reports_overlap_without_fake_full_motion_pass",
+        "passed": true
+      },
+      {
+        "name": "reference_rights_not_promoted_and_no_remote_requests",
+        "passed": true
+      },
+      {
+        "name": "frozen_actual_qa_read_without_aesthetic_claim",
+        "passed": true
+      },
+      {
+        "name": "final_context_actual_budget_source_hashes_and_model_preview",
+        "passed": true
+      },
+      {
+        "name": "measured_reference_resolution_fps_and_versioned_analysis_cache",
+        "passed": true
+      },
+      {
+        "name": "responsive_reference_page",
+        "passed": true
+      }
+    ],
+    "page_errors": [],
+    "responsive_widths": [
+      1800,
+      1280,
+      760
+    ],
+    "screenshots_local_only": true,
+    "composite_execution": "initial flow9 passed, then explicit retained-project follow-up7 passed after integration fix; original failure retained"
+  },
+  "video": {
+    "project": "c014e3ff9b5241c1b2f208f0c5127848",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration": 24,
+    "versions": [
+      {
+        "version": 1,
+        "sha256": "e6e5e8979d6a931afd8804c45a44b916acdca28d62096418f36be45a6acfa3a1",
+        "bytes": 5978624,
+        "qa_passed": true
+      },
+      {
+        "version": 2,
+        "sha256": "7d0da02e86b6817b0d016986e868c80b88004f102bbe936c990f76a9c18879b5",
+        "bytes": 6003081,
+        "qa_passed": true
+      }
+    ],
+    "local_only": true,
+    "professional_aesthetic_review": "not_called"
+  },
+  "cache": {
+    "unchanged_chapter": "ch002",
+    "version": 1,
+    "sha256_unchanged": true
+  },
+  "historical_media": {
+    "checked": 6,
+    "unchanged": true
+  },
+  "reference": {
+    "container_duration": 24.02,
+    "dimensions_semantic_status": "14 unknown until separately authorized semantics/evidence",
+    "media": "actual full MP4",
+    "copy_rights_after_learning": "unknown; not promoted",
+    "local_analysis_permission": "explicit isolated fixture declaration"
+  },
+  "model_calls": 0,
+  "codex_rounds": 0,
+  "tts_calls": 0,
+  "remote_media_uploads": 0,
+  "new_external_service_cost": 0,
+  "zero_call_database_tables": {
+    "production_authorizations": 0,
+    "creative_model_calls": 0,
+    "intelligence_calls": 0
+  },
+  "learning": {
+    "database": "isolated",
+    "confirmed_techniques_fixture": 1,
+    "revision_experience_candidates": 1,
+    "user_aesthetic_evidence": "missing",
+    "quality_improvement_score": null,
+    "retrieval_before_after": "actual technique selection changed after isolated explicit confirmation, not a user quality claim"
+  },
+  "failures_retained": [
+    {
+      "issue": "integer duration assertion24 vs actual container24.02",
+      "resolution": "test compares measured source with frame-level tolerance; no production QA relaxation"
+    },
+    {
+      "issue": "memory-off工程未自动沉淀经验，原脚本断言失败",
+      "resolution": "explicit collector verifies completed actual worker/patch/newvideo/source hashes and deposits candidate; passed follow-up"
+    },
+    {
+      "issue": "one E5 test refused by original concurrent-render resource gate",
+      "resolution": "render ended; no gate relaxation; final full suite passed"
+    },
+    {
+      "issue": "one F2 concurrent upload returned local SQLite busy in targeted run",
+      "resolution": "root cause unknown; separate diagnostic8 uploads all200 and final full suite passed; not claimed fixed"
+    },
+    {
+      "issue": "Windows Proactor connection reset callback in local server log",
+      "resolution": "retained private trace; no browser page error or failed final media operation observed"
+    }
+  ],
+  "next_topic": {
+    "preview": "docs/studio/f4-production-preview.json",
+    "executable": false,
+    "blockers": [
+      "researcher historical unavailable",
+      "head_writer historical unavailable"
+    ],
+    "new_authorizations_created": 0
+  },
+  "pending": [
+    "paid semantic/planning acceptance waits new specific authorization",
+    "new-theme complete production blocked by original channels; no probing or fallback",
+    "C/D outstanding complete roles, subjective and release acceptance",
+    "intermittent SQLite busy root cause unknown"
+  ],
+  "security": {
+    "gitleaks": "no leaks found",
+    "staged_files": 30,
+    "known_credential_exact_matches": 0,
+    "private_path_check": "passed",
+    "media_databases_raw_logs_screenshots": "local only"
+  },
+  "ci": "pending push and remote verification"
+}

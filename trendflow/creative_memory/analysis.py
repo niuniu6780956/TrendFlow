@@ -28,6 +28,11 @@ def analyze(path,kind):
         result['duration']=sum(float(v)*k for v,k in zip(match.groups(),(3600,60,1)))
         result.update(has_video='Video:' in log,has_audio='Audio:' in log)
         if result['has_video']:
+            video_line=next((line for line in log.splitlines() if 'Video:' in line),'')
+            size=re.search(r'\b(\d{2,5})x(\d{2,5})\b',video_line)
+            fps=re.search(r'([\d.]+) fps',video_line)
+            if size:result.update(width=int(size[1]),height=int(size[2]))
+            if fps:result['fps']=float(fps[1])
             sampled=min(60,result['duration'])
             check=subprocess.run([ff,'-hide_banner','-i',str(p),'-t',str(sampled),'-an','-vf',"select='gt(scene,0.3)',showinfo",'-f','null','-'],capture_output=True,timeout=90)
             if check.returncode:raise ValueError('Local video analysis failed')

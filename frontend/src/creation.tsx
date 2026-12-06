@@ -12,6 +12,7 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { api } from "./api";
+import { IntelligenceContext } from "./intelligence";
 import { Button } from "./components/ui/button";
 type Row = Record<string, any>;
 const taskStates: Row = {
@@ -269,6 +270,15 @@ export function CreativeAssistant({
   };
   return (
     <div className="creative-assistant">
+      <IntelligenceContext
+        id={id}
+        selected={selected}
+        range={range}
+        fail={fail}
+        onDialogue={async () => {
+          await load();
+        }}
+      />
       <div className="assistant-history" aria-live="polite">
         {!messages.length && (
           <p className="empty-inline">

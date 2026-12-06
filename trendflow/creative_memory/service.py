@@ -123,17 +123,19 @@ class CreativeLibrary:
     def analyze(self,aid):
         from .analysis import analyze
         from ..resource_gate import HeavyWorkGate
+        implementation=digest([Path(__file__).with_name('analysis.py').read_text(encoding='utf8'),Path(__file__).with_name('previews.py').read_text(encoding='utf8')])
         a,p=self.file(aid)
-        if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256']:
+        if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256'] and a.get('analysis',{}).get('analysis_implementation_sha256')==implementation:
             previews=a['analysis'].get('previews',[])
             if all(Path(v['path']).is_file() and file_hash(v['path'])==v['sha256'] for v in previews):return a
         with HeavyWorkGate('creative-analysis',timeout=2):
             a,p=self.file(aid)
-            if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256'] and all(Path(v['path']).is_file() and file_hash(v['path'])==v['sha256'] for v in a['analysis'].get('previews',[])):return a
+            if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256'] and a.get('analysis',{}).get('analysis_implementation_sha256')==implementation and all(Path(v['path']).is_file() and file_hash(v['path'])==v['sha256'] for v in a['analysis'].get('previews',[])):return a
             analysis=analyze(p,a['metadata']['kind'])
             from .previews import previews
-            analysis['previews']=previews(p,self.store.root/'previews'/aid/a['sha256'][:16],analysis)
+            analysis['previews']=previews(p,self.store.root/'previews'/aid/a['sha256'][:16]/implementation[:12],analysis)
         analysis['analysis_content_sha256']=a['sha256']
+        analysis['analysis_implementation_sha256']=implementation
         analysis['tag_candidates']=[{'tag':'有声视频' if analysis.get('has_video') and analysis.get('has_audio') else '音频' if analysis.get('has_audio') else '本地素材',
             'origin':'measured_properties','status':'candidate','not_a_semantic_visual_embedding':True}]
         with HeavyWorkGate('creative-metadata',path=self.store.root/'metadata.lock',timeout=20):
@@ -321,6 +323,14 @@ class CreativeLibrary:
             size=len(dumps(small).encode('utf8'))
             if size>budget:continue
             budget-=size;context['assets'].append(small)
+        from ..creative_intelligence import CreativeIntelligence
+        brain=CreativeIntelligence(self);context['techniques']=[]
+        if role_id in ('chief_director','art_director','hook_director','storyboard_director','motion_designer','animation_engineer','music_director','audiovisual_reviewer'):
+            for t in brain.techniques(query,limit=2):
+                item={k:t[k] for k in ('id','version','name','description','source')};item['description']=item['description'][:180]
+                size=len(dumps(item).encode('utf8'))
+                if size>budget:continue
+                budget-=size;context['techniques'].append(item)
         context['signature']=digest(context)
         self.store.audit('role_context',{'role':role_id,'project':project_id,'chapter':chapter_id,'context':context})
         return context
@@ -334,6 +344,12 @@ class CreativeLibrary:
             a,_=self.file(ref['id']);m=a['metadata']
             if a['version']!=ref['version'] or a['sha256']!=ref['sha256'] or m['rights']!='allowed' or m['lifecycle']!='active':
                 raise ValueError('Creative asset version or authorization changed')
+        from ..creative_intelligence import CreativeIntelligence
+        brain=CreativeIntelligence(self)
+        for ref in context.get('techniques',[]):
+            current=brain.get(ref['id'])
+            if current['version']!=ref['version'] or current['status']!='confirmed':raise ValueError('Confirmed creative technique changed')
+            brain.source(brain.get(current['reference_id']))
     def validate_task(self,task,built):
         for text in built['inputs'].get('brief',{}).get('preferences',[]):
             if text.startswith('CREATIVE_MEMORY_SNAPSHOT:'):

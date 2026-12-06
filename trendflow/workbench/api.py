@@ -66,7 +66,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     db_path=data/'studio.sqlite3';token=secrets.token_urlsafe(32)
     @contextmanager
     def database():
-        con=sqlite3.connect(db_path,timeout=15);con.row_factory=sqlite3.Row
+        con=sqlite3.connect(db_path,timeout=20);con.row_factory=sqlite3.Row;con.execute('PRAGMA busy_timeout=20000')
         try:yield con;con.commit()
         finally:con.close()
     with database() as db:
@@ -75,8 +75,13 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         CREATE TABLE IF NOT EXISTS files(id TEXT PRIMARY KEY,path TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,project TEXT,request_key TEXT UNIQUE,body TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS settings(id INTEGER PRIMARY KEY,body TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS upload_staging(path TEXT PRIMARY KEY,body TEXT NOT NULL);
         ''')
-    app=FastAPI(title='TrendFlow Studio',version='0.6.0-f.1',docs_url=None,redoc_url=None,openapi_url=None)
+    with database() as db:
+        columns={r[1] for r in db.execute('PRAGMA table_info(files)')}
+        for name in ('sha256','stamp','context'):
+            if name not in columns:db.execute('ALTER TABLE files ADD COLUMN '+name+' TEXT')
+    app=FastAPI(title='TrendFlow Studio',version='0.6.0-f.2',docs_url=None,redoc_url=None,openapi_url=None)
     app.state.csrf=token;app.state.data_root=data
     @contextmanager
     def library():
@@ -111,12 +116,14 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         if body.get('use_memory'):
             with library() as lib:
                 reuse=[{'id':a['id'],'name':a['metadata']['name'],'version':a['version'],'sha256':a['sha256'],'rights':a['metadata']['rights']} for a in lib.search(config.topic,production=True,mode='keyword',limit=3,project_id=pid or '')]
-        return {'signature':digest({'config':config.model_dump(),'manifest_sha256':file_hash(config.import_manifest) if manifest else None,'inputs':inputs,'options':{k:v for k,v in body.items() if k!='config'}}),
+        from .preflight import check
+        checked=check(config,root,creative if body.get('use_memory') else None,pid or '')
+        return {'signature':digest({'preflight':checked['signature'],'options':{k:v for k,v in body.items() if k!='config'}}),'input_signature':checked['signature'],'input_basis':checked.get('basis'),'missing':checked['issues'],
             'topic':config.topic,'duration':config.duration,'chapters':len(manifest.chapters) if manifest else len(config.structure()['chapters']),
             'stages':['校验导入与原审核','章节素材与动画','本地渲染','合成与技术QA','专业审核待授权'],
             'roles':roles,'configured_agent_limit':sum(getattr(config.budgets,k) for k in ('content','preproduction','technical','review','revision')),
             'execution_agent_limit':0,'tts_limit':0,'upload_limit':0,'cost':'本地工程执行不产生模型费用；未来付费制作费用未知，须另行授权',
-            'executable':bool(manifest),'fixture':manifest.fixture if manifest else False,'inputs':inputs,
+            'executable':checked['executable'],'fixture':manifest.fixture if manifest else False,'inputs':inputs,
             'authorization':'确认只启动本地导入工程；本轮付费生产不可从网页执行','memory_enabled':body.get('use_memory',True),
             'asset_plan':'按实际镜头检索本地已授权资产，选择理由在章节产物生成后展示' if body.get('use_memory') else '不接入个人审美记忆','reuse_candidates':reuse,
             'user_asset_shortlist':body.get('asset_shortlist',[]),
@@ -133,7 +140,12 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         return out
     @app.middleware('http')
     async def local_guard(request,call_next):
-        host=request.headers.get('host','');parsed=urlsplit('http://'+host)
+        host=request.headers.get('host','')
+        try:
+            parsed=urlsplit('http://'+host)
+            port=parsed.port
+            if parsed.username is not None or parsed.password is not None or parsed.path or parsed.query or parsed.fragment:raise ValueError('Invalid Host')
+        except ValueError:return JSONResponse({'detail':'本地服务Host格式无效'},403)
         if parsed.hostname not in ('127.0.0.1','localhost','testserver') or request.client and request.client.host not in ('127.0.0.1','::1','testclient'):
             return JSONResponse({'detail':'仅允许本机访问'},403)
         origin=request.headers.get('origin')
@@ -148,9 +160,11 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
         return response
     @app.exception_handler(ValueError)
-    async def invalid(request,exc):return JSONResponse({'detail':str(redacted(str(exc)))[:400]},422)
+    async def invalid(request,exc):return JSONResponse({'detail':'本地数据校验未通过，请核对文件、格式、版本或哈希。','error_type':type(exc).__name__},422)
     @app.exception_handler(OSError)
     async def os_error(request,exc):return JSONResponse({'detail':'本地文件操作失败，请核对路径、权限和资源占用。'},409)
+    @app.exception_handler(sqlite3.Error)
+    async def database_error(request,exc):return JSONResponse({'detail':'本地数据库暂不可用或正被占用；请核对状态后手动重试。'},503)
     from ..resource_gate import ResourceBusy
     @app.exception_handler(ResourceBusy)
     async def resource_busy(request,exc):return JSONResponse({'detail':'本地渲染或分析正在占用资源，请稍后再执行这项操作。'},409)
@@ -158,16 +172,37 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request,exc):return JSONResponse({'detail':'输入字段、类型或范围不符合接口契约，请核对表单。'},422)
     @app.get('/api/session')
-    def session():return {'token':token,'version':'0.6.0-F.1','paid_execution':False,'media_upload_to_models':False}
+    def session():return {'token':token,'version':'0.6.0-F.2','paid_execution':False,'media_upload_to_models':False}
     @app.get('/api/projects')
-    def projects():
-        with database() as db:return [Catalog(root,db).summary(r) for r in Catalog(root,db).projects()]
-    @app.get('/api/projects/{pid}')
-    def project(pid:str):
+    def projects(offset:int=0,limit:int=100,refresh:bool=False):
+        if offset<0 or not 1<=limit<=200:err('分页范围无效',422)
         with database() as db:
-            catalog=Catalog(root,db);result=catalog.summary(catalog.get(pid),True)
+            cat=Catalog(root,db);rows=cat.projects(refresh);result=[]
+            for row in rows[offset:offset+limit]:
+                try:result.append(cat.summary(row))
+                except (ValueError,OSError,sqlite3.Error,KeyError,TypeError,AttributeError):result.append({'id':row['id'],'title':row['title'],'status':'corrupt','kind':row['kind'],'videos':[],'error':'该项目损坏或不可访问；其他项目未受影响。'})
+            return JSONResponse(result,headers={'X-Total-Count':str(len(rows)),'X-Has-More':str(offset+limit<len(rows)).lower()})
+    @app.get('/api/projects/{pid}')
+    def project(pid:str,video:str|None=None):
+        with database() as db:
+            catalog=Catalog(root,db)
+            try:result=catalog.summary(catalog.get(pid),True)
+            except (KeyError,TypeError,AttributeError):err('该项目记录字段不完整或类型不符，请核对本地证据；其他项目不受影响。',422)
+            if video:
+                if video not in {v['url'].rsplit('/',1)[-1] for v in result['videos']}|{c['video']['url'].rsplit('/',1)[-1] for c in result['chapters'] if c['video']}:err('视频不属于此项目',409)
+                context=json.loads(db.execute('SELECT context FROM files WHERE id=?',(video,)).fetchone()[0])
+                from .versions import validate
+                validate(context,catalog.roots)
+                result['captions']=context.get('documents',{}).get('narration/captions.json',{}).get('captions',[])
+                result['selected_version']=context['version'];result['selected_source_hashes']={k:v['sha256'] for k,v in context.get('files',{}).items()}
+                current_workspace=catalog.get(pid)['state'].get('delivery',{}).get('workspace')
+                is_current=context['workspace']==current_workspace or any(context['workspace']==c.get('workspace') for c in catalog.get(pid)['state'].get('chapters',{}).values())
+                if not is_current:result['chapters']=[]
+                result['frozen_sources']=[{'name':k,'url':catalog.file_handle(v['path'])} for k,v in context.get('files',{}).items() if k.startswith('src/')]
+                result['qa']=None;result['version_scope']='所选版本的冻结字幕/源码；不借用最新章节或QA'
+                docs=context.get('documents',{});result['qa']=docs.get('qa/global-qa/technical-review.json') or docs.get('qa/chapter-qa/technical-review.json')
             row=db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone()
-            if row:result['preview']=plan(json.loads(row[0]),pid)
+            if row and result['status']!='corrupt':result['preview']=plan(json.loads(row[0]),pid)
             return result
     @app.post('/api/projects/{pid}/assets')
     def project_asset(pid:str,value:dict):
@@ -195,37 +230,49 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         if not allow_worker:err('Worker disabled in this test server')
         if req.operation not in ('run','resume','revise'):err('Unsupported local operation',422)
         with database() as db:
-            db.execute('BEGIN IMMEDIATE');body=cfg_for(pid,db);preview=plan(body,pid)
-            if req.preview_signature!=preview['signature']:err('预览或输入版本已变化，请重新核对。')
-            if not preview['executable']:err('缺少已审核内容/真实语音等导入输入；付费入口本轮未开放。')
+            db.execute('BEGIN IMMEDIATE')
             repeated=db.execute('SELECT project,body FROM jobs WHERE request_key=?',(req.idempotency_key,)).fetchone()
             if repeated:
                 if repeated[0]!=pid:err('幂等键已属于另一项目')
                 old=json.loads(repeated[1])
                 if old.get('request_signature') and old['request_signature']!=digest(req.model_dump(exclude={'idempotency_key'})):err('同一幂等键对应的操作范围发生变化')
                 return {**old,'deduplicated':True}
+            body=cfg_for(pid,db);preview=plan(body,pid)
+            if req.preview_signature!=preview['signature']:err('预览或输入版本已变化，请重新核对。')
+            if not preview['executable']:err('缺少已审核内容/真实语音等导入输入；付费入口本轮未开放。')
+            from .jobs import recover
+            for row in db.execute('SELECT body FROM jobs').fetchall():
+                job=recover(db,json.loads(row[0]))
+                if job['status'] in ('reserved','running'):err('已有本地生产在执行，稍后恢复。')
+            # Recovery may commit; reserve under a new immediate lock and recheck.
+            if not db.in_transaction:db.execute('BEGIN IMMEDIATE')
             for row in db.execute('SELECT body FROM jobs'):
-                job=json.loads(row[0])
-                if job['status'] in ('reserved','running'):
-                    import psutil
-                    if job.get('pid') and psutil.pid_exists(job['pid']):err('已有本地生产在执行，稍后恢复。')
-                    if not job.get('pid') and time.time()-job.get('reserved_at',0)<30:err('生产正在启动，请勿重复提交。')
+                if json.loads(row[0])['status'] in ('reserved','running'):err('已有本地生产在执行，稍后恢复。')
             if req.operation=='revise' and (not req.chapter or not req.patch):err('需要具体章节及局部补丁',422)
-            jid=uuid4().hex;folder=data/'jobs'/jid;folder.mkdir(parents=True)
-            config=validate_config(body['config'],pid);atomic_json(folder/'config.local.json',config.model_dump())
+            jid=uuid4().hex;folder=data/'jobs'/jid
+            config=validate_config(body['config'],pid)
+            from .preflight import check
+            execution=check(config,root,creative if body['use_memory'] else None,pid,operation=req.operation,patch=req.patch,chapter=req.chapter)
+            if not execution['executable']:err('执行检查未通过：'+'；'.join(execution['issues']))
+            if execution.get('basis')!=preview.get('input_basis'):err('预检期间实际输入发生变化，请重新确认计划。')
+            folder.mkdir(parents=True);atomic_json(folder/'config.local.json',config.model_dump())
             job={'id':jid,'project':pid,'status':'reserved','reserved_at':time.time(),'operation':req.operation,'model_calls':0,'tts_calls':0,'media_uploads':0,
-                'request_signature':digest(req.model_dump(exclude={'idempotency_key'}))}
+                'request_signature':digest(req.model_dump(exclude={'idempotency_key'})),'request_path':str((folder/'request.local.json').resolve())}
             payload={'root':str(root),'creative':str(creative) if body['use_memory'] else None,'config':str(folder/'config.local.json'),
-                'pid':pid,'job':jid,'db':str(db_path),'operation':req.operation,'chapter':req.chapter,'patch':req.patch}
+                'input_signature':execution['signature'],'pid':pid,'job':jid,'db':str(db_path),'operation':req.operation,'chapter':req.chapter,'patch':req.patch}
             atomic_json(folder/'request.local.json',payload)
             db.execute('INSERT INTO jobs VALUES(?,?,?,?)',(jid,pid,req.idempotency_key,json.dumps(job)));db.commit()
             try:
                 with (folder/'worker.local.log').open('wb') as log:
                     process=subprocess.Popen([sys.executable,'-m','trendflow.workbench.worker',str(folder/'request.local.json')],cwd=root,stdin=subprocess.DEVNULL,stdout=log,stderr=log,
                         creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),env={**os.environ,'PYTHONUTF8':'1'})
-                job.update(status='running',pid=process.pid);db.execute('UPDATE jobs SET body=? WHERE id=?',(json.dumps(job),jid))
+                from .jobs import transition,identity,load
+                try:job=transition(db,jid,'running',**identity(process.pid,folder/'request.local.json'))
+                except __import__('psutil').NoSuchProcess:job=load(db,jid)
+                return job
             except Exception:
-                job.update(status='failed',reason='WORKER_START_FAILED');db.execute('UPDATE jobs SET body=? WHERE id=?',(json.dumps(job),jid));db.commit();raise
+                from .jobs import transition
+                job=transition(db,jid,'failed',reason='本地Worker启动失败；未重试。',error_code='WORKER_START_FAILED');return job
             return job
     @app.get('/api/projects/{pid}/events')
     async def events(pid:str,request:Request,after:int=0):
@@ -244,40 +291,59 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                     try:
                         records=con.execute('SELECT seq,body FROM events WHERE seq>? ORDER BY seq LIMIT 100',(cursor,)).fetchall()
                         for seq,body in records:
-                            b=json.loads(body);cursor=seq
-                            yield 'id: '+str(seq)+'\ndata: '+json.dumps({'id':seq,'kind':b.get('event_type'),'summary':b.get('summary'),'at':b.get('timestamp'),'role':b.get('role_id')},ensure_ascii=False)+'\n\n'
+                            cursor=seq
+                            try:
+                                b=json.loads(body)
+                                if not isinstance(b,dict):raise ValueError('Invalid event')
+                            except ValueError:
+                                yield 'id: '+str(seq)+'\nevent: diagnostic\ndata: '+json.dumps({'id':seq,'summary':'一条事件损坏，已隔离；请核对任务状态。'},ensure_ascii=False)+'\n\n'
+                                continue
+                            yield 'id: '+str(seq)+'\ndata: '+json.dumps(redacted({'id':seq,'kind':b.get('event_type'),'summary':b.get('summary'),'at':b.get('timestamp'),'role':b.get('role_id')}),ensure_ascii=False)+'\n\n'
+                    except sqlite3.Error:
+                        yield 'event: diagnostic\ndata: '+json.dumps({'summary':'事件注册库暂不可读，请核对任务状态。'},ensure_ascii=False)+'\n\n'
+                        return
                     finally:con.close()
                 yield ': heartbeat\n\n';await asyncio.sleep(1)
         return StreamingResponse(stream(),media_type='text/event-stream',headers={'X-Accel-Buffering':'no'})
     @app.api_route('/api/files/{fid}',methods=['GET','HEAD'])
     def media(fid:str,request:Request):
+        from .security import verified_stream
         with database() as db:
-            row=db.execute('SELECT path FROM files WHERE id=?',(fid,)).fetchone()
+            row=db.execute('SELECT path,sha256 FROM files WHERE id=?',(fid,)).fetchone()
             if not row:err('Unknown file capability',404)
-            catalog=Catalog(root,db);path=bounded_path(row[0],catalog.roots);catalog.file_handle(path)
-        size=path.stat().st_size;start=0;end=size-1;status=200
+            if not row[1]:err('旧文件能力已失效，请刷新页面。',410)
+            catalog=Catalog(root,db);path=bounded_path(row[0],catalog.roots)
+            from .security import public_name
+            public_name(path,root)
+        context=verified_stream(path,catalog.roots,row[1])
+        try:stream,_,path=context.__enter__()
+        except (ValueError,OSError):err('该文件已被替换、移动或正被写入，请刷新并选择有效版本。',410)
+        size=__import__('os').fstat(stream.fileno()).st_size
+        start=0;end=size-1;status=200
         import re,mimetypes
         range_header=request.headers.get('range')
         if range_header:
             m=re.fullmatch(r'bytes=(\d*)-(\d*)',range_header)
-            if not m or not any(m.groups()):return JSONResponse({'detail':'Invalid range'},416,headers={'Content-Range':f'bytes */{size}'})
+            if not m or not any(m.groups()):context.__exit__(None,None,None);return JSONResponse({'detail':'Invalid range'},416,headers={'Content-Range':f'bytes */{size}'})
             if m[1]:start=int(m[1]);end=min(int(m[2]) if m[2] else size-1,size-1)
             else:start=max(0,size-int(m[2]))
-            if start> end or start>=size:return JSONResponse({'detail':'Range outside media'},416,headers={'Content-Range':f'bytes */{size}'})
+            if start> end or start>=size:context.__exit__(None,None,None);return JSONResponse({'detail':'Range outside media'},416,headers={'Content-Range':f'bytes */{size}'})
             status=206
         mime=mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
-        if path.suffix in TEXT:mime='text/plain; charset=utf-8'
+        if path.suffix.lower() in TEXT:mime='text/plain; charset=utf-8'
         headers={'Accept-Ranges':'bytes','Content-Length':str(end-start+1),'Content-Disposition':"inline; filename=\"local-media"+path.suffix+'\"'}
         if status==206:headers['Content-Range']=f'bytes {start}-{end}/{size}'
         def chunks():
-            if request.method=='HEAD':return
-            with path.open('rb') as f:
-                f.seek(start);remaining=end-start+1
+            try:
+                if request.method=='HEAD':return
+                stream.seek(start);remaining=end-start+1
                 while remaining>0:
-                    chunk=f.read(min(256*1024,remaining))
+                    chunk=stream.read(min(256*1024,remaining))
                     if not chunk:break
                     remaining-=len(chunk);yield chunk
-        return StreamingResponse(chunks(),status_code=status,media_type=mime,headers=headers)
+            finally:context.__exit__(None,None,None)
+        from starlette.background import BackgroundTask
+        return StreamingResponse(chunks(),status_code=status,media_type=mime,headers=headers,background=BackgroundTask(context.__exit__,None,None,None))
     @app.get('/api/agents')
     def roles():return agents()
     @app.get('/api/components')
@@ -288,21 +354,35 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     def component_module():
         return FileResponse(root/'trendflow/studio/components/renderers.js',media_type='text/javascript')
     @app.get('/api/assets')
-    def assets(q:str='',kind:str|None=None,mode:str='keyword',rights:str|None=None):
+    def assets(q:str='',kind:str|None=None,mode:str='keyword',rights:str|None=None,offset:int=0,limit:int=100):
         with library() as lib,database() as db:
-            rows=lib.search(q,kind=kind,production=False,mode=mode,rights=rights,limit=20) if q else lib.store.assets()
+            if offset<0 or not 1<=limit<=200:err('分页范围无效',422)
+            if q:
+                matched=lib.search(q,kind=kind,production=False,mode=mode,rights=rights,limit=20);total=len(matched);rows=matched[offset:offset+limit]
+            else:
+                where=[];params=[]
+                for key,value in (('kind',kind),('rights',rights)):
+                    if value:where.append("json_extract(v.body,'$.metadata."+key+"')=?");params.append(value)
+                clause=(' WHERE '+' AND '.join(where)) if where else ''
+                sql=' FROM creative_assets a JOIN creative_versions v ON v.asset_id=a.id AND v.version=a.current_version'+clause
+                total=lib.store.db.execute('SELECT COUNT(*)'+sql,params).fetchone()[0]
+                rows=[json.loads(r[0]) for r in lib.store.db.execute('SELECT v.body'+sql+' ORDER BY a.id LIMIT ? OFFSET ?',[*params,limit,offset])]
             catalog=Catalog(root,db);result=[]
             for a in rows:
                 if kind and a['metadata']['kind']!=kind or rights and a['metadata']['rights']!=rights:continue
                 import mimetypes
-                a=dict(a);_,p=lib.file(a['id']);a['url']=catalog.file_handle(p) if p.suffix.lower() in MEDIA|TEXT else None;a['mime']='text/plain' if p.suffix.lower() in TEXT else mimetypes.guess_type(p.name)[0] or ''
+                a=dict(a)
+                try:_,p=lib.file(a['id'])
+                except (ValueError,OSError):
+                    result.append({'id':a['id'],'version':a['version'],'metadata':a['metadata'],'url':None,'unavailable':True,'error':'素材文件缺失或损坏','previews':[]});continue
+                a['url']=catalog.file_handle(p) if p.suffix.lower() in MEDIA|TEXT else None;a['mime']='text/plain' if p.suffix.lower() in TEXT else mimetypes.guess_type(p.name)[0] or ''
                 a.pop('local_path',None);a.pop('original_path',None);a.pop('artifact_id',None)
                 a['quality']=lib.quality(a);a['usage']=lib.stats(a['id']);a['previews']=[]
                 for v in a.get('analysis',{}).get('previews',[]):
                     try:a['previews'].append(catalog.file_handle(v['path']))
                     except ValueError:pass
                 result.append(redacted(a))
-            return result
+            return JSONResponse(result,headers={'X-Total-Count':str(total),'X-Has-More':str(offset+limit<total).lower()})
     @app.get('/api/assets/{aid}')
     def asset(aid:str):
         with library() as lib:
@@ -328,21 +408,42 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         ext=Path(file.filename or '').suffix.lower()
         if ext not in UPLOAD:err('不支持该文件类型',422)
         m=json.loads(metadata);m['lifecycle']='candidate';m['user_confirmed']=False;m['source']=m.get('source') or 'User local browser import; no remote upload'
-        p=data/'uploads'/(uuid4().hex+ext);p.parent.mkdir(parents=True,exist_ok=True);size=0
-        with p.open('wb') as dest:
-            while chunk:=await file.read(1024*1024):
-                size+=len(chunk)
-                if size>200*1024**2:p.unlink(missing_ok=True);err('文件超过200MiB',413)
-                dest.write(chunk)
+        p=data/'staging'/(uuid4().hex+ext);p.parent.mkdir(parents=True,exist_ok=True);size=0
+        import psutil
+        with database() as db:db.execute('INSERT INTO upload_staging VALUES(?,?)',(str(p),json.dumps({'path':str(p),'status':'writing','pid':os.getpid(),'created':psutil.Process().create_time()})))
         try:
-            with library() as lib:
-                a=lib.import_file(p,m)
-                try:lib.analyze(a['id'])
-                except Exception:
-                    # A busy renderer or unsupported analysis never invents results.
-                    lib.store.audit('studio_analysis_deferred',{'asset_id':a['id'],'reason':'local analysis unavailable; explicit retry only'})
-        except Exception:p.unlink(missing_ok=True);raise
-        return {'id':a['id'],'version':a['version'],'sha256':a['sha256'],'status':'candidate','local_path':str(p),'remote_model_uploads':0}
+            with p.open('wb') as dest:
+                while chunk:=await file.read(1024*1024):
+                    size+=len(chunk)
+                    if size>200*1024**2:err('文件超过200MiB',413)
+                    dest.write(chunk)
+            m['parameters']={**m.get('parameters',{}),'studio_ephemeral_upload':True,'original_filename':Path(file.filename or 'file').name}
+            def ingest():
+                from .storage import validate_upload
+                validate_upload(p)
+                with library() as lib:
+                    a=lib.import_file(p,m)
+                    # Repeated uploads do not redo an existing successful analysis.
+                    current=lib.detail(a['id'])
+                    if not current.get('analysis'):
+                        try:lib.analyze(a['id'])
+                        except Exception:lib.store.audit('studio_analysis_deferred',{'asset_id':a['id'],'reason':'local analysis unavailable; explicit retry only'})
+                    return {'id':a['id'],'version':lib.detail(a['id'])['version'],'sha256':a['sha256'],'status':a['metadata']['lifecycle'],'deduplicated':a.get('deduplicated',False),'remote_model_uploads':0}
+            return await asyncio.to_thread(ingest)
+        finally:
+            p.unlink(missing_ok=True)
+            with database() as db:db.execute('DELETE FROM upload_staging WHERE path=?',(str(p),))
+            await file.close()
+    @app.get('/api/storage')
+    def storage():
+        from .storage import preview
+        with database() as db:return preview(data,creative,db,root)
+    @app.post('/api/storage/cleanup')
+    def storage_cleanup(value:dict):
+        from .storage import clean
+        with database() as db:
+            db.execute('BEGIN IMMEDIATE')
+            return clean(data,creative,db,value.get('signature'),root)
     @app.post('/api/import-manifest')
     async def import_manifest(file:UploadFile=File(...)):
         raw=await file.read(2_000_001)
@@ -387,14 +488,18 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             cat=Catalog(root,db);row=cat.get(req.project);summary=cat.summary(row,True)
             owned={v['url'] for v in summary['videos']}|{c['video']['url'] for c in summary['chapters'] if c['video']}
             if req.video_url not in owned:err('反馈必须绑定此项目实际视频版本')
-            fid=req.video_url.rsplit('/',1)[-1];path=Path(db.execute('SELECT path FROM files WHERE id=?',(fid,)).fetchone()[0])
-        with library() as lib:
+            fid=req.video_url.rsplit('/',1)[-1];record=db.execute('SELECT path,sha256,context FROM files WHERE id=?',(fid,)).fetchone();path=Path(record[0])
+            from .versions import validate,locate as locate_version
+            context=json.loads(record[2]);validate(context,cat.roots)
+            from .security import verified_stream
+            with verified_stream(path,cat.roots,record[1]):pass
+            coords=locate_version(context,req.start,req.end)
+        with library() as lib,verified_stream(path,cat.roots,record[1]):
             a=lib.import_file(path,{'kind':'visual','name':row['title'],'source':'actual Studio project video version','rights':'restricted',
                 'license_note':'Local feedback reference, not a production reuse grant','lifecycle':'candidate','projects':[{'project_id':req.project}]})
             if req.project not in {p.get('project_id') for p in a['metadata']['projects']}:
                 a=lib.update(a['id'],{'projects':[*a['metadata']['projects'],{'project_id':req.project}]})
-            coords=[]
-            if row['state'].get('delivery',{}).get('video_sha256')==file_hash(path):coords=locate(row['root'],file_hash(path),req.start,req.end)
+            if a['sha256']!=record[1]:err('反馈登记前视频内容发生变化，请重新核对。',409)
             result=submit_text(lib,a['id'],req.text,source='User feedback submitted in local Studio',scope='current',
                 project_id=req.project,intervals=[{'start':req.start,'end':req.end,'text':req.text}],coordinates=coords)
             if req.rating is not None:lib.rate(a['id'],req.rating,note='Explicit user rating of actual Studio video')

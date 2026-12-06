@@ -17,22 +17,38 @@ class ProjectCreativeLibrary(CreativeLibrary):
 
 
 def main():
-    payload=json.loads(Path(sys.argv[1]).read_text(encoding='utf8'));cfg=ProductionConfig.model_validate(json.loads(Path(payload['config']).read_text(encoding='utf8')))
-    if not cfg.import_manifest:raise ValueError('Web worker only executes imported local projects')
-    lib=ProjectCreativeLibrary(payload['creative']) if payload['creative'] else None;app=None
+    from .jobs import connect,transition,identity
+    request=Path(sys.argv[1]).resolve();db=connect(request.parents[2]/'studio.sqlite3');jid=request.parent.name
+    lib=None;app=None;status='failed';reason=None;code=None;stage='读取任务';missing=[]
     try:
+        transition(db,jid,'running',**identity(__import__('os').getpid(),request))
+        payload=json.loads(request.read_text(encoding='utf8'))
+        stage='读取生产配置'
+        cfg=ProductionConfig.model_validate(json.loads(Path(payload['config']).read_text(encoding='utf8')))
+        if not cfg.import_manifest:raise ValueError('Web worker requires imported local inputs')
+        from .preflight import check
+        stage='重新核对输入与许可'
+        verified=check(cfg,Path(payload['root']),payload.get('creative'),payload['pid'],operation=payload['operation'],patch=payload.get('patch'),chapter=payload.get('chapter'))
+        missing=verified['issues']
+        if not verified['executable'] or verified['signature']!=payload.get('input_signature'):raise ValueError('WORKER_PREFLIGHT_CHANGED')
+        stage='初始化素材库'
+        lib=ProjectCreativeLibrary(payload['creative']) if payload['creative'] else None
+        stage='初始化生产工程'
         app=open_production(cfg,resume=payload['operation'] in ('resume','revise'),creative_memory=lib,allow_paid=False,allow_tts=False,allow_media=False)
         if lib:lib.engine_pid=app.pid;lib.web_pid=payload['pid']
         if payload['operation']=='revise':app.revise(payload['chapter'],payload['patch'])
+        stage='执行本地生产'
         result=asyncio.run(app.run());status='blocked' if result['status'].startswith('blocked') else 'completed'
-    except Exception as exc:status='failed'
+        if status=='blocked':reason='原生产校验或资源门禁阻止执行；请查看对应工程证据。';code='ENGINE_BLOCKED'
+    except BaseException as exc:
+        status='failed';reason=stage+'失败：'+type(exc).__name__+'；未自动重试。';code='WORKER_PREFLIGHT_CHANGED' if str(exc)=='WORKER_PREFLIGHT_CHANGED' else type(exc).__name__
     finally:
-        if app:app.close()
-        if lib:lib.close()
-        db=sqlite3.connect(payload['db']);row=db.execute('SELECT body FROM jobs WHERE id=?',(payload['job'],)).fetchone()
-        if row:
-            body=json.loads(row[0]);body.update(status=status,model_calls=0,tts_calls=0,media_uploads=0)
-            db.execute('UPDATE jobs SET body=? WHERE id=?',(json.dumps(body),payload['job']));db.commit()
+        for value in (app,lib):
+            if value:
+                try:value.close()
+                except Exception:
+                    if status=='completed':status='failed';reason='本地资源关闭失败；保留产物待核对。';code='CLEANUP_FAILED'
+        transition(db,jid,status,reason=reason,error_code=code,failure_stage=stage if status=='failed' else None,missing=missing,model_calls=0,tts_calls=0,media_uploads=0)
         db.close()
 
 

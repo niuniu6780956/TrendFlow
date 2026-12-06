@@ -207,20 +207,36 @@ export function App() {
     setPage(v);
   };
   const refresh = async () => {
-    const [p, a, m, r, f, c] = await Promise.all([
-      api("projects"),
-      api("assets"),
-      api("preferences"),
-      api("agents"),
-      api("feedback"),
-      api("components"),
-    ]);
-    setProjects(p);
-    setAssets(a);
-    setMemories(m);
-    setRoles(r);
-    setFeedback(f);
-    setComponents(c.components);
+    setError("");
+    const results = await Promise.allSettled(
+      [
+        "projects",
+        "assets",
+        "preferences",
+        "agents",
+        "feedback",
+        "components",
+      ].map((path) => api(path)),
+    );
+    const setters = [
+      setProjects,
+      setAssets,
+      setMemories,
+      setRoles,
+      setFeedback,
+    ];
+    results.forEach((result, i) => {
+      if (result.status === "rejected") {
+        setError(result.reason.message);
+        return;
+      }
+      if (i === 5) {
+        if (Array.isArray(result.value?.components))
+          setComponents(result.value.components);
+        else setError("组件目录返回格式无效");
+      } else if (Array.isArray(result.value)) setters[i](result.value);
+      else setError("本地列表返回格式无效，请刷新");
+    });
   };
   const act = async (fn: () => Promise<unknown>, message = "已保存到本地") => {
     try {
@@ -329,6 +345,17 @@ export function App() {
           {error && (
             <div role="alert" className="alert error">
               <span>{error}</span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  initialize()
+                    .then(refresh)
+                    .catch((e) => setError(e.message))
+                }
+              >
+                重新连接并刷新
+              </Button>
               <button aria-label="关闭错误" onClick={() => setError("")}>
                 <X size={16} />
               </button>
@@ -373,12 +400,32 @@ export function App() {
             <Settings roles={roles} act={act} />
           ) : null}
         </main>
+        {["produce", "history"].includes(page) && (projects as any).hasMore && (
+          <Button
+            variant="outline"
+            onClick={async () => {
+              try {
+                const more = await api("projects?offset=" + projects.length);
+                setProjects(
+                  Object.assign([...projects, ...more], {
+                    total: more.total,
+                    hasMore: more.hasMore,
+                  }),
+                );
+              } catch (e) {
+                setError((e as Error).message);
+              }
+            }}
+          >
+            加载更多项目
+          </Button>
+        )}
         <footer className="app-footer">
           <span>
             <ShieldCheck size={13} />
             仅本机访问 · 本轮付费执行关闭
           </span>
-          <span>TrendFlow Studio / 0.6.0-F.1</span>
+          <span>TrendFlow Studio / 0.6.0-F.2</span>
         </footer>
       </div>
       {notice && (
@@ -497,11 +544,12 @@ function Home({
         {[
           [
             Film,
-            "本地视频项目",
-            projects.filter((p) => p.videos.length).length,
+            "本地创作项目",
+            (projects as any).total ??
+              projects.filter((p) => p.videos.length).length,
           ],
           [Activity, "正在制作", running.length],
-          [Layers3, "创作资产", assets.length],
+          [Layers3, "创作资产", (assets as any).total ?? assets.length],
           [
             Heart,
             "有效审美记忆",
@@ -732,7 +780,12 @@ function CreateDialog({
               </p>
             </div>
           </div>
-          <p className="small">{preview.asset_plan}</p>
+          <p className="small">
+            {preview.asset_plan}
+            {preview.missing?.length > 0 && (
+              <span>；缺少：{preview.missing.join("；")}</span>
+            )}
+          </p>
           <details>
             <summary>岗位绑定与可用性（{preview.roles.length}岗）</summary>
             <div className="mini-role-list">
@@ -1051,15 +1104,40 @@ function ProjectDetail({
     [patch, setPatch] = useState(
       '{"reason":"用户明确的局部视觉修改","scenes":{"S01":{"params":{"position":{"x":20,"y":-20}}}}}',
     ),
-    [busy, setBusy] = useState(false);
+    [busy, setBusy] = useState(false),
+    [loadError, setLoadError] = useState("");
   const video = useRef<HTMLVideoElement>(null),
     requestKey = useRef(crypto.randomUUID());
-  const refresh = () =>
-    api("projects/" + id)
-      .then(setData)
-      .catch((e) => fail(e.message));
+  const selectedFile = useRef(""),
+    generation = useRef(0);
+  const refresh = async () => {
+    const ticket = ++generation.current;
+    try {
+      const d = await api(
+        "projects/" +
+          id +
+          (selectedFile.current ? "?video=" + selectedFile.current : ""),
+      );
+      if (ticket !== generation.current) return;
+      if (!d || !Array.isArray(d.videos) || !Array.isArray(d.chapters))
+        throw Error("项目返回格式无效");
+      if (!selectedFile.current && d.videos.length) {
+        setVersion(d.videos.length - 1);
+        selectedFile.current = d.videos.at(-1).url.split("/").at(-1);
+      }
+      setData(d);
+      setLoadError("");
+    } catch (e) {
+      if (ticket !== generation.current) return;
+      setLoadError((e as Error).message);
+      fail((e as Error).message);
+    }
+  };
   useEffect(() => {
     setData(null);
+    selectedFile.current = "";
+    generation.current++;
+    setLoadError("");
     setChapter(null);
     setVersion(0);
     refresh();
@@ -1076,6 +1154,13 @@ function ProjectDetail({
       clearTimeout(timer);
     };
   }, [id]);
+  if (!data && loadError)
+    return (
+      <div className="empty">
+        <p>{loadError}</p>
+        <Button onClick={refresh}>重新读取项目</Button>
+      </div>
+    );
   if (!data)
     return (
       <div className="loading">
@@ -1153,6 +1238,9 @@ function ProjectDetail({
             onClick={() => {
               setChapter(null);
               setCurrent(0);
+              selectedFile.current =
+                data.videos[version]?.url.split("/").at(-1) || "";
+              void refresh();
             }}
           >
             <Film size={17} />
@@ -1169,6 +1257,8 @@ function ProjectDetail({
                 onClick={() => {
                   setChapter(ch.id);
                   setCurrent(0);
+                  selectedFile.current = ch.video?.url.split("/").at(-1) || "";
+                  void refresh();
                 }}
               >
                 <Layers3 size={17} />
@@ -1232,6 +1322,10 @@ function ProjectDetail({
               onChange={(e) => {
                 setChapter(null);
                 setVersion(Number(e.target.value));
+                selectedFile.current = data.videos[Number(e.target.value)].url
+                  .split("/")
+                  .at(-1);
+                void refresh();
               }}
             >
               {versions.length ? (
@@ -1334,7 +1428,6 @@ function ProjectDetail({
                       className="caption-row"
                       key={i}
                       onClick={() => {
-                        setChapter(null);
                         setTimeout(() => {
                           if (video.current)
                             video.current.currentTime = c.start;
@@ -1350,6 +1443,28 @@ function ProjectDetail({
                 )
               ) : tab === "动画源码" ? (
                 <>
+                  {data.frozen_sources?.length > 0 && (
+                    <div>
+                      {data.frozen_sources.map((f: Row) => (
+                        <button
+                          className="source-row"
+                          key={f.url}
+                          onClick={async () => {
+                            try {
+                              const r = await fetch(f.url);
+                              if (!r.ok) throw Error("源码版本不可用");
+                              setSourceName(f.name);
+                              setSource(await r.text());
+                            } catch (e) {
+                              fail((e as Error).message);
+                            }
+                          }}
+                        >
+                          {f.name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {(chapterData ? [chapterData] : data.chapters).map(
                     (c: Row) => (
                       <div key={c.id}>
@@ -1363,7 +1478,9 @@ function ProjectDetail({
                             onClick={async () => {
                               try {
                                 setSourceName(c.id + "/" + s.name);
-                                setSource(await (await fetch(s.url)).text());
+                                const response = await fetch(s.url);
+                                if (!response.ok) throw Error("源码版本不可用");
+                                setSource(await response.text());
                               } catch {
                                 fail("源码读取失败");
                               }
@@ -1575,7 +1692,16 @@ function Agents({ roles, projects }: { roles: Row[]; projects: Row[] }) {
   useEffect(() => {
     Promise.all(projects.slice(0, 12).map((p) => api("projects/" + p.id)))
       .then((rows) => setTasks(rows.flatMap((p) => p.tasks || [])))
-      .catch(() => {});
+      .catch((e) =>
+        setTasks([
+          {
+            task: "load-error",
+            role: "读取失败",
+            status: "failed",
+            reason: e.message,
+          },
+        ]),
+      );
   }, [projects]);
   return (
     <>
@@ -1722,7 +1848,7 @@ function Agents({ roles, projects }: { roles: Row[]; projects: Row[] }) {
 
 function Assets({
   rows,
-  act,
+  act: globalAct,
   fail,
 }: {
   rows: Row[];
@@ -1732,9 +1858,9 @@ function Assets({
   const [pickProject, setPickProject] = useState(""),
     [pickProjects, setPickProjects] = useState<Row[]>([]);
   useEffect(() => {
-    api("projects").then((p) =>
-      setPickProjects(p.filter((r: Row) => r.kind === "studio")),
-    );
+    api("projects")
+      .then((p) => setPickProjects(p.filter((r: Row) => r.kind === "studio")))
+      .catch((e) => fail(e.message));
   }, []);
   const [query, setQuery] = useState(""),
     [kind, setKind] = useState(""),
@@ -1750,6 +1876,29 @@ function Assets({
     [note, setNote] = useState(""),
     [busy, setBusy] = useState(false),
     [component, setComponent] = useState("");
+  const searchGeneration = useRef(0);
+  const act = (fn: () => Promise<unknown>, message?: string) =>
+    globalAct(async () => {
+      await fn();
+      if (results !== null) {
+        const ticket = ++searchGeneration.current;
+        const value = await api(
+          "assets?" + new URLSearchParams({ kind, rights, q: query, mode }),
+        );
+        if (ticket === searchGeneration.current) setResults(value);
+      }
+    }, message);
+  useEffect(() => {
+    const ticket = ++searchGeneration.current;
+    if (kind || rights)
+      api("assets?" + new URLSearchParams({ kind, rights, q: query, mode }))
+        .then((value) => {
+          if (ticket === searchGeneration.current) setResults(value);
+        })
+        .catch((e) => {
+          if (ticket === searchGeneration.current) fail(e.message);
+        });
+  }, [kind, rights]);
   const all = (results || rows).filter(
     (a) =>
       (!kind || a.metadata.kind === kind) &&
@@ -1757,20 +1906,20 @@ function Assets({
   );
   const search = async (e: FormEvent) => {
     e.preventDefault();
+    const ticket = ++searchGeneration.current;
     try {
-      setResults(
-        await api(
-          "assets?" +
-            new URLSearchParams({
-              q: query,
-              mode,
-              ...(kind ? { kind } : {}),
-              ...(rights ? { rights } : {}),
-            }),
-        ),
+      const value = await api(
+        "assets?" +
+          new URLSearchParams({
+            q: query,
+            mode,
+            ...(kind ? { kind } : {}),
+            ...(rights ? { rights } : {}),
+          }),
       );
+      if (ticket === searchGeneration.current) setResults(value);
     } catch (e) {
-      fail((e as Error).message);
+      if (ticket === searchGeneration.current) fail((e as Error).message);
     }
   };
   return (
@@ -1845,11 +1994,14 @@ function Assets({
       </form>
       <div className="section-heading">
         <span className="muted small">
-          {all.length}项当前素材 · E5用于文字描述，不冒充媒体语义理解
+          {all.length}项已加载 /{" "}
+          {(results as any)?.total ?? (rows as any).total ?? all.length}项素材 ·
+          E5用于文字描述，不冒充媒体语义理解
         </span>
         <button
           className="text-link"
           onClick={() => {
+            searchGeneration.current++;
             setQuery("");
             setKind("");
             setResults(null);
@@ -1918,6 +2070,35 @@ function Assets({
           title="没有匹配素材"
           description="尝试调整关键词，或导入本地图片、视频、音乐与源码。"
         />
+      )}
+      {(results || (rows as any)).hasMore && (
+        <Button
+          variant="outline"
+          onClick={async () => {
+            try {
+              const next = await api(
+                "assets?" +
+                  new URLSearchParams({
+                    q: query,
+                    kind,
+                    rights,
+                    mode,
+                    offset: String(all.length),
+                  }),
+              );
+              setResults(
+                Object.assign([...all, ...next], {
+                  total: next.total,
+                  hasMore: next.hasMore,
+                }),
+              );
+            } catch (e) {
+              fail((e as Error).message);
+            }
+          }}
+        >
+          加载更多素材
+        </Button>
       )}
       <section className="panel section-space">
         <div className="section-heading">
@@ -2159,9 +2340,9 @@ function Assets({
 function MediaAsset({ asset }: { asset: Row }) {
   const [mime, setMime] = useState("");
   useEffect(() => {
-    fetch(asset.url, { method: "HEAD" }).then((r) =>
-      setMime(r.headers.get("content-type") || ""),
-    );
+    fetch(asset.url, { method: "HEAD" })
+      .then((r) => setMime(r.ok ? r.headers.get("content-type") || "" : ""))
+      .catch(() => setMime(""));
   }, [asset.url]);
   return mime.startsWith("video/") ? (
     <video className="asset-media" controls src={asset.url} />
@@ -2177,41 +2358,51 @@ function MediaAsset({ asset }: { asset: Row }) {
 }
 function ComponentPreview({ name }: { name: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [error, setError] = useState("");
   useEffect(() => {
+    setError("");
     let stopped = false,
       id = 0;
     const modulePath = "/api/component-module";
-    import(/* @vite-ignore */ modulePath).then((module) => {
-      const start = performance.now();
-      const tick = () => {
-        if (stopped) return;
-        const c = canvas.current?.getContext("2d");
-        if (c) {
-          c.setTransform(0.4, 0, 0, 0.4, 0, 0);
-          c.fillStyle = "#0b1721";
-          c.fillRect(0, 0, 1920, 1080);
-          module.drawComponent(
-            c,
-            name,
-            { text: componentNames[name] },
-            ((performance.now() - start) / 1000) % 4,
-            4,
-            {
-              palette: ["#0b1721", "#e8f2e9", "#70e0bb", "#f5be69"],
-              title_size: 100,
-            },
-          );
-        }
-        id = requestAnimationFrame(tick);
-      };
-      tick();
-    });
+    import(/* @vite-ignore */ modulePath)
+      .then((module) => {
+        const start = performance.now();
+        const tick = () => {
+          if (stopped) return;
+          const c = canvas.current?.getContext("2d");
+          if (c) {
+            c.setTransform(0.4, 0, 0, 0.4, 0, 0);
+            c.fillStyle = "#0b1721";
+            c.fillRect(0, 0, 1920, 1080);
+            module.drawComponent(
+              c,
+              name,
+              { text: componentNames[name] },
+              ((performance.now() - start) / 1000) % 4,
+              4,
+              {
+                palette: ["#0b1721", "#e8f2e9", "#70e0bb", "#f5be69"],
+                title_size: 100,
+              },
+            );
+          }
+          id = requestAnimationFrame(tick);
+        };
+        tick();
+      })
+      .catch(() => {
+        if (!stopped) setError("本地组件预览加载失败，请关闭后重试。");
+      });
     return () => {
       stopped = true;
       cancelAnimationFrame(id);
     };
   }, [name]);
-  return (
+  return error ? (
+    <p role="alert" className="notice">
+      {error}
+    </p>
+  ) : (
     <canvas
       className="component-canvas"
       width={768}
@@ -2470,9 +2661,12 @@ function Settings({
   roles: Row[];
   act: (f: () => Promise<unknown>, m?: string) => Promise<void>;
 }) {
-  const [settings, setSettings] = useState<Row | null>(null);
+  const [settings, setSettings] = useState<Row | null>(null),
+    [disk, setDisk] = useState<Row | null>(null);
   useEffect(() => {
-    api("settings").then(setSettings);
+    api("settings")
+      .then(setSettings)
+      .catch((e) => setSettings({ secrets: e.message }));
   }, []);
   return (
     <>
@@ -2508,6 +2702,46 @@ function Settings({
           </div>
         </section>
         <aside>
+          <section className="panel">
+            <h2>磁盘与缓存</h2>
+            <p className="small muted">
+              归档保留历史，不删除素材。这里只清理已确认无引用的上传临时文件。
+            </p>
+            <Button
+              variant="outline"
+              onClick={() =>
+                act(
+                  async () => setDisk(await api("storage")),
+                  "已生成清理预览，尚未删除文件",
+                )
+              }
+            >
+              查看实际占用与清理预览
+            </Button>
+            {disk && (
+              <>
+                <p>
+                  创作库 {(disk.creative_bytes / 1048576).toFixed(1)}{" "}
+                  MB；预览缓存 {(disk.cache_bytes / 1048576).toFixed(1)}{" "}
+                  MB；可回收 {(disk.reclaimable_bytes / 1048576).toFixed(1)} MB
+                </p>
+                <Button
+                  disabled={!disk.reclaimable_bytes}
+                  variant="outline"
+                  onClick={() =>
+                    act(async () => {
+                      await api("storage/cleanup", {
+                        signature: disk.signature,
+                      });
+                      setDisk(await api("storage"));
+                    }, "已清理预览范围内的临时文件")
+                  }
+                >
+                  执行此预览的安全清理
+                </Button>
+              </>
+            )}
+          </section>
           <section className="panel">
             <h2>本地执行边界</h2>
             <dl className="key-values">

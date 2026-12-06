@@ -50,6 +50,7 @@ class CreativeStore:
     def assets(self):return [self.asset(r[0]) for r in self.db.execute('SELECT id FROM creative_assets ORDER BY id')]
     def save_asset(self,body):
         with self.db:
+            if not self.db.in_transaction:self.db.execute('BEGIN IMMEDIATE')
             row=self.db.execute('SELECT current_version FROM creative_assets WHERE id=?',(body['id'],)).fetchone()
             version=row[0]+1 if row else 1
             body={**body,'version':version,'updated_at':now()}

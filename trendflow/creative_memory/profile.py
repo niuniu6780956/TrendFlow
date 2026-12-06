@@ -1,8 +1,18 @@
 """Editable user evidence, never an implicit upgrade of project or AI opinions."""
 import json
+from functools import wraps
 from uuid import uuid4
 from .models import Preference
 from ..collaboration.store import now,dumps
+
+
+def serialized(method):
+    @wraps(method)
+    def call(self,*args,**kwargs):
+        from ..resource_gate import HeavyWorkGate
+        with HeavyWorkGate('creative-profile',path=self.store.root/'profile.lock',timeout=20):
+            return method(self,*args,**kwargs)
+    return call
 
 
 class UserCreativeProfile:
@@ -19,20 +29,24 @@ class UserCreativeProfile:
     def _save(self,mid,value,reason):
         p=Preference.model_validate({k:value[k] for k in Preference.model_fields})
         with self.store.db:
+            if not self.store.db.in_transaction:self.store.db.execute('BEGIN IMMEDIATE')
             row=self.store.db.execute('SELECT current_version FROM creative_memories WHERE id=?',(mid,)).fetchone()
             version=row[0]+1 if row else 1
             body={**p.model_dump(),'id':mid,'profile':self.id,'version':version,'created_at':value.get('created_at',now()),'updated_at':now(),'change_reason':reason}
             self.store.db.execute('INSERT INTO creative_memory_versions VALUES(?,?,?)',(mid,version,dumps(body)))
             self.store.db.execute('INSERT INTO creative_memories VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET current_version=excluded.current_version',(mid,self.id,version))
         return body
+    @serialized
     def add(self,value):
         p=Preference.model_validate(value)
         return self._save(uuid4().hex,p.model_dump(),'new evidence')
+    @serialized
     def edit(self,mid,patch):
         if set(patch)-set(Preference.model_fields):raise ValueError('Unsupported preference change')
         current=self.get(mid)
         if patch.get('origin',current['origin'])!=current['origin']:raise ValueError('Use explicit confirm with a user source to change memory authority')
         return self._save(mid,{**current,**patch},'explicit edit')
+    @serialized
     def confirm(self,mid,*,source):
         old=self.get(mid)
         if not source.strip():raise ValueError('User confirmation source required')
@@ -40,12 +54,14 @@ class UserCreativeProfile:
             'source':source+'; original evidence: '+old['source']},'user confirmed candidate')
     def disable(self,mid):return self.edit(mid,{'status':'disabled'})
     def delete(self,mid):return self.edit(mid,{'status':'deleted'})
+    @serialized
     def purge(self,mid):
         self.get(mid)
         with self.store.db:
             self.store.db.execute('DELETE FROM creative_memory_versions WHERE memory_id=?',(mid,))
             self.store.db.execute('DELETE FROM creative_memories WHERE id=?',(mid,))
         self.store.audit('preference_purged',{'id':mid,'profile':self.id})
+    @serialized
     def rollback(self,mid,version):return self._save(mid,self.get(mid,version),'rollback to version '+str(version))
     def resolve(self,*,scope='*',project_id='',current=(),project_confirmed=(),include_ai_candidates=False):
         selected={}

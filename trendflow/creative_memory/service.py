@@ -91,15 +91,17 @@ class CreativeLibrary:
         record=self.store.artifacts.register(self.store.pid,p,'creative_file',slot=aid,creator_role='creative_import',validated=True)
         if record['content_hash']!=h:raise ValueError('Source changed during import')
         body={'id':aid,'artifact_id':record['artifact_id'],'sha256':h,'bytes':p.stat().st_size,
-            'original_path':str(p),'local_path':str(self.store.artifacts.verify(self.store.pid,record['artifact_id'])[1]),
+            'original_path':('local-upload:'+str(meta.parameters.get('original_filename','file'))) if meta.parameters.get('studio_ephemeral_upload') else str(p),'local_path':str(self.store.artifacts.verify(self.store.pid,record['artifact_id'])[1]),
             'metadata':meta.model_dump(),'analysis':{},'semantic_hash':semantic_hash,'created_at':now()}
         self.store.audit('asset_imported',{'id':aid,'sha256':h,'source':meta.source})
         return self.store.save_asset(body)
     def update(self,aid,patch):
-        a=self.detail(aid);self.file(aid)
-        meta=AssetMetadata.model_validate({**a['metadata'],**patch})
-        if a['metadata']['generated_by_model'] and not meta.generated_by_model:raise ValueError('Cannot erase model provenance')
-        return self.store.save_asset({**a,'metadata':meta.model_dump()})
+        from ..resource_gate import HeavyWorkGate
+        with HeavyWorkGate('creative-metadata',path=self.store.root/'metadata.lock',timeout=20):
+            a=self.detail(aid);self.file(aid)
+            meta=AssetMetadata.model_validate({**a['metadata'],**patch})
+            if a['metadata']['generated_by_model'] and not meta.generated_by_model:raise ValueError('Cannot erase model provenance')
+            return self.store.save_asset({**a,'metadata':meta.model_dump()})
     def rollback(self,aid,version):
         old=self.detail(aid,version);self.file(aid,version)
         # New immutable version, never moving a pointer over/replacing history.
@@ -122,13 +124,22 @@ class CreativeLibrary:
         from .analysis import analyze
         from ..resource_gate import HeavyWorkGate
         a,p=self.file(aid)
+        if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256']:
+            previews=a['analysis'].get('previews',[])
+            if all(Path(v['path']).is_file() and file_hash(v['path'])==v['sha256'] for v in previews):return a
         with HeavyWorkGate('creative-analysis',timeout=2):
+            a,p=self.file(aid)
+            if a.get('analysis',{}).get('analysis_content_sha256')==a['sha256'] and all(Path(v['path']).is_file() and file_hash(v['path'])==v['sha256'] for v in a['analysis'].get('previews',[])):return a
             analysis=analyze(p,a['metadata']['kind'])
             from .previews import previews
             analysis['previews']=previews(p,self.store.root/'previews'/aid/a['sha256'][:16],analysis)
+        analysis['analysis_content_sha256']=a['sha256']
         analysis['tag_candidates']=[{'tag':'有声视频' if analysis.get('has_video') and analysis.get('has_audio') else '音频' if analysis.get('has_audio') else '本地素材',
             'origin':'measured_properties','status':'candidate','not_a_semantic_visual_embedding':True}]
-        return self.store.save_asset({**a,'analysis':analysis})
+        with HeavyWorkGate('creative-metadata',path=self.store.root/'metadata.lock',timeout=20):
+            current=self.detail(aid)
+            if current['sha256']!=a['sha256']:raise ValueError('Asset changed during analysis')
+            return self.store.save_asset({**current,'analysis':analysis})
     def ingest(self,path,metadata):
         a=self.import_file(path,metadata);a=self.analyze(a['id'])
         if not a['metadata']['description']:

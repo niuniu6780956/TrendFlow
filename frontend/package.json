@@ -1,6 +1,6 @@
 {
   "name": "trendflow-studio",
-  "version": "0.6.0-f.1",
+  "version": "0.6.0-f.2",
   "private": true,
   "type": "module",
   "scripts": {

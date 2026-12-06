@@ -110,6 +110,9 @@ def test_duplicate_start_is_durable_and_changed_scope_is_refused(client,monkeypa
     calls=[]
     class Process:pid=os.getpid()
     monkeypatch.setattr(module.subprocess,'Popen',lambda *a,**k:(calls.append(a) or Process()))
+    # Lifecycle isolation only. F.2 separately verifies real incomplete-input rejection.
+    monkeypatch.setattr('trendflow.workbench.preflight.check',lambda *a,**k:{'executable':True,'issues':[],'signature':'isolated-lifecycle-only','assets':[]})
+    monkeypatch.setattr('trendflow.workbench.jobs.alive',lambda job:True)
     with TestClient(app) as c:
         c.headers['X-Studio-Token']=c.get('/api/session').json()['token']
         project=c.post('/api/projects',json=body(duration=10,entry_stage='voice',import_manifest=str(manifest))).json();pid=project['id']
@@ -119,7 +122,7 @@ def test_duplicate_start_is_durable_and_changed_scope_is_refused(client,monkeypa
         assert c.post('/api/projects/'+pid+'/execute',json={**req,'operation':'resume'}).status_code==409
         assert c.post('/api/projects/'+pid+'/execute',json={**req,'idempotency_key':'different-offline-key'}).status_code==409
         manifest.write_text('{}')
-        assert c.post('/api/projects/'+pid+'/execute',json=req).status_code==422
+        assert c.post('/api/projects/'+pid+'/execute',json={**req,'idempotency_key':'new-request-after-input-drift'}).status_code==422
 
 def test_source_files_are_served_as_text_not_active_html(client):
     c,root,app=client;p=root/'reports/untrusted.html';p.write_text('<script>alert(1)</script>')

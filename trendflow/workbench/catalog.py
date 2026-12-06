@@ -11,91 +11,74 @@ def read(p):return json.loads(Path(p).read_text(encoding='utf8'))
 
 class Catalog:
     def __init__(self,root,db):self.root=Path(root);self.db=db;self.roots=[self.root/'reports',self.root/'output',self.root/'data/creative',self.root/'data/studio']
-    def file_handle(self,path):
+    def file_handle(self,path,context=None):
+        from .security import verified_stream
+        from ..collaboration.store import digest
         p=bounded_path(path,self.roots)
         if p.suffix.lower() not in MEDIA|TEXT|{'.ttf','.otf','.woff2'}:raise ValueError('File type is not exposed')
-        if any(part in ('logs','config','.git') for part in p.relative_to(self.root).parts) or p.name in ('auth.json','credentials.json'):raise ValueError('Private file denied')
-        key=identity(p)
-        self.db.execute('INSERT OR IGNORE INTO files VALUES(?,?)',(key,str(p)));self.db.commit()
+        from .security import public_name
+        public_name(p,self.root)
+        stat=p.stat();stamp=json.dumps([stat.st_ino,stat.st_size,stat.st_mtime_ns,stat.st_ctime_ns])
+        prior=self.db.execute('SELECT sha256 FROM files WHERE path=? AND stamp=? AND sha256 IS NOT NULL LIMIT 1',(str(p),stamp)).fetchone()
+        if prior:h=prior[0]
+        else:
+            with verified_stream(p,self.roots) as (_,h,_):pass
+        key=digest([str(p),h,context])[:32]
+        self.db.execute('INSERT OR IGNORE INTO files(id,path,sha256,stamp,context) VALUES(?,?,?,?,?)',(key,str(p),h,stamp,json.dumps(context)))
+        self.db.commit()
         return '/api/files/'+key
-    def projects(self):
-        rows=[]
-        for folder in ('reports/production','reports/collaboration/c12','reports/collaboration/c13'):
-            base=self.root/folder
-            if not base.exists():continue
-            # Only known state files; no recursive arbitrary log ingestion.
-            for p in base.rglob('status.local.json'):
-                try:
-                    bounded_path(p,self.roots);s=read(p)
-                    if not isinstance(s,dict):continue
-                    title=s.get('topic') or s.get('objective')
-                    registry=p.parent/'registry/collaboration.sqlite3'
-                    if not title and registry.is_file():
-                        registry=bounded_path(registry,self.roots)
-                        connection=sqlite3.connect(registry)
-                        try:
-                            first=connection.execute('SELECT body FROM productions LIMIT 1').fetchone()
-                            if first:title=json.loads(first[0]).get('user_objective')
-                        finally:connection.close()
-                    rows.append({'id':identity(p.parent),'root':str(p.parent),'title':title or p.parent.name,
-                        'status':s.get('status','unknown'),'kind':'chapter' if 'chapters' in s else 'production','state':s})
-                except (ValueError,OSError,json.JSONDecodeError):continue
-        known={r['root'] for r in rows}
-        for folder,label in [('reports/collaboration/c12/host-preview','C.12 · Ada 初版'),('reports/collaboration/c13/v2_host-candidate','C.13 · Ada V2'),('reports/collaboration/c13/v3_host-candidate','C.13 · Ada V3')]:
-            p=self.root/folder
-            if str(p) not in known and (p/'out/final.mp4').is_file():rows.append({'id':identity(p),'root':str(p),'title':label,'status':'historical_candidate','kind':'historical','state':{}})
-        for r in self.db.execute('SELECT id,body FROM projects ORDER BY rowid DESC'):
-            body=json.loads(r[1]);root=body['config']['output_dir'];path=Path(root)/'status.local.json'
-            s=read(bounded_path(path,self.roots)) if path.is_file() else {}
-            registry=Path(root)/'registry/collaboration.sqlite3'
-            if registry.is_file():
-                registry=bounded_path(registry,self.roots)
-                connection=sqlite3.connect(registry)
-                try:
-                    first=connection.execute('SELECT body FROM productions LIMIT 1').fetchone()
-                    if first:s=json.loads(first[0]).get('chapter_engine',s)
-                finally:connection.close()
-            rows=[x for x in rows if x['root']!=root];rows.insert(0,{'id':r[0],'root':root,'title':body['config']['topic'],'status':s.get('status','planned'),'kind':'studio','state':s,'request':body})
-        def modified(row):
-            for p in (Path(row['root'])/'status.local.json',Path(row['root'])/'out/final.mp4'):
-                if p.is_file():return p.stat().st_mtime
-            return 0
-        return sorted(rows,key=modified,reverse=True)
+    def projects(self,refresh=False):
+        from .project_index import rows
+        return rows(self,refresh)
     def get(self,pid):
-        row=next((r for r in self.projects() if r['id']==pid),None)
-        if not row:raise ValueError('Unknown local project')
-        return row
-    def video(self,p,version,label):
-        try:return {'version':version,'label':label,'url':self.file_handle(p),'bytes':Path(p).stat().st_size}
-        except (ValueError,OSError):return None
+        # Indexed lookup avoids directory traversal on project polling.
+        from .project_index import record
+        own=self.db.execute('SELECT body FROM projects WHERE id=?',(pid,)).fetchone()
+        if own:
+            try:
+                value=json.loads(own[0]);return record(self,value['config']['output_dir'],pid,value['config']['topic'],'studio',value)
+            except (ValueError,KeyError,TypeError):return {'id':pid,'root':str(self.root/'reports/studio'/pid),'title':'损坏的项目记录','kind':'studio','state':{},'status':'corrupt','error':'项目请求损坏'}
+        self.db.execute('CREATE TABLE IF NOT EXISTS project_index(id TEXT PRIMARY KEY,path TEXT UNIQUE)')
+        row=self.db.execute('SELECT path FROM project_index WHERE id=?',(pid,)).fetchone()
+        if row:return record(self,Path(row[0]).parent,pid)
+        found=next((r for r in self.projects() if r['id']==pid),None)
+        if not found:raise ValueError('Unknown local project')
+        return found
+    def video(self,p,version,label,expected=None,workspace=None,duration=None):
+        try:
+            from .versions import snapshot
+            original=self.db.execute("SELECT sha256 FROM files WHERE path=? AND context IS NOT NULL AND context!='null' LIMIT 1",(str(Path(p).resolve()),)).fetchone()
+            base=self.file_handle(p);h=self.db.execute('SELECT sha256 FROM files WHERE id=?',(base.rsplit('/',1)[-1],)).fetchone()[0]
+            if not expected and original and original[0]!=h:raise ValueError('Historical video changed; import an explicit new version')
+            if expected and h!=expected:raise ValueError('Video version content changed')
+            prior=self.db.execute("SELECT context FROM files WHERE path=? AND sha256=? AND context IS NOT NULL AND context!='null' ORDER BY rowid LIMIT 1",(str(Path(p).resolve()),h)).fetchone()
+            context=json.loads(prior[0]) if prior else None
+            if not context or context.get('kind')!='video_version':context=snapshot(workspace or Path(p).parent.parent,self.roots,version,duration)
+            return {'version':version,'label':label,'url':self.file_handle(p,context),'bytes':Path(p).stat().st_size,'sha256':h,'duration':duration}
+        except (ValueError,OSError,json.JSONDecodeError):return None
     def summary(self,row,detail=False):
         s=row['state'];root=bounded_path(row['root'],self.roots,exists=False,directory=True);videos=[]
         for version in s.get('composition_versions',[]):
-            v=self.video(version['video_path'],version['version'],'合成 v'+str(version['version']))
+            v=self.video(version['video_path'],version['version'],'合成 v'+str(version['version']),version.get('video_sha256'),version.get('workspace'),version.get('duration'))
             if v:videos.append({**v,'duration':version.get('duration'),'qa_passed':version.get('qa',{}).get('passed'),'sha256':version.get('video_sha256')})
         if not videos:
             for p in ([root/'out/final.mp4'] if (root/'out/final.mp4').is_file() else []):
                 v=self.video(p,1,'本地候选');
                 if v:videos.append(v)
         if not videos and s.get('delivery',{}).get('video_path'):
-            d=s['delivery'];v=self.video(d['video_path'],d.get('version',1),'最新候选')
+            d=s['delivery'];v=self.video(d['video_path'],d.get('version',1),'最新候选',d.get('video_sha256'),d.get('workspace'),d.get('duration'))
             if v:videos.append(v)
         result={'id':row['id'],'title':row['title'],'status':row['status'],'kind':row['kind'],'videos':videos,
             'fixture':s.get('fixture',False),'duration':s.get('delivery',{}).get('duration'),'publication':s.get('publication','not_approved')}
         saved=self.db.execute('SELECT id,body FROM jobs WHERE project=? ORDER BY rowid DESC LIMIT 1',(row['id'],)).fetchone()
         job=json.loads(saved[1]) if saved else None
         if job and job['status'] in ('running','reserved'):
-            import psutil
-            try:
-                process=psutil.Process(job['pid'])
-                alive='trendflow.workbench.worker' in process.cmdline() and abs(process.create_time()-job['reserved_at'])<10
-            except (psutil.Error,KeyError):alive=job['status']=='reserved' and time.time()-job['reserved_at']<30
-            if not alive:
-                job.update(status='interrupted',reason='后台本地进程已退出；未自动重试。请核对证据后手动恢复。')
-                self.db.execute('UPDATE jobs SET body=? WHERE id=?',(json.dumps(job),saved[0]));self.db.commit()
+            from .jobs import recover
+            job=recover(self.db,job)
             result['status']=job['status'] if job['status']=='interrupted' else row['status'] if row['status']!='planned' else 'running'
         result['job']=job
         if not detail:return result
+        if row['status']=='corrupt':return {**result,'chapters':[],'captions':[],'events':[],'tasks':[],'usage':{'cost':None},'qa':None,'obligations':[],'reason':row.get('error'),'controls':{'pause':False,'cancel':False,'resume':False,'revise':False}}
         chapters=[]
         for cid,ch in s.get('chapters',{}).items() if isinstance(s.get('chapters'),dict) else []:
             w=bounded_path(ch.get('workspace',root),self.roots,directory=True);sources=[]
@@ -105,7 +88,7 @@ class Catalog:
                     except ValueError:pass
             plan=read(bounded_path(w/'requirements/chapter-plan.json',self.roots)) if (w/'requirements/chapter-plan.json').is_file() else {}
             chapters.append({'id':cid,'version':ch.get('version'),'status':ch.get('status'),'duration':ch.get('duration'),'offset':ch.get('offset'),
-                'scenes':redacted(plan.get('scenes',[])),'video':self.video(w/'out/final.mp4',ch.get('version',1),cid),'sources':sources,
+                'scenes':redacted(plan.get('scenes',[])),'video':self.video(w/'out/final.mp4',ch.get('version',1),cid,ch.get('files',{}).get('out/final.mp4'),w,ch.get('duration')),'sources':sources,
                 'qa':ch.get('qa',{}),'matching':redacted(ch.get('matching',{})),'professional_review':ch.get('professional_review')})
         captions=[];delivery=s.get('delivery',{});w=bounded_path(delivery.get('workspace',root),self.roots,exists=False,directory=True)
         if (w/'narration/captions.json').is_file():captions=read(bounded_path(w/'narration/captions.json',self.roots)).get('captions',[])

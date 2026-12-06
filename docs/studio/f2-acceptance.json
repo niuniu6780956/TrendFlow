@@ -1,0 +1,316 @@
+{
+  "stage": "V0.6.0-F.2",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "baseline": "e84230c84186f049705d9b55d0b4f829fa383017",
+  "scope": "local engineering; no full multi-Agent production or aesthetic acceptance",
+  "model_calls": 0,
+  "codex_rounds": 0,
+  "tts_calls": 0,
+  "remote_media_uploads": 0,
+  "new_external_cost": 0,
+  "python": {
+    "passed": 792,
+    "failed": 0,
+    "skipped": 1,
+    "warning": 1,
+    "seconds": 319.03,
+    "skip": "existing test_render_integration opt-in TRENDFLOW_TEST_RENDER; actual Node rendering tested separately"
+  },
+  "node_vendor": {
+    "passed": 106,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 422.875,
+    "first_run": {
+      "passed": 105,
+      "failed": 1,
+      "skipped": 0,
+      "seconds": 537.703,
+      "reason": "starter build child 60-second limit; root cause beyond timeout unconfirmed"
+    },
+    "assertions_and_timeouts_changed": false
+  },
+  "performance": {
+    "projects": {
+      "count": 300,
+      "before_cold_seconds": 0.915878,
+      "after_cold_seconds": 1.84045,
+      "before_warm_seconds": 0.946097,
+      "after_warm_seconds": 0.1930651
+    },
+    "assets": [
+      {
+        "implementation": "before_e84230c",
+        "source_assets": 400,
+        "returned_rows": 400,
+        "response_bytes": 294691,
+        "seconds": [
+          3.2819857000140473,
+          2.850259200029541,
+          4.062212199962232
+        ]
+      },
+      {
+        "implementation": "after_f2",
+        "source_assets": 400,
+        "returned_rows": 50,
+        "response_bytes": 37237,
+        "seconds": [
+          1.056205399974715,
+          0.39205970003968105,
+          0.3990426000091247
+        ]
+      }
+    ]
+  },
+  "original_media": {
+    "c12_v1": {
+      "sha256": "f4b90b0bcbd136b86f1160eeaa1464ac75cc4f4fe28017c00bacb8161d4df755",
+      "unchanged": true
+    },
+    "c13_v2": {
+      "sha256": "3f4a469689993aa2e4a4f3d3ff40757e6ad91b00380bdbdd3916b01477e17600",
+      "unchanged": true
+    },
+    "c13_v3": {
+      "sha256": "6b2e6d2c33db072c8eacb6ce0a6367f31b1676224e13d360c076801f97539f4a",
+      "unchanged": true
+    },
+    "d4_v2": {
+      "sha256": "a0cec8f0e8678454868e518083329b9dcf328b594ec04d7dcfe083db8ed444ac",
+      "unchanged": true
+    }
+  },
+  "remaining": [
+    "paid web production disabled",
+    "safe pause/cancel not implemented",
+    "C/D real role/production and aesthetics remain incomplete",
+    "no power-loss/disk-full/system-wide PID reuse stress",
+    "physical asset/history deletion intentionally unavailable"
+  ],
+  "publication": "no media publication; sanitized code and reports only",
+  "browser": {
+    "checks": [
+      {
+        "name": "page_home",
+        "passed": true
+      },
+      {
+        "name": "page_produce",
+        "passed": true
+      },
+      {
+        "name": "page_agents",
+        "passed": true
+      },
+      {
+        "name": "page_assets",
+        "passed": true
+      },
+      {
+        "name": "page_memory",
+        "passed": true
+      },
+      {
+        "name": "page_history",
+        "passed": true
+      },
+      {
+        "name": "page_settings",
+        "passed": true
+      },
+      {
+        "name": "actual_video_play_seek_range",
+        "passed": true
+      },
+      {
+        "name": "actual_version_switch_and_refresh",
+        "passed": true
+      },
+      {
+        "name": "responsive",
+        "passed": true
+      },
+      {
+        "name": "non_json",
+        "passed": true
+      },
+      {
+        "name": "empty_body",
+        "passed": true
+      },
+      {
+        "name": "network_disconnect",
+        "passed": true
+      },
+      {
+        "name": "bounded_read_timeout",
+        "passed": true
+      },
+      {
+        "name": "detail_error_retry",
+        "passed": true
+      },
+      {
+        "name": "restart_refreshes_session_without_write_replay",
+        "passed": true
+      },
+      {
+        "name": "explicit_retry_writes_isolated_db",
+        "passed": true
+      },
+      {
+        "name": "filtered_asset_favorite_archive_and_rights_gate",
+        "passed": true
+      },
+      {
+        "name": "duplicate_write_coalesced",
+        "passed": true
+      }
+    ],
+    "page_errors": 0,
+    "screenshots": [
+      {
+        "name": "home",
+        "local_only": true
+      },
+      {
+        "name": "produce",
+        "local_only": true
+      },
+      {
+        "name": "agents",
+        "local_only": true
+      },
+      {
+        "name": "assets",
+        "local_only": true
+      },
+      {
+        "name": "memory",
+        "local_only": true
+      },
+      {
+        "name": "history",
+        "local_only": true
+      },
+      {
+        "name": "settings",
+        "local_only": true
+      },
+      {
+        "name": "player-10s",
+        "local_only": true
+      },
+      {
+        "name": "player-36s",
+        "local_only": true
+      },
+      {
+        "name": "responsive-1024",
+        "local_only": true
+      },
+      {
+        "name": "responsive-760",
+        "local_only": true
+      },
+      {
+        "name": "error-non_json",
+        "local_only": true
+      },
+      {
+        "name": "error-empty_body",
+        "local_only": true
+      },
+      {
+        "name": "error-network_disconnect",
+        "local_only": true
+      },
+      {
+        "name": "read-timeout",
+        "local_only": true
+      },
+      {
+        "name": "project-load-error",
+        "local_only": true
+      },
+      {
+        "name": "asset-search-favorite-archive",
+        "local_only": true
+      }
+    ],
+    "scope": "real Chrome/Playwright, isolated mutation database"
+  },
+  "real_video_feedback": {
+    "versions": [
+      {
+        "version": 1,
+        "sha256": "a7971873ab8fcf7e6c7e2652bdf3d5330c1ffa3b8776e57a60c11365ae4e1a51",
+        "coordinates": [
+          {
+            "chapter": "ch001",
+            "video_version": 1,
+            "chapter_start": 1.0,
+            "chapter_end": 2.0,
+            "shots": [
+              "S01"
+            ],
+            "source_hashes": {
+              "src/data.js": "e8d5e30ebeb87c1e1b34f1cd6f34d73f05a73f47960e8ef06ffd6be42f63cefd",
+              "src/components.js": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+              "src/index.html": "ae1bb5863719b1358c4a36002e09f3ac493845f86af4bec451a997c472d9a9b0"
+            }
+          }
+        ]
+      },
+      {
+        "version": 2,
+        "sha256": "390ea0625aa19958d6f035e14310fc43a82d3c54313d7889fe6b5323f42f3ee5",
+        "coordinates": [
+          {
+            "chapter": "ch001",
+            "video_version": 2,
+            "chapter_start": 1.0,
+            "chapter_end": 2.0,
+            "shots": [
+              "S01"
+            ],
+            "source_hashes": {
+              "src/data.js": "da0afcf18e672ef62798c1b0df01b1e501a0970463e68800b5d6c72c784e841d",
+              "src/components.js": "6f9e223b27231833d2615084bbee89875374a09c5faac8ad488d68a1026aa401",
+              "src/index.html": "ae1bb5863719b1358c4a36002e09f3ac493845f86af4bec451a997c472d9a9b0"
+            }
+          }
+        ]
+      }
+    ],
+    "wrong_project_rejected": true,
+    "personal_database_modified": false
+  },
+  "security": {
+    "gitleaks_staged_leaks": 0,
+    "known_credential_values_checked": 8,
+    "known_matches": 0,
+    "private_report_path_matches": 0,
+    "raw_logs_media_databases_staged": false
+  },
+  "focused": {
+    "f1_f2_before_checksum_case": 49,
+    "seconds": 28.43,
+    "f2_after_checksum_case": 26,
+    "after_seconds": 15.39,
+    "latest_f1_f2": 59,
+    "latest_seconds": 25.11
+  },
+  "frontend": {
+    "typescript_strict": "passed",
+    "vite_production": "passed"
+  },
+  "bug_groups": 20,
+  "python_followup": {
+    "status": "running_on_isolated_D_temp",
+    "prior_C_temp_run": "ENOSPC; partial log retained, not accepted",
+    "production_paths_moved": false
+  }
+}

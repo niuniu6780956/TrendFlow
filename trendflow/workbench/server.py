@@ -17,11 +17,11 @@ def main():
     import psutil
     def running():
         if not marker.is_file():return None
-        value=json.loads(marker.read_text(encoding='utf8'))
         try:
+            value=json.loads(marker.read_text(encoding='utf8'))
             p=psutil.Process(value['pid']);cmd=p.cmdline()
-            if 'trendflow.workbench.server' in cmd and 'serve' in cmd and abs(p.create_time()-value['created'])<1:return value
-        except (psutil.Error,KeyError):pass
+            if 'trendflow.workbench.server' in cmd and 'serve' in cmd and abs(p.create_time()-value['created'])<.01:return value
+        except (psutil.Error,KeyError,ValueError,OSError):pass
         return None
     if args.action=='serve':
         import uvicorn

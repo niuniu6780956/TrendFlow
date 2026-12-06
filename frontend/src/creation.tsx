@@ -83,6 +83,7 @@ export function Tracks({
             setError("");
             setStart(0);
             setEnd(Math.min(r.duration || 1, 1));
+            onRange(0, Math.min(r.duration || 1, 1));
           }
         })
         .catch((e) => {
@@ -231,6 +232,7 @@ export function CreativeAssistant({
     [text, setText] = useState(""),
     [busy, setBusy] = useState(false),
     [scope, setScope] = useState("current");
+  const [modelPreview, setModelPreview] = useState<Row | null>(null);
   const load = () =>
     api("projects/" + id + "/dialogue")
       .then(setMessages)
@@ -275,6 +277,12 @@ export function CreativeAssistant({
         )}
         {messages.map((m) => (
           <article key={m.id}>
+            {m.model_proposals?.map((p: Row) => (
+              <div className="assistant-bubble" key={p.call}>
+                <strong>模型创作建议（未执行）</strong>
+                <p>{p.proposal.summary}</p>
+              </div>
+            ))}
             <div className="user-bubble">
               {m.text}
               <small>
@@ -356,10 +364,90 @@ export function CreativeAssistant({
                 <summary>范围与依赖</summary>
                 <pre>{JSON.stringify(m.plan, null, 2)}</pre>
               </details>
+              {m.request.video_url && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={async () => {
+                    try {
+                      setModelPreview({
+                        ...(await api(
+                          "projects/" +
+                            id +
+                            "/dialogue/" +
+                            m.id +
+                            "/agent-preview",
+                        )),
+                        message_id: m.id,
+                      });
+                    } catch (e) {
+                      fail((e as Error).message);
+                    }
+                  }}
+                >
+                  预览一次模型创作建议
+                </Button>
+              )}
             </div>
           </article>
         ))}
       </div>
+      {modelPreview && (
+        <div className="assistant-bubble">
+          <strong>独立模型建议授权</strong>
+          <p>
+            {modelPreview.model.actual_model_id} / {modelPreview.model.provider}{" "}
+            / {modelPreview.model.protocol}
+          </p>
+          <p>
+            仅文本1次，输出1024
+            Token，读取60秒/任务120秒；费用未知、无重试、无媒体/TTS。不直接修改视频。
+          </p>
+          {modelPreview.blocked && <p>渠道不可用，未探测；仅保留预览。</p>}
+          <Button
+            size="sm"
+            disabled={busy || modelPreview.blocked}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                const r = await api(
+                  "projects/" +
+                    id +
+                    "/dialogue/" +
+                    modelPreview.message_id +
+                    "/agent-execute",
+                  {
+                    signature: modelPreview.signature,
+                    confirmed: true,
+                    idempotency_key: "assistant-" + modelPreview.message_id,
+                  },
+                );
+                fail(
+                  r.status === "completed"
+                    ? "已获得待确认的模型建议，尚未修改视频。"
+                    : "模型请求未通过，保留收据，不自动重试。",
+                );
+                setModelPreview(null);
+                await load();
+              } catch (e) {
+                fail((e as Error).message);
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            确认并仅请求这一次模型建议
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => setModelPreview(null)}
+          >
+            关闭预览
+          </Button>
+        </div>
+      )}
       <div className="assistant-compose">
         <select
           aria-label="创作要求范围"
@@ -604,6 +692,12 @@ export function VersionCompare({
     right = useRef<HTMLVideoElement>(null);
   const firstFrame = useRef<HTMLCanvasElement>(null),
     secondFrame = useRef<HTMLCanvasElement>(null);
+  const [frameMessage, setFrameMessage] = useState(""),
+    [captured, setCaptured] = useState(false);
+  useEffect(() => {
+    setCaptured(false);
+    setFrameMessage("");
+  }, [other, current]);
   if (videos.length < 2) return null;
   return (
     <section className="version-comparison">
@@ -657,6 +751,17 @@ export function VersionCompare({
             variant="outline"
             size="sm"
             onClick={() => {
+              if (
+                !left.current ||
+                !right.current ||
+                left.current.readyState < 2 ||
+                right.current.readyState < 2
+              ) {
+                setFrameMessage(
+                  "请等待两个实际视频帧加载，或先播放到要比较的位置。",
+                );
+                return;
+              }
               for (const [v, c] of [
                 [left.current, firstFrame.current],
                 [right.current, secondFrame.current],
@@ -665,13 +770,41 @@ export function VersionCompare({
                   c.width = v.videoWidth;
                   c.height = v.videoHeight;
                   c.getContext("2d")?.drawImage(v, 0, 0);
+                  if (
+                    !c
+                      .getContext("2d")
+                      ?.getImageData(
+                        Math.floor(c.width / 2),
+                        Math.floor(c.height / 2),
+                        1,
+                        1,
+                      ).data[3]
+                  ) {
+                    setCaptured(false);
+                    setFrameMessage(
+                      "此位置暂未解出实际画面，请先播放到要比较的位置后再提取。",
+                    );
+                    return;
+                  }
                 }
               }
+              setCaptured(true);
+              setFrameMessage(
+                `已从实际视频提取 ${left.current.currentTime.toFixed(2)}s / ${right.current.currentTime.toFixed(2)}s 的帧。`,
+              );
             }}
           >
             提取当前真实关键帧
           </Button>
-          <div className="compare-pair">
+          {frameMessage && (
+            <p role="status" className="small muted">
+              {frameMessage}
+            </p>
+          )}
+          <div
+            className="compare-pair"
+            style={{ display: captured ? "grid" : "none" }}
+          >
             <canvas ref={firstFrame} />
             <canvas ref={secondFrame} />
           </div>

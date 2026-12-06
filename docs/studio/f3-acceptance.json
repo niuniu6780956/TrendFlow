@@ -45,6 +45,50 @@
       {
         "name": "restart_preserves_completed_job",
         "passed": true
+      },
+      {
+        "name": "metadata_composition_reuses_both_chapters_and_freezes_music",
+        "passed": true
+      },
+      {
+        "name": "actual_formal_scope_readonly_preview",
+        "passed": true
+      },
+      {
+        "name": "pane_resize_and_collapse",
+        "passed": true
+      },
+      {
+        "name": "responsive_editor",
+        "passed": true
+      },
+      {
+        "name": "non_destructive_default_version_rollback",
+        "passed": true
+      },
+      {
+        "name": "explicit_negative_feedback_reduces_asset_quality",
+        "passed": true
+      },
+      {
+        "name": "actual_chrome_ffmpeg_render_cancel_without_publication",
+        "passed": true
+      },
+      {
+        "name": "version_change_resets_actual_edit_interval",
+        "passed": true
+      },
+      {
+        "name": "actual_decoded_frame_pixels",
+        "passed": true
+      },
+      {
+        "name": "keyframes_invalidated_on_version_change",
+        "passed": true
+      },
+      {
+        "name": "model_advice_preview_without_execution",
+        "passed": true
       }
     ],
     "page_errors": [],
@@ -68,6 +112,34 @@
       {
         "name": "v1-v2-comparison",
         "local_only": true
+      },
+      {
+        "name": "formal-scope-blockers",
+        "local_only": true
+      },
+      {
+        "name": "final-editor-version-comparison",
+        "local_only": true
+      },
+      {
+        "name": "editor-1280",
+        "local_only": true
+      },
+      {
+        "name": "editor-1024",
+        "local_only": true
+      },
+      {
+        "name": "editor-760",
+        "local_only": true
+      },
+      {
+        "name": "real-render-cancelled",
+        "local_only": true
+      },
+      {
+        "name": "model-advice-preview",
+        "local_only": true
       }
     ]
   },
@@ -85,6 +157,15 @@
       "bytes": 6011764,
       "duration": 24,
       "qa_passed": true
+    },
+    {
+      "version": 3,
+      "sha256": "7403582e4b5c50c582ba43a014f1a5c38c9fffcb57f384e5197fd8232581e96b",
+      "bytes": 6011764,
+      "duration": 24,
+      "qa_passed": true,
+      "metadata_only": true,
+      "same_mp4_as_version": 2
     }
   ],
   "format": {
@@ -102,9 +183,7 @@
   },
   "scope": "real local engineering fixture, reused speech and facts; not new paid multi-Agent production",
   "pending": [
-    "final regression",
-    "final browser/control",
-    "sanitized scan/CI",
+    "final follow-up scan/CI",
     "new paid production and semantic edits",
     "C/D incomplete acceptance",
     "unavailable channels left unchanged"
@@ -115,5 +194,48 @@
     "skipped": 1,
     "warning": 1,
     "seconds": 325.38
+  },
+  "node": {
+    "passed": 106,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 327.078
+  },
+  "related_python": {
+    "passed": 75,
+    "new_f3_tests": 16,
+    "model_calls": "isolated mocks only"
+  },
+  "typescript": "passed",
+  "vite": "passed",
+  "cancel": {
+    "owned_render_identity_still_alive": false,
+    "partial_rendering_files": 0,
+    "published_compositions": 0,
+    "job_status": "cancelled"
+  },
+  "historical_media": {
+    "checked": 4,
+    "unchanged": true
+  },
+  "model_advice": {
+    "implementation": true,
+    "real_calls": 0,
+    "mock_tests": "passed",
+    "browser": "readonly preview passed; execute not clicked"
+  },
+  "ci_code": {
+    "commit": "8917b13b668bdf3d9cd42c1cf59b7e4590dd5263",
+    "conclusion": "success",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47603753782"
+  },
+  "python_final": {
+    "passed": 818,
+    "failed": 0,
+    "skipped": 1,
+    "warning": 1,
+    "seconds": 331.08,
+    "skip_reason": "opt-in render integration; real rendering verified separately in browser fixture",
+    "warning_reason": "expected external socket blocked"
   }
 }

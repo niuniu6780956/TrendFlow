@@ -1132,6 +1132,8 @@ function ProjectDetail({
     generation = useRef(0),
     refreshing = useRef(false),
     queuedRefresh = useRef(false);
+  const projectIdentity = useRef(id);
+  projectIdentity.current = id;
   const refresh = async () => {
     if (refreshing.current) {
       queuedRefresh.current = true;
@@ -1145,7 +1147,8 @@ function ProjectDetail({
           id +
           (selectedFile.current ? "?video=" + selectedFile.current : ""),
       );
-      if (ticket !== generation.current) return;
+      if (ticket !== generation.current || projectIdentity.current !== id)
+        return;
       if (!d || !Array.isArray(d.videos) || !Array.isArray(d.chapters))
         throw Error("项目返回格式无效");
       if (!selectedFile.current && d.videos.length) {
@@ -1159,12 +1162,13 @@ function ProjectDetail({
       setData(d);
       setLoadError("");
     } catch (e) {
-      if (ticket !== generation.current) return;
+      if (ticket !== generation.current || projectIdentity.current !== id)
+        return;
       setLoadError((e as Error).message);
       fail((e as Error).message);
     } finally {
       refreshing.current = false;
-      if (queuedRefresh.current) {
+      if (queuedRefresh.current && projectIdentity.current === id) {
         queuedRefresh.current = false;
         void refresh();
       }

@@ -171,3 +171,31 @@ def test_new_work_directory_must_not_move_existing_project(env):
     db=connect(app.state.data_root/'studio.sqlite3');old=json.loads(db.execute('SELECT body FROM projects WHERE id=?',(row['id'],)).fetchone()[0])['config']['output_dir'];db.close()
     assert c.post('/api/resources/workspace',json={'path':str(root/'reports/studio/new-projects')}).status_code==200
     db=connect(app.state.data_root/'studio.sqlite3');assert json.loads(db.execute('SELECT body FROM projects WHERE id=?',(row['id'],)).fetchone()[0])['config']['output_dir']==old;db.close()
+
+
+def test_assistant_requires_preview_confirmation_and_does_not_replay(env,monkeypatch):
+    from trendflow.gateway.types import Result
+    root,_,c=env;pid,url=add_video(root,c)
+    m=c.post('/api/projects/'+pid+'/dialogue',json={'text':'这里改自然一些','video_url':url,'start':1,'end':2}).json();calls=[]
+    plan={'signature':'isolated-model-plan','blocked':False,'max_calls':1,'context':{},'model':{'alias':'offline-fixture'}}
+    monkeypatch.setattr('trendflow.workbench.assistant.preview',lambda *a:plan)
+    async def generate(value):
+        calls.append(value);return Result(text='isolated transport mock',usage={'input_tokens':1,'output_tokens':2}),{'kind':'visual','summary':'local test suggestion','parameters':{'easing':'sine'}}
+    monkeypatch.setattr('trendflow.workbench.assistant.generate',generate)
+    base='/api/projects/'+pid+'/dialogue/'+m['id']
+    assert c.get(base+'/agent-preview').json()['max_calls']==1 and not calls
+    body={'signature':plan['signature'],'confirmed':False,'idempotency_key':'a'*12}
+    assert c.post(base+'/agent-execute',json=body).status_code==422 and not calls
+    body['confirmed']=True;r=c.post(base+'/agent-execute',json=body);assert r.status_code==200 and r.json()['status']=='completed'
+    assert c.post(base+'/agent-execute',json=body).json()['status']=='completed' and len(calls)==1
+    assert 'response_text' not in r.json() and 'raw_response_base64' not in r.json()
+
+
+def test_assistant_failure_receipt_stays_consumed(env,monkeypatch):
+    root,app,c=env;pid,url=add_video(root,c);m=c.post('/api/projects/'+pid+'/dialogue',json={'text':'这里自然些','video_url':url,'start':1,'end':2}).json();calls=[]
+    monkeypatch.setattr('trendflow.workbench.assistant.preview',lambda *a:{'signature':'fixture','blocked':False})
+    async def broken(value):calls.append(1);raise TimeoutError('synthetic timeout, no network')
+    monkeypatch.setattr('trendflow.workbench.assistant.generate',broken)
+    req={'signature':'fixture','confirmed':True,'idempotency_key':'b'*12};path='/api/projects/'+pid+'/dialogue/'+m['id']+'/agent-execute'
+    r=c.post(path,json=req);assert r.status_code==200 and r.json()['status']=='failed' and r.json()['cost']=='unknown'
+    assert c.post(path,json=req).json()['status']=='failed' and len(calls)==1

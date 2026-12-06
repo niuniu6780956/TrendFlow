@@ -202,3 +202,5 @@ def install(app,root,data,creative,database,library,config_for,validate_config,a
             row=db.execute('SELECT body FROM settings WHERE id=1').fetchone();settings=json.loads(row[0]) if row else {}
             settings['workspace_root']=str(p);db.execute('INSERT OR REPLACE INTO settings VALUES(1,?)',(json.dumps(settings),))
         return {'saved':True,'new_projects_only':True,'path':str(p),'moved_files':0,'deleted_files':0}
+    from .assistant import install as install_assistant
+    install_assistant(app,database,context,event)

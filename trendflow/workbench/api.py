@@ -226,6 +226,9 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 if 'summary' not in e:e['summary']=e.get('message')
                 if 'at' not in e:e['at']=e.get('timestamp')
             if row:result['active_version']=json.loads(row[0]).get('active_version')
+            assistant_calls=[json.loads(r[0]) for r in db.execute('SELECT body FROM creative_model_calls WHERE project=?',(pid,))]
+            result['assistant_usage']={'calls':len(assistant_calls),'cost':'unknown' if assistant_calls else 0,
+                'receipts':[{'id':r['id'],'status':r['status'],'usage':redacted(r.get('usage')),'duration':r.get('duration'),'error_type':r.get('error_type')} for r in assistant_calls]}
             return result
     @app.post('/api/projects/{pid}/assets')
     def project_asset(pid:str,value:dict):
@@ -261,6 +264,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 if old.get('request_signature') and old['request_signature']!=digest(req.model_dump(exclude={'idempotency_key'})):err('同一幂等键对应的操作范围发生变化')
                 return {**old,'deduplicated':True}
             body=cfg_for(pid,db)
+            if any(json.loads(r[0])['status']=='running' for r in db.execute('SELECT body FROM creative_model_calls')):err('有创作助手请求在途；先核对结果，不并发新增生产任务。')
             if req.operation in ('produce','produce_resume'):
                 preview=app.state.formal_plan(body,pid)
                 if req.preview_signature!=preview['signature'] or not req.authorization_id:err('正式生产需要当前预览与独立授权')

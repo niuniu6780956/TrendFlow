@@ -119,7 +119,17 @@
   "typescript": "passed",
   "vite": "passed",
   "node_vendor": "unchanged; not rerun",
-  "full_python": "running",
+  "full_python": {
+    "passed": 844,
+    "failed": 1,
+    "skipped": 1,
+    "warning": 1,
+    "seconds": 926.68,
+    "failed_test": "tests/test_creative_memory.py::test_semantic_cache_reuses_existing_vector_store",
+    "failure_reason": "Original E5 memory reserve gate: available memory below1536MiB",
+    "gate_changed": false,
+    "production_path": "explicit keyword retrieval, no E5 inference this preparation"
+  },
   "security": {
     "gitleaks": "no leaks found",
     "staged_files": 31,
@@ -128,7 +138,13 @@
     "user_confirmations": "ignored/local only",
     "databases_raw_logs_screenshots": "not staged"
   },
-  "ci": "pending push",
+  "ci": {
+    "commit": "9d0039059ee4ea282fa9363c9618489fbff7db3f",
+    "conclusion": "success",
+    "contracts": "success",
+    "studio_ui": "success",
+    "url": "https://github.com/niuniu6780956/TrendFlow/actions/runs/47633561350"
+  },
   "blocked": [],
   "remaining": [
     "new explicit fee/TTS/media authorization",

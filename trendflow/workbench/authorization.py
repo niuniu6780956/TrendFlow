@@ -69,7 +69,9 @@ def preview(config,root,creative,options,roles,temporary=None):
         'options':options,'temporary':resources['temporary'],
         'tts_settings_hash':file_hash(Path(root)/'minimax-settings.json') if (Path(root)/'minimax-settings.json').is_file() else None}
     snapshot['codex_configuration']=file_hash(Path(root)/'config/production.json') if (Path(root)/'config/production.json').is_file() else None
-    snapshot['implementation']={name:file_hash(Path(root)/'trendflow'/name) for name in ('studio/app.py','studio/host.py','studio/executor.py','workbench/authorization.py') if (Path(root)/'trendflow'/name).is_file()}
+    modules=('studio/app.py','studio/host.py','studio/executor.py','workbench/authorization.py')
+    if options.get('use_memory'):modules+=('creative_memory/service.py','creative_intelligence/service.py','creative_intelligence/strategy.py')
+    snapshot['implementation']={name:file_hash(Path(root)/'trendflow'/name) for name in modules if (Path(root)/'trendflow'/name).is_file()}
     configured_codex=json.loads((Path(root)/'config/production.json').read_text(encoding='utf8')).get('model') if (Path(root)/'config/production.json').is_file() else None
     tts_path=Path(root)/'minimax-settings.json';tts=json.loads(tts_path.read_text(encoding='utf8')) if tts_path.is_file() else {}
     voice=config.voice_id or os.getenv('MINIMAX_VOICE_ID') or tts.get('voice_id')

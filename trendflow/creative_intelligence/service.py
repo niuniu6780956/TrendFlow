@@ -37,6 +37,7 @@ class CreativeIntelligence:
     def reference(self,value):
         allowed={'asset_id','name','url','author','source','learning_permission','likes','dislikes','video_types'}
         if set(value)-allowed or not value.get('source') or len(value.get('name',''))>200:raise ValueError('Reference provenance required')
+        if bool(value.get('asset_id'))==bool(value.get('url')):raise ValueError('Choose exactly one actual asset or public source URL')
         body={**value,'status':'candidate','copy_permission':'not_granted_by_learning','analysis':None}
         if value.get('asset_id'):
             a,p=self.library.file(value['asset_id']);body['asset']={'id':a['id'],'version':a['version'],'sha256':a['sha256']};body['rights']=a['metadata']['rights']
@@ -61,6 +62,7 @@ class CreativeIntelligence:
         return a,p
     def analyze(self,rid):
         ref=self.get(rid);a,p=self.source(ref)
+        if self.library.detail(a['id'])['sha256']!=a['sha256']:raise ValueError('Bound reference is historical; register the new source explicitly')
         analyzed=self.library.analyze(a['id'])
         if analyzed['sha256']!=a['sha256']:raise ValueError('Analyze the bound immutable asset version')
         local=analyzed['analysis'];evidence={k:v for k,v in local.items() if k not in ('previews','waveform_rms')}
@@ -208,9 +210,11 @@ class CreativeIntelligence:
             'why':issue['description'],'preserve':['事实来源','未受影响章节','已有旁白（视觉修改）','全部历史版本'],
             'revalidate':['实际几何/完整运动','原技术QA','受影响专业审片'],'tts_required':p['tts_calls'],'automatic_execution':False})
     def growth(self):
-        techniques=self.list('technique');issues=self.list('issue');revisions=self.list('revision')
-        feedback=[json.loads(r[0]) for r in self.db.execute('SELECT body FROM creative_feedback ORDER BY created_at DESC LIMIT 100')]
-        actual=[f for f in feedback if f.get('origin')=='user_explicit']
-        return {'counts':{'references':len(self.list('reference')),'confirmed_techniques':sum(t['status']=='confirmed' for t in techniques),'candidate_techniques':sum(t['status']=='candidate' for t in techniques),'issues':len(issues),'revision_candidates':len(revisions),'execution_experience_candidates':len(self.list('experience')),'actual_plan_comparisons':len(self.list('comparison')),'explicit_feedback':len(actual),'isolated_feedback':sum(f.get('origin')=='test_fixture' for f in feedback)},
+        issues=self.list('issue')
+        totals={r[0]:r[1] for r in self.db.execute('SELECT kind,COUNT(*) FROM intelligence_records r WHERE version=(SELECT MAX(version) FROM intelligence_records WHERE id=r.id) GROUP BY kind')}
+        states={r[0]:r[1] for r in self.db.execute("SELECT json_extract(body,'$.status'),COUNT(*) FROM intelligence_records r WHERE kind='technique' AND version=(SELECT MAX(version) FROM intelligence_records WHERE id=r.id) GROUP BY json_extract(body,'$.status')")}
+        origins={r[0]:r[1] for r in self.db.execute("SELECT json_extract(body,'$.origin'),COUNT(*) FROM creative_feedback WHERE json_extract(body,'$.profile')=? GROUP BY json_extract(body,'$.origin')",(self.library.profile.id,))}
+        actual=origins.get('user_explicit',0)
+        return {'counts':{'references':totals.get('reference',0),'confirmed_techniques':states.get('confirmed',0),'candidate_techniques':states.get('candidate',0),'issues':totals.get('issue',0),'revision_candidates':totals.get('revision',0),'execution_experience_candidates':totals.get('experience',0),'actual_plan_comparisons':totals.get('comparison',0),'explicit_feedback':actual,'isolated_feedback':origins.get('test_fixture',0)},
             'user_aesthetic_evidence':'available' if actual else 'missing','learning':'external evidence and retrieval; no weight training','quality_score':None,
             'repeat_issue_comparison':'unknown_without_comparable_review_evidence','resource_savings':'not_inferred_from_cache_hits','recent_issues':issues[:5]}

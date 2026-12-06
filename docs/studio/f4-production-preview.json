@@ -301,7 +301,7 @@
     "head_writer unavailable，不探测或自动切换"
   ],
   "executable": false,
-  "signature": "51f418187f49b8145103308d3c3337bb582406014b9ef314da7ed4cd3bb2dbf1",
+  "signature": "f96b99e3ad84e9d15ad519cd61412e2396d0e682ca012d6caf289e490019b18e",
   "future_inputs": "script, narration, storyboard, PCM and video not generated; no invented hashes",
   "new_model_calls": 0,
   "new_tts_calls": 0,

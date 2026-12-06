@@ -66,6 +66,11 @@ def test_topic_specific_retrieval_and_no_fake_growth(env):
     _,b,_,r=env;t=technique(b,r);b.confirm(t['id'],1,confirmed=True,source='fixture')
     assert b.techniques('代码编程') and not b.techniques('古代王朝战争')
     g=b.growth();assert g['quality_score'] is None and g['user_aesthetic_evidence']=='missing'
+    # List pagination must not become a false lifetime statistic.
+    import json
+    with b.db:
+        b.db.executemany('INSERT INTO intelligence_records VALUES(?,?,?,?)',[(f'count-{i}',1,'reference',json.dumps({**r,'id':f'count-{i}'})) for i in range(205)])
+    assert len(b.list('reference'))==200 and b.growth()['counts']['references']==206
 
 
 def test_priority_brief_not_confirmed_and_resolution_rules(env):

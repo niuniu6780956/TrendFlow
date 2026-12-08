@@ -35,6 +35,8 @@ class ProjectRequest(Strict):
     auto_review: bool=False
     music_direction: str='专业背景音乐，人声优先'
     video_type: str='知识解说'
+    def model_post_init(self,__context):
+        self.config.setdefault('production_mode','manual_segments')
 class Launch(Strict):
     preview_signature: str
     idempotency_key: str=Field(min_length=12,max_length=100)
@@ -42,6 +44,7 @@ class Launch(Strict):
     chapter: str|None=None
     patch: dict|None=None
     authorization_id: str|None=None
+    segment_signature: str|None=None
 class Mutation(Strict):
     action: str
     patch: dict=Field(default_factory=dict)
@@ -82,7 +85,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         columns={r[1] for r in db.execute('PRAGMA table_info(files)')}
         for name in ('sha256','stamp','context'):
             if name not in columns:db.execute('ALTER TABLE files ADD COLUMN '+name+' TEXT')
-    app=FastAPI(title='TrendFlow Studio',version='0.6.0-f.4',docs_url=None,redoc_url=None,openapi_url=None)
+    app=FastAPI(title='TrendFlow Studio',version='0.6.0-e.2',docs_url=None,redoc_url=None,openapi_url=None)
     app.state.csrf=token;app.state.data_root=data
     @contextmanager
     def library():
@@ -186,7 +189,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request,exc):return JSONResponse({'detail':'输入字段、类型或范围不符合接口契约，请核对表单。'},422)
     @app.get('/api/session')
-    def session():return {'token':token,'version':'0.6.0-F.4','paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
+    def session():return {'token':token,'version':'0.6.0-E.2','paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
     @app.get('/api/projects')
     def projects(offset:int=0,limit:int=100,refresh:bool=False):
         if offset<0 or not 1<=limit<=200:err('分页范围无效',422)
@@ -258,7 +261,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.post('/api/projects/{pid}/execute')
     def execute(pid:str,req:Launch):
         if not allow_worker:err('Worker disabled in this test server')
-        if req.operation not in ('run','resume','revise','produce','produce_resume'):err('Unsupported operation',422)
+        if req.operation not in ('run','resume','revise','compose','produce','produce_resume'):err('Unsupported operation',422)
         with database() as db:
             db.execute('BEGIN IMMEDIATE')
             repeated=db.execute('SELECT project,body FROM jobs WHERE request_key=?',(req.idempotency_key,)).fetchone()
@@ -291,6 +294,16 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             if req.operation=='revise' and (not req.chapter or not req.patch):err('需要具体章节及局部补丁',422)
             jid=uuid4().hex;folder=data/'jobs'/jid
             config=validate_config(body['config'],pid)
+            if req.operation=='compose':
+                if config.production_mode!='manual_segments':err('该入口仅用于分段人工审核模式')
+                from ..studio.service import open_production
+                from ..studio.segments import SegmentStudio
+                with library() as lib:
+                    engine=open_production(config,resume=True,creative_memory=lib if body['use_memory'] else None)
+                    try:gate=SegmentStudio(engine).gate()
+                    finally:engine.close()
+                if not gate['allowed']:err('正式合成门禁：'+'；'.join(gate['blockers']))
+                if req.segment_signature!=gate['signature']:err('分段认可或合成输入已变化，请重新核对')
             from .preflight import check
             execution={'executable':True,'basis':preview['signature'],'signature':preview['signature']} if req.operation in ('produce','produce_resume') else check(config,root,creative if body['use_memory'] else None,pid,operation=req.operation,patch=req.patch,chapter=req.chapter)
             if not execution['executable']:err('执行检查未通过：'+'；'.join(execution['issues']))
@@ -301,6 +314,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
             payload={'root':str(root),'creative':str(creative) if body['use_memory'] else None,'config':str(folder/'config.local.json'),
                 'input_signature':execution['signature'],'pid':pid,'job':jid,'db':str(db_path),'operation':req.operation,'chapter':req.chapter,'patch':req.patch}
             payload['authorization_id']=req.authorization_id
+            payload['segment_signature']=req.segment_signature
             settings=db.execute('SELECT body FROM settings WHERE id=1').fetchone()
             temporary=json.loads(settings[0]).get('temporary_root') if settings else None
             from .resources import inspect
@@ -567,6 +581,8 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         return {'saved':True}
     from .f3 import install as install_f3
     install_f3(app,root,data,creative,database,library,cfg_for,validate_config,agents,plan,execute)
+    from .segments import install as install_segments
+    install_segments(app,root,database,library,cfg_for,validate_config)
     dist=root/'frontend/dist'
     if dist.is_dir():app.mount('/',StaticFiles(directory=dist,html=True),name='studio')
     return app

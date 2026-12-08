@@ -39,6 +39,7 @@ def preview(config,root,creative,options,roles,temporary=None):
     from .resources import inspect
     registry=AgentRegistry();runtime=AgentRuntime(registry);scheduler=Scheduler(None,runtime)
     routes={};issues=[];inputs=[]
+    if config.production_mode=='manual_segments':issues.append('分段人工审核当前需逐章正式导入输入；不能通过原自动收费整图入口绕过人工冻结与合成门禁')
     selected=ROLES
     prepared=None
     if config.prepared_content_manifest:

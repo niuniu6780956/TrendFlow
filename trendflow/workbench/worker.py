@@ -46,13 +46,19 @@ def main():
         stage='初始化素材库'
         lib=ProjectCreativeLibrary(payload['creative']) if payload['creative'] else None
         stage='初始化生产工程'
-        app=open_production(cfg,resume=payload['operation'] in ('resume','revise','produce_resume'),creative_memory=lib,allow_paid=bool(formal and scope.get('roles')),allow_tts=bool(formal and scope.get('tts')),allow_media=bool(formal and scope.get('media')),**({'authorizer':authorizer} if formal else {}))
+        app=open_production(cfg,resume=payload['operation'] in ('resume','revise','compose','produce_resume'),creative_memory=lib,allow_paid=bool(formal and scope.get('roles')),allow_tts=bool(formal and scope.get('tts')),allow_media=bool(formal and scope.get('media')),**({'authorizer':authorizer} if formal else {}))
         control.app=app
         control.checkpoint()
         if lib:lib.engine_pid=app.pid;lib.web_pid=payload['pid']
         if payload['operation']=='revise':app.revise(payload['chapter'],payload['patch'])
         stage='执行本地生产'
-        result=asyncio.run(app.run());control.checkpoint();status='blocked' if result['status'].startswith('blocked') else 'completed'
+        if payload['operation']=='compose':
+            from ..studio.segments import SegmentStudio
+            gate=SegmentStudio(app).gate()
+            if not gate['allowed'] or gate['signature']!=payload.get('segment_signature'):raise ValueError('分段认可或输入在启动后变化')
+            asyncio.run(app.compose());result=app.state()
+        else:result=asyncio.run(app.run(chapter_id=payload.get('chapter'))) if cfg.production_mode=='manual_segments' else asyncio.run(app.run())
+        control.checkpoint();status='blocked' if result['status'].startswith('blocked') else 'completed'
         if status=='blocked':reason='原生产校验或资源门禁阻止执行；请查看对应工程证据。';code='ENGINE_BLOCKED'
     except Cancelled:
         status='cancelled';reason='已在安全边界停止本轮任务，已完成产物与原收据保留。';code='USER_CANCELLED'
@@ -62,6 +68,14 @@ def main():
     except BaseException as exc:
         status='failed';reason=stage+'失败：'+type(exc).__name__+'；未自动重试。';code='WORKER_PREFLIGHT_CHANGED' if str(exc)=='WORKER_PREFLIGHT_CHANGED' else type(exc).__name__
     finally:
+        if app and getattr(app.config,'production_mode','automatic')=='manual_segments' and status in ('cancelled','failed'):
+            try:
+                from ..studio.segments import SegmentStudio
+                studio=SegmentStudio(app)
+                sid=app.state().get('current_chapter')
+                if sid and studio.get(sid)['state'] in ('producing','queued','revising','technical_review','professional_review'):
+                    studio.phase(sid,'cancelled' if status=='cancelled' else 'failed',reason or code or status)
+            except (ValueError,OSError,sqlite3.Error):pass
         if app and hasattr(app,'authorizer') and app.authorizer:
             try:
                 units=app.body()['studio']['units'];calls={'model_calls':sum(u['group']!='tts' for u in units.values()),'tts_calls':sum(u['group']=='tts' for u in units.values()),'media_uploads':sum(bool(u['preview'].get('media_ids')) for u in units.values())}

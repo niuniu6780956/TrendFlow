@@ -55,6 +55,7 @@ import { Button } from "./components/ui/button";
 import { Dialog } from "./components/ui/dialog";
 import { api, initialize, upload } from "./api";
 import { IntelligenceLibrary } from "./intelligence";
+import { SegmentBoard } from "./segments";
 import {
   Tracks,
   CreativeAssistant,
@@ -435,7 +436,7 @@ export function App() {
             <ShieldCheck size={13} />
             仅本机访问 · 本轮付费执行关闭
           </span>
-          <span>TrendFlow Studio / 0.6.0-F.4</span>
+          <span>TrendFlow Studio / 0.6.0-E.2</span>
         </footer>
       </div>
       {notice && (
@@ -689,6 +690,7 @@ function CreateDialog({
       voice_id: "",
       evidence_file: "",
       entry_stage: "topic",
+      production_mode: "manual_segments",
       import_manifest: "",
       requirements: "",
       references: "",
@@ -724,6 +726,7 @@ function CreateDialog({
       voice_id: form.voice_id || null,
       evidence_file: form.evidence_file || null,
       entry_stage: form.entry_stage,
+      production_mode: form.production_mode,
       import_manifest: form.import_manifest || null,
       requirements: form.requirements.split("\n").filter(Boolean),
       references: form.references.split("\n").filter(Boolean),
@@ -843,6 +846,18 @@ function CreateDialog({
                 placeholder="你希望观众记住什么？"
                 onChange={(e) => change("topic", e.target.value)}
               />
+            </Field>
+            <Field label="生产模式">
+              <select
+                aria-label="生产模式"
+                value={form.production_mode}
+                onChange={(e) => change("production_mode", e.target.value)}
+              >
+                <option value="manual_segments">
+                  分段制作 · 人工审核（默认）
+                </option>
+                <option value="automatic">自动制作（保留原流程）</option>
+              </select>
             </Field>
             <Field label="从哪里开始">
               <select
@@ -1299,6 +1314,7 @@ function ProjectDetail({
           </Button>
         )}
       </Head>
+      <SegmentBoard project={id} fail={fail} />
       <div className="studio-columns f3-editor">
         <aside className="panel chapter-panel">
           <div className="section-heading">

@@ -1,0 +1,108 @@
+{
+  "project": "c74efbc5eceb4527b4f12893f87bff9a",
+  "classification": "local engineering fixture candidate; no new professional review or real user approval",
+  "segments": [
+    {
+      "id": "ch001",
+      "sha": "8a62b2eb81e8d1d03f22edbe8c9bd748f4f3415b694cf75a645aacb23b25ee3e",
+      "version": 1,
+      "state": "approved_frozen"
+    },
+    {
+      "id": "ch002",
+      "sha": "0c6ac1aeb67976c64d2ec8f4b9449c58e4c9e1e351c7482c698b1d74433050b8",
+      "version": 2,
+      "state": "approved_frozen"
+    },
+    {
+      "id": "ch003",
+      "sha": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091",
+      "version": 1,
+      "state": "approved_frozen"
+    }
+  ],
+  "before": [
+    {
+      "id": "ch001",
+      "sha": "8a62b2eb81e8d1d03f22edbe8c9bd748f4f3415b694cf75a645aacb23b25ee3e",
+      "version": 1
+    },
+    {
+      "id": "ch002",
+      "sha": "4d6ed2cd5ebb572e68868b548e64ee49893a5f2767ace6d04eee3cc7efae3135",
+      "version": 1
+    },
+    {
+      "id": "ch003",
+      "sha": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091",
+      "version": 1
+    }
+  ],
+  "composition": {
+    "video_sha256": "355dfb8882e30726a602794fd90179c0fc143a8acd161430c88cc47ccc948e96",
+    "duration": 36,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "fixture": true,
+    "professional_review": "not_executed",
+    "publication": "blocked"
+  },
+  "checks": [
+    {
+      "name": "resumed_existing_completed_renders_no_duplicate_generation",
+      "passed": true
+    },
+    {
+      "name": "new_project_defaults_manual_and_three_semantic_imports",
+      "passed": true
+    },
+    {
+      "name": "three_independent_real_chrome_ffmpeg_segments_original_narrated_qa",
+      "passed": true
+    },
+    {
+      "name": "isolated_freeze_first_reject_second_bound_to_actual_sha_and_interval",
+      "passed": true
+    },
+    {
+      "name": "backend_rejects_unapproved_formal_composition",
+      "passed": true
+    },
+    {
+      "name": "resumed_verified_v2_without_duplicate_rerender",
+      "passed": true
+    },
+    {
+      "name": "only_second_segment_rerendered_first_frozen_third_unchanged_versions_retained",
+      "passed": true
+    },
+    {
+      "name": "all_isolated_approvals_allow_engineering_candidate_but_no_formal_professional_bypass",
+      "passed": true
+    },
+    {
+      "name": "real_36_second_composition_global_captions_and_full_decode_original_qa",
+      "passed": true
+    },
+    {
+      "name": "service_restart_preserves_exact_approvals_and_versions",
+      "passed": true
+    },
+    {
+      "name": "real_chrome_all_three_segment_playback_range_seek",
+      "passed": true
+    },
+    {
+      "name": "browser_refresh_filter_and_responsive_layout",
+      "passed": true
+    }
+  ],
+  "usage": {
+    "model_calls": 0,
+    "codex_agent_turns": 0,
+    "tts_calls": 0,
+    "media_uploads": 0,
+    "new_external_cost": 0
+  }
+}

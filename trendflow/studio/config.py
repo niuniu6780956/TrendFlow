@@ -42,6 +42,7 @@ class ProductionConfig(Strict):
     entry_stage: Literal['topic','research','script','storyboard','voice','source','video'] = 'topic'
     import_manifest: str | None = None
     prepared_content_manifest: str | None = None
+    production_mode: Literal['automatic','manual_segments'] = 'automatic'
     @model_validator(mode='after')
     def valid_request(self):
         a,b=map(int,self.aspect.split(':'))
@@ -54,6 +55,7 @@ class ProductionConfig(Strict):
 
     def model_dump(self,*args,**kwargs):
         value=super().model_dump(*args,**kwargs)
+        if value.get('production_mode')=='automatic':value.pop('production_mode')
         # The optional route must not alter serialized legacy configurations.
         if value.get('prepared_content_manifest') is None:value.pop('prepared_content_manifest',None)
         return value

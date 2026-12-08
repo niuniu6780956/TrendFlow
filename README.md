@@ -1,12 +1,14 @@
 # TrendFlow — 多模型协作的 AI Agent 视频生产系统
 
+**V0.6.0-E.2 Segment Studio**：新增分段人工审核模式、独立片段制作、区间退回、原本地视觉修订、版本冻结和严格合成门禁。三段真实工程渲染及36秒合成候选已有本地证据；隔离测试认可不代表用户认可，专业审片未执行，不宣称正式生产通过。E.1收费生产暂停，已确认输入保留。[使用教程](docs/studio/E2-guide.md) · [架构](docs/studio/E2-architecture.md) · [验收与限制](docs/studio/E2-acceptance.md)
+
 [![离线岗位契约 CI](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml/badge.svg?branch=master)](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml)
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![LangGraph](https://img.shields.io/badge/Workflow-LangGraph-254441) ![SQLite](https://img.shields.io/badge/State-SQLite-315A73) ![FFmpeg](https://img.shields.io/badge/Render-FFmpeg-496A35)
 
 TrendFlow 把视频制作拆成有输入、交付物和验收条件的专业岗位。一次制作可以停在一份待确认的稿件上，之后从同一版本继续。开发者能沿产物哈希查到上游输入、实际使用的模型、校验结果和失败收据。
 
-**当前阶段为 V0.6.0-F.4：Creative Intelligence。** 在原工作台上增加有来源的创作上下文、参考作品本地分析、候选/确认技法、分辨率相关设计规则、八类叙事策略与组件组合建议、实际版本问题和局部修订经验。已完成隔离库上的真实参考导入与24秒双章节V1/V2工程、缓存复用；本轮新增付费模型/TTS/媒体上传均0。参考语义理解与模型规划只准备接口、隔离测试及独立授权预览，不宣称审美提升或新主题完整多Agent作品。[当前状态](STATUS.md) · [F.4使用/API/架构](docs/studio/F4.md) · [F.4验收](docs/studio/F4-acceptance.md) · [30秒新主题预览](docs/studio/f4-production-preview.json)
+**F.4：Creative Intelligence 工程基线已保留。** 在原工作台上增加有来源的创作上下文、参考作品本地分析、候选/确认技法、分辨率相关设计规则、八类叙事策略与组件组合建议、实际版本问题和局部修订经验。已完成隔离库上的真实参考导入与24秒双章节V1/V2工程、缓存复用；本轮新增付费模型/TTS/媒体上传均0。参考语义理解与模型规划只准备接口、隔离测试及独立授权预览，不宣称审美提升或新主题完整多Agent作品。[当前状态](STATUS.md) · [F.4使用/API/架构](docs/studio/F4.md) · [F.4验收](docs/studio/F4-acceptance.md) · [30秒新主题预览](docs/studio/f4-production-preview.json)
 
 F.3的范围授权、实际版本时间轴、受控局部修改和任务控制继续保留：[F.3教程](docs/studio/F3.md)。参考视频分析不自动取得复制许可；技法需用户确认后进入相关岗位的有界上下文。当前要求优先于历史偏好，技术QA和模型pass不等于用户满意。
 

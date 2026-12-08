@@ -455,6 +455,8 @@ class ProductionApp:
         return True
 
     async def run(self):
+        if self.config.production_mode=='manual_segments':
+            raise ProductionBlocked('分段人工审核必须使用正式逐章输入和分段门禁；不运行原自动整图')
         # Separate application runner lease prevents simultaneous starts/resumes; Scheduler
         # retains its own existing per-task leases and provider/global concurrency limits.
         lock=self.root/'studio.running'

@@ -159,7 +159,7 @@ class ChapterProductionApp:
             'renderer':file_hash(Path(__file__).parents[1]/'render.mjs'),
             'chapter_media':chapter_fingerprint(),
             'generator':file_hash(Path(__file__).with_name('components.py')),'spec':[self.config.width,self.config.height,self.config.fps]})
-    def cached(self,ch,key):
+    def cached(self,ch,key,*,emit=True):
         old=self.state()['chapters'].get(ch.id)
         if not old or old['key']!=key or old['status']!='completed':return False
         for name,h in old['files'].items():
@@ -170,7 +170,7 @@ class ChapterProductionApp:
                 if m['selected']:
                     a,_=self.memory.file(m['selected']['id'])
                     if a['metadata']['rights']!='allowed' or a['metadata']['lifecycle']=='archived':raise ValueError('Cached material authorization revoked')
-        self.event('chapter_cache_hit','章节缓存哈希已核对，不重新渲染。',chapter=ch.id)
+        if emit:self.event('chapter_cache_hit','章节缓存哈希已核对，不重新渲染。',chapter=ch.id)
         return True
     def prepare(self,ch,workspace,global_start):
         from .chapter_media import prepare_chapter
@@ -181,6 +181,9 @@ class ChapterProductionApp:
         checkpoint()
         key=self.key(ch)
         if self.cached(ch,key):return
+        if self.config.production_mode=='manual_segments':
+            from .segments import SegmentStudio
+            studio=SegmentStudio(self);studio.assert_mutable(ch.id);studio.phase(ch.id,'producing')
         version=1+len([a for a in self.store.artifacts(self.pid) if a['slot']==ch.id+'/video'])
         workspace=self.root/'chapters'/ch.id/f'v{version}-{key[:10]}'
         if workspace.exists():
@@ -194,6 +197,7 @@ class ChapterProductionApp:
         result=await asyncio.to_thread(RenderBridge(workspace).render,{'id':uuid4().hex,'mode':'final'})
         checkpoint()
         if not result.get('passed'):raise ValueError('Chapter render failed; original version retained')
+        if self.config.production_mode=='manual_segments':studio.phase(ch.id,'technical_review','真实编码已完成；执行原有口播技术QA')
         from ..production.reviewer import technical_review,contact_sheets
         qa,page=await asyncio.to_thread(technical_review,workspace,'chapter-qa')
         await asyncio.to_thread(contact_sheets,workspace,'chapter-qa',page)
@@ -206,6 +210,7 @@ class ChapterProductionApp:
             'files':files,'video_artifact':a['artifact_id'],'qa':qa,'matching':matching,'offset':offset,'duration':ch.duration,
             'professional_review':'pending','fixture':self.manifest.fixture}
         self.store.put(self.pid,body);self.event('chapter_render_completed','章节技术QA通过；专业审片仍未完成。',chapter=ch.id,version=version)
+        if self.config.production_mode=='manual_segments':studio.phase(ch.id,'awaiting_user_review','技术QA已通过，专业审片尚未授权；等待人工观看')
         if self.memory:self.deposit_candidates(ch.id)
         if ch.id in self.state().get('failures',{}):
             body=self.body();reason=body['chapter_engine']['failures'].pop(ch.id)
@@ -230,9 +235,24 @@ class ChapterProductionApp:
                 'rights':'allowed','license_note':'Local project engineering evidence','lifecycle':'candidate','description':revision['reason']})
             deposits.append({'id':a['id'],'sha256':a['sha256'],'status':'candidate'})
         body=self.body();body['chapter_engine']['chapters'][chapter_id]['deposits']=deposits;self.store.put(self.pid,body)
-    async def compose(self):
+    async def compose(self,*,engineering=False):
+        if self.config.production_mode=='manual_segments':
+            with self.store.runner_lease(self.pid):
+                return await self._compose(engineering=engineering)
+        return await self._compose(engineering=engineering)
+    async def _compose(self,*,engineering=False):
         from ..workbench.control import checkpoint
         checkpoint()
+        if self.config.production_mode=='manual_segments':
+            from ..workbench.resources import inspect
+            import os
+            resource=inspect(self.config,self.root,os.environ.get('TMP'))
+            if resource['issues']:raise ValueError('合成资源不足：'+'；'.join(resource['issues']))
+        if self.config.production_mode=='manual_segments':
+            from .segments import SegmentStudio
+            gate=SegmentStudio(self).gate(engineering=engineering)
+            if not gate['allowed']:raise ValueError('分段合成门禁：'+'；'.join(gate['blockers']))
+            if engineering and not self.manifest.fixture:raise ValueError('工程预览仅限明确标记的隔离夹具')
         from .chapter_media import compose_project
         if self.memory:
             for ch in self.state()['chapters'].values():
@@ -240,9 +260,25 @@ class ChapterProductionApp:
                     if m.get('applied') and m['selected']:
                         a,_=self.memory.file(m['selected']['id'])
                         if a['metadata']['rights']!='allowed' or a['metadata']['lifecycle']=='archived':raise ValueError('Material authorization revoked before composition')
-        self.update(status='composing');result=await compose_project(self)
+        self.update(status='composing')
+        if self.config.production_mode=='manual_segments':
+            from contextlib import ExitStack
+            from ..workbench.security import verified_stream
+            with ExitStack() as locks:
+                # Windows read handles deny writes/deletion while the approved
+                # files are consumed; the existing stream guard checks junctions.
+                for item in self.state()['chapters'].values():
+                    workspace=Path(item['workspace'])
+                    for name,expected in item['files'].items():
+                        locks.enter_context(verified_stream(workspace/name,[workspace],expected))
+                result=await compose_project(self)
+                gate=SegmentStudio(self).gate(engineering=engineering)
+                if not gate['allowed']:raise ValueError('合成期间依赖变化；保留候选，不登记正式交付')
+        else:result=await compose_project(self)
         self.update(status='test_fixture_candidate' if self.manifest.fixture else 'production_candidate_pending_review',delivery=result,publication='blocked',external_calls=0,reason=None)
-    async def run(self):
+        atomic_json(self.root/'status.local.json',self.state())
+    async def run(self,chapter_id=None):
+        if chapter_id and chapter_id not in {ch.id for ch in self.manifest.chapters}:raise ValueError('Unknown segment')
         class Cursor(TypedDict):phase:str
         graph=StateGraph(Cursor)
         async def imported(state):
@@ -261,12 +297,20 @@ class ChapterProductionApp:
             for ch in self.manifest.chapters:
                 from ..workbench.control import checkpoint
                 checkpoint()
+                if chapter_id and ch.id!=chapter_id:
+                    offset+=ch.duration;continue
                 try:await self.execute_chapter(ch,offset)
                 except Exception as exc:
+                    if self.config.production_mode=='manual_segments':
+                        from .segments import SegmentStudio
+                        SegmentStudio(self).phase(ch.id,'failed',type(exc).__name__)
                     self.event('chapter_failed','章节失败，保留证据并继续独立章节。',chapter=ch.id,reason=str(exc))
                     body=self.body();body['chapter_engine'].setdefault('failures',{})[ch.id]=str(exc);self.store.put(self.pid,body)
                 offset+=ch.duration
             complete=all(c.id in self.state()['chapters'] and self.state()['chapters'][c.id]['key']==self.key(c) for c in self.manifest.chapters)
+            if self.config.production_mode=='manual_segments':
+                self.update(status='awaiting_user_review' if complete else 'blocked')
+                return {'phase':'awaiting_user_review'}
             return {'phase':'compose' if complete else 'blocked'}
         async def composed(state):await self.compose();return {'phase':'done'}
         graph.add_node('imports',imported);graph.add_node('chapters',chapters);graph.add_node('compose',composed);graph.add_node('video_review',video_review)
@@ -277,13 +321,16 @@ class ChapterProductionApp:
             with self.store.runner_lease(self.pid):await graph.compile().ainvoke({'phase':'start'})
         except Exception as exc:self.update(status='blocked',reason=str(exc));self.event('project_blocked','生产遇阻，未调用外部服务。',reason=str(exc))
         finally:
-            if self.state()['status'] not in ('test_fixture_candidate','production_candidate_pending_review','video_ready_for_review','blocked_missing_inputs','blocked'):self.update(status='blocked')
+            if self.state()['status'] not in ('awaiting_user_review','test_fixture_candidate','production_candidate_pending_review','video_ready_for_review','blocked_missing_inputs','blocked'):self.update(status='blocked')
             atomic_json(self.root/'status.local.json',self.state())
             if self.manifest and self.state()['status'] in ('test_fixture_candidate','production_candidate_pending_review'):
                 from .structure import hierarchy
                 atomic_json(self.root/'hierarchy.local.json',hierarchy(self))
         return self.state()
     def revise(self,chapter_id,patch):
+        if self.config.production_mode=='manual_segments':
+            from .segments import SegmentStudio
+            SegmentStudio(self).assert_mutable(chapter_id)
         if chapter_id not in {c.id for c in self.manifest.chapters}:raise ValueError('Unknown chapter')
         if set(patch)-{'scenes','assets','source_files','source_approval','reason'} or not patch.get('reason'):raise ValueError('Scoped visual patch and explicit reason required')
         from .patches import validate_visual_patch
@@ -307,7 +354,7 @@ class ChapterProductionApp:
         fields=('scenes','assets','source_files','source_approval')
         if {k:v for k,v in revision.items() if k in fields}=={k:v for k,v in old.items() if k in fields}:return
         history=body['chapter_engine'].setdefault('revision_history',[])
-        if sum(r['chapter']==chapter_id for r in history)>=self.config.max_revisions:raise ValueError('Bounded chapter revision limit reached')
+        if self.config.production_mode!='manual_segments' and sum(r['chapter']==chapter_id for r in history)>=self.config.max_revisions:raise ValueError('Bounded chapter revision limit reached')
         history.append({'chapter':chapter_id,'previous':old,'new':revision,'at':now()})
         body['chapter_engine']['revisions'][chapter_id]=revision;self.store.put(self.pid,body)
         self.chapter_plan(next(ch for ch in self.manifest.chapters if ch.id==chapter_id))

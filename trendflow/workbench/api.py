@@ -189,7 +189,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request,exc):return JSONResponse({'detail':'输入字段、类型或范围不符合接口契约，请核对表单。'},422)
     @app.get('/api/session')
-    def session():return {'token':token,'version':'0.6.0-E.2','paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
+    def session():return {'token':token,'version':'0.6.0-E.2','segment_studio':True,'paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
     @app.get('/api/projects')
     def projects(offset:int=0,limit:int=100,refresh:bool=False):
         if offset<0 or not 1<=limit<=200:err('分页范围无效',422)

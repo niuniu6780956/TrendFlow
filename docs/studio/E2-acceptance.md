@@ -31,6 +31,8 @@
 
 主体脚本有 12 项已通过检查；补充页面真实点击验证 4 项：历史版本禁用当前认可、浏览器解冻/退回绑定 SHA 区间并写入 Creative Memory、隔离 actor 重新冻结、浏览器请求不能伪造测试 actor。页面错误为 0。运行中真实反馈及经验均为隔离项目数据和候选，没有写入用户全局偏好。
 
+另外以浏览器隔离回放模拟旧后台缺少能力字段，验证新版页面显示重启提示、不会请求不存在的分段接口（1项通过）。主服务的只读检查确认为旧F.2，未自动重启。新能力接口及会话安全相关2项检查通过，前端严格构建再次通过。
+
 本地截图包括 `segment-board-frozen.png`、`segment-second-version.png`、`segment-responsive.png`、`browser-rejection-memory.png`、`browser-final-frozen.png`。截图有真实工程标签，不用假聊天、假进度或 AI pass 代替人工认可。
 
 ## 测试及失败记录
@@ -38,6 +40,7 @@
 - 分段专项：18 项通过（含 `--disable-socket`）。覆盖 CAS、同请求幂等、冻结修改拒绝、有效退回区间、历史签名拒绝、当前授权撤销、依赖变化、显式解冻、并发与 runner lease、原本地规划、假专业 pass 拒绝、原报告/衔接契约及 API 安全。
 - 与章节、E.1 和 F.1/F.2/F.3 的相关回归：127 项通过（110.15 秒）。严格 TypeScript 和 Vite 生产构建通过。
 - Python 全量：860 通过、1 失败、1 跳过、1 预期禁网警告（589.60 秒）。失败为 `test_semantic_cache_reuses_existing_vector_store`，原 E5 门禁检测到当时并行运行的渲染器，报 `Existing renderer active`。Node 渲染结束后该项独立复验 1 通过（1.94 秒），未降低 1536MiB 内存门禁、未绕过渲染互斥。保留全量失败记录，不写成全量绿色。
+- 全量中的1项跳过为原 `test_render_integration.py` 的显式 `TRENDFLOW_TEST_RENDER=1` 开关，未改该断言或跳过条件；本轮真实渲染另由E.2三段与完整Node/Chrome验收实际执行。
 - 原 Node/vendor 完整 11 文件：106 通过、0 失败、0 跳过（560.89 秒）。首轮并发验收中的多个 90 秒超时保留；第二轮同原套件通过，没有修改 vendor 或断言。
 - 早期执行保留了字幕不完整的离线夹具、幂等签名序列化及前端请求包装错误；修复后重验。Windows 本机 `ECONNRESET` 和页面等待超时保留；只恢复已核对的工程，不自动重复远程收费请求。
 

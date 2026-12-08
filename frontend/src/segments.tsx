@@ -47,8 +47,9 @@ export function SegmentBoard({
   useEffect(() => {
     let alive = true;
     let loading = false;
+    let supported = false;
     const refresh = () => {
-      if (loading) return;
+      if (loading || !supported) return;
       loading = true;
       void api(`projects/${project}/segments`)
         .then((d) => {
@@ -61,7 +62,16 @@ export function SegmentBoard({
           loading = false;
         });
     };
-    refresh();
+    void api("session")
+      .then((session) => {
+        if (!alive) return;
+        supported = session.segment_studio === true;
+        if (supported) refresh();
+        else setData({ mode: "backend_outdated" });
+      })
+      .catch((e) => {
+        if (alive) fail(String(e));
+      });
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") refresh();
     }, 5000);
@@ -70,6 +80,15 @@ export function SegmentBoard({
       window.clearInterval(timer);
     };
   }, [project]);
+  if (data?.mode === "backend_outdated")
+    return (
+      <section className="panel segment-studio" role="status">
+        <h2>分段审核等待后台更新</h2>
+        <p>
+          当前服务尚未加载新版分段接口。请在没有生产任务时，依次运行“停止创作工作台.bat”和“启动创作工作台.bat”，再刷新页面。现有项目和产物不会被迁移。
+        </p>
+      </section>
+    );
   if (!data || data.mode !== "manual_segments") return null;
   const rows: Row[] = data.segments;
   const row = rows.find((r) => r.id === selected) || rows[0];

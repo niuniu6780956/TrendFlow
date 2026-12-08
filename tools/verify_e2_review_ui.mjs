@@ -26,6 +26,12 @@ try{
  const player=page.locator('.segment-review video');await player.evaluate(v=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('media metadata deadline')),15000);const ready=()=>{clearTimeout(timer);resolve()};if(v.readyState>=1)return ready();v.addEventListener('loadedmetadata',ready,{once:true});v.addEventListener('error',()=>{clearTimeout(timer);reject(Error('media load failed'))},{once:true})}));
  await player.evaluate(v=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('media seek deadline')),15000);v.addEventListener('seeked',()=>{clearTimeout(timer);resolve()},{once:true});v.currentTime=2.5;}));
  await page.screenshot({path:run+'/browser-final-frozen.png',fullPage:true});assert.deepEqual(errors,[]);
+ const legacy=await browser.newPage();let forbiddenCalls=0;
+ legacy.on('request',r=>{if(r.url().endsWith(`/api/projects/${pid}/segments`))forbiddenCalls++});
+ await legacy.route('**/api/session',async route=>{const response=await route.fetch();const body=await response.json();delete body.segment_studio;await route.fulfill({response,json:body})});
+ await legacy.goto(base+'/#project/'+pid);await legacy.getByRole('heading',{name:'分段审核等待后台更新',exact:true}).waitFor();
+ assert.equal(forbiddenCalls,0);checks.push('simulated_legacy_capability_disables_segment_requests_and_explains_restart');
+ await legacy.screenshot({path:run+'/legacy-backend-notice.png',fullPage:true});await legacy.close();
  fs.writeFileSync(run+'/review-ui.local.json',JSON.stringify({checks,errors,paid_calls:0,feedback_scope:'isolated project only',screenshots:[run+'/browser-rejection-memory.png',run+'/browser-final-frozen.png']},null,2));console.log(JSON.stringify({checks,errors}));
 }catch(e){if(page){await page.screenshot({path:run+'/review-ui-failure.png',fullPage:true}).catch(()=>{});fs.writeFileSync(run+'/review-ui-failure.local.txt',String(e)+'\n'+await page.locator('body').innerText().catch(()=>''));}throw e;
 }finally{if(browser)await browser.close();if(server&&server.exitCode===null){if(process.platform==='win32')spawnSync('taskkill',['/PID',String(server.pid),'/T','/F'],{windowsHide:true,timeout:10000});else server.kill();}}

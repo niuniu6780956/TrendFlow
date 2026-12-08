@@ -57,3 +57,5 @@
 [使用教程](E2-guide.md) · [架构](E2-architecture.md) · [脱敏媒体哈希证据](e2-media-acceptance.json)
 
 公开同步前核对了26个本轮暂存文件：本地已知凭据精确匹配和私有路径检查通过，Gitleaks扫描未发现泄漏。个人数据库、素材、截图和原始日志均未暂存。GitHub仓库仍为用户指定的公开 `niuniu6780956/TrendFlow`，保留master与既有远端，不强推。
+
+实现提交 `0db3dcf4cf4e36065ee4e1bfb32c15f401806f46` 已推送并核对远端一致；[本提交的GitHub Actions前端与离线契约均成功](https://github.com/niuniu6780956/TrendFlow/actions/runs/47984342537)。本地完整回归中的资源冲突失败不因CI通过而删除或改写。

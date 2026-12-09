@@ -25,6 +25,13 @@ def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chap
         finally:db.close()
     if not config.import_manifest:return {'executable':False,'issues':['没有本地工程导入清单；此项目请使用正式生产计划与独立授权入口。'],'signature':digest(config.model_dump()),'assets':[]}
     path=bounded_path(config.import_manifest,roots);manifest=ImportManifest.model_validate(json.loads(path.read_text(encoding='utf8')))
+    segment_plan=None
+    if config.production_mode=='manual_segments' and (Path(config.output_dir)/'segment-plans.sqlite3').is_file():
+        from ..studio.segment_planning import EditableSegmentPlan,apply_plan
+        segment_plan=EditableSegmentPlan(config.output_dir,config,manifest).read()
+        if not segment_plan['confirmed']:issues.append('最新分段计划尚未由用户确认')
+        if not segment_plan['executable']:issues.extend(segment_plan['blocked'])
+        if segment_plan['confirmed'] and segment_plan['executable']:config,manifest=apply_plan(config.output_dir,config,manifest)
     probe=ChapterProductionApp.__new__(ChapterProductionApp);probe.config=config;probe.manifest=manifest;probe.state=lambda:state
     from ..agents import AgentRegistry
     registry=AgentRegistry() if any(c.files for c in manifest.chapters) else None
@@ -125,6 +132,7 @@ def check(config,root,creative=None,web_pid='',*,operation='run',patch=None,chap
             finally:music.close()
         except Exception as exc:issues.append('渲染能力检查失败：'+type(exc).__name__)
     basis=digest({'config':config.model_dump(),'manifest':file_hash(path),'inputs':inputs,'assets':assets,'profile':profile,
+        **({'segment_plan':segment_plan['signature']} if segment_plan else {}),
         'components':catalog()['source_sha256'],'implementation':[(n,file_hash(root/'trendflow'/n)) for n in ('render.mjs','studio/chapter_media.py','studio/components.py') if (root/'trendflow'/n).is_file()],'revisions':state.get('revisions',{})})
     signature=digest({'basis':basis,'operation':operation,'patch':patch,'chapter':chapter})
     if resources:

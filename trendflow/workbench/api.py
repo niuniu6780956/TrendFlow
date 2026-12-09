@@ -42,6 +42,7 @@ class Launch(Strict):
     idempotency_key: str=Field(min_length=12,max_length=100)
     operation: str='run'
     chapter: str|None=None
+    chapters: list[str]|None=Field(default=None,min_length=1,max_length=200)
     patch: dict|None=None
     authorization_id: str|None=None
     segment_signature: str|None=None
@@ -85,8 +86,9 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
         columns={r[1] for r in db.execute('PRAGMA table_info(files)')}
         for name in ('sha256','stamp','context'):
             if name not in columns:db.execute('ALTER TABLE files ADD COLUMN '+name+' TEXT')
-    app=FastAPI(title='TrendFlow Studio',version='0.6.0-e.2',docs_url=None,redoc_url=None,openapi_url=None)
+    app=FastAPI(title='TrendFlow Studio',version='0.6.0-e.2.1',docs_url=None,redoc_url=None,openapi_url=None)
     app.state.csrf=token;app.state.data_root=data
+    app.state.allow_worker=allow_worker
     @contextmanager
     def library():
         lib=CreativeLibrary(creative)
@@ -189,7 +191,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     @app.exception_handler(RequestValidationError)
     async def validation_error(request,exc):return JSONResponse({'detail':'输入字段、类型或范围不符合接口契约，请核对表单。'},422)
     @app.get('/api/session')
-    def session():return {'token':token,'version':'0.6.0-E.2','segment_studio':True,'paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
+    def session():return {'token':token,'version':'0.6.0-E.2.1','segment_studio':True,'segment_planning':True,'paid_execution':False,'media_upload_to_models':False,'scoped_production_authorization':True}
     @app.get('/api/projects')
     def projects(offset:int=0,limit:int=100,refresh:bool=False):
         if offset<0 or not 1<=limit<=200:err('分页范围无效',422)
@@ -315,6 +317,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
                 'input_signature':execution['signature'],'pid':pid,'job':jid,'db':str(db_path),'operation':req.operation,'chapter':req.chapter,'patch':req.patch}
             payload['authorization_id']=req.authorization_id
             payload['segment_signature']=req.segment_signature
+            payload['chapters']=req.chapters
             settings=db.execute('SELECT body FROM settings WHERE id=1').fetchone()
             temporary=json.loads(settings[0]).get('temporary_root') if settings else None
             from .resources import inspect
@@ -582,7 +585,7 @@ def create_app(root=ROOT,*,data_root=None,creative_root=None,allow_worker=True):
     from .f3 import install as install_f3
     install_f3(app,root,data,creative,database,library,cfg_for,validate_config,agents,plan,execute)
     from .segments import install as install_segments
-    install_segments(app,root,database,library,cfg_for,validate_config)
+    install_segments(app,root,database,library,cfg_for,validate_config,plan,execute)
     dist=root/'frontend/dist'
     if dist.is_dir():app.mount('/',StaticFiles(directory=dist,html=True),name='studio')
     return app

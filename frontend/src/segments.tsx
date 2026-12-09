@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { Button } from "./components/ui/button";
 import { Check, LockKeyhole, RefreshCw, Undo2 } from "lucide-react";
+import { SegmentPlanning, SegmentQueue } from "./segment_planning";
+import { VersionCompare } from "./creation";
 
 type Row = Record<string, any>;
 const labels: Record<string, string> = {
@@ -31,11 +33,16 @@ export function SegmentBoard({
   const [selected, setSelected] = useState("");
   const [filter, setFilter] = useState("");
   const [text, setText] = useState("");
+  const [projectScope, setProjectScope] = useState(false);
   const [start, setStart] = useState(0);
   const [end, setEnd] = useState(1);
   const [busy, setBusy] = useState(false);
   const [version, setVersion] = useState("");
   const [proofs, setProofs] = useState("");
+  const [checked, setChecked] = useState<string[]>([]);
+  const [taskPreview, setTaskPreview] = useState<Row | null>(null);
+  const [reworkPreview, setReworkPreview] = useState<Row | null>(null);
+  const [durations, setDurations] = useState<Record<string, number>>({});
   const load = async () => {
     try {
       const value = await api(`projects/${project}/segments`);
@@ -65,7 +72,7 @@ export function SegmentBoard({
     void api("session")
       .then((session) => {
         if (!alive) return;
-        supported = session.segment_studio === true;
+        supported = session.segment_studio === true && session.segment_planning === true;
         if (supported) refresh();
         else setData({ mode: "backend_outdated" });
       })
@@ -92,6 +99,36 @@ export function SegmentBoard({
   if (!data || data.mode !== "manual_segments") return null;
   const rows: Row[] = data.segments;
   const row = rows.find((r) => r.id === selected) || rows[0];
+  const buildReworkPreview = async () => {
+    if (!row || busy) return;
+    setBusy(true);
+    try {
+      const result = await api(
+        `projects/${project}/segments/${row.id}/rework-preview`,
+        { text, start, end, signature: row.signature },
+      );
+      setReworkPreview(result);
+    } catch (e) {
+      fail(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const professionalPreview = async (role: string) => {
+    if (!row || busy) return;
+    setBusy(true);
+    try {
+      setTaskPreview(
+        await api(
+          `projects/${project}/segments/${row.id}/agent-preview?role=${encodeURIComponent(role)}`,
+        ),
+      );
+    } catch (e) {
+      fail(String(e));
+    } finally {
+      setBusy(false);
+    }
+  };
   const mutate = async (action: string) => {
     if (!row || busy) return;
     setBusy(true);
@@ -104,6 +141,7 @@ export function SegmentBoard({
         text,
         start: action === "reject" ? start : null,
         end: action === "reject" ? end : null,
+        project_scope_confirmed: projectScope,
       });
       setText("");
       await load();
@@ -177,6 +215,24 @@ export function SegmentBoard({
           刷新
         </Button>
       </div>
+      <SegmentPlanning
+        project={project}
+        fail={fail}
+        changed={() => void load()}
+      />
+      <SegmentQueue
+        project={project}
+        selected={checked.filter((id) =>
+          rows.some(
+            (r) =>
+              r.id === id &&
+              !r.approval &&
+              !["approved_frozen", "approval_stale"].includes(r.state),
+          ),
+        )}
+        fail={fail}
+        changed={() => void load()}
+      />
       <div className="segment-summary">
         共 {rows.length} 段 · 已冻结{" "}
         {rows.filter((r) => r.state === "approved_frozen").length} · 已退回{" "}
@@ -185,6 +241,45 @@ export function SegmentBoard({
       </div>
       <div className="segment-layout">
         <aside>
+          <label
+            style={{
+              display: "flex",
+              gap: 8,
+              alignItems: "center",
+              marginBottom: 10,
+            }}
+          >
+            <input
+              aria-label="批量选择未冻结片段"
+              type="checkbox"
+              checked={
+                rows.some((r) => !r.approval) &&
+                rows
+                  .filter(
+                    (r) =>
+                      !r.approval &&
+                      !["approved_frozen", "approval_stale"].includes(r.state),
+                  )
+                  .every((r) => checked.includes(r.id))
+              }
+              onChange={(e) =>
+                setChecked(
+                  e.target.checked
+                    ? rows
+                        .filter(
+                          (r) =>
+                            !r.approval &&
+                            !["approved_frozen", "approval_stale"].includes(
+                              r.state,
+                            ),
+                        )
+                        .map((r) => r.id)
+                    : [],
+                )
+              }
+            />
+            选择可制作片段
+          </label>
           <select
             aria-label="片段状态筛选"
             value={filter}
@@ -200,25 +295,53 @@ export function SegmentBoard({
           {rows
             .filter((r) => !filter || r.state === filter)
             .map((r, i) => (
-              <button
-                className={"chapter-item " + (r.id === row?.id ? "chosen" : "")}
+              <div
                 key={r.id}
-                onClick={() => {
-                  setSelected(r.id);
-                  setVersion("");
-                  setText("");
-                  setStart(0);
-                  setEnd(Math.min(1, r.target_duration));
-                }}
+                style={{ display: "flex", gap: 8, alignItems: "center" }}
               >
-                <b>
-                  {i + 1}. {r.name}
-                </b>
-                <span>
-                  {labels[r.state] || r.state} · {r.target_duration}s · V
-                  {r.current?.version || "—"}
-                </span>
-              </button>
+                <input
+                  aria-label={`选择制作片段 ${r.name}`}
+                  type="checkbox"
+                  checked={checked.includes(r.id)}
+                  disabled={
+                    !!r.approval ||
+                    ["approved_frozen", "approval_stale"].includes(r.state)
+                  }
+                  onChange={(e) =>
+                    setChecked((ids) =>
+                      e.target.checked
+                        ? [...ids, r.id]
+                        : ids.filter((id) => id !== r.id),
+                    )
+                  }
+                />
+                <button
+                  className={
+                    "chapter-item " + (r.id === row?.id ? "chosen" : "")
+                  }
+                  key={r.id}
+                  onClick={() => {
+                    setSelected(r.id);
+                    setVersion("");
+                    setText("");
+                    setTaskPreview(null);
+                    setReworkPreview(null);
+                    setStart(0);
+                    setEnd(Math.min(1, r.target_duration));
+                  }}
+                >
+                  <b>
+                    {i + 1}. {r.name}
+                  </b>
+                  <span>
+                    {labels[r.state] || r.state} · 目标 {r.target_duration}s · V
+                    {r.current?.version || "—"}
+                    {typeof durations[r.video_url] === "number" && (
+                      <span> · 实际 {durations[r.video_url].toFixed(2)}s</span>
+                    )}
+                  </span>
+                </button>
+              </div>
             ))}
         </aside>
         <div className="segment-review">
@@ -235,6 +358,14 @@ export function SegmentBoard({
                     src={version || row.video_url}
                     controls
                     preload="metadata"
+                    onLoadedMetadata={(e) => {
+                      const duration = e.currentTarget.duration;
+                      if (Number.isFinite(duration) && duration > 0)
+                        setDurations((d) => ({
+                          ...d,
+                          [version || row.video_url]: duration,
+                        }));
+                    }}
                     onTimeUpdate={(e) =>
                       setStart(
                         Math.round(e.currentTarget.currentTime * 100) / 100,
@@ -259,11 +390,54 @@ export function SegmentBoard({
                   <p className="small">
                     当前 SHA256：{row.current?.video_sha256}
                   </p>
+                  <p className="small">
+                    计划目标 {row.target_duration}s；当前所选文件实测时长{" "}
+                    {durations[version || row.video_url]?.toFixed(3) ??
+                      "等待媒体元数据"}
+                    {durations[version || row.video_url] ? "秒" : ""}
+                    。计划时间不等于旁白或字幕实测时间。
+                  </p>
                 </>
               ) : (
                 <p>尚无实际视频。先核对输入，再独立制作此段。</p>
               )}
               {row.reason && <p role="status">{row.reason}</p>}
+              <NeighbourPlayback rows={rows} selected={row.id} />
+              {!!row.versions?.length && (
+                <VersionCompare
+                  videos={row.versions}
+                  current={Math.max(
+                    0,
+                    row.versions.findIndex((v: Row) => v.url === row.video_url),
+                  )}
+                />
+              )}
+              <details>
+                <summary>此段预算与实际用量</summary>
+                <p>
+                  模型调用 {row.usage?.model_calls ?? "未记录"} · TTS{" "}
+                  {row.usage?.tts_calls ?? "未记录"} · 上传{" "}
+                  {row.usage?.media_uploads ?? "未记录"} · 费用{" "}
+                  {row.usage?.fee === "unknown"
+                    ? "未知"
+                    : (row.usage?.fee ?? "未知")}
+                </p>
+                <p>
+                  本轮新增收费额度为0；历史未知费用不计为0。具体岗位调用前必须核对独立许可。
+                </p>
+                <pre>
+                  {JSON.stringify(
+                    {
+                      budget: row.budget || row.budgets || null,
+                      usage: row.usage,
+                      remaining_authorization:
+                        row.remaining_authorization ?? null,
+                    },
+                    null,
+                    2,
+                  )}
+                </pre>
+              </details>
               <div className="segment-feedback">
                 <label>
                   片段内起止时间{" "}
@@ -290,6 +464,14 @@ export function SegmentBoard({
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                 />
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={projectScope}
+                    onChange={(e) => setProjectScope(e.target.checked)}
+                  />
+                  明确作为本项目后续片段要求（不升级为全局偏好）
+                </label>
                 {version && version !== row.video_url && (
                   <p>正在查看历史版本；请切回当前版本后提交审核。</p>
                 )}
@@ -337,8 +519,27 @@ export function SegmentBoard({
                   >
                     制作此段
                   </Button>
+                  <Button
+                    variant="outline"
+                    disabled={
+                      busy ||
+                      !text.trim() ||
+                      !row.signature ||
+                      (!!version && version !== row.video_url) ||
+                      !(start >= 0 && end > start)
+                    }
+                    onClick={() => void buildReworkPreview()}
+                  >
+                    生成Agent返工预览
+                  </Button>
                 </div>
               </div>
+              {reworkPreview && (
+                <TaskPreview
+                  value={reworkPreview}
+                  title="Agent返工计划 · 尚未执行"
+                />
+              )}
               {row.revision_plan && (
                 <details open>
                   <summary>受控修改计划 · 尚未执行</summary>
@@ -371,6 +572,47 @@ export function SegmentBoard({
                 <p>
                   观看相邻片段、核对实际旁白和音乐后，明确确认当前衔接。添加证据后，原认可需要重新确认。
                 </p>
+                <div
+                  className="toolbar"
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    flexWrap: "wrap",
+                    margin: "12px 0",
+                  }}
+                >
+                  <Button
+                    variant="outline"
+                    disabled={busy || !row.video_url}
+                    onClick={() => void professionalPreview("visual_reviewer")}
+                  >
+                    视觉审片授权预览
+                  </Button>
+                  <Button
+                    variant="outline"
+                    disabled={busy || !row.video_url}
+                    onClick={() =>
+                      void professionalPreview("audiovisual_reviewer")
+                    }
+                  >
+                    完整音画审片授权预览
+                  </Button>
+                  <Button
+                    variant="outline"
+                    disabled={busy || !row.video_url}
+                    onClick={() =>
+                      void professionalPreview("audience_reviewer")
+                    }
+                  >
+                    观众体验授权预览
+                  </Button>
+                </div>
+                {taskPreview && (
+                  <TaskPreview
+                    value={taskPreview}
+                    title="专业审片任务 · 仅预览"
+                  />
+                )}
                 <Button
                   variant="outline"
                   disabled={busy || !row.continuity_signature}
@@ -426,6 +668,26 @@ export function SegmentBoard({
             <li key={s}>{s}</li>
           ))}
         </ul>
+        <details>
+          <summary>最终采用版本与合成准备清单</summary>
+          <ol>
+            {rows.map((r: Row) => (
+              <li key={r.id}>
+                {r.name} · V{r.current?.version ?? "—"} · {r.target_duration}s ·{" "}
+                {labels[r.state] || r.state}
+                <span
+                  className="small"
+                  style={{ display: "block", overflowWrap: "anywhere" }}
+                >
+                  {r.current?.video_sha256 || "尚无真实视频"}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p>
+            全局时间轴与字幕沿用原实测语音偏移；混音、独立转场等感知变化需要新预览确认，不静默改写冻结片段。
+          </p>
+        </details>
         <Button
           disabled={busy || !data.gate?.allowed}
           onClick={() => void compose()}
@@ -434,5 +696,128 @@ export function SegmentBoard({
         </Button>
       </div>
     </section>
+  );
+}
+
+function TaskPreview({ value, title }: { value: Row; title: string }) {
+  const rawTasks = value.tasks || value.roles || value.plan?.tasks || [];
+  const tasks: Row[] = (
+    Array.isArray(rawTasks)
+      ? rawTasks
+      : typeof rawTasks === "string"
+        ? [rawTasks]
+        : Object.values(rawTasks)
+  )
+    .map((task: any) => (typeof task === "string" ? { role_id: task } : task))
+    .filter((task: any) => task && typeof task === "object");
+  const rawBlockers = value.blocked || value.blockers || [];
+  const blockers: any[] = Array.isArray(rawBlockers)
+    ? rawBlockers
+    : typeof rawBlockers === "string"
+      ? [rawBlockers]
+      : [];
+  return (
+    <section className="remote-preview" aria-label={title}>
+      <h3>{title}</h3>
+      <p>
+        {value.explanation ||
+          value.summary ||
+          "根据当前实际片段、版本、源码和输入生成；未发送模型或媒体请求。"}
+      </p>
+      {tasks.length > 0 && (
+        <ul>
+          {tasks.map((task: Row, i: number) => (
+            <li key={task.task_id || task.role_id || i}>
+              {task.display_name || task.role || task.role_id || task.id} ·{" "}
+              {task.model?.actual_model_id ||
+                task.actual_model_id ||
+                task.model_id ||
+                task.model_alias ||
+                "按原绑定核对"}{" "}
+              · 最多 {task.max_calls ?? 1} 次
+            </li>
+          ))}
+        </ul>
+      )}
+      {blockers.length > 0 && (
+        <ul>
+          {blockers.map((b, i) => (
+            <li key={i}>{typeof b === "string" ? b : JSON.stringify(b)}</li>
+          ))}
+        </ul>
+      )}
+      <p>
+        当前只准备任务和授权预览。本轮不新增收费调用、Codex生产回合、TTS或远程上传。
+      </p>
+      <details>
+        <summary>实际输入、路由、预算与依赖详情</summary>
+        <pre>{JSON.stringify(value, null, 2)}</pre>
+      </details>
+    </section>
+  );
+}
+
+function NeighbourPlayback({
+  rows,
+  selected,
+}: {
+  rows: Row[];
+  selected: string;
+}) {
+  const [playing, setPlaying] = useState(false),
+    [index, setIndex] = useState(0);
+  const at = rows.findIndex((r) => r.id === selected);
+  const neighbours = rows.slice(
+    Math.max(0, at - 1),
+    Math.min(rows.length, at + 2),
+  );
+  const available = neighbours.filter((r) => r.video_url);
+  useEffect(() => {
+    setPlaying(false);
+    setIndex(0);
+  }, [selected]);
+  if (neighbours.length < 2) return null;
+  return (
+    <details className="segment-gate">
+      <summary>前后相邻片段连续播放</summary>
+      <p>
+        {neighbours
+          .map((r) => `${r.name} V${r.current?.version ?? "—"}`)
+          .join(" → ")}
+      </p>
+      <Button
+        variant="outline"
+        disabled={available.length !== neighbours.length}
+        onClick={() => {
+          setIndex(0);
+          setPlaying(true);
+        }}
+      >
+        从前段开始连续查看
+      </Button>
+      {available.length !== neighbours.length && (
+        <p>相邻片段尚未全部生成真实视频，不能确认完整衔接。</p>
+      )}
+      {playing && available[index] && (
+        <>
+          <p>
+            正在查看 {index + 1}/{available.length}：{available[index].name}
+            。该播放器仅用于核对衔接，不改变当前审核片段。
+          </p>
+          <video
+            aria-label="相邻片段连续播放器"
+            key={available[index].video_url}
+            src={available[index].video_url}
+            controls
+            autoPlay
+            preload="metadata"
+            onEnded={() => {
+              if (index + 1 < available.length) setIndex(index + 1);
+              else setPlaying(false);
+            }}
+          />
+        </>
+      )}
+    </details>
   );
 }

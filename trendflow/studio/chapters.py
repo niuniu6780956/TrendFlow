@@ -52,9 +52,11 @@ class ImportManifest(Strict):
 class ChapterProductionApp:
     def __init__(self,config,*,resume=False,creative_memory=None):
         self.config=config;self.root=Path(config.output_dir).resolve();self.root.mkdir(parents=True,exist_ok=True)
+        self.source_config=config
         self.store=CollaborationStore(self.root/'registry');self.artifacts=ArtifactStore(self.store,max_file_bytes=512*1024**2)
         self.memory=creative_memory;self.manifest=None
         if config.import_manifest:self.manifest=ImportManifest.model_validate(json.loads(Path(config.import_manifest).read_text(encoding='utf8')))
+        self.source_manifest=self.manifest
         key=self.root/'chapter-project.local.json'
         if key.exists():
             if not resume:raise ValueError('Existing project requires resume')
@@ -68,8 +70,12 @@ class ChapterProductionApp:
                 'chapters':{},'revisions':{},'composition_versions':[],'external_calls':0,'tts_calls':0,'media_uploads':0,'publication':'blocked'}
             self.store.put(self.pid,body)
             atomic_json(key,{'pid':self.pid,'config_hash':config.signature,'manifest_hash':self.manifest_hash()})
+        if config.production_mode=='manual_segments' and self.manifest:
+            from .segment_planning import apply_plan
+            self.config,self.manifest=apply_plan(self.root,config,self.manifest)
     def manifest_hash(self):
-        value=self.manifest.model_dump() if self.manifest else None
+        original=getattr(self,'source_manifest',self.manifest)
+        value=original.model_dump() if original else None
         if value:
             if value['component_approval'] is None:value.pop('component_approval')
             for ch in value['chapters']:
@@ -154,11 +160,29 @@ class ChapterProductionApp:
         return {'id':ch.id,'title':ch.title,'duration':ch.duration,'scenes':scenes,'captions':document(ch.files['captions'])['captions'],'style_tags':[self.config.style]}
     def key(self,ch):
         from .chapter_media import chapter_fingerprint
+        old=self.state()['chapters'].get(ch.id)
+        if self.config.production_mode=='manual_segments' and old:
+            if old.get('input_key')==self.input_key(ch):return old['key']
+            # Legacy host-component versions did not record input_key. Recover
+            # equivalence from the immutable import and actual generated scene
+            # document; never rerender frozen media merely for a tool update.
+            if not old.get('input_key') and self.manifest.entry_stage=='voice':
+                original=next((c for c in self.source_manifest.chapters if c.id==ch.id),None)
+                data=Path(old['workspace'])/'src/data.js'
+                try:
+                    raw=data.read_text(encoding='utf8')
+                    value=json.loads(raw.removeprefix('export default ').strip().removesuffix(';'))
+                    actual=value['chapters'][0];expected=self.chapter_plan(ch)
+                    if original and ch.model_dump()==original.model_dump() and actual['scenes']==expected['scenes'] and actual['captions']==expected['captions'] and value['brief']==self.manifest.creative_brief.model_dump() and (value['width'],value['height'],value['fps'])==(self.config.width,self.config.height,self.config.fps):return old['key']
+                except (OSError,ValueError,KeyError,IndexError):pass
         return digest({'inputs':ch.model_dump(),'revision':{k:v for k,v in self.state()['revisions'].get(ch.id,{}).items() if k in ('scenes','assets','source_files','source_approval')},
             'brief':self.manifest.creative_brief.model_dump(),'components':catalog()['source_sha256'],
             'renderer':file_hash(Path(__file__).parents[1]/'render.mjs'),
             'chapter_media':chapter_fingerprint(),
             'generator':file_hash(Path(__file__).with_name('components.py')),'spec':[self.config.width,self.config.height,self.config.fps]})
+    def input_key(self,ch):
+        return digest({'chapter':ch.model_dump(),'revision':{k:v for k,v in self.state()['revisions'].get(ch.id,{}).items() if k in ('scenes','assets','source_files','source_approval')},
+                       'brief':self.manifest.creative_brief.model_dump(),'spec':[self.config.width,self.config.height,self.config.fps]})
     def cached(self,ch,key,*,emit=True):
         old=self.state()['chapters'].get(ch.id)
         if not old or old['key']!=key or old['status']!='completed':return False
@@ -177,6 +201,12 @@ class ChapterProductionApp:
         from .source_revision import effective_chapter
         return prepare_chapter(self,effective_chapter(self,ch),workspace,global_start)
     async def execute_chapter(self,ch,offset):
+        if self.config.production_mode=='manual_segments':
+            from .segment_scope import SegmentScopes
+            with SegmentScopes(self.root).hold(ch.id,'render'):
+                return await self._execute_chapter(ch,offset)
+        return await self._execute_chapter(ch,offset)
+    async def _execute_chapter(self,ch,offset):
         from ..workbench.control import checkpoint
         checkpoint()
         key=self.key(ch)
@@ -195,6 +225,9 @@ class ChapterProductionApp:
         matching=self.prepare(ch,workspace,offset)
         self.event('chapter_render_started','开始章节真实Chrome/FFmpeg渲染。',chapter=ch.id)
         result=await asyncio.to_thread(RenderBridge(workspace).render,{'id':uuid4().hex,'mode':'final'})
+        if self.config.production_mode=='manual_segments':
+            from .segment_queue import SegmentQueue
+            await SegmentQueue(self.root).checkpoint(ch.id)
         checkpoint()
         if not result.get('passed'):raise ValueError('Chapter render failed; original version retained')
         if self.config.production_mode=='manual_segments':studio.phase(ch.id,'technical_review','真实编码已完成；执行原有口播技术QA')
@@ -206,7 +239,7 @@ class ChapterProductionApp:
         a=self.artifacts.register(self.pid,workspace/'out/final.mp4','video',slot=ch.id+'/video',creator_role='host_chapter_render',parents=imported,validated=True)
         files={p.relative_to(workspace).as_posix():file_hash(p) for folder in ('src','narration','audio') for p in (workspace/folder).rglob('*') if p.is_file()}
         files['out/final.mp4']=a['content_hash'];files['qa/chapter-qa/technical-review.json']=file_hash(workspace/'qa/chapter-qa/technical-review.json')
-        body=self.body();body['chapter_engine']['chapters'][ch.id]={'status':'completed','key':key,'version':version,'workspace':str(workspace),
+        body=self.body();body['chapter_engine']['chapters'][ch.id]={'status':'completed','key':key,'input_key':self.input_key(ch),'version':version,'workspace':str(workspace),
             'files':files,'video_artifact':a['artifact_id'],'qa':qa,'matching':matching,'offset':offset,'duration':ch.duration,
             'professional_review':'pending','fixture':self.manifest.fixture}
         self.store.put(self.pid,body);self.event('chapter_render_completed','章节技术QA通过；专业审片仍未完成。',chapter=ch.id,version=version)
@@ -237,7 +270,8 @@ class ChapterProductionApp:
         body=self.body();body['chapter_engine']['chapters'][chapter_id]['deposits']=deposits;self.store.put(self.pid,body)
     async def compose(self,*,engineering=False):
         if self.config.production_mode=='manual_segments':
-            with self.store.runner_lease(self.pid):
+            from .segment_scope import SegmentScopes
+            with self.store.runner_lease(self.pid),SegmentScopes(self.root).hold('@compose','compose'):
                 return await self._compose(engineering=engineering)
         return await self._compose(engineering=engineering)
     async def _compose(self,*,engineering=False):
@@ -277,7 +311,14 @@ class ChapterProductionApp:
         else:result=await compose_project(self)
         self.update(status='test_fixture_candidate' if self.manifest.fixture else 'production_candidate_pending_review',delivery=result,publication='blocked',external_calls=0,reason=None)
         atomic_json(self.root/'status.local.json',self.state())
-    async def run(self,chapter_id=None):
+    async def run(self,chapter_id=None,chapter_ids=None):
+        if self.config.production_mode=='manual_segments' and (self.root/'segment-plans.sqlite3').is_file():
+            from .segment_planning import EditableSegmentPlan
+            latest=EditableSegmentPlan(self.root,self.config,self.source_manifest).read()
+            if not latest['confirmed'] or not latest['executable']:raise ValueError('最新分段计划需确认并补齐正式输入，历史产物仍保留')
+        selected=set(chapter_ids if chapter_ids is not None else ([chapter_id] if chapter_id else [c.id for c in self.manifest.chapters] if self.manifest else []))
+        if chapter_ids is not None and not selected:raise ValueError('Empty segment selection')
+        if self.manifest and not selected<={ch.id for ch in self.manifest.chapters}:raise ValueError('Unknown segment selection')
         if chapter_id and chapter_id not in {ch.id for ch in self.manifest.chapters}:raise ValueError('Unknown segment')
         class Cursor(TypedDict):phase:str
         graph=StateGraph(Cursor)
@@ -294,12 +335,30 @@ class ChapterProductionApp:
             return {'phase':'video_ready'}
         async def chapters(state):
             offset=0
-            for ch in self.manifest.chapters:
+            offsets={};cursor=0
+            for ch in self.manifest.chapters:offsets[ch.id]=cursor;cursor+=ch.duration
+            from .segment_queue import SegmentQueue,SegmentCancelled
+            queue=SegmentQueue(self.root)
+            priority={r['segment']:r['priority'] for r in queue.items()} if self.config.production_mode=='manual_segments' else {}
+            for ch in sorted(self.manifest.chapters,key=lambda c:-priority.get(c.id,0)):
                 from ..workbench.control import checkpoint
                 checkpoint()
-                if chapter_id and ch.id!=chapter_id:
+                if ch.id not in selected:
                     offset+=ch.duration;continue
-                try:await self.execute_chapter(ch,offset)
+                if self.config.production_mode=='manual_segments':
+                    from .segment_queue import SegmentQueue
+                    queue=SegmentQueue(self.root)
+                    if queue.state(ch.id)=='paused':continue
+                try:
+                    if self.config.production_mode=='manual_segments':await queue.checkpoint(ch.id)
+                    await self.execute_chapter(ch,offsets[ch.id])
+                    if self.config.production_mode=='manual_segments':queue.update(ch.id,'completed')
+                except SegmentCancelled as exc:
+                    from .segments import SegmentStudio
+                    SegmentStudio(self).phase(ch.id,'cancelled',str(exc))
+                    self.event('segment_cancelled',str(exc),chapter=ch.id)
+                except __import__('trendflow.studio.segment_scope',fromlist=['ScopeBusy']).ScopeBusy as exc:
+                    queue.update(ch.id,'queued',str(exc));self.event('segment_waiting_review','当前片段正在人工审核，保留队列并继续独立片段。',chapter=ch.id)
                 except Exception as exc:
                     if self.config.production_mode=='manual_segments':
                         from .segments import SegmentStudio
@@ -318,7 +377,11 @@ class ChapterProductionApp:
         graph.add_edge('video_review',END)
         graph.add_conditional_edges('chapters',lambda s:'compose' if s['phase']=='compose' else END);graph.add_edge('compose',END)
         try:
-            with self.store.runner_lease(self.pid):await graph.compile().ainvoke({'phase':'start'})
+            with self.store.runner_lease(self.pid):
+                if self.config.production_mode=='manual_segments':
+                    from .segment_scope import SegmentScopes
+                    with SegmentScopes(self.root).hold('@host-run','host'):await graph.compile().ainvoke({'phase':'start'})
+                else:await graph.compile().ainvoke({'phase':'start'})
         except Exception as exc:self.update(status='blocked',reason=str(exc));self.event('project_blocked','生产遇阻，未调用外部服务。',reason=str(exc))
         finally:
             if self.state()['status'] not in ('awaiting_user_review','test_fixture_candidate','production_candidate_pending_review','video_ready_for_review','blocked_missing_inputs','blocked'):self.update(status='blocked')

@@ -1,0 +1,444 @@
+{
+  "origin": "deterministic_local_semantic_proposal_not_model_output",
+  "topic": "为什么重复计算可以用缓存：Python lru_cache的用途与边界",
+  "configured_target_duration": 30.0,
+  "segments": [
+    {
+      "id": "ch001",
+      "name": "开场及核心问题",
+      "source_script_ids": [
+        "S1"
+      ],
+      "text": "同一道计算，为什么要反复做？",
+      "fact_ids": [],
+      "target_duration": null,
+      "actual_duration": null,
+      "timing_source": "pending_formal_storyboard_and_measured_voice"
+    },
+    {
+      "id": "ch002",
+      "name": "机制与实际例子",
+      "source_script_ids": [
+        "S2",
+        "S3"
+      ],
+      "text": "按Python文档，LRU缓存会复用近期结果。\n三的平方是九：第一次计算，再次命中缓存。",
+      "fact_ids": [
+        "F1",
+        "F4"
+      ],
+      "target_duration": null,
+      "actual_duration": null,
+      "timing_source": "pending_formal_storyboard_and_measured_voice"
+    },
+    {
+      "id": "ch003",
+      "name": "适用边界及总结",
+      "source_script_ids": [
+        "S4",
+        "S5"
+      ],
+      "text": "文档也提醒：别直接缓存有副作用的函数。\n缓存还会占用内存。",
+      "fact_ids": [
+        "F2",
+        "F3"
+      ],
+      "target_duration": null,
+      "actual_duration": null,
+      "timing_source": "pending_formal_storyboard_and_measured_voice"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": "chief_director",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "e1f730ac791f0b699b5aea6c71e44cfd00de081f35fee661204d04b4c175ffb4",
+        "prompt_hash": "2501e878712b47d3c0faaa8906f19de26d05bdebd8e2d3ac932ebd7a2ccc8081"
+      },
+      "availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "unavailable",
+        "code": "MODEL_UNAVAILABLE",
+        "verified": {
+          "text": true
+        },
+        "last_error": {
+          "category": "authentication",
+          "http_status": 401,
+          "request_id": null,
+          "retry_suggestion": "Inspect configuration or provider response",
+          "summary": "authentication"
+        }
+      },
+      "max_calls": 1,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "art_director",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "3c6461a1486fcb5a8cb54afa139db710611c19f2a48d033c49017bb7e1e62fb3",
+        "prompt_hash": "1ed2c1426d2b3634ee13bd4fd832ce75a3445b0c4db027d996f5a17648a584a6"
+      },
+      "availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "unavailable",
+        "code": "MODEL_UNAVAILABLE",
+        "verified": {
+          "text": true
+        },
+        "last_error": {
+          "category": "authentication",
+          "http_status": 401,
+          "request_id": null,
+          "retry_suggestion": "Inspect configuration or provider response",
+          "summary": "authentication"
+        }
+      },
+      "max_calls": 1,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "motion_designer",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "cbfa17ce2934129b24d2c74cc781b921f991c6e417759f46e9cec3c0b32b4e3e",
+        "prompt_hash": "e5059444a439ca9313e5061a6832809aa44fd2fdc3920169869ec3a56ece4ea9"
+      },
+      "availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "unavailable",
+        "code": "MODEL_UNAVAILABLE",
+        "verified": {
+          "text": true
+        },
+        "last_error": {
+          "category": "authentication",
+          "http_status": 401,
+          "request_id": null,
+          "retry_suggestion": "Inspect configuration or provider response",
+          "summary": "authentication"
+        }
+      },
+      "max_calls": 1,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "storyboard_director",
+      "model": {
+        "alias": "gpt_planner",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+        "role_hash": "a5442e40e904f3e14ffc05479ae98aca6eb2d2b89d59ec453ff6245cc0ce2a4a",
+        "prompt_hash": "c8518d583965f703c85385101eee40df9db184a3e0d79d4b0df033421a1f508b"
+      },
+      "availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "content_reviewer",
+      "model": {
+        "alias": "gpt_content_reviewer",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "03e775717e6c7c231468b35455ffd6c28361d45728b9acf485d12193ecb680b2",
+        "role_hash": "a67e5069fb050b851e4bebc27179c412a007b32ede42e2e08ddddb940bd35370",
+        "prompt_hash": "16293550577af784ba4466acacd88c611db09d0022cab5dbbee34da84801ef9c"
+      },
+      "availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "animation_engineer",
+      "model": {
+        "alias": "existing_codex",
+        "provider": "existing_codex",
+        "actual_model_id": null,
+        "protocol": "existing_executor",
+        "role_hash": "b3521436e816322bbd82ef03f8c763a5bc8d70a1629c8ae1a76241211c0f7421",
+        "prompt_hash": "300c9d5e7fc32957206ababa43face43261c74aa39840448e3ce3ab1dae08372"
+      },
+      "availability": {
+        "status": "awaiting_authorization",
+        "code": "EXISTING_CODEX_SESSION_REQUIRED",
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 1200,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "composition_engineer",
+      "model": {
+        "alias": "existing_codex",
+        "provider": "existing_codex",
+        "actual_model_id": null,
+        "protocol": "existing_executor",
+        "role_hash": "db9d4f970f537e9424aa8345dfa46513c7f06b3f14e31cbaf75ae05d2d4b4637",
+        "prompt_hash": "5ce75522ad921181ec203350635efd449ce7b147eb4c39af3114b97cf2d05f2f"
+      },
+      "availability": {
+        "status": "awaiting_authorization",
+        "code": "EXISTING_CODEX_SESSION_REQUIRED",
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 1200,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "qa_engineer",
+      "model": {
+        "alias": "existing_codex",
+        "provider": "existing_codex",
+        "actual_model_id": null,
+        "protocol": "existing_executor",
+        "role_hash": "407d5ad12aa41c39b5b56264e2d7c1776886496ea139686156f8e6cf38ff33ca",
+        "prompt_hash": "7dc6b6c63d0b122083b9540b6d75730b67e205f1480acd266254e91d82032f64"
+      },
+      "availability": {
+        "status": "awaiting_authorization",
+        "code": "EXISTING_CODEX_SESSION_REQUIRED",
+        "verified": {},
+        "model_id": null,
+        "provider": "existing_codex"
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 1200,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "visual_reviewer",
+      "model": {
+        "alias": "claude_director",
+        "provider": "relay_b155e108",
+        "actual_model_id": "claude-opus-5-5",
+        "protocol": "anthropic",
+        "fingerprint": "1d73def67942ecfc1685b14b926bf4d97da0e94cd59ce05024e17b8ad0823af9",
+        "role_hash": "c8f48bb4307b467181089ef1fa6b186a57dc098e38b3f1227eea79297af96862",
+        "prompt_hash": "5966bf0c26fb157c5de373a5f4c7ca91c731c5931fe3a7b974d342835264c4db"
+      },
+      "availability": {
+        "model_id": "claude-opus-5-5",
+        "provider": "relay_b155e108",
+        "protocol": "anthropic",
+        "status": "unavailable",
+        "code": "MODEL_UNAVAILABLE",
+        "verified": {
+          "text": true
+        },
+        "last_error": {
+          "category": "authentication",
+          "http_status": 401,
+          "request_id": null,
+          "retry_suggestion": "Inspect configuration or provider response",
+          "summary": "authentication"
+        }
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "audiovisual_reviewer",
+      "model": {
+        "alias": "gemini_media",
+        "provider": "relay_ee414b79",
+        "actual_model_id": "gemini-4-neon",
+        "protocol": "gemini",
+        "fingerprint": "25e27c434189096d500321767cb4f9cc23079626447f61408eb37e4c8afa38f9",
+        "role_hash": "9a37b746f8df4524722b10f4c6e6940ad2d474bfa97f2c30c529493ff992d09f",
+        "prompt_hash": "cb4d758d2267a1e7ebd0700fe486628cd3fa209b982e5afc8271979d6fb6204a"
+      },
+      "availability": {
+        "model_id": "gemini-4-neon",
+        "provider": "relay_ee414b79",
+        "protocol": "gemini",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json": true,
+          "video": true,
+          "audio_video_joint": true,
+          "video_timestamps": true
+        },
+        "warnings": []
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    },
+    {
+      "role_id": "audience_reviewer",
+      "model": {
+        "alias": "gpt_planner",
+        "provider": "relay_08f53a09",
+        "actual_model_id": "gpt-5.6-sol",
+        "protocol": "chat",
+        "fingerprint": "0d26cca46fb9c056461604442fc96b60bf74aaed37908771ac4483b12f0de6ba",
+        "role_hash": "9ecc5c3f08388378a42af6ebf761e4dc98e53e69c7bc158e9b198d3ea74341bb",
+        "prompt_hash": "59aa4124d8dca19f232ff6b0589378403c86a6de267d63944547f75d874e2379"
+      },
+      "availability": {
+        "model_id": "gpt-5.6-sol",
+        "provider": "relay_08f53a09",
+        "protocol": "chat",
+        "status": "ready",
+        "code": null,
+        "verified": {
+          "text": true,
+          "json_schema": true
+        },
+        "warnings": []
+      },
+      "max_calls": 3,
+      "output_budget_per_call": 4096,
+      "timeout": 240,
+      "fee": "unknown"
+    }
+  ],
+  "blocked": [
+    "chief_director: unavailable",
+    "art_director: unavailable",
+    "motion_designer: unavailable",
+    "visual_reviewer: unavailable",
+    "content 计划7次超过原配置5次；需另行收敛范围或新预算方案，未修改原配置",
+    "preproduction 计划2次超过原配置0次；需另行收敛范围或新预算方案，未修改原配置",
+    "technical 计划9次超过原配置3次；需另行收敛范围或新预算方案，未修改原配置",
+    "review 计划9次超过原配置1次；需另行收敛范围或新预算方案，未修改原配置"
+  ],
+  "external_content": {
+    "signature": "1e1c8ee337b7372fc2fffaaedfcee1a7f42c538b012673e3a691bff7edfcd6e8",
+    "confirmed": true,
+    "source": "user_confirmed_external_not_Agent_deliverables",
+    "input_hashes": {
+      "evidence": "d4090e5c3c19f6a9cf04f9e05cce8e8a51d857a1951485341157a831ae648f3c",
+      "facts": "11797fb32c52c6b639c4959e3078b70df47984b509765e92343a70381b52b5ab",
+      "script": "a457abb167cb66ecb84689f3715f64be5ecc7450e973adff65631114620e6694",
+      "narration": "8309d129adaa8eefc7dbfdaf294bee7da40f4b8c1cc40c92dd99cd6f3c481df9"
+    }
+  },
+  "planning_model_interface": {
+    "role_id": "chief_director",
+    "output_contract": "director-brief.json; TASK_PLAN_JSON decision remains untrusted and host-validated",
+    "prepare_entry": "SegmentTaskAdapter.prepare_topic(inputs=registered_artifacts)",
+    "next_inputs": [
+      "actual facts",
+      "actual story",
+      "current brief"
+    ],
+    "future_hashes": "not_generated"
+  },
+  "authorization": {
+    "scope": "new_segment_e21_only",
+    "max_calls": 27,
+    "max_output_tokens": 110592,
+    "tts_calls": 1,
+    "full_video_upload_requests": 3,
+    "sampled_visual_image_upload_requests": 3,
+    "fee": "unknown",
+    "budget_required": {
+      "content": 7,
+      "preproduction": 2,
+      "technical": 9,
+      "review": 9,
+      "revision": 0
+    },
+    "original_configured_budget": {
+      "content": 5,
+      "preproduction": 0,
+      "technical": 3,
+      "review": 1,
+      "revision": 2
+    },
+    "fits_original_budget": false,
+    "old_E1_permits_reusable": false,
+    "grant_created": false
+  },
+  "voice_plan": {
+    "mode": "one_global_TTS_then_reference_original_provider_sentence_boundaries",
+    "provider": "minimax",
+    "model_constraint": "speech-2.8-hd; preserved original host guard",
+    "voice_binding": "current configured voice; exact fingerprint required by final separate TTS preview",
+    "text_characters": 90,
+    "feasible": "conditional_on_real_provider_timestamps_and_lossless_PCM_boundaries",
+    "current_actual_duration": null,
+    "automatic_audio_cut": false
+  },
+  "model_calls": 0,
+  "codex_turns": 0,
+  "tts_calls": 0,
+  "media_uploads": 0,
+  "evidence_source": "local_preview",
+  "executable": false,
+  "authorization_ready": false,
+  "next_gate": "actual inputs, budget and explicit new scope must be confirmed",
+  "signature": "2d3161696e9d7c20bbb2c9d08bd7a81619edb31f8a364e14fb5e08159cea50bf",
+  "original_project_mutated": false
+}

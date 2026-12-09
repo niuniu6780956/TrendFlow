@@ -36,3 +36,5 @@ jobs:
       - name: Type check and build the actual Studio
         working-directory: frontend
         run: pnpm build
+      - name: Verify deterministic segment component parameters
+        run: node --test tests/js/segment_components_e21.test.mjs

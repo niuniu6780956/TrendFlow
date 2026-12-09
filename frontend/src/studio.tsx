@@ -436,7 +436,7 @@ export function App() {
             <ShieldCheck size={13} />
             仅本机访问 · 本轮付费执行关闭
           </span>
-          <span>TrendFlow Studio / 0.6.0-E.2</span>
+          <span>TrendFlow Studio / 0.6.0-E.2.1</span>
         </footer>
       </div>
       {notice && (

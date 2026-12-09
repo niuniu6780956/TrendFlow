@@ -21,9 +21,10 @@ class Review(BaseModel):
     text:str=Field(default='',max_length=4000)
     start:float|None=None
     end:float|None=None
+    project_scope_confirmed:bool=False
 
 
-def install(app,root,database,library,cfg_for,validate_config):
+def install(app,root,database,library,cfg_for,validate_config,local_plan,launch):
     @contextmanager
     def opened(pid):
         with database() as db:body=cfg_for(pid,db)
@@ -52,9 +53,31 @@ def install(app,root,database,library,cfg_for,validate_config):
                     'gate':{'allowed':False,'blockers':['尚未生成真实片段；主题项目需要先完成内容阶段及独立授权']}}
         with opened(pid) as (engine,studio):
             rows=studio.list()
+            from ..studio.segment_planning import active_plan
+            plan=active_plan(engine.root,getattr(engine,'source_config',engine.config),getattr(engine,'source_manifest',engine.manifest))
+            named={s['id']:s for s in plan['segments']} if plan else {}
+            agent_records=engine.body().get('segment_agent_tasks',{})
             with database() as db:
                 cat=Catalog(root,db)
                 for row in rows:
+                    if row['id'] in named:
+                        row['name']=named[row['id']]['name'];row['priority']=named[row['id']]['priority'];row['review_priority']=named[row['id']]['review_priority']
+                    tasks=[];usage={};real=0;mock=0
+                    for tid,record in agent_records.items():
+                        if record['segment_id']!=row['id'] or not record['registered']:continue
+                        task=engine.store.task(engine.pid,tid);attempts=engine.store.attempts(engine.pid,tid)
+                        safe=[]
+                        for attempt in attempts:
+                            result=attempt.get('result') or {};tokens=result.get('usage') or {}
+                            if result.get('evidence_source')=='real':
+                                real+=1
+                                for key in ('input_tokens','output_tokens','total_tokens'):
+                                    if type(tokens.get(key)) in (int,float):usage[key]=usage.get(key,0)+tokens[key]
+                            elif result.get('evidence_source')=='mock':mock+=1
+                            safe.append({'id':attempt['id'],'status':attempt['status'],'usage':tokens,'evidence_source':result.get('evidence_source'),'fee':'unknown'})
+                        tasks.append({'task_id':tid,'role_id':task['spec']['role_id'],'status':task['status'],'attempts':safe})
+                    row['agent_tasks']=tasks;row['budget']=engine.config.budgets.model_dump()
+                    row['usage']={**row['usage'],'model_calls':real,'mock_calls':mock,'tokens':usage,'fee':'unknown'}
                     if not row.get('current') and row.get('approval'):row['signature']=row['approval']['signature']
                     if row.get('current'):
                         row['continuity']=studio.continuity(row['id'])
@@ -126,3 +149,5 @@ def install(app,root,database,library,cfg_for,validate_config):
                 'target_mode':'manual_segments','copy_required':True,'paid_calls':0,
                 'blockers':['需独立工程导入清单及各片段真实输入；原收费授权不复制'],
                 'config':{**body['config'],'production_mode':'manual_segments','output_dir':'new independent workspace required'}}
+    from .segments_e21 import install as install_e21
+    install_e21(app,database,cfg_for,validate_config,opened,local_plan,launch)

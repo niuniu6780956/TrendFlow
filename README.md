@@ -1,6 +1,6 @@
 # TrendFlow — 多模型协作的 AI Agent 视频生产系统
 
-**V0.6.0-E.2 Segment Studio**：新增分段人工审核模式、独立片段制作、区间退回、原本地视觉修订、版本冻结和严格合成门禁。三段真实工程渲染及36秒合成候选已有本地证据；隔离测试认可不代表用户认可，专业审片未执行，不宣称正式生产通过。E.1收费生产暂停，已确认输入保留。[使用教程](docs/studio/E2-guide.md) · [架构](docs/studio/E2-architecture.md) · [验收与限制](docs/studio/E2-acceptance.md)
+**V0.6.0-E.2.1 Segment Studio**：可编辑语义计划、批量片段队列、制作中独立人工审核、局部返工及相邻衔接管理已接入现有引擎。Agent返工与逐段专业审片复用原Scheduler的精确许可，不自动收费。三段真实工程渲染、有效V3返工及36秒合成候选已有证据；隔离认可不是用户认可，新增专业审片未执行，不宣称完整生产通过。E.1收费生产暂停，原确认输入保留，新分段预览超过旧预算并明确阻断。[使用教程](docs/studio/E2.1-guide.md) · [架构](docs/studio/E2.1-architecture.md) · [验收与限制](docs/studio/E2.1-acceptance.md)
 
 [![离线岗位契约 CI](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml/badge.svg?branch=master)](https://github.com/niuniu6780956/TrendFlow/actions/workflows/offline.yml)
 

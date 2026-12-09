@@ -1,0 +1,100 @@
+{
+  "project": "6d726411b2a74c22b6e418990d5717e5",
+  "classification": "isolated engineering fixture, not new multi-Agent production or user approval",
+  "target_duration": 36,
+  "spec": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "video_sha256": "29fa5a92d5eff97a991065b2629e2a26242d1d84ddfa351d90a74b4852cbb95e",
+  "before": {
+    "first": "346f21c05bd1d42726730f511f3dbdaf86f47841226d082f331621a05b251ff4",
+    "second": "4d6ed2cd5ebb572e68868b548e64ee49893a5f2767ace6d04eee3cc7efae3135",
+    "third": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091"
+  },
+  "segments": {
+    "ch001": {
+      "version": 1,
+      "sha256": "346f21c05bd1d42726730f511f3dbdaf86f47841226d082f331621a05b251ff4",
+      "qa_passed": true
+    },
+    "ch002": {
+      "version": 3,
+      "sha256": "52787a87c16d969bec0c53927926318a635d13a944e10bb977da4b2abb1bc814",
+      "qa_passed": true
+    },
+    "ch003": {
+      "version": 1,
+      "sha256": "99b223b08af17216cacfd0c534c54e3a78052d85d22fbc56d3593bd3a54b0091",
+      "qa_passed": true
+    }
+  },
+  "technical_qa_passed": true,
+  "professional_review": "not_executed",
+  "publication": "blocked",
+  "new_calls": {
+    "models": 0,
+    "codex": 0,
+    "tts": 0,
+    "media_uploads": 0
+  },
+  "check_records": [
+    {
+      "name": "real_browser_drag_reorders_target_plan_before_production",
+      "passed": true
+    },
+    {
+      "name": "versioned_add_delete_split_merge_restore_exact_formal_media_bindings",
+      "passed": true
+    },
+    {
+      "name": "real_browser_batch_starts_original_worker_with_priority_selection",
+      "passed": true
+    },
+    {
+      "name": "human_review_freezes_first_while_another_segment_actually_renders",
+      "passed": true
+    },
+    {
+      "name": "three_actual_segments_rendered_with_original_narrated_qa",
+      "passed": true
+    },
+    {
+      "name": "resumed_existing_isolated_project_no_duplicate_paid_or_render_requests",
+      "passed": true
+    },
+    {
+      "name": "actual_local_rework_uses_original_intent_planner_and_generates_v2",
+      "passed": true
+    },
+    {
+      "name": "actual_local_rework_uses_original_intent_planner_and_generates_new_version",
+      "passed": true
+    },
+    {
+      "name": "frozen_first_and_unaffected_third_keep_hashes_history_retained",
+      "passed": true
+    },
+    {
+      "name": "formal_backend_composition_rejects_missing_user_and_professional_approvals",
+      "passed": true
+    },
+    {
+      "name": "professional_original_schema_and_complete_mp4_previews_no_remote_upload",
+      "passed": true
+    },
+    {
+      "name": "real_neighbour_playlist_plays_all_three_complete_segment_files",
+      "passed": true
+    },
+    {
+      "name": "real_global_composition_and_repeat_cache_original_full_qa",
+      "passed": true
+    },
+    {
+      "name": "restart_restores_plan_queue_versions_and_isolated_approvals",
+      "passed": true
+    }
+  ]
+}

@@ -19,7 +19,8 @@ def plan(text,context,start,end,*,parameters=None,scope='current'):
     elif any(w in text for w in ('音乐','混音','音量')):kind='audio'
     params=dict(parameters or {})
     if not params and kind=='visual':
-        if any(w in text for w in ('字太小','字体大','大字','文字放大','字号')):params={'size':120}
+        if '字幕' in text and any(w in text for w in ('太小','放大','大一点')):params={'caption_size':56}
+        elif any(w in text for w in ('字太小','字体大','大字','文字放大','字号')):params={'size':120}
         elif '配色' in text or '背景' in text or '颜色' in text:
             color=re.search(r'#[0-9a-fA-F]{6}',text)
             if color:params={'colors':[color[0],'#e8f2e9','#70e0bb','#f5be69']}

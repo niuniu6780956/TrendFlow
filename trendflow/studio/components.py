@@ -12,7 +12,7 @@ COMPONENTS=('dynamic_title','chapter_open','text_reveal','number_roll','image_mo
 def catalog():
     return {'version':1,'source_sha256':file_hash(ROOT/'trendflow/studio/components/renderers.js'),'status':'candidate',
         'origin':'D.4 repository development; no production Agent call',
-        'components':[{'id':name,'status':'candidate','parameters':['text','colors','font','size','position','duration','easing','entry','exit','asset_refs','scenario'],
+        'components':[{'id':name,'status':'candidate','parameters':['text','colors','font','size','caption_size','position','duration','easing','entry','exit','asset_refs','scenario'],
             'safety':'time-only Canvas/DOM; no remote assets or evaluation'} for name in COMPONENTS]}
 
 

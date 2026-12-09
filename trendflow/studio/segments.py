@@ -47,14 +47,15 @@ class SegmentStudio:
 
     def brief(self):
         from .segment_contracts import GlobalProductionBrief
-        c=self.app.config
+        c=getattr(self.app,'source_config',self.app.config)
+        original=getattr(self.app,'source_manifest',self.app.manifest)
         return GlobalProductionBrief(topic=c.topic,target_duration=c.duration,pacing=c.requirements,
                 visual=self.app.manifest.creative_brief.model_dump() if self.app.manifest else {},voice=c.voice_id,
                 confirmed_preferences=self.app.memory.profile.resolve(project_id=self.app.pid,current=c.requirements) if self.app.memory and hasattr(self.app.memory,'profile') else [],
                 narrative=[{'id':ch.id,'title':ch.title,'script_sha256':ch.files.get('script').sha256 if ch.files.get('script') else None}
-                           for ch in self.app.manifest.chapters] if self.app.manifest else [],
+                           for ch in original.chapters] if original else [],
                 facts=[{'segment':ch.id,'source':'verified original import contracts','sha256':ch.files['script'].sha256}
-                       for ch in self.app.manifest.chapters if 'script' in ch.files]).model_dump()
+                       for ch in original.chapters if 'script' in ch.files]).model_dump()
 
     def snapshot(self, sid):
         ch=next((c for c in self.app.manifest.chapters if c.id==sid),None)
@@ -90,7 +91,7 @@ class SegmentStudio:
 
     def list(self):
         with self.db() as db:
-            ids=[r[0] for r in db.execute('SELECT id FROM segments')]
+            ids=[r[0] for r in db.execute('SELECT id FROM segments') if r[0] in {c.id for c in self.app.manifest.chapters}]
         result=[]
         for sid in ids:
             row=self.get(sid)
@@ -100,6 +101,10 @@ class SegmentStudio:
                 if row['approval'] and row['approval']['signature']!=digest(snap):
                     self.stale(sid,'认可绑定的产物或依赖变化',expected_revision=row['revision']);row=self.get(sid);row['current']=snap
                 elif row['approval'] and row.get('continuity_approval'):
+                    contract=self.continuity(sid)
+                    actual={x for x in (contract['previous'],contract['next']) if x}
+                    if set(row['continuity_approval']['neighbours'])!=actual:
+                        self.stale(sid,'直接相邻片段顺序变化',expected_revision=row['revision']);row=self.get(sid);row['current']=snap
                     for other,sha in row['continuity_approval']['neighbours'].items():
                         if self.snapshot(other)['video_sha256']!=sha:
                             self.stale(sid,'已确认的直接相邻衔接版本变化',expected_revision=row['revision']);row=self.get(sid);row['current']=snap;break
@@ -126,8 +131,10 @@ class SegmentStudio:
         db.execute('INSERT INTO segment_events(id,at,body) VALUES(?,?,?)',(row['id'],now(),json.dumps(event,ensure_ascii=False)))
         return {**row,'revision':rev+1}
 
-    def review(self,sid,*,revision,action,signature,request_key,text='',start=None,end=None,isolated_test=False):
-        with self.app.store.runner_lease(self.app.pid):
+    def review(self,sid,*,revision,action,signature,request_key,text='',start=None,end=None,isolated_test=False,project_scope_confirmed=False):
+        from .segment_scope import SegmentScopes
+        dependencies=(self.get(sid).get('continuity_approval') or {}).get('neighbours',{})
+        with SegmentScopes(self.app.root).hold(sid,'review',app=self.app,dependencies=dependencies):
             from ..workbench.security import verified_stream
             item=self.app.state()['chapters'].get(sid)
             with ExitStack() as locks:
@@ -137,15 +144,16 @@ class SegmentStudio:
                     workspace=Path(item['workspace'])
                     for name,sha in item['files'].items():locks.enter_context(verified_stream(workspace/name,[workspace],sha))
                 return self._review(sid,revision=revision,action=action,signature=signature,request_key=request_key,
-                                    text=text,start=start,end=end,isolated_test=isolated_test)
+                                    text=text,start=start,end=end,isolated_test=isolated_test,project_scope_confirmed=project_scope_confirmed)
 
-    def _review(self,sid,*,revision,action,signature,request_key,text='',start=None,end=None,isolated_test=False):
+    def _review(self,sid,*,revision,action,signature,request_key,text='',start=None,end=None,isolated_test=False,project_scope_confirmed=False):
         from ..gateway.security import nonsecret
         nonsecret(text)
         if action not in ('approve','reject','unfreeze'):raise ValueError('未知审核操作')
         if not 12<=len(request_key)<=100:raise ValueError('需要独立幂等键')
         fingerprint=digest({'sid':sid,'revision':revision,'action':action,'signature':signature,'request_key':request_key,
-                            'text':text,'start':start,'end':end,'isolated_test':isolated_test})
+                            'text':text,'start':start,'end':end,'isolated_test':isolated_test,
+                            **({'project_scope_confirmed':True} if project_scope_confirmed else {})})
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE')
             previous=db.execute('SELECT signature,result FROM segment_requests WHERE request_key=?',(request_key,)).fetchone()
@@ -205,6 +213,20 @@ class SegmentStudio:
                 experience=lib.feedback_experience(feedback['id'])
                 row.setdefault('feedback',[]).append({'feedback_id':feedback['id'],'experience_id':experience['id'],
                     'status':'candidate','video_sha256':snap['video_sha256'],'scope':'project_only'})
+                old_plan=row.get('revision_plan')
+                if action=='approve' and old_plan and old_plan['video_sha256']!=snap['video_sha256']:
+                    case={'project':self.app.pid,'segment':sid,'before_sha256':old_plan['video_sha256'],
+                          'after_sha256':snap['video_sha256'],'reason':old_plan['reason'],'feedback_id':feedback['id'],
+                          'status':'candidate','actor':'isolated_test' if isolated_test else 'user','user_confirmed':not isolated_test}
+                    from ..gateway.config import atomic_json
+                    note=self.app.root/'segment-experiences'/f'{digest(case)}.json';atomic_json(note,case)
+                    memory=lib.import_file(note,{'kind':'experience','name':sid+' 返工后认可案例候选','source':'actual segment rework and explicit approval',
+                        'rights':'allowed','license_note':'Local project feedback evidence; no automatic global preference','lifecycle':'candidate',
+                        'description':old_plan['reason'],'projects':[{'project_id':self.app.pid,'video_sha256':snap['video_sha256']}]})
+                    row['successful_rework']={**case,'experience_id':memory['id']}
+            if text and project_scope_confirmed:
+                row.setdefault('project_requirements',[]).append({'text':text,'source_video_sha256':snap['video_sha256'],
+                    'actor':'isolated_test' if isolated_test else 'user','confirmed':not isolated_test,'scope':self.app.pid,'at':now()})
             result=self.save(db,row,state,{'action':action,'signature':signature,'text':text,'isolated_test':isolated_test})
             db.execute('INSERT INTO segment_requests VALUES(?,?,?)',(request_key,fingerprint,json.dumps(result)))
             return result
@@ -235,6 +257,8 @@ class SegmentStudio:
             subtitle={'sha256':snap['inputs'].get('captions'),'clock':'original measured local timestamps + declared offsets'}).model_dump()
 
     def phase(self,sid,state,reason=''):
+        from .segment_queue import SegmentQueue
+        SegmentQueue(self.app.root).update(sid,{'producing':'running','awaiting_user_review':'completed'}.get(state,state),reason)
         with self.db() as db:
             db.execute('BEGIN IMMEDIATE');row=self.get(sid,db)
             if row['state']=='approved_frozen':raise ValueError('冻结片段不可改写')
@@ -280,6 +304,10 @@ class SegmentStudio:
 
     def gate(self,*,engineering=False):
         blockers=[];segments=self.list()
+        if (self.app.root/'segment-plans.sqlite3').is_file():
+            from .segment_planning import EditableSegmentPlan
+            plan=EditableSegmentPlan(self.app.root,self.app.config,getattr(self.app,'source_manifest',self.app.manifest)).read()
+            if not plan['confirmed'] or not plan['executable'] or plan['active_version']!=plan['version']:blockers.append('最新分段计划尚未确认或正式输入未激活')
         for row in segments:
             snap=row.get('current');sid=row['id']
             if row['state']!='approved_frozen' or not snap or not row['approval'] or row['approval']['signature']!=digest(snap):

@@ -57,7 +57,7 @@ def main():
             gate=SegmentStudio(app).gate()
             if not gate['allowed'] or gate['signature']!=payload.get('segment_signature'):raise ValueError('分段认可或输入在启动后变化')
             asyncio.run(app.compose());result=app.state()
-        else:result=asyncio.run(app.run(chapter_id=payload.get('chapter'))) if cfg.production_mode=='manual_segments' else asyncio.run(app.run())
+        else:result=asyncio.run(app.run(chapter_id=payload.get('chapter'),chapter_ids=payload.get('chapters'))) if cfg.production_mode=='manual_segments' else asyncio.run(app.run())
         control.checkpoint();status='blocked' if result['status'].startswith('blocked') else 'completed'
         if status=='blocked':reason='原生产校验或资源门禁阻止执行；请查看对应工程证据。';code='ENGINE_BLOCKED'
     except Cancelled:

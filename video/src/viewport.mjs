@@ -26,3 +26,27 @@ export function withCamera(ctx, view, draw) {
     ctx.restore();
   }
 }
+
+/**
+ * Place a photo without stretching it. Alignments in [0,1] control which
+ * part of the overflow is trimmed, as with object-fit: cover. Map landmarks
+ * with the same scale and offsets before applying the camera transform.
+ */
+export function coverPlacement(width, height, sourceWidth, sourceHeight,
+  alignX = 0.5, alignY = 0.5) {
+  if (![width, height, sourceWidth, sourceHeight].every(n => Number.isFinite(n) && n > 0)
+      || ![alignX, alignY].every(n => Number.isFinite(n) && n >= 0 && n <= 1)) {
+    throw new RangeError("Expected positive image dimensions and alignment in [0,1]");
+  }
+  const scale = Math.max(width / sourceWidth, height / sourceHeight);
+  const drawWidth = sourceWidth * scale;
+  const drawHeight = sourceHeight * scale;
+  const left = (width - drawWidth) * alignX;
+  const top = (height - drawHeight) * alignY;
+  return {
+    left, top, drawWidth, drawHeight,
+    project(x, y) {
+      return {x: left + x * scale, y: top + y * scale};
+    },
+  };
+}

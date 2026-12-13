@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cameraView, withCamera} from "./viewport.mjs";
+import {cameraView, withCamera, coverPlacement} from "./viewport.mjs";
 
 test("overview is pixel-aligned regardless of focus and anchor", () => {
   assert.deepEqual(cameraView(1920, 1080, 1650, 90, 1, 0.4, 0.6), {zoom: 1, dx: 0, dy: 0});
@@ -36,5 +36,26 @@ test("the visible rectangle stays within the source on both axes", () => {
 test("invalid camera inputs are rejected", () => {
   for (const args of [[0,1,0,0,1], [1,1,0,NaN,2], [10,10,5,5,0.1]]) {
     assert.throws(() => cameraView(...args), RangeError);
+  }
+});
+
+test("landscape crop trims top and bottom without distorting the image", () => {
+  const box = coverPlacement(1600, 900, 800, 600, 0.5, 0.25);
+  assert.deepEqual([box.left, box.top, box.drawWidth, box.drawHeight],
+    [0, -75, 1600, 1200]);
+  assert.deepEqual(box.project(400, 300), {x: 800, y: 525});
+});
+
+test("portrait crop and camera agree on a shared landmark", () => {
+  const box = coverPlacement(900, 1600, 2400, 1600, 0.2);
+  const {x, y} = box.project(800, 900);
+  assert.deepEqual([x, y], [500, 900]);
+  const {dx, dy, zoom} = cameraView(900, 1600, x, y, 5);
+  assert.deepEqual([x * zoom + dx, y * zoom + dy], [450, 800]);
+});
+
+test("invalid photo sizes or crop alignments are rejected", () => {
+  for (const args of [[0, 1, 1, 1], [1, 1, 0, 1], [1, 1, 1, 1, -1], [1, 1, 1, 1, 1, NaN]]) {
+    assert.throws(() => coverPlacement(...args), RangeError);
   }
 });

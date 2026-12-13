@@ -14,6 +14,25 @@ export function cameraView(width, height, x, y, zoom, anchorX = 0.5, anchorY = 0
 }
 
 /**
+ * Push from the full frame to one locked view. Use the same progress for
+ * scale and pan so a fixed point follows a straight path without overshoot.
+ * Logarithmic zoom distributes magnification over the length of the move.
+ */
+export function steadyPush(end, progress) {
+  const {zoom, dx, dy} = end;
+  if (![zoom, dx, dy, progress].every(Number.isFinite) || zoom < 1) {
+    throw new RangeError("Expected a finite view and progress, with zoom >= 1");
+  }
+  if (progress <= 0 || zoom === 1) return {zoom: 1, dx: 0, dy: 0};
+  if (progress >= 1) return {zoom, dx, dy};
+  const t = progress;
+  const ease = t ** 3 * (10 + t * (-15 + 6 * t));
+  const scale = Math.pow(zoom, ease);
+  const fraction = (scale - 1) / (zoom - 1);
+  return {zoom: scale, dx: dx * fraction, dy: dy * fraction};
+}
+
+/**
  * Draw background and foreground in one coordinate space. A nested canvas
  * transform (for example device pixel ratio) is preserved across calls.
  */

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cameraView, withCamera, coverPlacement} from "./viewport.mjs";
+import {cameraView, withCamera, coverPlacement, steadyPush} from "./viewport.mjs";
 
 test("overview is pixel-aligned regardless of focus and anchor", () => {
   assert.deepEqual(cameraView(1920, 1080, 1650, 90, 1, 0.4, 0.6), {zoom: 1, dx: 0, dy: 0});
@@ -58,4 +58,32 @@ test("invalid photo sizes or crop alignments are rejected", () => {
   for (const args of [[0, 1, 1, 1], [1, 1, 0, 1], [1, 1, 1, 1, -1], [1, 1, 1, 1, 1, NaN]]) {
     assert.throws(() => coverPlacement(...args), RangeError);
   }
+});
+
+test("locked pushes stay in bounds, move in one direction and stop exactly", () => {
+  for (const [w, h] of [[1920, 1080], [1080, 1920]]) {
+    const end = cameraView(w, h, w * 0.6, h * 0.48, 4.2, 0.5, 0.6);
+    let prev = steadyPush(end, -1);
+    assert.deepEqual(prev, {zoom: 1, dx: 0, dy: 0});
+    for (let frame = 1; frame <= 120; frame++) {
+      const view = steadyPush(end, frame / 120);
+      assert.ok(view.zoom >= prev.zoom && view.zoom <= end.zoom);
+      for (const axis of ["dx", "dy"]) {
+        assert.ok(view[axis] <= prev[axis]);
+        const fraction = (view.zoom - 1) / (end.zoom - 1);
+        assert.ok(Math.abs(view[axis] - end[axis] * fraction) < 1e-9);
+      }
+      assert.ok(view.dx + w * view.zoom >= w && view.dy + h * view.zoom >= h);
+      prev = view;
+    }
+    assert.deepEqual(prev, end);
+    assert.deepEqual(steadyPush(end, 2), end);
+  }
+});
+
+test("a 1x push stays fixed and invalid progress is rejected", () => {
+  const identity = {zoom: 1, dx: 0, dy: 0};
+  assert.deepEqual(steadyPush(identity, 0.7), identity);
+  assert.throws(() => steadyPush(identity, NaN), RangeError);
+  assert.throws(() => steadyPush({...identity, zoom: 0.8}, 0.5), RangeError);
 });

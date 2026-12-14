@@ -1,6 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {cameraView, withCamera, coverPlacement, steadyPush} from "./viewport.mjs";
+import {cameraView, withCamera, coverPlacement, steadyPush, betweenViews} from "./viewport.mjs";
+
+test("diagonal track has logarithmic scale and a reversible straight path", () => {
+  const a = {zoom: 1.4, dx: -250, dy: -180};
+  const b = {zoom: 3.2, dx: -40, dy: -960};
+  assert.deepEqual(betweenViews(a,b,-1), a);
+  assert.deepEqual(betweenViews(a,b,2), b);
+  assert.ok(Math.abs(betweenViews(a,b,.5).zoom - Math.sqrt(1.4*3.2)) < 1e-9);
+  for(let i=0;i<=120;i++) {
+    const v=betweenViews(a,b,i/120), r=betweenViews(b,a,1-i/120);
+    assert.ok(Math.abs((v.dx-a.dx)/(b.dx-a.dx)-(v.dy-a.dy)/(b.dy-a.dy))<1e-9);
+    assert.ok(Math.abs(v.dx-r.dx)+Math.abs(v.dy-r.dy)+Math.abs(v.zoom-r.zoom)<1e-9);
+  }
+});
+test("constant magnification pan, inset views and invalid inputs", () => {
+  const a = {zoom:.92,dx:10,dy:20};
+  assert.deepEqual(betweenViews(a,{...a,dx:50},.5),{...a,dx:30});
+  for(const zoom of [0,-1,NaN,Infinity]) assert.throws(()=>betweenViews(a,{...a,zoom},.5),RangeError);
+  assert.throws(()=>betweenViews(a,a,NaN),RangeError);
+});
 
 test("overview is pixel-aligned regardless of focus and anchor", () => {
   assert.deepEqual(cameraView(1920, 1080, 1650, 90, 1, 0.4, 0.6), {zoom: 1, dx: 0, dy: 0});

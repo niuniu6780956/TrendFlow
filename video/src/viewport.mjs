@@ -33,6 +33,26 @@ export function steadyPush(end, progress) {
 }
 
 /**
+ * Blend two composed camera positions. Use a common interpolation weight
+ * for pan and scale to keep a stationary landmark on a straight line.
+ * Supply eased progress to choose timing independently of the path.
+ */
+export function betweenViews(from, to, progress) {
+  if (![from, to].every(v => v && v.zoom > 0 &&
+      [v.zoom, v.dx, v.dy].every(Number.isFinite)) || !Number.isFinite(progress)) {
+    throw new RangeError("Expected finite camera positions with positive scale and finite progress");
+  }
+  if (progress <= 0) return {...from};
+  if (progress >= 1) return {...to};
+  const ratio = Math.log(to.zoom) - Math.log(from.zoom);
+  const weight = Math.abs(ratio) < 1e-8 ? progress :
+    (Math.exp((1 - progress) * Math.log(from.zoom) + progress * Math.log(to.zoom)) - from.zoom) /
+    (to.zoom - from.zoom);
+  const blend = (a, b) => a * (1 - weight) + b * weight;
+  return {zoom: blend(from.zoom, to.zoom), dx: blend(from.dx, to.dx), dy: blend(from.dy, to.dy)};
+}
+
+/**
  * Draw background and foreground in one coordinate space. A nested canvas
  * transform (for example device pixel ratio) is preserved across calls.
  */

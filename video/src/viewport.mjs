@@ -18,7 +18,13 @@ export function cameraView(width, height, x, y, zoom, anchorX = 0.5, anchorY = 0
  * scale and pan so a fixed point follows a straight path without overshoot.
  * Logarithmic zoom distributes magnification over the length of the move.
  */
-export function steadyPush(end, progress) {
+export function steadyPush(end, progress, start = null) {
+  // A composed start preserves the current framing across a cut.
+  if (start !== null) {
+    const t = Math.max(0, Math.min(1, progress));
+    if (!Number.isFinite(progress)) throw new RangeError("Expected finite progress");
+    return betweenViews(start, end, t ** 3 * (10 + t * (-15 + 6 * t)));
+  }
   const {zoom, dx, dy} = end;
   if (![zoom, dx, dy, progress].every(Number.isFinite) || zoom < 1) {
     throw new RangeError("Expected a finite view and progress, with zoom >= 1");

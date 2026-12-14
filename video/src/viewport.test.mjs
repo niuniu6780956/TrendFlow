@@ -2,6 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {cameraView, withCamera, coverPlacement, steadyPush, betweenViews} from "./viewport.mjs";
 
+test("steady push can continue a composed view without resetting to full frame", () => {
+  const a = cameraView(1080,1920,500,1000,3.6);
+  const b = cameraView(1080,1920,500,1000,5.8);
+  assert.deepEqual(steadyPush(b,0,a),a);
+  assert.deepEqual(steadyPush(b,1,a),b);
+  assert.deepEqual(steadyPush(b,.5,a),betweenViews(a,b,.5));
+  for (let i=0;i<=78;i++) {
+    const v = steadyPush(b,i/78,a);
+    assert.ok(Math.abs(v.dx + 500*v.zoom - 540)<1e-8);
+    assert.ok(Math.abs(v.dy + 1000*v.zoom - 960)<1e-8);
+  }
+  assert.throws(() => steadyPush(b,Infinity,a),RangeError);
+});
+
 test("diagonal track has logarithmic scale and a reversible straight path", () => {
   const a = {zoom: 1.4, dx: -250, dy: -180};
   const b = {zoom: 3.2, dx: -40, dy: -960};
